@@ -3948,6 +3948,11 @@ pub(super) mod defs {
                     "PROTECTED_ACCESS_ONLY",
                 ),
                 #[cfg(feature = "provisional")]
+                (
+                    PipelineCreateFlagBits2::RAY_TRACING_ALLOW_MULTI_LEVEL_ACCELERATION_STRUCTURES_AMDX.0,
+                    "RAY_TRACING_ALLOW_MULTI_LEVEL_ACCELERATION_STRUCTURES_AMDX",
+                ),
+                #[cfg(feature = "provisional")]
                 (PipelineCreateFlagBits2::EXECUTION_GRAPH_AMDX.0, "EXECUTION_GRAPH_AMDX"),
                 (
                     PipelineCreateFlagBits2::DISALLOW_OPACITY_MICROMAP_ARM.0,
@@ -4079,6 +4084,10 @@ pub(super) mod defs {
         pub const EARLY_RETURN_ON_FAILURE: Self = Self(1 << 9);
         pub const NO_PROTECTED_ACCESS: Self = Self(1 << 27);
         pub const PROTECTED_ACCESS_ONLY: Self = Self(1 << 30);
+        // VK_AMDX_multi_level_acceleration_structure
+        #[cfg(feature = "provisional")]
+        pub const RAY_TRACING_ALLOW_MULTI_LEVEL_ACCELERATION_STRUCTURES_AMDX: Self = Self(1 << 47);
+
         // VK_AMDX_shader_enqueue
         #[cfg(feature = "provisional")]
         pub const EXECUTION_GRAPH_AMDX: Self = Self(1 << 32);
@@ -4167,6 +4176,10 @@ pub(super) mod defs {
                 Self::EARLY_RETURN_ON_FAILURE => Some("EARLY_RETURN_ON_FAILURE"),
                 Self::NO_PROTECTED_ACCESS => Some("NO_PROTECTED_ACCESS"),
                 Self::PROTECTED_ACCESS_ONLY => Some("PROTECTED_ACCESS_ONLY"),
+                #[cfg(feature = "provisional")]
+                Self::RAY_TRACING_ALLOW_MULTI_LEVEL_ACCELERATION_STRUCTURES_AMDX => {
+                    Some("RAY_TRACING_ALLOW_MULTI_LEVEL_ACCELERATION_STRUCTURES_AMDX")
+                }
                 #[cfg(feature = "provisional")]
                 Self::EXECUTION_GRAPH_AMDX => Some("EXECUTION_GRAPH_AMDX"),
                 Self::DISALLOW_OPACITY_MICROMAP_ARM => Some("DISALLOW_OPACITY_MICROMAP_ARM"),

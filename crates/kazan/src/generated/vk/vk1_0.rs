@@ -10367,6 +10367,10 @@ pub(super) mod defs {
         #[cfg(feature = "provisional")]
         pub const ACCELERATION_STRUCTURE_DENSE_GEOMETRY_FORMAT_TRIANGLES_DATA_AMDX: Self = Self(1000478001);
 
+        // VK_AMDX_multi_level_acceleration_structure
+        #[cfg(feature = "provisional")]
+        pub const PHYSICAL_DEVICE_MULTI_LEVEL_ACCELERATION_STRUCTURE_FEATURES_AMDX: Self = Self(1000648000);
+
         // VK_AMDX_shader_enqueue
         #[cfg(feature = "provisional")]
         pub const PHYSICAL_DEVICE_SHADER_ENQUEUE_FEATURES_AMDX: Self = Self(1000134000);
@@ -12851,6 +12855,10 @@ pub(super) mod defs {
                 #[cfg(feature = "provisional")]
                 Self::ACCELERATION_STRUCTURE_DENSE_GEOMETRY_FORMAT_TRIANGLES_DATA_AMDX => {
                     Some("ACCELERATION_STRUCTURE_DENSE_GEOMETRY_FORMAT_TRIANGLES_DATA_AMDX")
+                }
+                #[cfg(feature = "provisional")]
+                Self::PHYSICAL_DEVICE_MULTI_LEVEL_ACCELERATION_STRUCTURE_FEATURES_AMDX => {
+                    Some("PHYSICAL_DEVICE_MULTI_LEVEL_ACCELERATION_STRUCTURE_FEATURES_AMDX")
                 }
                 #[cfg(feature = "provisional")]
                 Self::PHYSICAL_DEVICE_SHADER_ENQUEUE_FEATURES_AMDX => {
