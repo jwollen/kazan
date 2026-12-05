@@ -74,7 +74,6 @@ pub mod pipeline_executable_properties;
 pub mod pipeline_library;
 pub mod pipeline_library_group_handles;
 pub mod portability_enumeration;
-pub mod portability_subset;
 pub mod present_id;
 pub mod present_id2;
 pub mod present_mode_fifo_latest_ready;
@@ -225,8 +224,6 @@ pub(super) mod defs {
     pub use pipeline_executable_properties::defs::*;
     pub use pipeline_library::defs::*;
     pub use pipeline_library_group_handles::defs::*;
-    #[cfg(feature = "provisional")]
-    pub use portability_subset::defs::*;
     pub use present_id::defs::*;
     pub use present_id2::defs::*;
     pub use present_mode_fifo_latest_ready::defs::*;
@@ -370,8 +367,6 @@ pub(super) mod ffi {
     pub use super::pipeline_executable_properties::ffi::*;
     pub use super::pipeline_library::ffi::*;
     pub use super::pipeline_library_group_handles::ffi::*;
-    #[cfg(feature = "provisional")]
-    pub use super::portability_subset::ffi::*;
     pub use super::present_id::ffi::*;
     pub use super::present_id2::ffi::*;
     pub use super::present_mode_fifo_latest_ready::ffi::*;
