@@ -10610,6 +10610,12 @@ pub(super) mod defs {
         pub const PHYSICAL_DEVICE_COOPERATIVE_MATRIX_INFO_2_EXT: Self = Self(1000659001);
         pub const COOPERATIVE_MATRIX_PROPERTIES_2_EXT: Self = Self(1000659002);
 
+        // VK_EXT_cooperative_vector
+        pub const PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT: Self = Self(1000699000);
+        pub const PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT: Self = Self(1000491001);
+        pub const COOPERATIVE_VECTOR_PROPERTIES_EXT: Self = Self(1000491002);
+        pub const CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT: Self = Self(1000491004);
+
         // VK_EXT_custom_border_color
         pub const SAMPLER_CUSTOM_BORDER_COLOR_CREATE_INFO_EXT: Self = Self(1000287000);
         pub const PHYSICAL_DEVICE_CUSTOM_BORDER_COLOR_PROPERTIES_EXT: Self = Self(1000287001);
@@ -10773,6 +10779,9 @@ pub(super) mod defs {
         pub const IMPORT_MEMORY_METAL_HANDLE_INFO_EXT: Self = Self(1000602000);
         pub const MEMORY_METAL_HANDLE_PROPERTIES_EXT: Self = Self(1000602001);
         pub const MEMORY_GET_METAL_HANDLE_INFO_EXT: Self = Self(1000602002);
+
+        // VK_EXT_external_semaphore_drm_syncobj
+        pub const PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT: Self = Self(1000677000);
 
         // VK_EXT_filter_cubic
         pub const PHYSICAL_DEVICE_IMAGE_VIEW_IMAGE_FORMAT_INFO_EXT: Self = Self(1000170000);
@@ -11097,6 +11106,9 @@ pub(super) mod defs {
         // VK_EXT_shader_demote_to_helper_invocation
         pub const PHYSICAL_DEVICE_SHADER_DEMOTE_TO_HELPER_INVOCATION_FEATURES_EXT: Self =
             Self::PHYSICAL_DEVICE_SHADER_DEMOTE_TO_HELPER_INVOCATION_FEATURES;
+
+        // VK_EXT_shader_early_and_late_fragment_tests
+        pub const PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT: Self = Self(1000705000);
 
         // VK_EXT_shader_float8
         pub const PHYSICAL_DEVICE_SHADER_FLOAT8_FEATURES_EXT: Self = Self(1000567000);
@@ -11725,12 +11737,6 @@ pub(super) mod defs {
         // VK_KHR_pipeline_library_group_handles
         pub const PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_KHR: Self = Self(1000498000);
 
-        // VK_KHR_portability_subset
-        #[cfg(feature = "provisional")]
-        pub const PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR: Self = Self(1000163000);
-        #[cfg(feature = "provisional")]
-        pub const PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR: Self = Self(1000163001);
-
         // VK_KHR_present_id
         pub const PRESENT_ID_KHR: Self = Self(1000294000);
         pub const PHYSICAL_DEVICE_PRESENT_ID_FEATURES_KHR: Self = Self(1000294001);
@@ -12172,9 +12178,10 @@ pub(super) mod defs {
 
         // VK_NV_cooperative_vector
         pub const PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV: Self = Self(1000491000);
-        pub const PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV: Self = Self(1000491001);
-        pub const COOPERATIVE_VECTOR_PROPERTIES_NV: Self = Self(1000491002);
-        pub const CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV: Self = Self(1000491004);
+        pub const PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV: Self =
+            Self::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT;
+        pub const COOPERATIVE_VECTOR_PROPERTIES_NV: Self = Self::COOPERATIVE_VECTOR_PROPERTIES_EXT;
+        pub const CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV: Self = Self::CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT;
 
         // VK_NV_copy_memory_indirect
         pub const PHYSICAL_DEVICE_COPY_MEMORY_INDIRECT_FEATURES_NV: Self = Self(1000426000);
@@ -12417,6 +12424,10 @@ pub(super) mod defs {
 
         // VK_NV_win32_keyed_mutex
         pub const WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO_NV: Self = Self(1000058000);
+
+        // VK_NV_ycbcr_image_mipmaps
+        pub const PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV: Self = Self(1000714000);
+        pub const YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV: Self = Self(1000714001);
 
         // VK_OHOS_external_memory
         pub const NATIVE_BUFFER_USAGE_OHOS: Self = Self(1000452000);
@@ -13163,6 +13174,14 @@ pub(super) mod defs {
                     Some("PHYSICAL_DEVICE_COOPERATIVE_MATRIX_INFO_2_EXT")
                 }
                 Self::COOPERATIVE_MATRIX_PROPERTIES_2_EXT => Some("COOPERATIVE_MATRIX_PROPERTIES_2_EXT"),
+                Self::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT => {
+                    Some("PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT")
+                }
+                Self::COOPERATIVE_VECTOR_PROPERTIES_EXT => Some("COOPERATIVE_VECTOR_PROPERTIES_EXT"),
+                Self::CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT => Some("CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT"),
                 Self::SAMPLER_CUSTOM_BORDER_COLOR_CREATE_INFO_EXT => {
                     Some("SAMPLER_CUSTOM_BORDER_COLOR_CREATE_INFO_EXT")
                 }
@@ -13337,6 +13356,9 @@ pub(super) mod defs {
                 Self::IMPORT_MEMORY_METAL_HANDLE_INFO_EXT => Some("IMPORT_MEMORY_METAL_HANDLE_INFO_EXT"),
                 Self::MEMORY_METAL_HANDLE_PROPERTIES_EXT => Some("MEMORY_METAL_HANDLE_PROPERTIES_EXT"),
                 Self::MEMORY_GET_METAL_HANDLE_INFO_EXT => Some("MEMORY_GET_METAL_HANDLE_INFO_EXT"),
+                Self::PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT")
+                }
                 Self::PHYSICAL_DEVICE_IMAGE_VIEW_IMAGE_FORMAT_INFO_EXT => {
                     Some("PHYSICAL_DEVICE_IMAGE_VIEW_IMAGE_FORMAT_INFO_EXT")
                 }
@@ -13588,6 +13610,9 @@ pub(super) mod defs {
                 }
                 Self::PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT_2_FEATURES_EXT => {
                     Some("PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT_2_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT")
                 }
                 Self::PHYSICAL_DEVICE_SHADER_FLOAT8_FEATURES_EXT => Some("PHYSICAL_DEVICE_SHADER_FLOAT8_FEATURES_EXT"),
                 Self::PHYSICAL_DEVICE_SHADER_IMAGE_ATOMIC_INT64_FEATURES_EXT => {
@@ -14015,14 +14040,6 @@ pub(super) mod defs {
                 Self::PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_KHR => {
                     Some("PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_KHR")
                 }
-                #[cfg(feature = "provisional")]
-                Self::PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR => {
-                    Some("PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR")
-                }
-                #[cfg(feature = "provisional")]
-                Self::PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR => {
-                    Some("PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR")
-                }
                 Self::PRESENT_ID_KHR => Some("PRESENT_ID_KHR"),
                 Self::PHYSICAL_DEVICE_PRESENT_ID_FEATURES_KHR => Some("PHYSICAL_DEVICE_PRESENT_ID_FEATURES_KHR"),
                 Self::SURFACE_CAPABILITIES_PRESENT_ID_2_KHR => Some("SURFACE_CAPABILITIES_PRESENT_ID_2_KHR"),
@@ -14410,11 +14427,6 @@ pub(super) mod defs {
                 Self::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV => {
                     Some("PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV")
                 }
-                Self::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV => {
-                    Some("PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV")
-                }
-                Self::COOPERATIVE_VECTOR_PROPERTIES_NV => Some("COOPERATIVE_VECTOR_PROPERTIES_NV"),
-                Self::CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV => Some("CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV"),
                 Self::PHYSICAL_DEVICE_COPY_MEMORY_INDIRECT_FEATURES_NV => {
                     Some("PHYSICAL_DEVICE_COPY_MEMORY_INDIRECT_FEATURES_NV")
                 }
@@ -14686,6 +14698,12 @@ pub(super) mod defs {
                     Some("PIPELINE_VIEWPORT_SWIZZLE_STATE_CREATE_INFO_NV")
                 }
                 Self::WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO_NV => Some("WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO_NV"),
+                Self::PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV")
+                }
+                Self::YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV => {
+                    Some("YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV")
+                }
                 Self::NATIVE_BUFFER_USAGE_OHOS => Some("NATIVE_BUFFER_USAGE_OHOS"),
                 Self::NATIVE_BUFFER_PROPERTIES_OHOS => Some("NATIVE_BUFFER_PROPERTIES_OHOS"),
                 Self::NATIVE_BUFFER_FORMAT_PROPERTIES_OHOS => Some("NATIVE_BUFFER_FORMAT_PROPERTIES_OHOS"),

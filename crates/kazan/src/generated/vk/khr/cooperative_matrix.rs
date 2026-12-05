@@ -319,7 +319,9 @@ pub(super) mod defs {
         pub const UINT32_KHR: Self = Self(9);
         pub const UINT64_KHR: Self = Self(10);
 
-        // VK_EXT_shader_float8
+        // VK_EXT_cooperative_vector
+        pub const SINT8_PACKED_EXT: Self = Self(1000491000);
+        pub const UINT8_PACKED_EXT: Self = Self(1000491001);
         pub const FLOAT8_E4M3_EXT: Self = Self(1000491002);
         pub const FLOAT8_E5M2_EXT: Self = Self(1000491003);
 
@@ -347,8 +349,8 @@ pub(super) mod defs {
         pub const UINT64_NV: Self = Self::UINT64_KHR;
 
         // VK_NV_cooperative_vector
-        pub const SINT8_PACKED_NV: Self = Self(1000491000);
-        pub const UINT8_PACKED_NV: Self = Self(1000491001);
+        pub const SINT8_PACKED_NV: Self = Self::SINT8_PACKED_EXT;
+        pub const UINT8_PACKED_NV: Self = Self::UINT8_PACKED_EXT;
         pub const FLOAT_E4M3_NV: Self = Self::FLOAT8_E4M3_EXT;
         pub const FLOAT_E5M2_NV: Self = Self::FLOAT8_E5M2_EXT;
     }
@@ -367,6 +369,8 @@ pub(super) mod defs {
                 Self::UINT16_KHR => Some("UINT16_KHR"),
                 Self::UINT32_KHR => Some("UINT32_KHR"),
                 Self::UINT64_KHR => Some("UINT64_KHR"),
+                Self::SINT8_PACKED_EXT => Some("SINT8_PACKED_EXT"),
+                Self::UINT8_PACKED_EXT => Some("UINT8_PACKED_EXT"),
                 Self::FLOAT8_E4M3_EXT => Some("FLOAT8_E4M3_EXT"),
                 Self::FLOAT8_E5M2_EXT => Some("FLOAT8_E5M2_EXT"),
                 Self::FLOAT6_E2M3_EXT => Some("FLOAT6_E2M3_EXT"),
@@ -375,8 +379,6 @@ pub(super) mod defs {
                 Self::FLOAT8_UNSIGNED_E8M0_EXT => Some("FLOAT8_UNSIGNED_E8M0_EXT"),
                 Self::MXINT8_EXT => Some("MXINT8_EXT"),
                 Self::BFLOAT16_KHR => Some("BFLOAT16_KHR"),
-                Self::SINT8_PACKED_NV => Some("SINT8_PACKED_NV"),
-                Self::UINT8_PACKED_NV => Some("UINT8_PACKED_NV"),
                 _ => None,
             };
             if let Some(name) = name {

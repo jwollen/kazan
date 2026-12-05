@@ -278,8 +278,6 @@ define_extension_set!(
             ext_shader_viewport_index_layer,
             ext::shader_viewport_index_layer::EXTENSION_NAME
         ),
-        #[cfg(feature = "provisional")]
-        (khr_portability_subset, khr::portability_subset::EXTENSION_NAME),
         (nv_shading_rate_image, nv::shading_rate_image::EXTENSION_NAME),
         (nv_ray_tracing, nv::ray_tracing::EXTENSION_NAME),
         (
@@ -961,6 +959,10 @@ define_extension_set!(
             arm::data_graph_neural_accelerator_statistics::EXTENSION_NAME
         ),
         (
+            ext_external_semaphore_drm_syncobj,
+            ext::external_semaphore_drm_syncobj::EXTENSION_NAME
+        ),
+        (
             ext_primitive_restart_index,
             ext::primitive_restart_index::EXTENSION_NAME
         ),
@@ -974,6 +976,11 @@ define_extension_set!(
             nv_cooperative_matrix_decode_vector,
             nv::cooperative_matrix_decode_vector::EXTENSION_NAME
         ),
+        (ext_cooperative_vector, ext::cooperative_vector::EXTENSION_NAME),
+        (
+            ext_shader_early_and_late_fragment_tests,
+            ext::shader_early_and_late_fragment_tests::EXTENSION_NAME
+        ),
         (
             nv_private_data_base_handle,
             nv::private_data_base_handle::EXTENSION_NAME
@@ -983,6 +990,7 @@ define_extension_set!(
             valve_buffer_device_address_allocation_alignment,
             valve::buffer_device_address_allocation_alignment::EXTENSION_NAME
         ),
+        (nv_ycbcr_image_mipmaps, nv::ycbcr_image_mipmaps::EXTENSION_NAME),
         (
             google_hdr_smpte_st_209450_metadata,
             google::hdr_smpte_st_209450_metadata::EXTENSION_NAME

@@ -4462,6 +4462,10 @@ pub(super) mod defs {
                 (ExternalSemaphoreHandleTypeFlagBits::D3D12_FENCE.0, "D3D12_FENCE"),
                 (ExternalSemaphoreHandleTypeFlagBits::SYNC_FD.0, "SYNC_FD"),
                 (
+                    ExternalSemaphoreHandleTypeFlagBits::DRM_SYNCOBJ_EXT.0,
+                    "DRM_SYNCOBJ_EXT",
+                ),
+                (
                     ExternalSemaphoreHandleTypeFlagBits::ZIRCON_EVENT_FUCHSIA.0,
                     "ZIRCON_EVENT_FUCHSIA",
                 ),
@@ -4482,6 +4486,9 @@ pub(super) mod defs {
         pub const D3D12_FENCE: Self = Self(1 << 3);
         pub const SYNC_FD: Self = Self(1 << 4);
         pub const D3D11_FENCE: Self = Self::D3D12_FENCE;
+        // VK_EXT_external_semaphore_drm_syncobj
+        pub const DRM_SYNCOBJ_EXT: Self = Self(1 << 8);
+
         // VK_FUCHSIA_external_semaphore
         pub const ZIRCON_EVENT_FUCHSIA: Self = Self(1 << 7);
 
@@ -4501,6 +4508,7 @@ pub(super) mod defs {
                 Self::OPAQUE_WIN32_KMT => Some("OPAQUE_WIN32_KMT"),
                 Self::D3D12_FENCE => Some("D3D12_FENCE"),
                 Self::SYNC_FD => Some("SYNC_FD"),
+                Self::DRM_SYNCOBJ_EXT => Some("DRM_SYNCOBJ_EXT"),
                 Self::ZIRCON_EVENT_FUCHSIA => Some("ZIRCON_EVENT_FUCHSIA"),
                 _ => None,
             };

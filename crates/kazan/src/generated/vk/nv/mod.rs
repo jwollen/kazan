@@ -65,6 +65,7 @@ pub mod shading_rate_image;
 pub mod viewport_array2;
 pub mod viewport_swizzle;
 pub mod win32_keyed_mutex;
+pub mod ycbcr_image_mipmaps;
 pub(super) mod defs {
     use super::*;
     pub use acquire_winrt_display::defs::*;
@@ -130,6 +131,7 @@ pub(super) mod defs {
     pub use shading_rate_image::defs::*;
     pub use viewport_swizzle::defs::*;
     pub use win32_keyed_mutex::defs::*;
+    pub use ycbcr_image_mipmaps::defs::*;
 }
 #[cfg(feature = "ffi")]
 pub(super) mod ffi {
@@ -195,4 +197,5 @@ pub(super) mod ffi {
     pub use super::shading_rate_image::ffi::*;
     pub use super::viewport_swizzle::ffi::*;
     pub use super::win32_keyed_mutex::ffi::*;
+    pub use super::ycbcr_image_mipmaps::ffi::*;
 }

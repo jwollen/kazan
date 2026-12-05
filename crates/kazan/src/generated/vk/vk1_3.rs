@@ -5310,6 +5310,10 @@ pub(super) mod defs {
                 ),
                 (PipelineStageFlagBits2::DATA_GRAPH_ARM.0, "DATA_GRAPH_ARM"),
                 (
+                    PipelineStageFlagBits2::CONVERT_COOPERATIVE_VECTOR_MATRIX_EXT.0,
+                    "CONVERT_COOPERATIVE_VECTOR_MATRIX_EXT",
+                ),
+                (
                     PipelineStageFlagBits2::MEMORY_DECOMPRESSION_EXT.0,
                     "MEMORY_DECOMPRESSION_EXT",
                 ),
@@ -5360,10 +5364,6 @@ pub(super) mod defs {
                 ),
                 (PipelineStageFlagBits2::VIDEO_DECODE_KHR.0, "VIDEO_DECODE_KHR"),
                 (PipelineStageFlagBits2::VIDEO_ENCODE_KHR.0, "VIDEO_ENCODE_KHR"),
-                (
-                    PipelineStageFlagBits2::CONVERT_COOPERATIVE_VECTOR_MATRIX_NV.0,
-                    "CONVERT_COOPERATIVE_VECTOR_MATRIX_NV",
-                ),
                 (PipelineStageFlagBits2::OPTICAL_FLOW_NV.0, "OPTICAL_FLOW_NV"),
             ];
             debug_flags(f, KNOWN, self.0)
@@ -5403,6 +5403,9 @@ pub(super) mod defs {
         pub const TRANSFER: Self = Self::ALL_TRANSFER;
         // VK_ARM_data_graph
         pub const DATA_GRAPH_ARM: Self = Self(1 << 42);
+
+        // VK_EXT_cooperative_vector
+        pub const CONVERT_COOPERATIVE_VECTOR_MATRIX_EXT: Self = Self(1 << 44);
 
         // VK_EXT_memory_decompression
         pub const MEMORY_DECOMPRESSION_EXT: Self = Self(1 << 45);
@@ -5476,7 +5479,7 @@ pub(super) mod defs {
         pub const VIDEO_ENCODE_KHR: Self = Self(1 << 27);
 
         // VK_NV_cooperative_vector
-        pub const CONVERT_COOPERATIVE_VECTOR_MATRIX_NV: Self = Self(1 << 44);
+        pub const CONVERT_COOPERATIVE_VECTOR_MATRIX_NV: Self = Self::CONVERT_COOPERATIVE_VECTOR_MATRIX_EXT;
 
         // VK_NV_optical_flow
         pub const OPTICAL_FLOW_NV: Self = Self(1 << 29);
@@ -5510,6 +5513,7 @@ pub(super) mod defs {
                 Self::VERTEX_ATTRIBUTE_INPUT => Some("VERTEX_ATTRIBUTE_INPUT"),
                 Self::PRE_RASTERIZATION_SHADERS => Some("PRE_RASTERIZATION_SHADERS"),
                 Self::DATA_GRAPH_ARM => Some("DATA_GRAPH_ARM"),
+                Self::CONVERT_COOPERATIVE_VECTOR_MATRIX_EXT => Some("CONVERT_COOPERATIVE_VECTOR_MATRIX_EXT"),
                 Self::MEMORY_DECOMPRESSION_EXT => Some("MEMORY_DECOMPRESSION_EXT"),
                 Self::MICROMAP_BUILD_EXT => Some("MICROMAP_BUILD_EXT"),
                 Self::CLUSTER_CULLING_SHADER_HUAWEI => Some("CLUSTER_CULLING_SHADER_HUAWEI"),
@@ -5528,7 +5532,6 @@ pub(super) mod defs {
                 Self::ACCELERATION_STRUCTURE_BUILD_KHR => Some("ACCELERATION_STRUCTURE_BUILD_KHR"),
                 Self::VIDEO_DECODE_KHR => Some("VIDEO_DECODE_KHR"),
                 Self::VIDEO_ENCODE_KHR => Some("VIDEO_ENCODE_KHR"),
-                Self::CONVERT_COOPERATIVE_VECTOR_MATRIX_NV => Some("CONVERT_COOPERATIVE_VECTOR_MATRIX_NV"),
                 Self::OPTICAL_FLOW_NV => Some("OPTICAL_FLOW_NV"),
                 _ => None,
             };
