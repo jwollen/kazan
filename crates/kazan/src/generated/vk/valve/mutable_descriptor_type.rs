@@ -16,8 +16,7 @@ pub(super) mod defs {
     use core::ptr;
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceMutableDescriptorTypeFeaturesVALVE.html>
-    pub type PhysicalDeviceMutableDescriptorTypeFeaturesVALVE<'a> =
-        PhysicalDeviceMutableDescriptorTypeFeaturesEXT<'a>;
+    pub type PhysicalDeviceMutableDescriptorTypeFeaturesVALVE<'a> = PhysicalDeviceMutableDescriptorTypeFeaturesEXT<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkMutableDescriptorTypeListVALVE.html>
     pub type MutableDescriptorTypeListVALVE<'a> = MutableDescriptorTypeListEXT<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkMutableDescriptorTypeCreateInfoVALVE.html>

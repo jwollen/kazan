@@ -32,23 +32,16 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceInheritedViewportScissorFeaturesNV")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "inherited_viewport_scissor2_d",
-                    &self.inherited_viewport_scissor2_d,
-                )
+                .field("inherited_viewport_scissor2_d", &self.inherited_viewport_scissor2_d)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceInheritedViewportScissorFeaturesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_INHERITED_VIEWPORT_SCISSOR_FEATURES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_INHERITED_VIEWPORT_SCISSOR_FEATURES_NV;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceInheritedViewportScissorFeaturesNV<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceInheritedViewportScissorFeaturesNV<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceInheritedViewportScissorFeaturesNV<'_> {}
 
     impl Default for PhysicalDeviceInheritedViewportScissorFeaturesNV<'_> {
@@ -64,10 +57,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceInheritedViewportScissorFeaturesNV<'a> {
         #[inline]
-        pub fn inherited_viewport_scissor2_d(
-            mut self,
-            inherited_viewport_scissor2_d: bool,
-        ) -> Self {
+        pub fn inherited_viewport_scissor2_d(mut self, inherited_viewport_scissor2_d: bool) -> Self {
             self.inherited_viewport_scissor2_d = inherited_viewport_scissor2_d.into();
             self
         }
@@ -100,14 +90,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for CommandBufferInheritanceViewportScissorInfoNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::COMMAND_BUFFER_INHERITANCE_VIEWPORT_SCISSOR_INFO_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::COMMAND_BUFFER_INHERITANCE_VIEWPORT_SCISSOR_INFO_NV;
     }
 
-    unsafe impl Extends<CommandBufferInheritanceInfo<'_>>
-        for CommandBufferInheritanceViewportScissorInfoNV<'_>
-    {
-    }
+    unsafe impl Extends<CommandBufferInheritanceInfo<'_>> for CommandBufferInheritanceViewportScissorInfoNV<'_> {}
 
     impl Default for CommandBufferInheritanceViewportScissorInfoNV<'_> {
         fn default() -> Self {
@@ -150,21 +136,16 @@ pub(super) mod ffi {
 
     pub type VkPhysicalDeviceInheritedViewportScissorFeaturesNV =
         PhysicalDeviceInheritedViewportScissorFeaturesNV<'static>;
-    pub type VkCommandBufferInheritanceViewportScissorInfoNV =
-        CommandBufferInheritanceViewportScissorInfoNV<'static>;
+    pub type VkCommandBufferInheritanceViewportScissorInfoNV = CommandBufferInheritanceViewportScissorInfoNV<'static>;
     impl PhysicalDeviceInheritedViewportScissorFeaturesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceInheritedViewportScissorFeaturesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceInheritedViewportScissorFeaturesNV {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl CommandBufferInheritanceViewportScissorInfoNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkCommandBufferInheritanceViewportScissorInfoNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkCommandBufferInheritanceViewportScissorInfoNV {
             unsafe { core::mem::transmute(self) }
         }
     }

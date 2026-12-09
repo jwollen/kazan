@@ -32,27 +32,17 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceFragmentShaderBarycentricFeaturesKHR")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "fragment_shader_barycentric",
-                    &self.fragment_shader_barycentric,
-                )
+                .field("fragment_shader_barycentric", &self.fragment_shader_barycentric)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceFragmentShaderBarycentricFeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_FRAGMENT_SHADER_BARYCENTRIC_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_FRAGMENT_SHADER_BARYCENTRIC_FEATURES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceFragmentShaderBarycentricFeaturesKHR<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceFragmentShaderBarycentricFeaturesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceFragmentShaderBarycentricFeaturesKHR<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceFragmentShaderBarycentricFeaturesKHR<'_> {}
 
     impl Default for PhysicalDeviceFragmentShaderBarycentricFeaturesKHR<'_> {
         fn default() -> Self {
@@ -99,14 +89,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceFragmentShaderBarycentricPropertiesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_FRAGMENT_SHADER_BARYCENTRIC_PROPERTIES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_FRAGMENT_SHADER_BARYCENTRIC_PROPERTIES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceFragmentShaderBarycentricPropertiesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceFragmentShaderBarycentricPropertiesKHR<'_> {}
 
     impl Default for PhysicalDeviceFragmentShaderBarycentricPropertiesKHR<'_> {
         fn default() -> Self {
@@ -143,17 +129,13 @@ pub(super) mod ffi {
         PhysicalDeviceFragmentShaderBarycentricPropertiesKHR<'static>;
     impl PhysicalDeviceFragmentShaderBarycentricFeaturesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceFragmentShaderBarycentricPropertiesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceFragmentShaderBarycentricPropertiesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceFragmentShaderBarycentricPropertiesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }

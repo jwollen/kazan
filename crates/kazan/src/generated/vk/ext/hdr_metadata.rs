@@ -70,10 +70,7 @@ pub(super) mod defs {
                 .field("max_luminance", &self.max_luminance)
                 .field("min_luminance", &self.min_luminance)
                 .field("max_content_light_level", &self.max_content_light_level)
-                .field(
-                    "max_frame_average_light_level",
-                    &self.max_frame_average_light_level,
-                )
+                .field("max_frame_average_light_level", &self.max_frame_average_light_level)
                 .finish()
         }
     }
@@ -184,9 +181,7 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                set_hdr_metadata: transmute(
-                    load(c"vkSetHdrMetadataEXT").ok_or(MissingEntryPointError)?,
-                ),
+                set_hdr_metadata: transmute(load(c"vkSetHdrMetadataEXT").ok_or(MissingEntryPointError)?),
             })
         }
     }

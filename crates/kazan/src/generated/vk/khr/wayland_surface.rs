@@ -98,12 +98,11 @@ pub(super) mod defs {
         p_surface: *mut SurfaceKHR,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceWaylandPresentationSupportKHR.html>
-    pub type PFN_vkGetPhysicalDeviceWaylandPresentationSupportKHR =
-        unsafe extern "system" fn(
-            physical_device: PhysicalDevice,
-            queue_family_index: u32,
-            display: *mut wl_display,
-        ) -> Bool32;
+    pub type PFN_vkGetPhysicalDeviceWaylandPresentationSupportKHR = unsafe extern "system" fn(
+        physical_device: PhysicalDevice,
+        queue_family_index: u32,
+        display: *mut wl_display,
+    ) -> Bool32;
 }
 
 #[cfg(feature = "ffi")]
@@ -123,8 +122,7 @@ pub(super) mod ffi {
 
 pub struct InstanceFn {
     create_wayland_surface: PFN_vkCreateWaylandSurfaceKHR,
-    get_physical_device_wayland_presentation_support:
-        PFN_vkGetPhysicalDeviceWaylandPresentationSupportKHR,
+    get_physical_device_wayland_presentation_support: PFN_vkGetPhysicalDeviceWaylandPresentationSupportKHR,
 }
 
 impl LoadInstanceFn for InstanceFn {
@@ -133,12 +131,9 @@ impl LoadInstanceFn for InstanceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                create_wayland_surface: transmute(
-                    load(c"vkCreateWaylandSurfaceKHR").ok_or(MissingEntryPointError)?,
-                ),
+                create_wayland_surface: transmute(load(c"vkCreateWaylandSurfaceKHR").ok_or(MissingEntryPointError)?),
                 get_physical_device_wayland_presentation_support: transmute(
-                    load(c"vkGetPhysicalDeviceWaylandPresentationSupportKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceWaylandPresentationSupportKHR").ok_or(MissingEntryPointError)?,
                 ),
             })
         }
@@ -156,12 +151,8 @@ impl InstanceFn {
     ) -> crate::Result<SurfaceKHR> {
         unsafe {
             let mut surface = core::mem::MaybeUninit::uninit();
-            let result = (self.create_wayland_surface)(
-                instance,
-                create_info,
-                allocator.to_raw_ptr(),
-                surface.as_mut_ptr(),
-            );
+            let result =
+                (self.create_wayland_surface)(instance, create_info, allocator.to_raw_ptr(), surface.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(surface.assume_init()),
@@ -179,11 +170,7 @@ impl InstanceFn {
         display: *mut wl_display,
     ) -> bool {
         unsafe {
-            (self.get_physical_device_wayland_presentation_support)(
-                physical_device,
-                queue_family_index,
-                display,
-            ) != 0
+            (self.get_physical_device_wayland_presentation_support)(physical_device, queue_family_index, display) != 0
         }
     }
 }

@@ -16,8 +16,7 @@ pub(super) mod defs {
     use core::ptr;
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceImageRobustnessFeaturesEXT.html>
-    pub type PhysicalDeviceImageRobustnessFeaturesEXT<'a> =
-        PhysicalDeviceImageRobustnessFeatures<'a>;
+    pub type PhysicalDeviceImageRobustnessFeaturesEXT<'a> = PhysicalDeviceImageRobustnessFeatures<'a>;
 }
 
 #[cfg(feature = "ffi")]
@@ -25,6 +24,5 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceImageRobustnessFeaturesEXT =
-        PhysicalDeviceImageRobustnessFeaturesEXT<'static>;
+    pub type VkPhysicalDeviceImageRobustnessFeaturesEXT = PhysicalDeviceImageRobustnessFeaturesEXT<'static>;
 }

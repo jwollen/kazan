@@ -33,14 +33,8 @@ pub(super) mod defs {
             f.debug_struct("ValidationFlagsEXT")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "disabled_validation_check_count",
-                    &self.disabled_validation_check_count,
-                )
-                .field(
-                    "p_disabled_validation_checks",
-                    &self.p_disabled_validation_checks,
-                )
+                .field("disabled_validation_check_count", &self.disabled_validation_check_count)
+                .field("p_disabled_validation_checks", &self.p_disabled_validation_checks)
                 .finish()
         }
     }
@@ -65,12 +59,8 @@ pub(super) mod defs {
 
     impl<'a> ValidationFlagsEXT<'a> {
         #[inline]
-        pub fn disabled_validation_checks(
-            mut self,
-            disabled_validation_checks: &'a [ValidationCheckEXT],
-        ) -> Self {
-            self.disabled_validation_check_count =
-                disabled_validation_checks.len().try_into().unwrap();
+        pub fn disabled_validation_checks(mut self, disabled_validation_checks: &'a [ValidationCheckEXT]) -> Self {
+            self.disabled_validation_check_count = disabled_validation_checks.len().try_into().unwrap();
             self.p_disabled_validation_checks = disabled_validation_checks.as_ptr() as _;
             self
         }

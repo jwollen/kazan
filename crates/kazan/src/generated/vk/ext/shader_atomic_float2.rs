@@ -43,10 +43,7 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceShaderAtomicFloat2FeaturesEXT")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "shader_buffer_float16_atomics",
-                    &self.shader_buffer_float16_atomics,
-                )
+                .field("shader_buffer_float16_atomics", &self.shader_buffer_float16_atomics)
                 .field(
                     "shader_buffer_float16_atomic_add",
                     &self.shader_buffer_float16_atomic_add,
@@ -63,10 +60,7 @@ pub(super) mod defs {
                     "shader_buffer_float64_atomic_min_max",
                     &self.shader_buffer_float64_atomic_min_max,
                 )
-                .field(
-                    "shader_shared_float16_atomics",
-                    &self.shader_shared_float16_atomics,
-                )
+                .field("shader_shared_float16_atomics", &self.shader_shared_float16_atomics)
                 .field(
                     "shader_shared_float16_atomic_add",
                     &self.shader_shared_float16_atomic_add,
@@ -96,14 +90,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderAtomicFloat2FeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT_2_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT_2_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceShaderAtomicFloat2FeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceShaderAtomicFloat2FeaturesEXT<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceShaderAtomicFloat2FeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceShaderAtomicFloat2FeaturesEXT<'_> {
@@ -130,109 +120,73 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceShaderAtomicFloat2FeaturesEXT<'a> {
         #[inline]
-        pub fn shader_buffer_float16_atomics(
-            mut self,
-            shader_buffer_float16_atomics: bool,
-        ) -> Self {
+        pub fn shader_buffer_float16_atomics(mut self, shader_buffer_float16_atomics: bool) -> Self {
             self.shader_buffer_float16_atomics = shader_buffer_float16_atomics.into();
             self
         }
 
         #[inline]
-        pub fn shader_buffer_float16_atomic_add(
-            mut self,
-            shader_buffer_float16_atomic_add: bool,
-        ) -> Self {
+        pub fn shader_buffer_float16_atomic_add(mut self, shader_buffer_float16_atomic_add: bool) -> Self {
             self.shader_buffer_float16_atomic_add = shader_buffer_float16_atomic_add.into();
             self
         }
 
         #[inline]
-        pub fn shader_buffer_float16_atomic_min_max(
-            mut self,
-            shader_buffer_float16_atomic_min_max: bool,
-        ) -> Self {
+        pub fn shader_buffer_float16_atomic_min_max(mut self, shader_buffer_float16_atomic_min_max: bool) -> Self {
             self.shader_buffer_float16_atomic_min_max = shader_buffer_float16_atomic_min_max.into();
             self
         }
 
         #[inline]
-        pub fn shader_buffer_float32_atomic_min_max(
-            mut self,
-            shader_buffer_float32_atomic_min_max: bool,
-        ) -> Self {
+        pub fn shader_buffer_float32_atomic_min_max(mut self, shader_buffer_float32_atomic_min_max: bool) -> Self {
             self.shader_buffer_float32_atomic_min_max = shader_buffer_float32_atomic_min_max.into();
             self
         }
 
         #[inline]
-        pub fn shader_buffer_float64_atomic_min_max(
-            mut self,
-            shader_buffer_float64_atomic_min_max: bool,
-        ) -> Self {
+        pub fn shader_buffer_float64_atomic_min_max(mut self, shader_buffer_float64_atomic_min_max: bool) -> Self {
             self.shader_buffer_float64_atomic_min_max = shader_buffer_float64_atomic_min_max.into();
             self
         }
 
         #[inline]
-        pub fn shader_shared_float16_atomics(
-            mut self,
-            shader_shared_float16_atomics: bool,
-        ) -> Self {
+        pub fn shader_shared_float16_atomics(mut self, shader_shared_float16_atomics: bool) -> Self {
             self.shader_shared_float16_atomics = shader_shared_float16_atomics.into();
             self
         }
 
         #[inline]
-        pub fn shader_shared_float16_atomic_add(
-            mut self,
-            shader_shared_float16_atomic_add: bool,
-        ) -> Self {
+        pub fn shader_shared_float16_atomic_add(mut self, shader_shared_float16_atomic_add: bool) -> Self {
             self.shader_shared_float16_atomic_add = shader_shared_float16_atomic_add.into();
             self
         }
 
         #[inline]
-        pub fn shader_shared_float16_atomic_min_max(
-            mut self,
-            shader_shared_float16_atomic_min_max: bool,
-        ) -> Self {
+        pub fn shader_shared_float16_atomic_min_max(mut self, shader_shared_float16_atomic_min_max: bool) -> Self {
             self.shader_shared_float16_atomic_min_max = shader_shared_float16_atomic_min_max.into();
             self
         }
 
         #[inline]
-        pub fn shader_shared_float32_atomic_min_max(
-            mut self,
-            shader_shared_float32_atomic_min_max: bool,
-        ) -> Self {
+        pub fn shader_shared_float32_atomic_min_max(mut self, shader_shared_float32_atomic_min_max: bool) -> Self {
             self.shader_shared_float32_atomic_min_max = shader_shared_float32_atomic_min_max.into();
             self
         }
 
         #[inline]
-        pub fn shader_shared_float64_atomic_min_max(
-            mut self,
-            shader_shared_float64_atomic_min_max: bool,
-        ) -> Self {
+        pub fn shader_shared_float64_atomic_min_max(mut self, shader_shared_float64_atomic_min_max: bool) -> Self {
             self.shader_shared_float64_atomic_min_max = shader_shared_float64_atomic_min_max.into();
             self
         }
 
         #[inline]
-        pub fn shader_image_float32_atomic_min_max(
-            mut self,
-            shader_image_float32_atomic_min_max: bool,
-        ) -> Self {
+        pub fn shader_image_float32_atomic_min_max(mut self, shader_image_float32_atomic_min_max: bool) -> Self {
             self.shader_image_float32_atomic_min_max = shader_image_float32_atomic_min_max.into();
             self
         }
 
         #[inline]
-        pub fn sparse_image_float32_atomic_min_max(
-            mut self,
-            sparse_image_float32_atomic_min_max: bool,
-        ) -> Self {
+        pub fn sparse_image_float32_atomic_min_max(mut self, sparse_image_float32_atomic_min_max: bool) -> Self {
             self.sparse_image_float32_atomic_min_max = sparse_image_float32_atomic_min_max.into();
             self
         }
@@ -244,13 +198,10 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT =
-        PhysicalDeviceShaderAtomicFloat2FeaturesEXT<'static>;
+    pub type VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT = PhysicalDeviceShaderAtomicFloat2FeaturesEXT<'static>;
     impl PhysicalDeviceShaderAtomicFloat2FeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

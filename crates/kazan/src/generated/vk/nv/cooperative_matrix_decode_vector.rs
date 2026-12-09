@@ -45,14 +45,8 @@ pub(super) mod defs {
             StructureType::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_DECODE_VECTOR_FEATURES_NV;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV<'_> {}
 
     impl Default for PhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV<'_> {
         fn default() -> Self {
@@ -67,10 +61,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV<'a> {
         #[inline]
-        pub fn cooperative_matrix_decode_vector(
-            mut self,
-            cooperative_matrix_decode_vector: bool,
-        ) -> Self {
+        pub fn cooperative_matrix_decode_vector(mut self, cooperative_matrix_decode_vector: bool) -> Self {
             self.cooperative_matrix_decode_vector = cooperative_matrix_decode_vector.into();
             self
         }
@@ -86,9 +77,7 @@ pub(super) mod ffi {
         PhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV<'static>;
     impl PhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV {
             unsafe { core::mem::transmute(self) }
         }
     }

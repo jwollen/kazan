@@ -84,12 +84,7 @@ fn get_version_name(version: &VersionInfo<'_>) -> ModuleName {
 
 fn get_extension_name(extension: &xml::Extension) -> ModuleName {
     let (vendor, name) = if extension.name.starts_with("VK_") {
-        let (vendor, name) = extension
-            .name
-            .strip_prefix("VK_")
-            .unwrap()
-            .split_once("_")
-            .unwrap();
+        let (vendor, name) = extension.name.strip_prefix("VK_").unwrap().split_once("_").unwrap();
 
         (vendor.to_lowercase(), name)
     } else {

@@ -95,23 +95,16 @@ pub(super) mod defs {
             f.debug_struct("CommandBufferInheritanceConditionalRenderingInfoEXT")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "conditional_rendering_enable",
-                    &self.conditional_rendering_enable,
-                )
+                .field("conditional_rendering_enable", &self.conditional_rendering_enable)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for CommandBufferInheritanceConditionalRenderingInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::COMMAND_BUFFER_INHERITANCE_CONDITIONAL_RENDERING_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::COMMAND_BUFFER_INHERITANCE_CONDITIONAL_RENDERING_INFO_EXT;
     }
 
-    unsafe impl Extends<CommandBufferInheritanceInfo<'_>>
-        for CommandBufferInheritanceConditionalRenderingInfoEXT<'_>
-    {
-    }
+    unsafe impl Extends<CommandBufferInheritanceInfo<'_>> for CommandBufferInheritanceConditionalRenderingInfoEXT<'_> {}
 
     impl Default for CommandBufferInheritanceConditionalRenderingInfoEXT<'_> {
         fn default() -> Self {
@@ -151,23 +144,16 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("conditional_rendering", &self.conditional_rendering)
-                .field(
-                    "inherited_conditional_rendering",
-                    &self.inherited_conditional_rendering,
-                )
+                .field("inherited_conditional_rendering", &self.inherited_conditional_rendering)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceConditionalRenderingFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_CONDITIONAL_RENDERING_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_CONDITIONAL_RENDERING_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceConditionalRenderingFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceConditionalRenderingFeaturesEXT<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceConditionalRenderingFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceConditionalRenderingFeaturesEXT<'_> {
@@ -190,10 +176,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn inherited_conditional_rendering(
-            mut self,
-            inherited_conditional_rendering: bool,
-        ) -> Self {
+        pub fn inherited_conditional_rendering(mut self, inherited_conditional_rendering: bool) -> Self {
             self.inherited_conditional_rendering = inherited_conditional_rendering.into();
             self
         }
@@ -203,18 +186,11 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct ConditionalRenderingFlagsEXT(Flags);
-    vk_bitflags_wrapped!(
-        ConditionalRenderingFlagsEXT,
-        Flags,
-        ConditionalRenderingFlagBitsEXT
-    );
+    vk_bitflags_wrapped!(ConditionalRenderingFlagsEXT, Flags, ConditionalRenderingFlagBitsEXT);
 
     impl fmt::Debug for ConditionalRenderingFlagsEXT {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-            const KNOWN: &[(Flags, &str)] = &[(
-                ConditionalRenderingFlagBitsEXT::INVERTED_EXT.0,
-                "INVERTED_EXT",
-            )];
+            const KNOWN: &[(Flags, &str)] = &[(ConditionalRenderingFlagBitsEXT::INVERTED_EXT.0, "INVERTED_EXT")];
             debug_flags(f, KNOWN, self.0)
         }
     }
@@ -248,8 +224,7 @@ pub(super) mod defs {
         p_conditional_rendering_begin: *const ConditionalRenderingBeginInfoEXT<'_>,
     );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdEndConditionalRenderingEXT.html>
-    pub type PFN_vkCmdEndConditionalRenderingEXT =
-        unsafe extern "system" fn(command_buffer: CommandBuffer);
+    pub type PFN_vkCmdEndConditionalRenderingEXT = unsafe extern "system" fn(command_buffer: CommandBuffer);
 }
 
 #[cfg(feature = "ffi")]
@@ -260,8 +235,7 @@ pub(super) mod ffi {
     pub type VkConditionalRenderingBeginInfoEXT = ConditionalRenderingBeginInfoEXT<'static>;
     pub type VkCommandBufferInheritanceConditionalRenderingInfoEXT =
         CommandBufferInheritanceConditionalRenderingInfoEXT<'static>;
-    pub type VkPhysicalDeviceConditionalRenderingFeaturesEXT =
-        PhysicalDeviceConditionalRenderingFeaturesEXT<'static>;
+    pub type VkPhysicalDeviceConditionalRenderingFeaturesEXT = PhysicalDeviceConditionalRenderingFeaturesEXT<'static>;
     pub type VkConditionalRenderingFlagsEXT = ConditionalRenderingFlagsEXT;
     pub type VkConditionalRenderingFlagBitsEXT = ConditionalRenderingFlagBitsEXT;
     impl ConditionalRenderingBeginInfoEXT<'_> {
@@ -272,17 +246,13 @@ pub(super) mod ffi {
     }
     impl CommandBufferInheritanceConditionalRenderingInfoEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkCommandBufferInheritanceConditionalRenderingInfoEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkCommandBufferInheritanceConditionalRenderingInfoEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceConditionalRenderingFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceConditionalRenderingFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceConditionalRenderingFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -318,9 +288,7 @@ impl DeviceFn {
         command_buffer: CommandBuffer,
         conditional_rendering_begin: &ConditionalRenderingBeginInfoEXT<'_>,
     ) {
-        unsafe {
-            (self.cmd_begin_conditional_rendering)(command_buffer, conditional_rendering_begin)
-        }
+        unsafe { (self.cmd_begin_conditional_rendering)(command_buffer, conditional_rendering_begin) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdEndConditionalRenderingEXT.html>

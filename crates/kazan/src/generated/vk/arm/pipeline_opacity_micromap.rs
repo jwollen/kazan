@@ -38,14 +38,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDevicePipelineOpacityMicromapFeaturesARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_PIPELINE_OPACITY_MICROMAP_FEATURES_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_PIPELINE_OPACITY_MICROMAP_FEATURES_ARM;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDevicePipelineOpacityMicromapFeaturesARM<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDevicePipelineOpacityMicromapFeaturesARM<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDevicePipelineOpacityMicromapFeaturesARM<'_> {}
 
     impl Default for PhysicalDevicePipelineOpacityMicromapFeaturesARM<'_> {
@@ -77,9 +73,7 @@ pub(super) mod ffi {
         PhysicalDevicePipelineOpacityMicromapFeaturesARM<'static>;
     impl PhysicalDevicePipelineOpacityMicromapFeaturesARM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDevicePipelineOpacityMicromapFeaturesARM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDevicePipelineOpacityMicromapFeaturesARM {
             unsafe { core::mem::transmute(self) }
         }
     }

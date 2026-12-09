@@ -18,14 +18,11 @@ pub(super) mod defs {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkLineRasterizationModeEXT.html>
     pub type LineRasterizationModeEXT = LineRasterizationMode;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceLineRasterizationFeaturesEXT.html>
-    pub type PhysicalDeviceLineRasterizationFeaturesEXT<'a> =
-        PhysicalDeviceLineRasterizationFeatures<'a>;
+    pub type PhysicalDeviceLineRasterizationFeaturesEXT<'a> = PhysicalDeviceLineRasterizationFeatures<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceLineRasterizationPropertiesEXT.html>
-    pub type PhysicalDeviceLineRasterizationPropertiesEXT<'a> =
-        PhysicalDeviceLineRasterizationProperties<'a>;
+    pub type PhysicalDeviceLineRasterizationPropertiesEXT<'a> = PhysicalDeviceLineRasterizationProperties<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPipelineRasterizationLineStateCreateInfoEXT.html>
-    pub type PipelineRasterizationLineStateCreateInfoEXT<'a> =
-        PipelineRasterizationLineStateCreateInfo<'a>;
+    pub type PipelineRasterizationLineStateCreateInfoEXT<'a> = PipelineRasterizationLineStateCreateInfo<'a>;
     pub type PFN_vkCmdSetLineStippleEXT = PFN_vkCmdSetLineStipple;
 }
 
@@ -35,12 +32,9 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkLineRasterizationModeEXT = LineRasterizationModeEXT;
-    pub type VkPhysicalDeviceLineRasterizationFeaturesEXT =
-        PhysicalDeviceLineRasterizationFeaturesEXT<'static>;
-    pub type VkPhysicalDeviceLineRasterizationPropertiesEXT =
-        PhysicalDeviceLineRasterizationPropertiesEXT<'static>;
-    pub type VkPipelineRasterizationLineStateCreateInfoEXT =
-        PipelineRasterizationLineStateCreateInfoEXT<'static>;
+    pub type VkPhysicalDeviceLineRasterizationFeaturesEXT = PhysicalDeviceLineRasterizationFeaturesEXT<'static>;
+    pub type VkPhysicalDeviceLineRasterizationPropertiesEXT = PhysicalDeviceLineRasterizationPropertiesEXT<'static>;
+    pub type VkPipelineRasterizationLineStateCreateInfoEXT = PipelineRasterizationLineStateCreateInfoEXT<'static>;
 }
 
 pub struct DeviceFn {
@@ -53,9 +47,7 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                cmd_set_line_stipple: transmute(
-                    load(c"vkCmdSetLineStippleEXT").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_set_line_stipple: transmute(load(c"vkCmdSetLineStippleEXT").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -70,8 +62,6 @@ impl DeviceFn {
         line_stipple_factor: u32,
         line_stipple_pattern: u16,
     ) {
-        unsafe {
-            (self.cmd_set_line_stipple)(command_buffer, line_stipple_factor, line_stipple_pattern)
-        }
+        unsafe { (self.cmd_set_line_stipple)(command_buffer, line_stipple_factor, line_stipple_pattern) }
     }
 }

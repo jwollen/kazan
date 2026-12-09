@@ -16,11 +16,9 @@ pub(super) mod defs {
     use core::ptr;
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceMemoryDecompressionFeaturesNV.html>
-    pub type PhysicalDeviceMemoryDecompressionFeaturesNV<'a> =
-        PhysicalDeviceMemoryDecompressionFeaturesEXT<'a>;
+    pub type PhysicalDeviceMemoryDecompressionFeaturesNV<'a> = PhysicalDeviceMemoryDecompressionFeaturesEXT<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceMemoryDecompressionPropertiesNV.html>
-    pub type PhysicalDeviceMemoryDecompressionPropertiesNV<'a> =
-        PhysicalDeviceMemoryDecompressionPropertiesEXT<'a>;
+    pub type PhysicalDeviceMemoryDecompressionPropertiesNV<'a> = PhysicalDeviceMemoryDecompressionPropertiesEXT<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkMemoryDecompressionMethodFlagsNV.html>
     pub type MemoryDecompressionMethodFlagsNV = MemoryDecompressionMethodFlagsEXT;
 
@@ -63,10 +61,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn decompression_method(
-            mut self,
-            decompression_method: MemoryDecompressionMethodFlagsEXT,
-        ) -> Self {
+        pub fn decompression_method(mut self, decompression_method: MemoryDecompressionMethodFlagsEXT) -> Self {
             self.decompression_method = decompression_method;
             self
         }
@@ -93,10 +88,8 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkDecompressMemoryRegionNV = DecompressMemoryRegionNV;
-    pub type VkPhysicalDeviceMemoryDecompressionFeaturesNV =
-        PhysicalDeviceMemoryDecompressionFeaturesNV<'static>;
-    pub type VkPhysicalDeviceMemoryDecompressionPropertiesNV =
-        PhysicalDeviceMemoryDecompressionPropertiesNV<'static>;
+    pub type VkPhysicalDeviceMemoryDecompressionFeaturesNV = PhysicalDeviceMemoryDecompressionFeaturesNV<'static>;
+    pub type VkPhysicalDeviceMemoryDecompressionPropertiesNV = PhysicalDeviceMemoryDecompressionPropertiesNV<'static>;
     pub type VkMemoryDecompressionMethodFlagsNV = MemoryDecompressionMethodFlagsNV;
 }
 
@@ -111,9 +104,7 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                cmd_decompress_memory: transmute(
-                    load(c"vkCmdDecompressMemoryNV").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_decompress_memory: transmute(load(c"vkCmdDecompressMemoryNV").ok_or(MissingEntryPointError)?),
                 cmd_decompress_memory_indirect_count: transmute(
                     load(c"vkCmdDecompressMemoryIndirectCountNV").ok_or(MissingEntryPointError)?,
                 ),

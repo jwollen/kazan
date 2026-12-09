@@ -38,14 +38,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceDeviceMemoryReportFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_DEVICE_MEMORY_REPORT_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_DEVICE_MEMORY_REPORT_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceDeviceMemoryReportFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceDeviceMemoryReportFeaturesEXT<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceDeviceMemoryReportFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceDeviceMemoryReportFeaturesEXT<'_> {
@@ -87,18 +83,14 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("flags", &self.flags)
-                .field(
-                    "pfn_user_callback",
-                    &self.pfn_user_callback.map(|f| f as *const ()),
-                )
+                .field("pfn_user_callback", &self.pfn_user_callback.map(|f| f as *const ()))
                 .field("p_user_data", &self.p_user_data)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DeviceDeviceMemoryReportCreateInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DEVICE_DEVICE_MEMORY_REPORT_CREATE_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::DEVICE_DEVICE_MEMORY_REPORT_CREATE_INFO_EXT;
     }
 
     unsafe impl Extends<DeviceCreateInfo<'_>> for DeviceDeviceMemoryReportCreateInfoEXT<'_> {}
@@ -124,10 +116,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn pfn_user_callback(
-            mut self,
-            pfn_user_callback: PFN_vkDeviceMemoryReportCallbackEXT,
-        ) -> Self {
+        pub fn pfn_user_callback(mut self, pfn_user_callback: PFN_vkDeviceMemoryReportCallbackEXT) -> Self {
             self.pfn_user_callback = Some(pfn_user_callback);
             self
         }
@@ -302,18 +291,14 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceDeviceMemoryReportFeaturesEXT =
-        PhysicalDeviceDeviceMemoryReportFeaturesEXT<'static>;
-    pub type VkDeviceDeviceMemoryReportCreateInfoEXT =
-        DeviceDeviceMemoryReportCreateInfoEXT<'static>;
+    pub type VkPhysicalDeviceDeviceMemoryReportFeaturesEXT = PhysicalDeviceDeviceMemoryReportFeaturesEXT<'static>;
+    pub type VkDeviceDeviceMemoryReportCreateInfoEXT = DeviceDeviceMemoryReportCreateInfoEXT<'static>;
     pub type VkDeviceMemoryReportCallbackDataEXT = DeviceMemoryReportCallbackDataEXT<'static>;
     pub type VkDeviceMemoryReportEventTypeEXT = DeviceMemoryReportEventTypeEXT;
     pub type VkDeviceMemoryReportFlagsEXT = DeviceMemoryReportFlagsEXT;
     impl PhysicalDeviceDeviceMemoryReportFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceDeviceMemoryReportFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceDeviceMemoryReportFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

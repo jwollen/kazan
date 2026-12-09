@@ -66,10 +66,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn color_description_present_flag(
-            mut self,
-            color_description_present_flag: bool,
-        ) -> Self {
+        pub fn color_description_present_flag(mut self, color_description_present_flag: bool) -> Self {
             set_bitfield_bool::<3>(&mut self._bitfield_0, color_description_present_flag);
             self
         }
@@ -139,19 +136,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn matrix_coefficients(
-            mut self,
-            matrix_coefficients: StdVideoAV1MatrixCoefficients,
-        ) -> Self {
+        pub fn matrix_coefficients(mut self, matrix_coefficients: StdVideoAV1MatrixCoefficients) -> Self {
             self.matrix_coefficients = matrix_coefficients;
             self
         }
 
         #[inline]
-        pub fn chroma_sample_position(
-            mut self,
-            chroma_sample_position: StdVideoAV1ChromaSamplePosition,
-        ) -> Self {
+        pub fn chroma_sample_position(mut self, chroma_sample_position: StdVideoAV1ChromaSamplePosition) -> Self {
             self.chroma_sample_position = chroma_sample_position;
             self
         }
@@ -295,10 +286,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn frame_id_numbers_present_flag(
-            mut self,
-            frame_id_numbers_present_flag: bool,
-        ) -> Self {
+        pub fn frame_id_numbers_present_flag(mut self, frame_id_numbers_present_flag: bool) -> Self {
             set_bitfield_bool::<12>(&mut self._bitfield_0, frame_id_numbers_present_flag);
             self
         }
@@ -334,10 +322,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn initial_display_delay_present_flag(
-            mut self,
-            initial_display_delay_present_flag: bool,
-        ) -> Self {
+        pub fn initial_display_delay_present_flag(mut self, initial_display_delay_present_flag: bool) -> Self {
             set_bitfield_bool::<18>(&mut self._bitfield_0, initial_display_delay_present_flag);
             self
         }
@@ -375,20 +360,14 @@ pub(super) mod defs {
                 .field("frame_height_bits_minus_1", &self.frame_height_bits_minus_1)
                 .field("max_frame_width_minus_1", &self.max_frame_width_minus_1)
                 .field("max_frame_height_minus_1", &self.max_frame_height_minus_1)
-                .field(
-                    "delta_frame_id_length_minus_2",
-                    &self.delta_frame_id_length_minus_2,
-                )
+                .field("delta_frame_id_length_minus_2", &self.delta_frame_id_length_minus_2)
                 .field(
                     "additional_frame_id_length_minus_1",
                     &self.additional_frame_id_length_minus_1,
                 )
                 .field("order_hint_bits_minus_1", &self.order_hint_bits_minus_1)
                 .field("seq_force_integer_mv", &self.seq_force_integer_mv)
-                .field(
-                    "seq_force_screen_content_tools",
-                    &self.seq_force_screen_content_tools,
-                )
+                .field("seq_force_screen_content_tools", &self.seq_force_screen_content_tools)
                 .field("reserved1", &self.reserved1)
                 .field("p_color_config", &self.p_color_config)
                 .field("p_timing_info", &self.p_timing_info)
@@ -462,10 +441,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn additional_frame_id_length_minus_1(
-            mut self,
-            additional_frame_id_length_minus_1: u8,
-        ) -> Self {
+        pub fn additional_frame_id_length_minus_1(mut self, additional_frame_id_length_minus_1: u8) -> Self {
             self.additional_frame_id_length_minus_1 = additional_frame_id_length_minus_1;
             self
         }
@@ -483,10 +459,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn seq_force_screen_content_tools(
-            mut self,
-            seq_force_screen_content_tools: u8,
-        ) -> Self {
+        pub fn seq_force_screen_content_tools(mut self, seq_force_screen_content_tools: u8) -> Self {
             self.seq_force_screen_content_tools = seq_force_screen_content_tools;
             self
         }
@@ -725,8 +698,7 @@ pub(super) mod defs {
     #[must_use]
     pub struct StdVideoAV1Segmentation {
         pub feature_enabled: [u8; STD_VIDEO_AV1_MAX_SEGMENTS as usize],
-        pub feature_data:
-            [[i16; STD_VIDEO_AV1_SEG_LVL_MAX as usize]; STD_VIDEO_AV1_MAX_SEGMENTS as usize],
+        pub feature_data: [[i16; STD_VIDEO_AV1_SEG_LVL_MAX as usize]; STD_VIDEO_AV1_MAX_SEGMENTS as usize],
     }
 
     impl Default for StdVideoAV1Segmentation {
@@ -740,10 +712,7 @@ pub(super) mod defs {
 
     impl StdVideoAV1Segmentation {
         #[inline]
-        pub fn feature_enabled(
-            mut self,
-            feature_enabled: [u8; STD_VIDEO_AV1_MAX_SEGMENTS as usize],
-        ) -> Self {
+        pub fn feature_enabled(mut self, feature_enabled: [u8; STD_VIDEO_AV1_MAX_SEGMENTS as usize]) -> Self {
             self.feature_enabled = feature_enabled;
             self
         }
@@ -751,8 +720,7 @@ pub(super) mod defs {
         #[inline]
         pub fn feature_data(
             mut self,
-            feature_data: [[i16; STD_VIDEO_AV1_SEG_LVL_MAX as usize];
-                STD_VIDEO_AV1_MAX_SEGMENTS as usize],
+            feature_data: [[i16; STD_VIDEO_AV1_SEG_LVL_MAX as usize]; STD_VIDEO_AV1_MAX_SEGMENTS as usize],
         ) -> Self {
             self.feature_data = feature_data;
             self
@@ -838,11 +806,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn tile_cols(
-            mut self,
-            mi_col_starts: &'a [u16],
-            width_in_sbs_minus1: &'a [u16],
-        ) -> Self {
+        pub fn tile_cols(mut self, mi_col_starts: &'a [u16], width_in_sbs_minus1: &'a [u16]) -> Self {
             self.tile_cols = mi_col_starts.len().try_into().unwrap();
             assert_eq!(width_in_sbs_minus1.len(), self.tile_cols as usize);
             self.p_mi_col_starts = mi_col_starts.as_ptr() as _;
@@ -851,11 +815,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn tile_rows(
-            mut self,
-            mi_row_starts: &'a [u16],
-            height_in_sbs_minus1: &'a [u16],
-        ) -> Self {
+        pub fn tile_rows(mut self, mi_row_starts: &'a [u16], height_in_sbs_minus1: &'a [u16]) -> Self {
             self.tile_rows = mi_row_starts.len().try_into().unwrap();
             assert_eq!(height_in_sbs_minus1.len(), self.tile_rows as usize);
             self.p_mi_row_starts = mi_row_starts.as_ptr() as _;
@@ -965,8 +925,7 @@ pub(super) mod defs {
     #[derive(Copy, Clone)]
     #[must_use]
     pub struct StdVideoAV1LoopRestoration {
-        pub frame_restoration_type:
-            [StdVideoAV1FrameRestorationType; STD_VIDEO_AV1_MAX_NUM_PLANES as usize],
+        pub frame_restoration_type: [StdVideoAV1FrameRestorationType; STD_VIDEO_AV1_MAX_NUM_PLANES as usize],
         pub loop_restoration_size: [u16; STD_VIDEO_AV1_MAX_NUM_PLANES as usize],
     }
 
@@ -983,8 +942,7 @@ pub(super) mod defs {
         #[inline]
         pub fn frame_restoration_type(
             mut self,
-            frame_restoration_type: [StdVideoAV1FrameRestorationType;
-                STD_VIDEO_AV1_MAX_NUM_PLANES as usize],
+            frame_restoration_type: [StdVideoAV1FrameRestorationType; STD_VIDEO_AV1_MAX_NUM_PLANES as usize],
         ) -> Self {
             self.frame_restoration_type = frame_restoration_type;
             self
@@ -1007,8 +965,7 @@ pub(super) mod defs {
     #[must_use]
     pub struct StdVideoAV1GlobalMotion {
         pub gm_type: [u8; STD_VIDEO_AV1_NUM_REF_FRAMES as usize],
-        pub gm_params: [[i32; STD_VIDEO_AV1_GLOBAL_MOTION_PARAMS as usize];
-            STD_VIDEO_AV1_NUM_REF_FRAMES as usize],
+        pub gm_params: [[i32; STD_VIDEO_AV1_GLOBAL_MOTION_PARAMS as usize]; STD_VIDEO_AV1_NUM_REF_FRAMES as usize],
     }
 
     impl Default for StdVideoAV1GlobalMotion {
@@ -1030,8 +987,7 @@ pub(super) mod defs {
         #[inline]
         pub fn gm_params(
             mut self,
-            gm_params: [[i32; STD_VIDEO_AV1_GLOBAL_MOTION_PARAMS as usize];
-                STD_VIDEO_AV1_NUM_REF_FRAMES as usize],
+            gm_params: [[i32; STD_VIDEO_AV1_GLOBAL_MOTION_PARAMS as usize]; STD_VIDEO_AV1_NUM_REF_FRAMES as usize],
         ) -> Self {
             self.gm_params = gm_params;
             self
@@ -1188,19 +1144,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn point_y_value(
-            mut self,
-            point_y_value: [u8; STD_VIDEO_AV1_MAX_NUM_Y_POINTS as usize],
-        ) -> Self {
+        pub fn point_y_value(mut self, point_y_value: [u8; STD_VIDEO_AV1_MAX_NUM_Y_POINTS as usize]) -> Self {
             self.point_y_value = point_y_value;
             self
         }
 
         #[inline]
-        pub fn point_y_scaling(
-            mut self,
-            point_y_scaling: [u8; STD_VIDEO_AV1_MAX_NUM_Y_POINTS as usize],
-        ) -> Self {
+        pub fn point_y_scaling(mut self, point_y_scaling: [u8; STD_VIDEO_AV1_MAX_NUM_Y_POINTS as usize]) -> Self {
             self.point_y_scaling = point_y_scaling;
             self
         }
@@ -1212,19 +1162,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn point_cb_value(
-            mut self,
-            point_cb_value: [u8; STD_VIDEO_AV1_MAX_NUM_CB_POINTS as usize],
-        ) -> Self {
+        pub fn point_cb_value(mut self, point_cb_value: [u8; STD_VIDEO_AV1_MAX_NUM_CB_POINTS as usize]) -> Self {
             self.point_cb_value = point_cb_value;
             self
         }
 
         #[inline]
-        pub fn point_cb_scaling(
-            mut self,
-            point_cb_scaling: [u8; STD_VIDEO_AV1_MAX_NUM_CB_POINTS as usize],
-        ) -> Self {
+        pub fn point_cb_scaling(mut self, point_cb_scaling: [u8; STD_VIDEO_AV1_MAX_NUM_CB_POINTS as usize]) -> Self {
             self.point_cb_scaling = point_cb_scaling;
             self
         }
@@ -1236,19 +1180,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn point_cr_value(
-            mut self,
-            point_cr_value: [u8; STD_VIDEO_AV1_MAX_NUM_CR_POINTS as usize],
-        ) -> Self {
+        pub fn point_cr_value(mut self, point_cr_value: [u8; STD_VIDEO_AV1_MAX_NUM_CR_POINTS as usize]) -> Self {
             self.point_cr_value = point_cr_value;
             self
         }
 
         #[inline]
-        pub fn point_cr_scaling(
-            mut self,
-            point_cr_scaling: [u8; STD_VIDEO_AV1_MAX_NUM_CR_POINTS as usize],
-        ) -> Self {
+        pub fn point_cr_scaling(mut self, point_cr_scaling: [u8; STD_VIDEO_AV1_MAX_NUM_CR_POINTS as usize]) -> Self {
             self.point_cr_scaling = point_cr_scaling;
             self
         }

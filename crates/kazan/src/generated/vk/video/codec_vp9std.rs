@@ -224,10 +224,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn segmentation_abs_or_delta_update(
-            mut self,
-            segmentation_abs_or_delta_update: bool,
-        ) -> Self {
+        pub fn segmentation_abs_or_delta_update(mut self, segmentation_abs_or_delta_update: bool) -> Self {
             set_bitfield_bool::<3>(&mut self._bitfield_0, segmentation_abs_or_delta_update);
             self
         }
@@ -243,8 +240,7 @@ pub(super) mod defs {
         pub segmentation_tree_probs: [u8; STD_VIDEO_VP9_MAX_SEGMENTATION_TREE_PROBS as usize],
         pub segmentation_pred_prob: [u8; STD_VIDEO_VP9_MAX_SEGMENTATION_PRED_PROB as usize],
         pub feature_enabled: [u8; STD_VIDEO_VP9_MAX_SEGMENTS as usize],
-        pub feature_data:
-            [[i16; STD_VIDEO_VP9_SEG_LVL_MAX as usize]; STD_VIDEO_VP9_MAX_SEGMENTS as usize],
+        pub feature_data: [[i16; STD_VIDEO_VP9_SEG_LVL_MAX as usize]; STD_VIDEO_VP9_MAX_SEGMENTS as usize],
     }
 
     impl Default for StdVideoVP9Segmentation {
@@ -285,10 +281,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn feature_enabled(
-            mut self,
-            feature_enabled: [u8; STD_VIDEO_VP9_MAX_SEGMENTS as usize],
-        ) -> Self {
+        pub fn feature_enabled(mut self, feature_enabled: [u8; STD_VIDEO_VP9_MAX_SEGMENTS as usize]) -> Self {
             self.feature_enabled = feature_enabled;
             self
         }
@@ -296,8 +289,7 @@ pub(super) mod defs {
         #[inline]
         pub fn feature_data(
             mut self,
-            feature_data: [[i16; STD_VIDEO_VP9_SEG_LVL_MAX as usize];
-                STD_VIDEO_VP9_MAX_SEGMENTS as usize],
+            feature_data: [[i16; STD_VIDEO_VP9_SEG_LVL_MAX as usize]; STD_VIDEO_VP9_MAX_SEGMENTS as usize],
         ) -> Self {
             self.feature_data = feature_data;
             self

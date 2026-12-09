@@ -42,14 +42,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderCoreBuiltinsPropertiesARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_CORE_BUILTINS_PROPERTIES_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_CORE_BUILTINS_PROPERTIES_ARM;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceShaderCoreBuiltinsPropertiesARM<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceShaderCoreBuiltinsPropertiesARM<'_> {}
 
     impl Default for PhysicalDeviceShaderCoreBuiltinsPropertiesARM<'_> {
         fn default() -> Self {
@@ -107,14 +103,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderCoreBuiltinsFeaturesARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_CORE_BUILTINS_FEATURES_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_CORE_BUILTINS_FEATURES_ARM;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceShaderCoreBuiltinsFeaturesARM<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceShaderCoreBuiltinsFeaturesARM<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceShaderCoreBuiltinsFeaturesARM<'_> {}
 
     impl Default for PhysicalDeviceShaderCoreBuiltinsFeaturesARM<'_> {
@@ -142,23 +134,17 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceShaderCoreBuiltinsPropertiesARM =
-        PhysicalDeviceShaderCoreBuiltinsPropertiesARM<'static>;
-    pub type VkPhysicalDeviceShaderCoreBuiltinsFeaturesARM =
-        PhysicalDeviceShaderCoreBuiltinsFeaturesARM<'static>;
+    pub type VkPhysicalDeviceShaderCoreBuiltinsPropertiesARM = PhysicalDeviceShaderCoreBuiltinsPropertiesARM<'static>;
+    pub type VkPhysicalDeviceShaderCoreBuiltinsFeaturesARM = PhysicalDeviceShaderCoreBuiltinsFeaturesARM<'static>;
     impl PhysicalDeviceShaderCoreBuiltinsPropertiesARM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceShaderCoreBuiltinsPropertiesARM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceShaderCoreBuiltinsPropertiesARM {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceShaderCoreBuiltinsFeaturesARM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceShaderCoreBuiltinsFeaturesARM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceShaderCoreBuiltinsFeaturesARM {
             unsafe { core::mem::transmute(self) }
         }
     }

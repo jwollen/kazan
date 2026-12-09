@@ -42,14 +42,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceDenseGeometryFormatFeaturesAMDX<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_DENSE_GEOMETRY_FORMAT_FEATURES_AMDX;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_DENSE_GEOMETRY_FORMAT_FEATURES_AMDX;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceDenseGeometryFormatFeaturesAMDX<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceDenseGeometryFormatFeaturesAMDX<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceDenseGeometryFormatFeaturesAMDX<'_> {}
 
     impl Default for PhysicalDeviceDenseGeometryFormatFeaturesAMDX<'_> {
@@ -105,9 +101,7 @@ pub(super) mod defs {
         }
     }
 
-    unsafe impl<'a> TaggedStructure<'a>
-        for AccelerationStructureDenseGeometryFormatTrianglesDataAMDX<'a>
-    {
+    unsafe impl<'a> TaggedStructure<'a> for AccelerationStructureDenseGeometryFormatTrianglesDataAMDX<'a> {
         const STRUCTURE_TYPE: StructureType =
             StructureType::ACCELERATION_STRUCTURE_DENSE_GEOMETRY_FORMAT_TRIANGLES_DATA_AMDX;
     }
@@ -216,24 +210,19 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceDenseGeometryFormatFeaturesAMDX =
-        PhysicalDeviceDenseGeometryFormatFeaturesAMDX<'static>;
+    pub type VkPhysicalDeviceDenseGeometryFormatFeaturesAMDX = PhysicalDeviceDenseGeometryFormatFeaturesAMDX<'static>;
     pub type VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX =
         AccelerationStructureDenseGeometryFormatTrianglesDataAMDX<'static>;
     pub type VkCompressedTriangleFormatAMDX = CompressedTriangleFormatAMDX;
     impl PhysicalDeviceDenseGeometryFormatFeaturesAMDX<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceDenseGeometryFormatFeaturesAMDX {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceDenseGeometryFormatFeaturesAMDX {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl AccelerationStructureDenseGeometryFormatTrianglesDataAMDX<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX {
             unsafe { core::mem::transmute(self) }
         }
     }

@@ -85,8 +85,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceTileMemoryHeapFeaturesQCOM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_TILE_MEMORY_HEAP_FEATURES_QCOM;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_TILE_MEMORY_HEAP_FEATURES_QCOM;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceTileMemoryHeapFeaturesQCOM<'_> {}
@@ -136,14 +135,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceTileMemoryHeapPropertiesQCOM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_TILE_MEMORY_HEAP_PROPERTIES_QCOM;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_TILE_MEMORY_HEAP_PROPERTIES_QCOM;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceTileMemoryHeapPropertiesQCOM<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceTileMemoryHeapPropertiesQCOM<'_> {}
 
     impl Default for PhysicalDeviceTileMemoryHeapPropertiesQCOM<'_> {
         fn default() -> Self {
@@ -289,10 +284,8 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkTileMemoryBindInfoQCOM = TileMemoryBindInfoQCOM<'static>;
-    pub type VkPhysicalDeviceTileMemoryHeapFeaturesQCOM =
-        PhysicalDeviceTileMemoryHeapFeaturesQCOM<'static>;
-    pub type VkPhysicalDeviceTileMemoryHeapPropertiesQCOM =
-        PhysicalDeviceTileMemoryHeapPropertiesQCOM<'static>;
+    pub type VkPhysicalDeviceTileMemoryHeapFeaturesQCOM = PhysicalDeviceTileMemoryHeapFeaturesQCOM<'static>;
+    pub type VkPhysicalDeviceTileMemoryHeapPropertiesQCOM = PhysicalDeviceTileMemoryHeapPropertiesQCOM<'static>;
     pub type VkTileMemorySizeInfoQCOM = TileMemorySizeInfoQCOM<'static>;
     pub type VkTileMemoryRequirementsQCOM = TileMemoryRequirementsQCOM<'static>;
     impl TileMemoryBindInfoQCOM<'_> {
@@ -309,9 +302,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceTileMemoryHeapPropertiesQCOM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceTileMemoryHeapPropertiesQCOM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceTileMemoryHeapPropertiesQCOM {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -339,9 +330,7 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                cmd_bind_tile_memory: transmute(
-                    load(c"vkCmdBindTileMemoryQCOM").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_bind_tile_memory: transmute(load(c"vkCmdBindTileMemoryQCOM").ok_or(MissingEntryPointError)?),
             })
         }
     }

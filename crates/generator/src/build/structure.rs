@@ -39,8 +39,8 @@ pub fn build_struct(analysis: &Analysis, struct_ty: &xml::Structure) -> StructDe
             }
         }
 
-        let len = overrides::member_len_override(struct_ty.name, member.c_decl.name)
-            .unwrap_or_else(|| member.len.clone());
+        let len =
+            overrides::member_len_override(struct_ty.name, member.c_decl.name).unwrap_or_else(|| member.len.clone());
         let optional = overrides::member_optional_override(struct_ty.name, member.c_decl.name)
             .unwrap_or_else(|| member.optional.clone());
         effective_len.push(len);
@@ -147,10 +147,7 @@ pub fn build_struct(analysis: &Analysis, struct_ty: &xml::Structure) -> StructDe
         let is_special_member = member.c_decl.name == "sType" || member.c_decl.name == "pNext";
 
         // Null-terminated string fields → CStr setter.
-        if len.len() == 1
-            && matches!(len.first(), Some(LengthKind::NullTerminated))
-            && !is_special_member
-        {
+        if len.len() == 1 && matches!(len.first(), Some(LengthKind::NullTerminated)) && !is_special_member {
             let category = CTypeCategory::from_ctype(&member.c_decl.ty, analysis);
             let is_char_ptr = matches!(
                 category,
@@ -205,11 +202,7 @@ pub fn build_struct(analysis: &Analysis, struct_ty: &xml::Structure) -> StructDe
                 field_type_strings.push(ty_str);
 
                 // Debug field.
-                debug_fields.push(debug_field_for_member(
-                    analysis,
-                    member,
-                    &effective_len[member_index],
-                ));
+                debug_fields.push(debug_field_for_member(analysis, member, &effective_len[member_index]));
                 continue; // skip general setter logic
             }
         }
@@ -242,16 +235,15 @@ pub fn build_struct(analysis: &Analysis, struct_ty: &xml::Structure) -> StructDe
         let ty_str = ctype_to_rust_type(analysis, &member.c_decl.ty, lifetime_param);
 
         // Compute the struct field type (may differ from ty_str for overrides/funcptrs).
-        let field_ty_str =
-            if let Some(override_ty) = overrides::member_type_override(member.c_decl.name) {
-                override_ty.to_string()
-            } else {
-                let category = CTypeCategory::from_ctype(&member.c_decl.ty, analysis);
-                match category {
-                    CTypeCategory::FuncPointer => format!("Option<{ty_str}>"),
-                    _ => ty_str.clone(),
-                }
-            };
+        let field_ty_str = if let Some(override_ty) = overrides::member_type_override(member.c_decl.name) {
+            override_ty.to_string()
+        } else {
+            let category = CTypeCategory::from_ctype(&member.c_decl.ty, analysis);
+            match category {
+                CTypeCategory::FuncPointer => format!("Option<{ty_str}>"),
+                _ => ty_str.clone(),
+            }
+        };
 
         fields.push(StructField {
             name: name.clone(),
@@ -261,11 +253,7 @@ pub fn build_struct(analysis: &Analysis, struct_ty: &xml::Structure) -> StructDe
         field_type_strings.push(ty_str);
 
         // Debug field.
-        debug_fields.push(debug_field_for_member(
-            analysis,
-            member,
-            &effective_len[member_index],
-        ));
+        debug_fields.push(debug_field_for_member(analysis, member, &effective_len[member_index]));
     }
 
     // Remap XML member indices in setters to analyzed member indices.
@@ -276,23 +264,17 @@ pub fn build_struct(analysis: &Analysis, struct_ty: &xml::Structure) -> StructDe
                     param.field_index = analyzed;
                 }
             }
-            SetterKind::Array {
-                len_field, params, ..
-            } => {
+            SetterKind::Array { len_field, params, .. } => {
                 if let Some(analyzed) = xml_to_analyzed.get(*len_field).copied().flatten() {
                     *len_field = analyzed;
                 }
                 for param in params {
-                    if let Some(analyzed) =
-                        xml_to_analyzed.get(param.field_index).copied().flatten()
-                    {
+                    if let Some(analyzed) = xml_to_analyzed.get(param.field_index).copied().flatten() {
                         param.field_index = analyzed;
                     }
                 }
             }
-            SetterKind::Bitfield { .. }
-            | SetterKind::CStrToPtr { .. }
-            | SetterKind::CStrToArray { .. } => {}
+            SetterKind::Bitfield { .. } | SetterKind::CStrToPtr { .. } | SetterKind::CStrToArray { .. } => {}
         }
     }
 
@@ -310,18 +292,14 @@ pub fn build_struct(analysis: &Analysis, struct_ty: &xml::Structure) -> StructDe
 
     // Struct kind.
     let kind = match stype_suffix {
-        Some(suffix) => StructKind::Extensible {
-            stype_suffix: suffix,
-        },
+        Some(suffix) => StructKind::Extensible { stype_suffix: suffix },
         None => StructKind::Plain,
     };
 
     // Trait impls.
     let mut trait_impls = Vec::new();
     if let Some(suffix) = stype_suffix {
-        trait_impls.push(TraitImpl::TaggedStructure {
-            stype_suffix: suffix,
-        });
+        trait_impls.push(TraitImpl::TaggedStructure { stype_suffix: suffix });
     }
     for extends in &struct_ty.structextends {
         let provisional = analysis.is_provisional_type(extends);
@@ -352,9 +330,7 @@ pub fn build_struct(analysis: &Analysis, struct_ty: &xml::Structure) -> StructDe
 
     // Debug impl (manual, when trivial_debug is false).
     let debug_impl = if !type_info.trivial_debug {
-        Some(DebugImpl {
-            fields: debug_fields,
-        })
+        Some(DebugImpl { fields: debug_fields })
     } else {
         None
     };
@@ -416,10 +392,7 @@ fn backing_type_for_fields(analysis: &Analysis, fields: &[BitfieldField<'_>]) ->
         .unwrap_or_else(|| "u32".to_string())
 }
 
-fn collect_bitfield_groups<'a>(
-    analysis: &Analysis,
-    members: &'a [xml::StructureMember],
-) -> Vec<BitfieldGroup<'a>> {
+fn collect_bitfield_groups<'a>(analysis: &Analysis, members: &'a [xml::StructureMember]) -> Vec<BitfieldGroup<'a>> {
     let mut groups = Vec::new();
     let mut i = 0;
     while i < members.len() {
@@ -500,17 +473,11 @@ fn collect_bitfield_groups<'a>(
     groups
 }
 
-fn debug_field_for_member(
-    analysis: &Analysis,
-    member: &xml::StructureMember,
-    len: &[&str],
-) -> DebugField {
+fn debug_field_for_member(analysis: &Analysis, member: &xml::StructureMember, len: &[&str]) -> DebugField {
     let field_name = normalize_name(member.c_decl.name);
     let category = CTypeCategory::from_ctype(&member.c_decl.ty, analysis);
     match &category {
-        CTypeCategory::CharPointer { .. } if len.contains(&"null-terminated") => {
-            DebugField::CStrPtr(field_name)
-        }
+        CTypeCategory::CharPointer { .. } if len.contains(&"null-terminated") => DebugField::CStrPtr(field_name),
         CTypeCategory::FuncPointer => DebugField::FuncPointer(field_name),
         _ => DebugField::Normal(field_name),
     }
@@ -674,10 +641,7 @@ fn build_setters_for_length_member(
         };
 
         let kind = if array_params.is_empty() {
-            let optional: Vec<_> = member_optional
-                .iter()
-                .map(|s| s.parse::<bool>().unwrap())
-                .collect();
+            let optional: Vec<_> = member_optional.iter().map(|s| s.parse::<bool>().unwrap()).collect();
 
             let param_ty = match overrides::member_type_override(member.c_decl.name) {
                 Some(s) => RustType::named(s),

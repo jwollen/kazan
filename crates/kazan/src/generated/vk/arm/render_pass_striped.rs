@@ -38,14 +38,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceRenderPassStripedFeaturesARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_RENDER_PASS_STRIPED_FEATURES_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_RENDER_PASS_STRIPED_FEATURES_ARM;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceRenderPassStripedFeaturesARM<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceRenderPassStripedFeaturesARM<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceRenderPassStripedFeaturesARM<'_> {}
 
     impl Default for PhysicalDeviceRenderPassStripedFeaturesARM<'_> {
@@ -85,24 +81,17 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceRenderPassStripedPropertiesARM")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "render_pass_stripe_granularity",
-                    &self.render_pass_stripe_granularity,
-                )
+                .field("render_pass_stripe_granularity", &self.render_pass_stripe_granularity)
                 .field("max_render_pass_stripes", &self.max_render_pass_stripes)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceRenderPassStripedPropertiesARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_RENDER_PASS_STRIPED_PROPERTIES_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_RENDER_PASS_STRIPED_PROPERTIES_ARM;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceRenderPassStripedPropertiesARM<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceRenderPassStripedPropertiesARM<'_> {}
 
     impl Default for PhysicalDeviceRenderPassStripedPropertiesARM<'_> {
         fn default() -> Self {
@@ -118,10 +107,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceRenderPassStripedPropertiesARM<'a> {
         #[inline]
-        pub fn render_pass_stripe_granularity(
-            mut self,
-            render_pass_stripe_granularity: Extent2D,
-        ) -> Self {
+        pub fn render_pass_stripe_granularity(mut self, render_pass_stripe_granularity: Extent2D) -> Self {
             self.render_pass_stripe_granularity = render_pass_stripe_granularity;
             self
         }
@@ -248,10 +234,7 @@ pub(super) mod defs {
             f.debug_struct("RenderPassStripeSubmitInfoARM")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "stripe_semaphore_info_count",
-                    &self.stripe_semaphore_info_count,
-                )
+                .field("stripe_semaphore_info_count", &self.stripe_semaphore_info_count)
                 .field("p_stripe_semaphore_infos", &self.p_stripe_semaphore_infos)
                 .finish()
         }
@@ -277,10 +260,7 @@ pub(super) mod defs {
 
     impl<'a> RenderPassStripeSubmitInfoARM<'a> {
         #[inline]
-        pub fn stripe_semaphore_infos(
-            mut self,
-            stripe_semaphore_infos: &'a [SemaphoreSubmitInfo<'_>],
-        ) -> Self {
+        pub fn stripe_semaphore_infos(mut self, stripe_semaphore_infos: &'a [SemaphoreSubmitInfo<'_>]) -> Self {
             self.stripe_semaphore_info_count = stripe_semaphore_infos.len().try_into().unwrap();
             self.p_stripe_semaphore_infos = stripe_semaphore_infos.as_ptr() as _;
             self
@@ -293,26 +273,20 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceRenderPassStripedFeaturesARM =
-        PhysicalDeviceRenderPassStripedFeaturesARM<'static>;
-    pub type VkPhysicalDeviceRenderPassStripedPropertiesARM =
-        PhysicalDeviceRenderPassStripedPropertiesARM<'static>;
+    pub type VkPhysicalDeviceRenderPassStripedFeaturesARM = PhysicalDeviceRenderPassStripedFeaturesARM<'static>;
+    pub type VkPhysicalDeviceRenderPassStripedPropertiesARM = PhysicalDeviceRenderPassStripedPropertiesARM<'static>;
     pub type VkRenderPassStripeInfoARM = RenderPassStripeInfoARM<'static>;
     pub type VkRenderPassStripeBeginInfoARM = RenderPassStripeBeginInfoARM<'static>;
     pub type VkRenderPassStripeSubmitInfoARM = RenderPassStripeSubmitInfoARM<'static>;
     impl PhysicalDeviceRenderPassStripedFeaturesARM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceRenderPassStripedFeaturesARM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceRenderPassStripedFeaturesARM {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceRenderPassStripedPropertiesARM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceRenderPassStripedPropertiesARM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceRenderPassStripedPropertiesARM {
             unsafe { core::mem::transmute(self) }
         }
     }

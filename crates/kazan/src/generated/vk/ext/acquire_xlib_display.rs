@@ -41,9 +41,7 @@ impl LoadInstanceFn for InstanceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                acquire_xlib_display: transmute(
-                    load(c"vkAcquireXlibDisplayEXT").ok_or(MissingEntryPointError)?,
-                ),
+                acquire_xlib_display: transmute(load(c"vkAcquireXlibDisplayEXT").ok_or(MissingEntryPointError)?),
                 get_rand_r_output_display: transmute(
                     load(c"vkGetRandROutputDisplayEXT").ok_or(MissingEntryPointError)?,
                 ),
@@ -81,12 +79,7 @@ impl InstanceFn {
     ) -> crate::Result<DisplayKHR> {
         unsafe {
             let mut display = core::mem::MaybeUninit::uninit();
-            let result = (self.get_rand_r_output_display)(
-                physical_device,
-                dpy,
-                rr_output,
-                display.as_mut_ptr(),
-            );
+            let result = (self.get_rand_r_output_display)(physical_device, dpy, rr_output, display.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(display.assume_init()),

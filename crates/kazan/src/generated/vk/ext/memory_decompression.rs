@@ -38,14 +38,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceMemoryDecompressionFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_MEMORY_DECOMPRESSION_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_MEMORY_DECOMPRESSION_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceMemoryDecompressionFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceMemoryDecompressionFeaturesEXT<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceMemoryDecompressionFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceMemoryDecompressionFeaturesEXT<'_> {
@@ -95,14 +91,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceMemoryDecompressionPropertiesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_MEMORY_DECOMPRESSION_PROPERTIES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_MEMORY_DECOMPRESSION_PROPERTIES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceMemoryDecompressionPropertiesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceMemoryDecompressionPropertiesEXT<'_> {}
 
     impl Default for PhysicalDeviceMemoryDecompressionPropertiesEXT<'_> {
         fn default() -> Self {
@@ -118,19 +110,13 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceMemoryDecompressionPropertiesEXT<'a> {
         #[inline]
-        pub fn decompression_methods(
-            mut self,
-            decompression_methods: MemoryDecompressionMethodFlagsEXT,
-        ) -> Self {
+        pub fn decompression_methods(mut self, decompression_methods: MemoryDecompressionMethodFlagsEXT) -> Self {
             self.decompression_methods = decompression_methods;
             self
         }
 
         #[inline]
-        pub fn max_decompression_indirect_count(
-            mut self,
-            max_decompression_indirect_count: u64,
-        ) -> Self {
+        pub fn max_decompression_indirect_count(mut self, max_decompression_indirect_count: u64) -> Self {
             self.max_decompression_indirect_count = max_decompression_indirect_count;
             self
         }
@@ -219,10 +205,7 @@ pub(super) mod defs {
 
     impl<'a> DecompressMemoryInfoEXT<'a> {
         #[inline]
-        pub fn decompression_method(
-            mut self,
-            decompression_method: MemoryDecompressionMethodFlagsEXT,
-        ) -> Self {
+        pub fn decompression_method(mut self, decompression_method: MemoryDecompressionMethodFlagsEXT) -> Self {
             self.decompression_method = decompression_method;
             self
         }
@@ -300,27 +283,21 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceMemoryDecompressionFeaturesEXT =
-        PhysicalDeviceMemoryDecompressionFeaturesEXT<'static>;
-    pub type VkPhysicalDeviceMemoryDecompressionPropertiesEXT =
-        PhysicalDeviceMemoryDecompressionPropertiesEXT<'static>;
+    pub type VkPhysicalDeviceMemoryDecompressionFeaturesEXT = PhysicalDeviceMemoryDecompressionFeaturesEXT<'static>;
+    pub type VkPhysicalDeviceMemoryDecompressionPropertiesEXT = PhysicalDeviceMemoryDecompressionPropertiesEXT<'static>;
     pub type VkDecompressMemoryRegionEXT = DecompressMemoryRegionEXT;
     pub type VkDecompressMemoryInfoEXT = DecompressMemoryInfoEXT<'static>;
     pub type VkMemoryDecompressionMethodFlagsEXT = MemoryDecompressionMethodFlagsEXT;
     pub type VkMemoryDecompressionMethodFlagBitsEXT = MemoryDecompressionMethodFlagBitsEXT;
     impl PhysicalDeviceMemoryDecompressionFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceMemoryDecompressionFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceMemoryDecompressionFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceMemoryDecompressionPropertiesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceMemoryDecompressionPropertiesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceMemoryDecompressionPropertiesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -343,9 +320,7 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                cmd_decompress_memory: transmute(
-                    load(c"vkCmdDecompressMemoryEXT").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_decompress_memory: transmute(load(c"vkCmdDecompressMemoryEXT").ok_or(MissingEntryPointError)?),
                 cmd_decompress_memory_indirect_count: transmute(
                     load(c"vkCmdDecompressMemoryIndirectCountEXT").ok_or(MissingEntryPointError)?,
                 ),

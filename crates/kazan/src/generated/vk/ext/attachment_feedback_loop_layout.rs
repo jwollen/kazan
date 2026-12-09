@@ -32,10 +32,7 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceAttachmentFeedbackLoopLayoutFeaturesEXT")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "attachment_feedback_loop_layout",
-                    &self.attachment_feedback_loop_layout,
-                )
+                .field("attachment_feedback_loop_layout", &self.attachment_feedback_loop_layout)
                 .finish()
         }
     }
@@ -45,14 +42,8 @@ pub(super) mod defs {
             StructureType::PHYSICAL_DEVICE_ATTACHMENT_FEEDBACK_LOOP_LAYOUT_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceAttachmentFeedbackLoopLayoutFeaturesEXT<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceAttachmentFeedbackLoopLayoutFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceAttachmentFeedbackLoopLayoutFeaturesEXT<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceAttachmentFeedbackLoopLayoutFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceAttachmentFeedbackLoopLayoutFeaturesEXT<'_> {
         fn default() -> Self {
@@ -67,10 +58,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceAttachmentFeedbackLoopLayoutFeaturesEXT<'a> {
         #[inline]
-        pub fn attachment_feedback_loop_layout(
-            mut self,
-            attachment_feedback_loop_layout: bool,
-        ) -> Self {
+        pub fn attachment_feedback_loop_layout(mut self, attachment_feedback_loop_layout: bool) -> Self {
             self.attachment_feedback_loop_layout = attachment_feedback_loop_layout.into();
             self
         }
@@ -86,9 +74,7 @@ pub(super) mod ffi {
         PhysicalDeviceAttachmentFeedbackLoopLayoutFeaturesEXT<'static>;
     impl PhysicalDeviceAttachmentFeedbackLoopLayoutFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceAttachmentFeedbackLoopLayoutFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceAttachmentFeedbackLoopLayoutFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

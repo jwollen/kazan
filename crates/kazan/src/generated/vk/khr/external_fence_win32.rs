@@ -270,9 +270,7 @@ impl LoadDeviceFn for DeviceFn {
                 import_fence_win32_handle: transmute(
                     load(c"vkImportFenceWin32HandleKHR").ok_or(MissingEntryPointError)?,
                 ),
-                get_fence_win32_handle: transmute(
-                    load(c"vkGetFenceWin32HandleKHR").ok_or(MissingEntryPointError)?,
-                ),
+                get_fence_win32_handle: transmute(load(c"vkGetFenceWin32HandleKHR").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -305,8 +303,7 @@ impl DeviceFn {
     ) -> crate::Result<HANDLE> {
         unsafe {
             let mut handle = core::mem::MaybeUninit::uninit();
-            let result =
-                (self.get_fence_win32_handle)(device, get_win32_handle_info, handle.as_mut_ptr());
+            let result = (self.get_fence_win32_handle)(device, get_win32_handle_info, handle.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(handle.assume_init()),

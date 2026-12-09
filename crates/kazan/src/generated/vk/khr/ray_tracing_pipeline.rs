@@ -53,8 +53,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for RayTracingShaderGroupCreateInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::RAY_TRACING_SHADER_GROUP_CREATE_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::RAY_TRACING_SHADER_GROUP_CREATE_INFO_KHR;
     }
 
     impl Default for RayTracingShaderGroupCreateInfoKHR<'_> {
@@ -105,10 +104,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn shader_group_capture_replay_handle(
-            mut self,
-            shader_group_capture_replay_handle: *const c_void,
-        ) -> Self {
+        pub fn shader_group_capture_replay_handle(mut self, shader_group_capture_replay_handle: *const c_void) -> Self {
             self.p_shader_group_capture_replay_handle = shader_group_capture_replay_handle;
             self
         }
@@ -211,10 +207,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn max_pipeline_ray_recursion_depth(
-            mut self,
-            max_pipeline_ray_recursion_depth: u32,
-        ) -> Self {
+        pub fn max_pipeline_ray_recursion_depth(mut self, max_pipeline_ray_recursion_depth: u32) -> Self {
             self.max_pipeline_ray_recursion_depth = max_pipeline_ray_recursion_depth;
             self
         }
@@ -235,10 +228,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn dynamic_state(
-            mut self,
-            dynamic_state: &'a PipelineDynamicStateCreateInfo<'a>,
-        ) -> Self {
+        pub fn dynamic_state(mut self, dynamic_state: &'a PipelineDynamicStateCreateInfo<'a>) -> Self {
             self.p_dynamic_state = dynamic_state;
             self
         }
@@ -296,23 +286,16 @@ pub(super) mod defs {
                     "ray_tracing_pipeline_trace_rays_indirect",
                     &self.ray_tracing_pipeline_trace_rays_indirect,
                 )
-                .field(
-                    "ray_traversal_primitive_culling",
-                    &self.ray_traversal_primitive_culling,
-                )
+                .field("ray_traversal_primitive_culling", &self.ray_traversal_primitive_culling)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceRayTracingPipelineFeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_RAY_TRACING_PIPELINE_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_RAY_TRACING_PIPELINE_FEATURES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceRayTracingPipelineFeaturesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceRayTracingPipelineFeaturesKHR<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceRayTracingPipelineFeaturesKHR<'_> {}
 
     impl Default for PhysicalDeviceRayTracingPipelineFeaturesKHR<'_> {
@@ -362,16 +345,12 @@ pub(super) mod defs {
             mut self,
             ray_tracing_pipeline_trace_rays_indirect: bool,
         ) -> Self {
-            self.ray_tracing_pipeline_trace_rays_indirect =
-                ray_tracing_pipeline_trace_rays_indirect.into();
+            self.ray_tracing_pipeline_trace_rays_indirect = ray_tracing_pipeline_trace_rays_indirect.into();
             self
         }
 
         #[inline]
-        pub fn ray_traversal_primitive_culling(
-            mut self,
-            ray_traversal_primitive_culling: bool,
-        ) -> Self {
+        pub fn ray_traversal_primitive_culling(mut self, ray_traversal_primitive_culling: bool) -> Self {
             self.ray_traversal_primitive_culling = ray_traversal_primitive_culling.into();
             self
         }
@@ -404,10 +383,7 @@ pub(super) mod defs {
                 .field("shader_group_handle_size", &self.shader_group_handle_size)
                 .field("max_ray_recursion_depth", &self.max_ray_recursion_depth)
                 .field("max_shader_group_stride", &self.max_shader_group_stride)
-                .field(
-                    "shader_group_base_alignment",
-                    &self.shader_group_base_alignment,
-                )
+                .field("shader_group_base_alignment", &self.shader_group_base_alignment)
                 .field(
                     "shader_group_handle_capture_replay_size",
                     &self.shader_group_handle_capture_replay_size,
@@ -416,27 +392,17 @@ pub(super) mod defs {
                     "max_ray_dispatch_invocation_count",
                     &self.max_ray_dispatch_invocation_count,
                 )
-                .field(
-                    "shader_group_handle_alignment",
-                    &self.shader_group_handle_alignment,
-                )
-                .field(
-                    "max_ray_hit_attribute_size",
-                    &self.max_ray_hit_attribute_size,
-                )
+                .field("shader_group_handle_alignment", &self.shader_group_handle_alignment)
+                .field("max_ray_hit_attribute_size", &self.max_ray_hit_attribute_size)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceRayTracingPipelinePropertiesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_RAY_TRACING_PIPELINE_PROPERTIES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_RAY_TRACING_PIPELINE_PROPERTIES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceRayTracingPipelinePropertiesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceRayTracingPipelinePropertiesKHR<'_> {}
 
     impl Default for PhysicalDeviceRayTracingPipelinePropertiesKHR<'_> {
         fn default() -> Self {
@@ -482,19 +448,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn shader_group_handle_capture_replay_size(
-            mut self,
-            shader_group_handle_capture_replay_size: u32,
-        ) -> Self {
+        pub fn shader_group_handle_capture_replay_size(mut self, shader_group_handle_capture_replay_size: u32) -> Self {
             self.shader_group_handle_capture_replay_size = shader_group_handle_capture_replay_size;
             self
         }
 
         #[inline]
-        pub fn max_ray_dispatch_invocation_count(
-            mut self,
-            max_ray_dispatch_invocation_count: u32,
-        ) -> Self {
+        pub fn max_ray_dispatch_invocation_count(mut self, max_ray_dispatch_invocation_count: u32) -> Self {
             self.max_ray_dispatch_invocation_count = max_ray_dispatch_invocation_count;
             self
         }
@@ -592,10 +552,7 @@ pub(super) mod defs {
             f.debug_struct("RayTracingPipelineInterfaceCreateInfoKHR")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "max_pipeline_ray_payload_size",
-                    &self.max_pipeline_ray_payload_size,
-                )
+                .field("max_pipeline_ray_payload_size", &self.max_pipeline_ray_payload_size)
                 .field(
                     "max_pipeline_ray_hit_attribute_size",
                     &self.max_pipeline_ray_hit_attribute_size,
@@ -605,8 +562,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for RayTracingPipelineInterfaceCreateInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::RAY_TRACING_PIPELINE_INTERFACE_CREATE_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::RAY_TRACING_PIPELINE_INTERFACE_CREATE_INFO_KHR;
     }
 
     impl Default for RayTracingPipelineInterfaceCreateInfoKHR<'_> {
@@ -629,10 +585,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn max_pipeline_ray_hit_attribute_size(
-            mut self,
-            max_pipeline_ray_hit_attribute_size: u32,
-        ) -> Self {
+        pub fn max_pipeline_ray_hit_attribute_size(mut self, max_pipeline_ray_hit_attribute_size: u32) -> Self {
             self.max_pipeline_ray_hit_attribute_size = max_pipeline_ray_hit_attribute_size;
             self
         }
@@ -736,18 +689,16 @@ pub(super) mod defs {
         group_count: u32,
         data_size: usize,
         p_data: *mut c_void,
-    )
-        -> vk::Result;
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetRayTracingCaptureReplayShaderGroupHandlesKHR.html>
-    pub type PFN_vkGetRayTracingCaptureReplayShaderGroupHandlesKHR =
-        unsafe extern "system" fn(
-            device: Device,
-            pipeline: Pipeline,
-            first_group: u32,
-            group_count: u32,
-            data_size: usize,
-            p_data: *mut c_void,
-        ) -> vk::Result;
+    pub type PFN_vkGetRayTracingCaptureReplayShaderGroupHandlesKHR = unsafe extern "system" fn(
+        device: Device,
+        pipeline: Pipeline,
+        first_group: u32,
+        group_count: u32,
+        data_size: usize,
+        p_data: *mut c_void,
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCreateRayTracingPipelinesKHR.html>
     pub type PFN_vkCreateRayTracingPipelinesKHR = unsafe extern "system" fn(
         device: Device,
@@ -773,8 +724,7 @@ pub(super) mod defs {
         pipeline: Pipeline,
         group: u32,
         group_shader: ShaderGroupShaderKHR,
-    )
-        -> DeviceSize;
+    ) -> DeviceSize;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetRayTracingPipelineStackSizeKHR.html>
     pub type PFN_vkCmdSetRayTracingPipelineStackSizeKHR =
         unsafe extern "system" fn(command_buffer: CommandBuffer, pipeline_stack_size: u32);
@@ -787,14 +737,11 @@ pub(super) mod ffi {
 
     pub type VkRayTracingShaderGroupCreateInfoKHR = RayTracingShaderGroupCreateInfoKHR<'static>;
     pub type VkRayTracingPipelineCreateInfoKHR = RayTracingPipelineCreateInfoKHR<'static>;
-    pub type VkPhysicalDeviceRayTracingPipelineFeaturesKHR =
-        PhysicalDeviceRayTracingPipelineFeaturesKHR<'static>;
-    pub type VkPhysicalDeviceRayTracingPipelinePropertiesKHR =
-        PhysicalDeviceRayTracingPipelinePropertiesKHR<'static>;
+    pub type VkPhysicalDeviceRayTracingPipelineFeaturesKHR = PhysicalDeviceRayTracingPipelineFeaturesKHR<'static>;
+    pub type VkPhysicalDeviceRayTracingPipelinePropertiesKHR = PhysicalDeviceRayTracingPipelinePropertiesKHR<'static>;
     pub type VkStridedDeviceAddressRegionKHR = StridedDeviceAddressRegionKHR;
     pub type VkTraceRaysIndirectCommandKHR = TraceRaysIndirectCommandKHR;
-    pub type VkRayTracingPipelineInterfaceCreateInfoKHR =
-        RayTracingPipelineInterfaceCreateInfoKHR<'static>;
+    pub type VkRayTracingPipelineInterfaceCreateInfoKHR = RayTracingPipelineInterfaceCreateInfoKHR<'static>;
     pub type VkRayTracingShaderGroupTypeKHR = RayTracingShaderGroupTypeKHR;
     pub type VkShaderGroupShaderKHR = ShaderGroupShaderKHR;
     impl RayTracingShaderGroupCreateInfoKHR<'_> {
@@ -811,17 +758,13 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceRayTracingPipelineFeaturesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceRayTracingPipelineFeaturesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceRayTracingPipelineFeaturesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceRayTracingPipelinePropertiesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceRayTracingPipelinePropertiesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceRayTracingPipelinePropertiesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -837,8 +780,7 @@ pub struct DeviceFn {
     cmd_trace_rays: PFN_vkCmdTraceRaysKHR,
     create_ray_tracing_pipelines: PFN_vkCreateRayTracingPipelinesKHR,
     get_ray_tracing_shader_group_handles: PFN_vkGetRayTracingShaderGroupHandlesKHR,
-    get_ray_tracing_capture_replay_shader_group_handles:
-        PFN_vkGetRayTracingCaptureReplayShaderGroupHandlesKHR,
+    get_ray_tracing_capture_replay_shader_group_handles: PFN_vkGetRayTracingCaptureReplayShaderGroupHandlesKHR,
     cmd_trace_rays_indirect: PFN_vkCmdTraceRaysIndirectKHR,
     get_ray_tracing_shader_group_stack_size: PFN_vkGetRayTracingShaderGroupStackSizeKHR,
     cmd_set_ray_tracing_pipeline_stack_size: PFN_vkCmdSetRayTracingPipelineStackSizeKHR,
@@ -850,9 +792,7 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                cmd_trace_rays: transmute(
-                    load(c"vkCmdTraceRaysKHR").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_trace_rays: transmute(load(c"vkCmdTraceRaysKHR").ok_or(MissingEntryPointError)?),
                 create_ray_tracing_pipelines: transmute(
                     load(c"vkCreateRayTracingPipelinesKHR").ok_or(MissingEntryPointError)?,
                 ),
@@ -860,19 +800,14 @@ impl LoadDeviceFn for DeviceFn {
                     load(c"vkGetRayTracingShaderGroupHandlesKHR").ok_or(MissingEntryPointError)?,
                 ),
                 get_ray_tracing_capture_replay_shader_group_handles: transmute(
-                    load(c"vkGetRayTracingCaptureReplayShaderGroupHandlesKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetRayTracingCaptureReplayShaderGroupHandlesKHR").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_trace_rays_indirect: transmute(
-                    load(c"vkCmdTraceRaysIndirectKHR").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_trace_rays_indirect: transmute(load(c"vkCmdTraceRaysIndirectKHR").ok_or(MissingEntryPointError)?),
                 get_ray_tracing_shader_group_stack_size: transmute(
-                    load(c"vkGetRayTracingShaderGroupStackSizeKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetRayTracingShaderGroupStackSizeKHR").ok_or(MissingEntryPointError)?,
                 ),
                 cmd_set_ray_tracing_pipeline_stack_size: transmute(
-                    load(c"vkCmdSetRayTracingPipelineStackSizeKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkCmdSetRayTracingPipelineStackSizeKHR").ok_or(MissingEntryPointError)?,
                 ),
             })
         }
@@ -1023,9 +958,7 @@ impl DeviceFn {
         group: u32,
         group_shader: ShaderGroupShaderKHR,
     ) -> DeviceSize {
-        unsafe {
-            (self.get_ray_tracing_shader_group_stack_size)(device, pipeline, group, group_shader)
-        }
+        unsafe { (self.get_ray_tracing_shader_group_stack_size)(device, pipeline, group, group_shader) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetRayTracingPipelineStackSizeKHR.html>
@@ -1035,8 +968,6 @@ impl DeviceFn {
         command_buffer: CommandBuffer,
         pipeline_stack_size: u32,
     ) {
-        unsafe {
-            (self.cmd_set_ray_tracing_pipeline_stack_size)(command_buffer, pipeline_stack_size)
-        }
+        unsafe { (self.cmd_set_ray_tracing_pipeline_stack_size)(command_buffer, pipeline_stack_size) }
     }
 }

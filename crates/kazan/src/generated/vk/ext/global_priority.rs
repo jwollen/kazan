@@ -27,6 +27,5 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkQueueGlobalPriorityEXT = QueueGlobalPriorityEXT;
-    pub type VkDeviceQueueGlobalPriorityCreateInfoEXT =
-        DeviceQueueGlobalPriorityCreateInfoEXT<'static>;
+    pub type VkDeviceQueueGlobalPriorityCreateInfoEXT = DeviceQueueGlobalPriorityCreateInfoEXT<'static>;
 }

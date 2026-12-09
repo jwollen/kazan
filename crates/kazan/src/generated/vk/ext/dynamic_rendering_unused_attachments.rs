@@ -40,21 +40,13 @@ pub(super) mod defs {
         }
     }
 
-    unsafe impl<'a> TaggedStructure<'a>
-        for PhysicalDeviceDynamicRenderingUnusedAttachmentsFeaturesEXT<'a>
-    {
+    unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceDynamicRenderingUnusedAttachmentsFeaturesEXT<'a> {
         const STRUCTURE_TYPE: StructureType =
             StructureType::PHYSICAL_DEVICE_DYNAMIC_RENDERING_UNUSED_ATTACHMENTS_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceDynamicRenderingUnusedAttachmentsFeaturesEXT<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceDynamicRenderingUnusedAttachmentsFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceDynamicRenderingUnusedAttachmentsFeaturesEXT<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceDynamicRenderingUnusedAttachmentsFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceDynamicRenderingUnusedAttachmentsFeaturesEXT<'_> {
         fn default() -> Self {
@@ -69,10 +61,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceDynamicRenderingUnusedAttachmentsFeaturesEXT<'a> {
         #[inline]
-        pub fn dynamic_rendering_unused_attachments(
-            mut self,
-            dynamic_rendering_unused_attachments: bool,
-        ) -> Self {
+        pub fn dynamic_rendering_unused_attachments(mut self, dynamic_rendering_unused_attachments: bool) -> Self {
             self.dynamic_rendering_unused_attachments = dynamic_rendering_unused_attachments.into();
             self
         }
@@ -88,9 +77,7 @@ pub(super) mod ffi {
         PhysicalDeviceDynamicRenderingUnusedAttachmentsFeaturesEXT<'static>;
     impl PhysicalDeviceDynamicRenderingUnusedAttachmentsFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceDynamicRenderingUnusedAttachmentsFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceDynamicRenderingUnusedAttachmentsFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

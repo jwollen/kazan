@@ -56,37 +56,25 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn general_progressive_source_flag(
-            mut self,
-            general_progressive_source_flag: bool,
-        ) -> Self {
+        pub fn general_progressive_source_flag(mut self, general_progressive_source_flag: bool) -> Self {
             set_bitfield_bool::<1>(&mut self._bitfield_0, general_progressive_source_flag);
             self
         }
 
         #[inline]
-        pub fn general_interlaced_source_flag(
-            mut self,
-            general_interlaced_source_flag: bool,
-        ) -> Self {
+        pub fn general_interlaced_source_flag(mut self, general_interlaced_source_flag: bool) -> Self {
             set_bitfield_bool::<2>(&mut self._bitfield_0, general_interlaced_source_flag);
             self
         }
 
         #[inline]
-        pub fn general_non_packed_constraint_flag(
-            mut self,
-            general_non_packed_constraint_flag: bool,
-        ) -> Self {
+        pub fn general_non_packed_constraint_flag(mut self, general_non_packed_constraint_flag: bool) -> Self {
             set_bitfield_bool::<3>(&mut self._bitfield_0, general_non_packed_constraint_flag);
             self
         }
 
         #[inline]
-        pub fn general_frame_only_constraint_flag(
-            mut self,
-            general_frame_only_constraint_flag: bool,
-        ) -> Self {
+        pub fn general_frame_only_constraint_flag(mut self, general_frame_only_constraint_flag: bool) -> Self {
             set_bitfield_bool::<4>(&mut self._bitfield_0, general_frame_only_constraint_flag);
             self
         }
@@ -253,28 +241,19 @@ pub(super) mod defs {
 
     impl StdVideoH265HrdFlags {
         #[inline]
-        pub fn nal_hrd_parameters_present_flag(
-            mut self,
-            nal_hrd_parameters_present_flag: bool,
-        ) -> Self {
+        pub fn nal_hrd_parameters_present_flag(mut self, nal_hrd_parameters_present_flag: bool) -> Self {
             set_bitfield_bool::<0>(&mut self._bitfield_0, nal_hrd_parameters_present_flag);
             self
         }
 
         #[inline]
-        pub fn vcl_hrd_parameters_present_flag(
-            mut self,
-            vcl_hrd_parameters_present_flag: bool,
-        ) -> Self {
+        pub fn vcl_hrd_parameters_present_flag(mut self, vcl_hrd_parameters_present_flag: bool) -> Self {
             set_bitfield_bool::<1>(&mut self._bitfield_0, vcl_hrd_parameters_present_flag);
             self
         }
 
         #[inline]
-        pub fn sub_pic_hrd_params_present_flag(
-            mut self,
-            sub_pic_hrd_params_present_flag: bool,
-        ) -> Self {
+        pub fn sub_pic_hrd_params_present_flag(mut self, sub_pic_hrd_params_present_flag: bool) -> Self {
             set_bitfield_bool::<2>(&mut self._bitfield_0, sub_pic_hrd_params_present_flag);
             self
         }
@@ -284,10 +263,7 @@ pub(super) mod defs {
             mut self,
             sub_pic_cpb_params_in_pic_timing_sei_flag: bool,
         ) -> Self {
-            set_bitfield_bool::<3>(
-                &mut self._bitfield_0,
-                sub_pic_cpb_params_in_pic_timing_sei_flag,
-            );
+            set_bitfield_bool::<3>(&mut self._bitfield_0, sub_pic_cpb_params_in_pic_timing_sei_flag);
             self
         }
 
@@ -298,10 +274,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn fixed_pic_rate_within_cvs_flag(
-            mut self,
-            fixed_pic_rate_within_cvs_flag: u32,
-        ) -> Self {
+        pub fn fixed_pic_rate_within_cvs_flag(mut self, fixed_pic_rate_within_cvs_flag: u32) -> Self {
             set_bitfield::<12, 8>(&mut self._bitfield_0, fixed_pic_rate_within_cvs_flag);
             self
         }
@@ -361,24 +334,12 @@ pub(super) mod defs {
                     "au_cpb_removal_delay_length_minus1",
                     &self.au_cpb_removal_delay_length_minus1,
                 )
-                .field(
-                    "dpb_output_delay_length_minus1",
-                    &self.dpb_output_delay_length_minus1,
-                )
+                .field("dpb_output_delay_length_minus1", &self.dpb_output_delay_length_minus1)
                 .field("cpb_cnt_minus1", &self.cpb_cnt_minus1)
-                .field(
-                    "elemental_duration_in_tc_minus1",
-                    &self.elemental_duration_in_tc_minus1,
-                )
+                .field("elemental_duration_in_tc_minus1", &self.elemental_duration_in_tc_minus1)
                 .field("reserved", &self.reserved)
-                .field(
-                    "p_sub_layer_hrd_parameters_nal",
-                    &self.p_sub_layer_hrd_parameters_nal,
-                )
-                .field(
-                    "p_sub_layer_hrd_parameters_vcl",
-                    &self.p_sub_layer_hrd_parameters_vcl,
-                )
+                .field("p_sub_layer_hrd_parameters_nal", &self.p_sub_layer_hrd_parameters_nal)
+                .field("p_sub_layer_hrd_parameters_vcl", &self.p_sub_layer_hrd_parameters_vcl)
                 .finish()
         }
     }
@@ -424,16 +385,12 @@ pub(super) mod defs {
             mut self,
             du_cpb_removal_delay_increment_length_minus1: u8,
         ) -> Self {
-            self.du_cpb_removal_delay_increment_length_minus1 =
-                du_cpb_removal_delay_increment_length_minus1;
+            self.du_cpb_removal_delay_increment_length_minus1 = du_cpb_removal_delay_increment_length_minus1;
             self
         }
 
         #[inline]
-        pub fn dpb_output_delay_du_length_minus1(
-            mut self,
-            dpb_output_delay_du_length_minus1: u8,
-        ) -> Self {
+        pub fn dpb_output_delay_du_length_minus1(mut self, dpb_output_delay_du_length_minus1: u8) -> Self {
             self.dpb_output_delay_du_length_minus1 = dpb_output_delay_du_length_minus1;
             self
         }
@@ -457,37 +414,25 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn initial_cpb_removal_delay_length_minus1(
-            mut self,
-            initial_cpb_removal_delay_length_minus1: u8,
-        ) -> Self {
+        pub fn initial_cpb_removal_delay_length_minus1(mut self, initial_cpb_removal_delay_length_minus1: u8) -> Self {
             self.initial_cpb_removal_delay_length_minus1 = initial_cpb_removal_delay_length_minus1;
             self
         }
 
         #[inline]
-        pub fn au_cpb_removal_delay_length_minus1(
-            mut self,
-            au_cpb_removal_delay_length_minus1: u8,
-        ) -> Self {
+        pub fn au_cpb_removal_delay_length_minus1(mut self, au_cpb_removal_delay_length_minus1: u8) -> Self {
             self.au_cpb_removal_delay_length_minus1 = au_cpb_removal_delay_length_minus1;
             self
         }
 
         #[inline]
-        pub fn dpb_output_delay_length_minus1(
-            mut self,
-            dpb_output_delay_length_minus1: u8,
-        ) -> Self {
+        pub fn dpb_output_delay_length_minus1(mut self, dpb_output_delay_length_minus1: u8) -> Self {
             self.dpb_output_delay_length_minus1 = dpb_output_delay_length_minus1;
             self
         }
 
         #[inline]
-        pub fn cpb_cnt_minus1(
-            mut self,
-            cpb_cnt_minus1: [u8; STD_VIDEO_H265_SUBLAYERS_LIST_SIZE as usize],
-        ) -> Self {
+        pub fn cpb_cnt_minus1(mut self, cpb_cnt_minus1: [u8; STD_VIDEO_H265_SUBLAYERS_LIST_SIZE as usize]) -> Self {
             self.cpb_cnt_minus1 = cpb_cnt_minus1;
             self
         }
@@ -523,10 +468,7 @@ pub(super) mod defs {
             mut self,
             vps_sub_layer_ordering_info_present_flag: bool,
         ) -> Self {
-            set_bitfield_bool::<1>(
-                &mut self._bitfield_0,
-                vps_sub_layer_ordering_info_present_flag,
-            );
+            set_bitfield_bool::<1>(&mut self._bitfield_0, vps_sub_layer_ordering_info_present_flag);
             self
         }
 
@@ -537,10 +479,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn vps_poc_proportional_to_timing_flag(
-            mut self,
-            vps_poc_proportional_to_timing_flag: bool,
-        ) -> Self {
+        pub fn vps_poc_proportional_to_timing_flag(mut self, vps_poc_proportional_to_timing_flag: bool) -> Self {
             set_bitfield_bool::<3>(&mut self._bitfield_0, vps_poc_proportional_to_timing_flag);
             self
         }
@@ -571,10 +510,7 @@ pub(super) mod defs {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             f.debug_struct("StdVideoH265VideoParameterSet")
                 .field("flags", &self.flags)
-                .field(
-                    "vps_video_parameter_set_id",
-                    &self.vps_video_parameter_set_id,
-                )
+                .field("vps_video_parameter_set_id", &self.vps_video_parameter_set_id)
                 .field("vps_max_sub_layers_minus1", &self.vps_max_sub_layers_minus1)
                 .field("reserved1", &self.reserved1)
                 .field("reserved2", &self.reserved2)
@@ -656,10 +592,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn vps_num_ticks_poc_diff_one_minus1(
-            mut self,
-            vps_num_ticks_poc_diff_one_minus1: u32,
-        ) -> Self {
+        pub fn vps_num_ticks_poc_diff_one_minus1(mut self, vps_num_ticks_poc_diff_one_minus1: u32) -> Self {
             self.vps_num_ticks_poc_diff_one_minus1 = vps_num_ticks_poc_diff_one_minus1;
             self
         }
@@ -683,10 +616,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn profile_tier_level(
-            mut self,
-            profile_tier_level: &'a StdVideoH265ProfileTierLevel,
-        ) -> Self {
+        pub fn profile_tier_level(mut self, profile_tier_level: &'a StdVideoH265ProfileTierLevel) -> Self {
             self.p_profile_tier_level = profile_tier_level;
             self
         }
@@ -794,10 +724,7 @@ pub(super) mod defs {
 
     impl StdVideoH265ShortTermRefPicSetFlags {
         #[inline]
-        pub fn inter_ref_pic_set_prediction_flag(
-            mut self,
-            inter_ref_pic_set_prediction_flag: bool,
-        ) -> Self {
+        pub fn inter_ref_pic_set_prediction_flag(mut self, inter_ref_pic_set_prediction_flag: bool) -> Self {
             set_bitfield_bool::<0>(&mut self._bitfield_0, inter_ref_pic_set_prediction_flag);
             self
         }
@@ -926,19 +853,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn delta_poc_s0_minus1(
-            mut self,
-            delta_poc_s0_minus1: [u16; STD_VIDEO_H265_MAX_DPB_SIZE as usize],
-        ) -> Self {
+        pub fn delta_poc_s0_minus1(mut self, delta_poc_s0_minus1: [u16; STD_VIDEO_H265_MAX_DPB_SIZE as usize]) -> Self {
             self.delta_poc_s0_minus1 = delta_poc_s0_minus1;
             self
         }
 
         #[inline]
-        pub fn delta_poc_s1_minus1(
-            mut self,
-            delta_poc_s1_minus1: [u16; STD_VIDEO_H265_MAX_DPB_SIZE as usize],
-        ) -> Self {
+        pub fn delta_poc_s1_minus1(mut self, delta_poc_s1_minus1: [u16; STD_VIDEO_H265_MAX_DPB_SIZE as usize]) -> Self {
             self.delta_poc_s1_minus1 = delta_poc_s1_minus1;
             self
         }
@@ -991,10 +912,7 @@ pub(super) mod defs {
 
     impl StdVideoH265SpsVuiFlags {
         #[inline]
-        pub fn aspect_ratio_info_present_flag(
-            mut self,
-            aspect_ratio_info_present_flag: bool,
-        ) -> Self {
+        pub fn aspect_ratio_info_present_flag(mut self, aspect_ratio_info_present_flag: bool) -> Self {
             set_bitfield_bool::<0>(&mut self._bitfield_0, aspect_ratio_info_present_flag);
             self
         }
@@ -1012,10 +930,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn video_signal_type_present_flag(
-            mut self,
-            video_signal_type_present_flag: bool,
-        ) -> Self {
+        pub fn video_signal_type_present_flag(mut self, video_signal_type_present_flag: bool) -> Self {
             set_bitfield_bool::<3>(&mut self._bitfield_0, video_signal_type_present_flag);
             self
         }
@@ -1027,10 +942,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn colour_description_present_flag(
-            mut self,
-            colour_description_present_flag: bool,
-        ) -> Self {
+        pub fn colour_description_present_flag(mut self, colour_description_present_flag: bool) -> Self {
             set_bitfield_bool::<5>(&mut self._bitfield_0, colour_description_present_flag);
             self
         }
@@ -1042,10 +954,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn neutral_chroma_indication_flag(
-            mut self,
-            neutral_chroma_indication_flag: bool,
-        ) -> Self {
+        pub fn neutral_chroma_indication_flag(mut self, neutral_chroma_indication_flag: bool) -> Self {
             set_bitfield_bool::<7>(&mut self._bitfield_0, neutral_chroma_indication_flag);
             self
         }
@@ -1057,10 +966,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn frame_field_info_present_flag(
-            mut self,
-            frame_field_info_present_flag: bool,
-        ) -> Self {
+        pub fn frame_field_info_present_flag(mut self, frame_field_info_present_flag: bool) -> Self {
             set_bitfield_bool::<9>(&mut self._bitfield_0, frame_field_info_present_flag);
             self
         }
@@ -1078,19 +984,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn vui_poc_proportional_to_timing_flag(
-            mut self,
-            vui_poc_proportional_to_timing_flag: bool,
-        ) -> Self {
+        pub fn vui_poc_proportional_to_timing_flag(mut self, vui_poc_proportional_to_timing_flag: bool) -> Self {
             set_bitfield_bool::<12>(&mut self._bitfield_0, vui_poc_proportional_to_timing_flag);
             self
         }
 
         #[inline]
-        pub fn vui_hrd_parameters_present_flag(
-            mut self,
-            vui_hrd_parameters_present_flag: bool,
-        ) -> Self {
+        pub fn vui_hrd_parameters_present_flag(mut self, vui_hrd_parameters_present_flag: bool) -> Self {
             set_bitfield_bool::<13>(&mut self._bitfield_0, vui_hrd_parameters_present_flag);
             self
         }
@@ -1112,18 +1012,12 @@ pub(super) mod defs {
             mut self,
             motion_vectors_over_pic_boundaries_flag: bool,
         ) -> Self {
-            set_bitfield_bool::<16>(
-                &mut self._bitfield_0,
-                motion_vectors_over_pic_boundaries_flag,
-            );
+            set_bitfield_bool::<16>(&mut self._bitfield_0, motion_vectors_over_pic_boundaries_flag);
             self
         }
 
         #[inline]
-        pub fn restricted_ref_pic_lists_flag(
-            mut self,
-            restricted_ref_pic_lists_flag: bool,
-        ) -> Self {
+        pub fn restricted_ref_pic_lists_flag(mut self, restricted_ref_pic_lists_flag: bool) -> Self {
             set_bitfield_bool::<17>(&mut self._bitfield_0, restricted_ref_pic_lists_flag);
             self
         }
@@ -1188,31 +1082,19 @@ pub(super) mod defs {
                 .field("def_disp_win_left_offset", &self.def_disp_win_left_offset)
                 .field("def_disp_win_right_offset", &self.def_disp_win_right_offset)
                 .field("def_disp_win_top_offset", &self.def_disp_win_top_offset)
-                .field(
-                    "def_disp_win_bottom_offset",
-                    &self.def_disp_win_bottom_offset,
-                )
+                .field("def_disp_win_bottom_offset", &self.def_disp_win_bottom_offset)
                 .field("vui_num_units_in_tick", &self.vui_num_units_in_tick)
                 .field("vui_time_scale", &self.vui_time_scale)
                 .field(
                     "vui_num_ticks_poc_diff_one_minus1",
                     &self.vui_num_ticks_poc_diff_one_minus1,
                 )
-                .field(
-                    "min_spatial_segmentation_idc",
-                    &self.min_spatial_segmentation_idc,
-                )
+                .field("min_spatial_segmentation_idc", &self.min_spatial_segmentation_idc)
                 .field("reserved3", &self.reserved3)
                 .field("max_bytes_per_pic_denom", &self.max_bytes_per_pic_denom)
                 .field("max_bits_per_min_cu_denom", &self.max_bits_per_min_cu_denom)
-                .field(
-                    "log2_max_mv_length_horizontal",
-                    &self.log2_max_mv_length_horizontal,
-                )
-                .field(
-                    "log2_max_mv_length_vertical",
-                    &self.log2_max_mv_length_vertical,
-                )
+                .field("log2_max_mv_length_horizontal", &self.log2_max_mv_length_horizontal)
+                .field("log2_max_mv_length_vertical", &self.log2_max_mv_length_vertical)
                 .field("p_hrd_parameters", &self.p_hrd_parameters)
                 .finish()
         }
@@ -1302,19 +1184,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn chroma_sample_loc_type_top_field(
-            mut self,
-            chroma_sample_loc_type_top_field: u8,
-        ) -> Self {
+        pub fn chroma_sample_loc_type_top_field(mut self, chroma_sample_loc_type_top_field: u8) -> Self {
             self.chroma_sample_loc_type_top_field = chroma_sample_loc_type_top_field;
             self
         }
 
         #[inline]
-        pub fn chroma_sample_loc_type_bottom_field(
-            mut self,
-            chroma_sample_loc_type_bottom_field: u8,
-        ) -> Self {
+        pub fn chroma_sample_loc_type_bottom_field(mut self, chroma_sample_loc_type_bottom_field: u8) -> Self {
             self.chroma_sample_loc_type_bottom_field = chroma_sample_loc_type_bottom_field;
             self
         }
@@ -1368,10 +1244,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn vui_num_ticks_poc_diff_one_minus1(
-            mut self,
-            vui_num_ticks_poc_diff_one_minus1: u32,
-        ) -> Self {
+        pub fn vui_num_ticks_poc_diff_one_minus1(mut self, vui_num_ticks_poc_diff_one_minus1: u32) -> Self {
             self.vui_num_ticks_poc_diff_one_minus1 = vui_num_ticks_poc_diff_one_minus1;
             self
         }
@@ -1425,8 +1298,7 @@ pub(super) mod defs {
     #[derive(Copy, Clone)]
     #[must_use]
     pub struct StdVideoH265PredictorPaletteEntries {
-        pub predictor_palette_entries: [[u16;
-            STD_VIDEO_H265_PREDICTOR_PALETTE_COMP_ENTRIES_LIST_SIZE as usize];
+        pub predictor_palette_entries: [[u16; STD_VIDEO_H265_PREDICTOR_PALETTE_COMP_ENTRIES_LIST_SIZE as usize];
             STD_VIDEO_H265_PREDICTOR_PALETTE_COMPONENTS_LIST_SIZE as usize],
     }
 
@@ -1443,8 +1315,7 @@ pub(super) mod defs {
         pub fn predictor_palette_entries(
             mut self,
             predictor_palette_entries: [[u16; STD_VIDEO_H265_PREDICTOR_PALETTE_COMP_ENTRIES_LIST_SIZE as usize];
-                STD_VIDEO_H265_PREDICTOR_PALETTE_COMPONENTS_LIST_SIZE
-                    as usize],
+                STD_VIDEO_H265_PREDICTOR_PALETTE_COMPONENTS_LIST_SIZE as usize],
         ) -> Self {
             self.predictor_palette_entries = predictor_palette_entries;
             self
@@ -1484,10 +1355,7 @@ pub(super) mod defs {
             mut self,
             sps_sub_layer_ordering_info_present_flag: bool,
         ) -> Self {
-            set_bitfield_bool::<3>(
-                &mut self._bitfield_0,
-                sps_sub_layer_ordering_info_present_flag,
-            );
+            set_bitfield_bool::<3>(&mut self._bitfield_0, sps_sub_layer_ordering_info_present_flag);
             self
         }
 
@@ -1498,10 +1366,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn sps_scaling_list_data_present_flag(
-            mut self,
-            sps_scaling_list_data_present_flag: bool,
-        ) -> Self {
+        pub fn sps_scaling_list_data_present_flag(mut self, sps_scaling_list_data_present_flag: bool) -> Self {
             set_bitfield_bool::<5>(&mut self._bitfield_0, sps_scaling_list_data_present_flag);
             self
         }
@@ -1513,10 +1378,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn sample_adaptive_offset_enabled_flag(
-            mut self,
-            sample_adaptive_offset_enabled_flag: bool,
-        ) -> Self {
+        pub fn sample_adaptive_offset_enabled_flag(mut self, sample_adaptive_offset_enabled_flag: bool) -> Self {
             set_bitfield_bool::<7>(&mut self._bitfield_0, sample_adaptive_offset_enabled_flag);
             self
         }
@@ -1528,37 +1390,25 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn pcm_loop_filter_disabled_flag(
-            mut self,
-            pcm_loop_filter_disabled_flag: bool,
-        ) -> Self {
+        pub fn pcm_loop_filter_disabled_flag(mut self, pcm_loop_filter_disabled_flag: bool) -> Self {
             set_bitfield_bool::<9>(&mut self._bitfield_0, pcm_loop_filter_disabled_flag);
             self
         }
 
         #[inline]
-        pub fn long_term_ref_pics_present_flag(
-            mut self,
-            long_term_ref_pics_present_flag: bool,
-        ) -> Self {
+        pub fn long_term_ref_pics_present_flag(mut self, long_term_ref_pics_present_flag: bool) -> Self {
             set_bitfield_bool::<10>(&mut self._bitfield_0, long_term_ref_pics_present_flag);
             self
         }
 
         #[inline]
-        pub fn sps_temporal_mvp_enabled_flag(
-            mut self,
-            sps_temporal_mvp_enabled_flag: bool,
-        ) -> Self {
+        pub fn sps_temporal_mvp_enabled_flag(mut self, sps_temporal_mvp_enabled_flag: bool) -> Self {
             set_bitfield_bool::<11>(&mut self._bitfield_0, sps_temporal_mvp_enabled_flag);
             self
         }
 
         #[inline]
-        pub fn strong_intra_smoothing_enabled_flag(
-            mut self,
-            strong_intra_smoothing_enabled_flag: bool,
-        ) -> Self {
+        pub fn strong_intra_smoothing_enabled_flag(mut self, strong_intra_smoothing_enabled_flag: bool) -> Self {
             set_bitfield_bool::<12>(&mut self._bitfield_0, strong_intra_smoothing_enabled_flag);
             self
         }
@@ -1582,19 +1432,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn transform_skip_rotation_enabled_flag(
-            mut self,
-            transform_skip_rotation_enabled_flag: bool,
-        ) -> Self {
+        pub fn transform_skip_rotation_enabled_flag(mut self, transform_skip_rotation_enabled_flag: bool) -> Self {
             set_bitfield_bool::<16>(&mut self._bitfield_0, transform_skip_rotation_enabled_flag);
             self
         }
 
         #[inline]
-        pub fn transform_skip_context_enabled_flag(
-            mut self,
-            transform_skip_context_enabled_flag: bool,
-        ) -> Self {
+        pub fn transform_skip_context_enabled_flag(mut self, transform_skip_context_enabled_flag: bool) -> Self {
             set_bitfield_bool::<17>(&mut self._bitfield_0, transform_skip_context_enabled_flag);
             self
         }
@@ -1612,28 +1456,19 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn extended_precision_processing_flag(
-            mut self,
-            extended_precision_processing_flag: bool,
-        ) -> Self {
+        pub fn extended_precision_processing_flag(mut self, extended_precision_processing_flag: bool) -> Self {
             set_bitfield_bool::<20>(&mut self._bitfield_0, extended_precision_processing_flag);
             self
         }
 
         #[inline]
-        pub fn intra_smoothing_disabled_flag(
-            mut self,
-            intra_smoothing_disabled_flag: bool,
-        ) -> Self {
+        pub fn intra_smoothing_disabled_flag(mut self, intra_smoothing_disabled_flag: bool) -> Self {
             set_bitfield_bool::<21>(&mut self._bitfield_0, intra_smoothing_disabled_flag);
             self
         }
 
         #[inline]
-        pub fn high_precision_offsets_enabled_flag(
-            mut self,
-            high_precision_offsets_enabled_flag: bool,
-        ) -> Self {
+        pub fn high_precision_offsets_enabled_flag(mut self, high_precision_offsets_enabled_flag: bool) -> Self {
             set_bitfield_bool::<22>(&mut self._bitfield_0, high_precision_offsets_enabled_flag);
             self
         }
@@ -1643,18 +1478,12 @@ pub(super) mod defs {
             mut self,
             persistent_rice_adaptation_enabled_flag: bool,
         ) -> Self {
-            set_bitfield_bool::<23>(
-                &mut self._bitfield_0,
-                persistent_rice_adaptation_enabled_flag,
-            );
+            set_bitfield_bool::<23>(&mut self._bitfield_0, persistent_rice_adaptation_enabled_flag);
             self
         }
 
         #[inline]
-        pub fn cabac_bypass_alignment_enabled_flag(
-            mut self,
-            cabac_bypass_alignment_enabled_flag: bool,
-        ) -> Self {
+        pub fn cabac_bypass_alignment_enabled_flag(mut self, cabac_bypass_alignment_enabled_flag: bool) -> Self {
             set_bitfield_bool::<24>(&mut self._bitfield_0, cabac_bypass_alignment_enabled_flag);
             self
         }
@@ -1666,10 +1495,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn sps_curr_pic_ref_enabled_flag(
-            mut self,
-            sps_curr_pic_ref_enabled_flag: bool,
-        ) -> Self {
+        pub fn sps_curr_pic_ref_enabled_flag(mut self, sps_curr_pic_ref_enabled_flag: bool) -> Self {
             set_bitfield_bool::<26>(&mut self._bitfield_0, sps_curr_pic_ref_enabled_flag);
             self
         }
@@ -1685,22 +1511,13 @@ pub(super) mod defs {
             mut self,
             sps_palette_predictor_initializers_present_flag: bool,
         ) -> Self {
-            set_bitfield_bool::<28>(
-                &mut self._bitfield_0,
-                sps_palette_predictor_initializers_present_flag,
-            );
+            set_bitfield_bool::<28>(&mut self._bitfield_0, sps_palette_predictor_initializers_present_flag);
             self
         }
 
         #[inline]
-        pub fn intra_boundary_filtering_disabled_flag(
-            mut self,
-            intra_boundary_filtering_disabled_flag: bool,
-        ) -> Self {
-            set_bitfield_bool::<29>(
-                &mut self._bitfield_0,
-                intra_boundary_filtering_disabled_flag,
-            );
+        pub fn intra_boundary_filtering_disabled_flag(mut self, intra_boundary_filtering_disabled_flag: bool) -> Self {
+            set_bitfield_bool::<29>(&mut self._bitfield_0, intra_boundary_filtering_disabled_flag);
             self
         }
     }
@@ -1759,14 +1576,8 @@ pub(super) mod defs {
                 .field("flags", &self.flags)
                 .field("chroma_format_idc", &self.chroma_format_idc)
                 .field("pic_width_in_luma_samples", &self.pic_width_in_luma_samples)
-                .field(
-                    "pic_height_in_luma_samples",
-                    &self.pic_height_in_luma_samples,
-                )
-                .field(
-                    "sps_video_parameter_set_id",
-                    &self.sps_video_parameter_set_id,
-                )
+                .field("pic_height_in_luma_samples", &self.pic_height_in_luma_samples)
+                .field("sps_video_parameter_set_id", &self.sps_video_parameter_set_id)
                 .field("sps_max_sub_layers_minus1", &self.sps_max_sub_layers_minus1)
                 .field("sps_seq_parameter_set_id", &self.sps_seq_parameter_set_id)
                 .field("bit_depth_luma_minus8", &self.bit_depth_luma_minus8)
@@ -1799,14 +1610,8 @@ pub(super) mod defs {
                     "max_transform_hierarchy_depth_intra",
                     &self.max_transform_hierarchy_depth_intra,
                 )
-                .field(
-                    "num_short_term_ref_pic_sets",
-                    &self.num_short_term_ref_pic_sets,
-                )
-                .field(
-                    "num_long_term_ref_pics_sps",
-                    &self.num_long_term_ref_pics_sps,
-                )
+                .field("num_short_term_ref_pic_sets", &self.num_short_term_ref_pic_sets)
+                .field("num_long_term_ref_pics_sps", &self.num_long_term_ref_pics_sps)
                 .field(
                     "pcm_sample_bit_depth_luma_minus1",
                     &self.pcm_sample_bit_depth_luma_minus1,
@@ -1847,14 +1652,8 @@ pub(super) mod defs {
                 .field("p_scaling_lists", &self.p_scaling_lists)
                 .field("p_short_term_ref_pic_set", &self.p_short_term_ref_pic_set)
                 .field("p_long_term_ref_pics_sps", &self.p_long_term_ref_pics_sps)
-                .field(
-                    "p_sequence_parameter_set_vui",
-                    &self.p_sequence_parameter_set_vui,
-                )
-                .field(
-                    "p_predictor_palette_entries",
-                    &self.p_predictor_palette_entries,
-                )
+                .field("p_sequence_parameter_set_vui", &self.p_sequence_parameter_set_vui)
+                .field("p_predictor_palette_entries", &self.p_predictor_palette_entries)
                 .finish()
         }
     }
@@ -1962,19 +1761,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn log2_max_pic_order_cnt_lsb_minus4(
-            mut self,
-            log2_max_pic_order_cnt_lsb_minus4: u8,
-        ) -> Self {
+        pub fn log2_max_pic_order_cnt_lsb_minus4(mut self, log2_max_pic_order_cnt_lsb_minus4: u8) -> Self {
             self.log2_max_pic_order_cnt_lsb_minus4 = log2_max_pic_order_cnt_lsb_minus4;
             self
         }
 
         #[inline]
-        pub fn log2_min_luma_coding_block_size_minus3(
-            mut self,
-            log2_min_luma_coding_block_size_minus3: u8,
-        ) -> Self {
+        pub fn log2_min_luma_coding_block_size_minus3(mut self, log2_min_luma_coding_block_size_minus3: u8) -> Self {
             self.log2_min_luma_coding_block_size_minus3 = log2_min_luma_coding_block_size_minus3;
             self
         }
@@ -1984,8 +1777,7 @@ pub(super) mod defs {
             mut self,
             log2_diff_max_min_luma_coding_block_size: u8,
         ) -> Self {
-            self.log2_diff_max_min_luma_coding_block_size =
-                log2_diff_max_min_luma_coding_block_size;
+            self.log2_diff_max_min_luma_coding_block_size = log2_diff_max_min_luma_coding_block_size;
             self
         }
 
@@ -1994,8 +1786,7 @@ pub(super) mod defs {
             mut self,
             log2_min_luma_transform_block_size_minus2: u8,
         ) -> Self {
-            self.log2_min_luma_transform_block_size_minus2 =
-                log2_min_luma_transform_block_size_minus2;
+            self.log2_min_luma_transform_block_size_minus2 = log2_min_luma_transform_block_size_minus2;
             self
         }
 
@@ -2004,34 +1795,24 @@ pub(super) mod defs {
             mut self,
             log2_diff_max_min_luma_transform_block_size: u8,
         ) -> Self {
-            self.log2_diff_max_min_luma_transform_block_size =
-                log2_diff_max_min_luma_transform_block_size;
+            self.log2_diff_max_min_luma_transform_block_size = log2_diff_max_min_luma_transform_block_size;
             self
         }
 
         #[inline]
-        pub fn max_transform_hierarchy_depth_inter(
-            mut self,
-            max_transform_hierarchy_depth_inter: u8,
-        ) -> Self {
+        pub fn max_transform_hierarchy_depth_inter(mut self, max_transform_hierarchy_depth_inter: u8) -> Self {
             self.max_transform_hierarchy_depth_inter = max_transform_hierarchy_depth_inter;
             self
         }
 
         #[inline]
-        pub fn max_transform_hierarchy_depth_intra(
-            mut self,
-            max_transform_hierarchy_depth_intra: u8,
-        ) -> Self {
+        pub fn max_transform_hierarchy_depth_intra(mut self, max_transform_hierarchy_depth_intra: u8) -> Self {
             self.max_transform_hierarchy_depth_intra = max_transform_hierarchy_depth_intra;
             self
         }
 
         #[inline]
-        pub fn short_term_ref_pic_set(
-            mut self,
-            short_term_ref_pic_set: &'a [StdVideoH265ShortTermRefPicSet],
-        ) -> Self {
+        pub fn short_term_ref_pic_set(mut self, short_term_ref_pic_set: &'a [StdVideoH265ShortTermRefPicSet]) -> Self {
             self.num_short_term_ref_pic_sets = short_term_ref_pic_set.len().try_into().unwrap();
             self.p_short_term_ref_pic_set = short_term_ref_pic_set.as_ptr() as _;
             self
@@ -2044,19 +1825,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn pcm_sample_bit_depth_luma_minus1(
-            mut self,
-            pcm_sample_bit_depth_luma_minus1: u8,
-        ) -> Self {
+        pub fn pcm_sample_bit_depth_luma_minus1(mut self, pcm_sample_bit_depth_luma_minus1: u8) -> Self {
             self.pcm_sample_bit_depth_luma_minus1 = pcm_sample_bit_depth_luma_minus1;
             self
         }
 
         #[inline]
-        pub fn pcm_sample_bit_depth_chroma_minus1(
-            mut self,
-            pcm_sample_bit_depth_chroma_minus1: u8,
-        ) -> Self {
+        pub fn pcm_sample_bit_depth_chroma_minus1(mut self, pcm_sample_bit_depth_chroma_minus1: u8) -> Self {
             self.pcm_sample_bit_depth_chroma_minus1 = pcm_sample_bit_depth_chroma_minus1;
             self
         }
@@ -2066,8 +1841,7 @@ pub(super) mod defs {
             mut self,
             log2_min_pcm_luma_coding_block_size_minus3: u8,
         ) -> Self {
-            self.log2_min_pcm_luma_coding_block_size_minus3 =
-                log2_min_pcm_luma_coding_block_size_minus3;
+            self.log2_min_pcm_luma_coding_block_size_minus3 = log2_min_pcm_luma_coding_block_size_minus3;
             self
         }
 
@@ -2076,8 +1850,7 @@ pub(super) mod defs {
             mut self,
             log2_diff_max_min_pcm_luma_coding_block_size: u8,
         ) -> Self {
-            self.log2_diff_max_min_pcm_luma_coding_block_size =
-                log2_diff_max_min_pcm_luma_coding_block_size;
+            self.log2_diff_max_min_pcm_luma_coding_block_size = log2_diff_max_min_pcm_luma_coding_block_size;
             self
         }
 
@@ -2100,19 +1873,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn delta_palette_max_predictor_size(
-            mut self,
-            delta_palette_max_predictor_size: u8,
-        ) -> Self {
+        pub fn delta_palette_max_predictor_size(mut self, delta_palette_max_predictor_size: u8) -> Self {
             self.delta_palette_max_predictor_size = delta_palette_max_predictor_size;
             self
         }
 
         #[inline]
-        pub fn motion_vector_resolution_control_idc(
-            mut self,
-            motion_vector_resolution_control_idc: u8,
-        ) -> Self {
+        pub fn motion_vector_resolution_control_idc(mut self, motion_vector_resolution_control_idc: u8) -> Self {
             self.motion_vector_resolution_control_idc = motion_vector_resolution_control_idc;
             self
         }
@@ -2122,8 +1889,7 @@ pub(super) mod defs {
             mut self,
             sps_num_palette_predictor_initializers_minus1: u8,
         ) -> Self {
-            self.sps_num_palette_predictor_initializers_minus1 =
-                sps_num_palette_predictor_initializers_minus1;
+            self.sps_num_palette_predictor_initializers_minus1 = sps_num_palette_predictor_initializers_minus1;
             self
         }
 
@@ -2152,10 +1918,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn profile_tier_level(
-            mut self,
-            profile_tier_level: &'a StdVideoH265ProfileTierLevel,
-        ) -> Self {
+        pub fn profile_tier_level(mut self, profile_tier_level: &'a StdVideoH265ProfileTierLevel) -> Self {
             self.p_profile_tier_level = profile_tier_level;
             self
         }
@@ -2173,10 +1936,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn long_term_ref_pics_sps(
-            mut self,
-            long_term_ref_pics_sps: &'a StdVideoH265LongTermRefPicsSps,
-        ) -> Self {
+        pub fn long_term_ref_pics_sps(mut self, long_term_ref_pics_sps: &'a StdVideoH265LongTermRefPicsSps) -> Self {
             self.p_long_term_ref_pics_sps = long_term_ref_pics_sps;
             self
         }
@@ -2211,10 +1971,7 @@ pub(super) mod defs {
 
     impl StdVideoH265PpsFlags {
         #[inline]
-        pub fn dependent_slice_segments_enabled_flag(
-            mut self,
-            dependent_slice_segments_enabled_flag: bool,
-        ) -> Self {
+        pub fn dependent_slice_segments_enabled_flag(mut self, dependent_slice_segments_enabled_flag: bool) -> Self {
             set_bitfield_bool::<0>(&mut self._bitfield_0, dependent_slice_segments_enabled_flag);
             self
         }
@@ -2226,10 +1983,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn sign_data_hiding_enabled_flag(
-            mut self,
-            sign_data_hiding_enabled_flag: bool,
-        ) -> Self {
+        pub fn sign_data_hiding_enabled_flag(mut self, sign_data_hiding_enabled_flag: bool) -> Self {
             set_bitfield_bool::<2>(&mut self._bitfield_0, sign_data_hiding_enabled_flag);
             self
         }
@@ -2263,10 +2017,7 @@ pub(super) mod defs {
             mut self,
             pps_slice_chroma_qp_offsets_present_flag: bool,
         ) -> Self {
-            set_bitfield_bool::<7>(
-                &mut self._bitfield_0,
-                pps_slice_chroma_qp_offsets_present_flag,
-            );
+            set_bitfield_bool::<7>(&mut self._bitfield_0, pps_slice_chroma_qp_offsets_present_flag);
             self
         }
 
@@ -2283,10 +2034,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn transquant_bypass_enabled_flag(
-            mut self,
-            transquant_bypass_enabled_flag: bool,
-        ) -> Self {
+        pub fn transquant_bypass_enabled_flag(mut self, transquant_bypass_enabled_flag: bool) -> Self {
             set_bitfield_bool::<10>(&mut self._bitfield_0, transquant_bypass_enabled_flag);
             self
         }
@@ -2298,10 +2046,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn entropy_coding_sync_enabled_flag(
-            mut self,
-            entropy_coding_sync_enabled_flag: bool,
-        ) -> Self {
+        pub fn entropy_coding_sync_enabled_flag(mut self, entropy_coding_sync_enabled_flag: bool) -> Self {
             set_bitfield_bool::<12>(&mut self._bitfield_0, entropy_coding_sync_enabled_flag);
             self
         }
@@ -2313,10 +2058,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn loop_filter_across_tiles_enabled_flag(
-            mut self,
-            loop_filter_across_tiles_enabled_flag: bool,
-        ) -> Self {
+        pub fn loop_filter_across_tiles_enabled_flag(mut self, loop_filter_across_tiles_enabled_flag: bool) -> Self {
             set_bitfield_bool::<14>(&mut self._bitfield_0, loop_filter_across_tiles_enabled_flag);
             self
         }
@@ -2326,22 +2068,13 @@ pub(super) mod defs {
             mut self,
             pps_loop_filter_across_slices_enabled_flag: bool,
         ) -> Self {
-            set_bitfield_bool::<15>(
-                &mut self._bitfield_0,
-                pps_loop_filter_across_slices_enabled_flag,
-            );
+            set_bitfield_bool::<15>(&mut self._bitfield_0, pps_loop_filter_across_slices_enabled_flag);
             self
         }
 
         #[inline]
-        pub fn deblocking_filter_control_present_flag(
-            mut self,
-            deblocking_filter_control_present_flag: bool,
-        ) -> Self {
-            set_bitfield_bool::<16>(
-                &mut self._bitfield_0,
-                deblocking_filter_control_present_flag,
-            );
+        pub fn deblocking_filter_control_present_flag(mut self, deblocking_filter_control_present_flag: bool) -> Self {
+            set_bitfield_bool::<16>(&mut self._bitfield_0, deblocking_filter_control_present_flag);
             self
         }
 
@@ -2350,36 +2083,24 @@ pub(super) mod defs {
             mut self,
             deblocking_filter_override_enabled_flag: bool,
         ) -> Self {
-            set_bitfield_bool::<17>(
-                &mut self._bitfield_0,
-                deblocking_filter_override_enabled_flag,
-            );
+            set_bitfield_bool::<17>(&mut self._bitfield_0, deblocking_filter_override_enabled_flag);
             self
         }
 
         #[inline]
-        pub fn pps_deblocking_filter_disabled_flag(
-            mut self,
-            pps_deblocking_filter_disabled_flag: bool,
-        ) -> Self {
+        pub fn pps_deblocking_filter_disabled_flag(mut self, pps_deblocking_filter_disabled_flag: bool) -> Self {
             set_bitfield_bool::<18>(&mut self._bitfield_0, pps_deblocking_filter_disabled_flag);
             self
         }
 
         #[inline]
-        pub fn pps_scaling_list_data_present_flag(
-            mut self,
-            pps_scaling_list_data_present_flag: bool,
-        ) -> Self {
+        pub fn pps_scaling_list_data_present_flag(mut self, pps_scaling_list_data_present_flag: bool) -> Self {
             set_bitfield_bool::<19>(&mut self._bitfield_0, pps_scaling_list_data_present_flag);
             self
         }
 
         #[inline]
-        pub fn lists_modification_present_flag(
-            mut self,
-            lists_modification_present_flag: bool,
-        ) -> Self {
+        pub fn lists_modification_present_flag(mut self, lists_modification_present_flag: bool) -> Self {
             set_bitfield_bool::<20>(&mut self._bitfield_0, lists_modification_present_flag);
             self
         }
@@ -2389,10 +2110,7 @@ pub(super) mod defs {
             mut self,
             slice_segment_header_extension_present_flag: bool,
         ) -> Self {
-            set_bitfield_bool::<21>(
-                &mut self._bitfield_0,
-                slice_segment_header_extension_present_flag,
-            );
+            set_bitfield_bool::<21>(&mut self._bitfield_0, slice_segment_header_extension_present_flag);
             self
         }
 
@@ -2407,27 +2125,18 @@ pub(super) mod defs {
             mut self,
             cross_component_prediction_enabled_flag: bool,
         ) -> Self {
-            set_bitfield_bool::<23>(
-                &mut self._bitfield_0,
-                cross_component_prediction_enabled_flag,
-            );
+            set_bitfield_bool::<23>(&mut self._bitfield_0, cross_component_prediction_enabled_flag);
             self
         }
 
         #[inline]
-        pub fn chroma_qp_offset_list_enabled_flag(
-            mut self,
-            chroma_qp_offset_list_enabled_flag: bool,
-        ) -> Self {
+        pub fn chroma_qp_offset_list_enabled_flag(mut self, chroma_qp_offset_list_enabled_flag: bool) -> Self {
             set_bitfield_bool::<24>(&mut self._bitfield_0, chroma_qp_offset_list_enabled_flag);
             self
         }
 
         #[inline]
-        pub fn pps_curr_pic_ref_enabled_flag(
-            mut self,
-            pps_curr_pic_ref_enabled_flag: bool,
-        ) -> Self {
+        pub fn pps_curr_pic_ref_enabled_flag(mut self, pps_curr_pic_ref_enabled_flag: bool) -> Self {
             set_bitfield_bool::<25>(&mut self._bitfield_0, pps_curr_pic_ref_enabled_flag);
             self
         }
@@ -2437,18 +2146,12 @@ pub(super) mod defs {
             mut self,
             residual_adaptive_colour_transform_enabled_flag: bool,
         ) -> Self {
-            set_bitfield_bool::<26>(
-                &mut self._bitfield_0,
-                residual_adaptive_colour_transform_enabled_flag,
-            );
+            set_bitfield_bool::<26>(&mut self._bitfield_0, residual_adaptive_colour_transform_enabled_flag);
             self
         }
 
         #[inline]
-        pub fn pps_slice_act_qp_offsets_present_flag(
-            mut self,
-            pps_slice_act_qp_offsets_present_flag: bool,
-        ) -> Self {
+        pub fn pps_slice_act_qp_offsets_present_flag(mut self, pps_slice_act_qp_offsets_present_flag: bool) -> Self {
             set_bitfield_bool::<27>(&mut self._bitfield_0, pps_slice_act_qp_offsets_present_flag);
             self
         }
@@ -2458,10 +2161,7 @@ pub(super) mod defs {
             mut self,
             pps_palette_predictor_initializers_present_flag: bool,
         ) -> Self {
-            set_bitfield_bool::<28>(
-                &mut self._bitfield_0,
-                pps_palette_predictor_initializers_present_flag,
-            );
+            set_bitfield_bool::<28>(&mut self._bitfield_0, pps_palette_predictor_initializers_present_flag);
             self
         }
 
@@ -2514,8 +2214,7 @@ pub(super) mod defs {
         pub num_tile_rows_minus1: u8,
         pub reserved1: u8,
         pub reserved2: u8,
-        pub column_width_minus1:
-            [u16; STD_VIDEO_H265_CHROMA_QP_OFFSET_TILE_COLS_LIST_SIZE as usize],
+        pub column_width_minus1: [u16; STD_VIDEO_H265_CHROMA_QP_OFFSET_TILE_COLS_LIST_SIZE as usize],
         pub row_height_minus1: [u16; STD_VIDEO_H265_CHROMA_QP_OFFSET_TILE_ROWS_LIST_SIZE as usize],
         pub reserved3: u32,
         pub p_scaling_lists: *const StdVideoH265ScalingLists,
@@ -2530,14 +2229,8 @@ pub(super) mod defs {
                 .field("flags", &self.flags)
                 .field("pps_pic_parameter_set_id", &self.pps_pic_parameter_set_id)
                 .field("pps_seq_parameter_set_id", &self.pps_seq_parameter_set_id)
-                .field(
-                    "sps_video_parameter_set_id",
-                    &self.sps_video_parameter_set_id,
-                )
-                .field(
-                    "num_extra_slice_header_bits",
-                    &self.num_extra_slice_header_bits,
-                )
+                .field("sps_video_parameter_set_id", &self.sps_video_parameter_set_id)
+                .field("num_extra_slice_header_bits", &self.num_extra_slice_header_bits)
                 .field(
                     "num_ref_idx_l0_default_active_minus1",
                     &self.num_ref_idx_l0_default_active_minus1,
@@ -2560,45 +2253,24 @@ pub(super) mod defs {
                     "log2_max_transform_skip_block_size_minus2",
                     &self.log2_max_transform_skip_block_size_minus2,
                 )
-                .field(
-                    "diff_cu_chroma_qp_offset_depth",
-                    &self.diff_cu_chroma_qp_offset_depth,
-                )
+                .field("diff_cu_chroma_qp_offset_depth", &self.diff_cu_chroma_qp_offset_depth)
                 .field(
                     "chroma_qp_offset_list_len_minus1",
                     &self.chroma_qp_offset_list_len_minus1,
                 )
                 .field("cb_qp_offset_list", &self.cb_qp_offset_list)
                 .field("cr_qp_offset_list", &self.cr_qp_offset_list)
-                .field(
-                    "log2_sao_offset_scale_luma",
-                    &self.log2_sao_offset_scale_luma,
-                )
-                .field(
-                    "log2_sao_offset_scale_chroma",
-                    &self.log2_sao_offset_scale_chroma,
-                )
+                .field("log2_sao_offset_scale_luma", &self.log2_sao_offset_scale_luma)
+                .field("log2_sao_offset_scale_chroma", &self.log2_sao_offset_scale_chroma)
                 .field("pps_act_y_qp_offset_plus5", &self.pps_act_y_qp_offset_plus5)
-                .field(
-                    "pps_act_cb_qp_offset_plus5",
-                    &self.pps_act_cb_qp_offset_plus5,
-                )
-                .field(
-                    "pps_act_cr_qp_offset_plus3",
-                    &self.pps_act_cr_qp_offset_plus3,
-                )
+                .field("pps_act_cb_qp_offset_plus5", &self.pps_act_cb_qp_offset_plus5)
+                .field("pps_act_cr_qp_offset_plus3", &self.pps_act_cr_qp_offset_plus3)
                 .field(
                     "pps_num_palette_predictor_initializers",
                     &self.pps_num_palette_predictor_initializers,
                 )
-                .field(
-                    "luma_bit_depth_entry_minus8",
-                    &self.luma_bit_depth_entry_minus8,
-                )
-                .field(
-                    "chroma_bit_depth_entry_minus8",
-                    &self.chroma_bit_depth_entry_minus8,
-                )
+                .field("luma_bit_depth_entry_minus8", &self.luma_bit_depth_entry_minus8)
+                .field("chroma_bit_depth_entry_minus8", &self.chroma_bit_depth_entry_minus8)
                 .field("num_tile_columns_minus1", &self.num_tile_columns_minus1)
                 .field("num_tile_rows_minus1", &self.num_tile_rows_minus1)
                 .field("reserved1", &self.reserved1)
@@ -2607,10 +2279,7 @@ pub(super) mod defs {
                 .field("row_height_minus1", &self.row_height_minus1)
                 .field("reserved3", &self.reserved3)
                 .field("p_scaling_lists", &self.p_scaling_lists)
-                .field(
-                    "p_predictor_palette_entries",
-                    &self.p_predictor_palette_entries,
-                )
+                .field("p_predictor_palette_entries", &self.p_predictor_palette_entries)
                 .finish()
         }
     }
@@ -2691,19 +2360,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn num_ref_idx_l0_default_active_minus1(
-            mut self,
-            num_ref_idx_l0_default_active_minus1: u8,
-        ) -> Self {
+        pub fn num_ref_idx_l0_default_active_minus1(mut self, num_ref_idx_l0_default_active_minus1: u8) -> Self {
             self.num_ref_idx_l0_default_active_minus1 = num_ref_idx_l0_default_active_minus1;
             self
         }
 
         #[inline]
-        pub fn num_ref_idx_l1_default_active_minus1(
-            mut self,
-            num_ref_idx_l1_default_active_minus1: u8,
-        ) -> Self {
+        pub fn num_ref_idx_l1_default_active_minus1(mut self, num_ref_idx_l1_default_active_minus1: u8) -> Self {
             self.num_ref_idx_l1_default_active_minus1 = num_ref_idx_l1_default_active_minus1;
             self
         }
@@ -2745,10 +2408,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn log2_parallel_merge_level_minus2(
-            mut self,
-            log2_parallel_merge_level_minus2: u8,
-        ) -> Self {
+        pub fn log2_parallel_merge_level_minus2(mut self, log2_parallel_merge_level_minus2: u8) -> Self {
             self.log2_parallel_merge_level_minus2 = log2_parallel_merge_level_minus2;
             self
         }
@@ -2758,25 +2418,18 @@ pub(super) mod defs {
             mut self,
             log2_max_transform_skip_block_size_minus2: u8,
         ) -> Self {
-            self.log2_max_transform_skip_block_size_minus2 =
-                log2_max_transform_skip_block_size_minus2;
+            self.log2_max_transform_skip_block_size_minus2 = log2_max_transform_skip_block_size_minus2;
             self
         }
 
         #[inline]
-        pub fn diff_cu_chroma_qp_offset_depth(
-            mut self,
-            diff_cu_chroma_qp_offset_depth: u8,
-        ) -> Self {
+        pub fn diff_cu_chroma_qp_offset_depth(mut self, diff_cu_chroma_qp_offset_depth: u8) -> Self {
             self.diff_cu_chroma_qp_offset_depth = diff_cu_chroma_qp_offset_depth;
             self
         }
 
         #[inline]
-        pub fn chroma_qp_offset_list_len_minus1(
-            mut self,
-            chroma_qp_offset_list_len_minus1: u8,
-        ) -> Self {
+        pub fn chroma_qp_offset_list_len_minus1(mut self, chroma_qp_offset_list_len_minus1: u8) -> Self {
             self.chroma_qp_offset_list_len_minus1 = chroma_qp_offset_list_len_minus1;
             self
         }
@@ -2830,10 +2483,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn pps_num_palette_predictor_initializers(
-            mut self,
-            pps_num_palette_predictor_initializers: u8,
-        ) -> Self {
+        pub fn pps_num_palette_predictor_initializers(mut self, pps_num_palette_predictor_initializers: u8) -> Self {
             self.pps_num_palette_predictor_initializers = pps_num_palette_predictor_initializers;
             self
         }
@@ -2877,8 +2527,7 @@ pub(super) mod defs {
         #[inline]
         pub fn column_width_minus1(
             mut self,
-            column_width_minus1: [u16; STD_VIDEO_H265_CHROMA_QP_OFFSET_TILE_COLS_LIST_SIZE
-                as usize],
+            column_width_minus1: [u16; STD_VIDEO_H265_CHROMA_QP_OFFSET_TILE_COLS_LIST_SIZE as usize],
         ) -> Self {
             self.column_width_minus1 = column_width_minus1;
             self
@@ -3220,15 +2869,12 @@ pub(super) mod ffi {
     pub type StdVideoH265ShortTermRefPicSet = super::defs::StdVideoH265ShortTermRefPicSet;
     pub type StdVideoH265LongTermRefPicsSps = super::defs::StdVideoH265LongTermRefPicsSps;
     pub type StdVideoH265SpsVuiFlags = super::defs::StdVideoH265SpsVuiFlags;
-    pub type StdVideoH265SequenceParameterSetVui =
-        super::defs::StdVideoH265SequenceParameterSetVui<'static>;
+    pub type StdVideoH265SequenceParameterSetVui = super::defs::StdVideoH265SequenceParameterSetVui<'static>;
     pub type StdVideoH265PredictorPaletteEntries = super::defs::StdVideoH265PredictorPaletteEntries;
     pub type StdVideoH265SpsFlags = super::defs::StdVideoH265SpsFlags;
-    pub type StdVideoH265SequenceParameterSet =
-        super::defs::StdVideoH265SequenceParameterSet<'static>;
+    pub type StdVideoH265SequenceParameterSet = super::defs::StdVideoH265SequenceParameterSet<'static>;
     pub type StdVideoH265PpsFlags = super::defs::StdVideoH265PpsFlags;
-    pub type StdVideoH265PictureParameterSet =
-        super::defs::StdVideoH265PictureParameterSet<'static>;
+    pub type StdVideoH265PictureParameterSet = super::defs::StdVideoH265PictureParameterSet<'static>;
     pub type StdVideoH265ChromaFormatIdc = super::defs::StdVideoH265ChromaFormatIdc;
     pub type StdVideoH265ProfileIdc = super::defs::StdVideoH265ProfileIdc;
     pub type StdVideoH265LevelIdc = super::defs::StdVideoH265LevelIdc;

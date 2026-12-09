@@ -39,14 +39,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceDisplacementMicromapFeaturesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_DISPLACEMENT_MICROMAP_FEATURES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_DISPLACEMENT_MICROMAP_FEATURES_NV;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceDisplacementMicromapFeaturesNV<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceDisplacementMicromapFeaturesNV<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceDisplacementMicromapFeaturesNV<'_> {}
 
     impl Default for PhysicalDeviceDisplacementMicromapFeaturesNV<'_> {
@@ -94,14 +90,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceDisplacementMicromapPropertiesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_DISPLACEMENT_MICROMAP_PROPERTIES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_DISPLACEMENT_MICROMAP_PROPERTIES_NV;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceDisplacementMicromapPropertiesNV<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceDisplacementMicromapPropertiesNV<'_> {}
 
     impl Default for PhysicalDeviceDisplacementMicromapPropertiesNV<'_> {
         fn default() -> Self {
@@ -120,8 +112,7 @@ pub(super) mod defs {
             mut self,
             max_displacement_micromap_subdivision_level: u32,
         ) -> Self {
-            self.max_displacement_micromap_subdivision_level =
-                max_displacement_micromap_subdivision_level;
+            self.max_displacement_micromap_subdivision_level = max_displacement_micromap_subdivision_level;
             self
         }
     }
@@ -162,10 +153,7 @@ pub(super) mod defs {
                     "displacement_bias_and_scale_format",
                     &self.displacement_bias_and_scale_format,
                 )
-                .field(
-                    "displacement_vector_format",
-                    &self.displacement_vector_format,
-                )
+                .field("displacement_vector_format", &self.displacement_vector_format)
                 .field(
                     "displacement_bias_and_scale_buffer",
                     &self.displacement_bias_and_scale_buffer,
@@ -174,14 +162,8 @@ pub(super) mod defs {
                     "displacement_bias_and_scale_stride",
                     &self.displacement_bias_and_scale_stride,
                 )
-                .field(
-                    "displacement_vector_buffer",
-                    &self.displacement_vector_buffer,
-                )
-                .field(
-                    "displacement_vector_stride",
-                    &self.displacement_vector_stride,
-                )
+                .field("displacement_vector_buffer", &self.displacement_vector_buffer)
+                .field("displacement_vector_stride", &self.displacement_vector_stride)
                 .field(
                     "displaced_micromap_primitive_flags",
                     &self.displaced_micromap_primitive_flags,
@@ -203,8 +185,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for AccelerationStructureTrianglesDisplacementMicromapNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::ACCELERATION_STRUCTURE_TRIANGLES_DISPLACEMENT_MICROMAP_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::ACCELERATION_STRUCTURE_TRIANGLES_DISPLACEMENT_MICROMAP_NV;
     }
 
     unsafe impl Extends<AccelerationStructureGeometryTrianglesDataKHR<'_>>
@@ -240,10 +221,7 @@ pub(super) mod defs {
 
     impl<'a> AccelerationStructureTrianglesDisplacementMicromapNV<'a> {
         #[inline]
-        pub fn displacement_bias_and_scale_format(
-            mut self,
-            displacement_bias_and_scale_format: Format,
-        ) -> Self {
+        pub fn displacement_bias_and_scale_format(mut self, displacement_bias_and_scale_format: Format) -> Self {
             self.displacement_bias_and_scale_format = displacement_bias_and_scale_format;
             self
         }
@@ -264,10 +242,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn displacement_bias_and_scale_stride(
-            mut self,
-            displacement_bias_and_scale_stride: DeviceSize,
-        ) -> Self {
+        pub fn displacement_bias_and_scale_stride(mut self, displacement_bias_and_scale_stride: DeviceSize) -> Self {
             self.displacement_bias_and_scale_stride = displacement_bias_and_scale_stride;
             self
         }
@@ -282,10 +257,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn displacement_vector_stride(
-            mut self,
-            displacement_vector_stride: DeviceSize,
-        ) -> Self {
+        pub fn displacement_vector_stride(mut self, displacement_vector_stride: DeviceSize) -> Self {
             self.displacement_vector_stride = displacement_vector_stride;
             self
         }
@@ -304,8 +276,7 @@ pub(super) mod defs {
             mut self,
             displaced_micromap_primitive_flags_stride: DeviceSize,
         ) -> Self {
-            self.displaced_micromap_primitive_flags_stride =
-                displaced_micromap_primitive_flags_stride;
+            self.displaced_micromap_primitive_flags_stride = displaced_micromap_primitive_flags_stride;
             self
         }
 
@@ -402,34 +373,26 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceDisplacementMicromapFeaturesNV =
-        PhysicalDeviceDisplacementMicromapFeaturesNV<'static>;
-    pub type VkPhysicalDeviceDisplacementMicromapPropertiesNV =
-        PhysicalDeviceDisplacementMicromapPropertiesNV<'static>;
+    pub type VkPhysicalDeviceDisplacementMicromapFeaturesNV = PhysicalDeviceDisplacementMicromapFeaturesNV<'static>;
+    pub type VkPhysicalDeviceDisplacementMicromapPropertiesNV = PhysicalDeviceDisplacementMicromapPropertiesNV<'static>;
     pub type VkAccelerationStructureTrianglesDisplacementMicromapNV =
         AccelerationStructureTrianglesDisplacementMicromapNV<'static>;
     pub type VkDisplacementMicromapFormatNV = DisplacementMicromapFormatNV;
     impl PhysicalDeviceDisplacementMicromapFeaturesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceDisplacementMicromapFeaturesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceDisplacementMicromapFeaturesNV {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceDisplacementMicromapPropertiesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceDisplacementMicromapPropertiesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceDisplacementMicromapPropertiesNV {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl AccelerationStructureTrianglesDisplacementMicromapNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkAccelerationStructureTrianglesDisplacementMicromapNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkAccelerationStructureTrianglesDisplacementMicromapNV {
             unsafe { core::mem::transmute(self) }
         }
     }

@@ -186,9 +186,7 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                import_fence_fd: transmute(
-                    load(c"vkImportFenceFdKHR").ok_or(MissingEntryPointError)?,
-                ),
+                import_fence_fd: transmute(load(c"vkImportFenceFdKHR").ok_or(MissingEntryPointError)?),
                 get_fence_fd: transmute(load(c"vkGetFenceFdKHR").ok_or(MissingEntryPointError)?),
             })
         }
@@ -215,11 +213,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetFenceFdKHR.html>
     #[inline]
-    pub unsafe fn get_fence_fd(
-        &self,
-        device: Device,
-        get_fd_info: &FenceGetFdInfoKHR<'_>,
-    ) -> crate::Result<c_int> {
+    pub unsafe fn get_fence_fd(&self, device: Device, get_fd_info: &FenceGetFdInfoKHR<'_>) -> crate::Result<c_int> {
         unsafe {
             let mut fd = core::mem::MaybeUninit::uninit();
             let result = (self.get_fence_fd)(device, get_fd_info, fd.as_mut_ptr());

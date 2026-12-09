@@ -195,14 +195,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for AccelerationStructureGeometrySpheresDataNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::ACCELERATION_STRUCTURE_GEOMETRY_SPHERES_DATA_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::ACCELERATION_STRUCTURE_GEOMETRY_SPHERES_DATA_NV;
     }
 
-    unsafe impl Extends<AccelerationStructureGeometryKHR<'_>>
-        for AccelerationStructureGeometrySpheresDataNV<'_>
-    {
-    }
+    unsafe impl Extends<AccelerationStructureGeometryKHR<'_>> for AccelerationStructureGeometrySpheresDataNV<'_> {}
 
     impl Default for AccelerationStructureGeometrySpheresDataNV<'_> {
         fn default() -> Self {
@@ -308,14 +304,8 @@ pub(super) mod defs {
             StructureType::PHYSICAL_DEVICE_RAY_TRACING_LINEAR_SWEPT_SPHERES_FEATURES_NV;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV<'_> {}
 
     impl Default for PhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV<'_> {
         fn default() -> Self {
@@ -419,33 +409,26 @@ pub(super) mod ffi {
 
     pub type VkAccelerationStructureGeometryLinearSweptSpheresDataNV =
         AccelerationStructureGeometryLinearSweptSpheresDataNV<'static>;
-    pub type VkAccelerationStructureGeometrySpheresDataNV =
-        AccelerationStructureGeometrySpheresDataNV<'static>;
+    pub type VkAccelerationStructureGeometrySpheresDataNV = AccelerationStructureGeometrySpheresDataNV<'static>;
     pub type VkPhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV =
         PhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV<'static>;
     pub type VkRayTracingLssIndexingModeNV = RayTracingLssIndexingModeNV;
     pub type VkRayTracingLssPrimitiveEndCapsModeNV = RayTracingLssPrimitiveEndCapsModeNV;
     impl AccelerationStructureGeometryLinearSweptSpheresDataNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkAccelerationStructureGeometryLinearSweptSpheresDataNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkAccelerationStructureGeometryLinearSweptSpheresDataNV {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl AccelerationStructureGeometrySpheresDataNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkAccelerationStructureGeometrySpheresDataNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkAccelerationStructureGeometrySpheresDataNV {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV {
             unsafe { core::mem::transmute(self) }
         }
     }

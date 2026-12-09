@@ -16,8 +16,7 @@ pub(super) mod defs {
     use core::ptr;
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceBufferAddressFeaturesEXT.html>
-    pub type PhysicalDeviceBufferAddressFeaturesEXT<'a> =
-        PhysicalDeviceBufferDeviceAddressFeaturesEXT<'a>;
+    pub type PhysicalDeviceBufferAddressFeaturesEXT<'a> = PhysicalDeviceBufferDeviceAddressFeaturesEXT<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkBufferDeviceAddressInfoEXT.html>
     pub type BufferDeviceAddressInfoEXT<'a> = BufferDeviceAddressInfo<'a>;
     pub type PFN_vkGetBufferDeviceAddressEXT = PFN_vkGetBufferDeviceAddress;
@@ -55,14 +54,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceBufferDeviceAddressFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceBufferDeviceAddressFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceBufferDeviceAddressFeaturesEXT<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceBufferDeviceAddressFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceBufferDeviceAddressFeaturesEXT<'_> {
@@ -86,19 +81,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn buffer_device_address_capture_replay(
-            mut self,
-            buffer_device_address_capture_replay: bool,
-        ) -> Self {
+        pub fn buffer_device_address_capture_replay(mut self, buffer_device_address_capture_replay: bool) -> Self {
             self.buffer_device_address_capture_replay = buffer_device_address_capture_replay.into();
             self
         }
 
         #[inline]
-        pub fn buffer_device_address_multi_device(
-            mut self,
-            buffer_device_address_multi_device: bool,
-        ) -> Self {
+        pub fn buffer_device_address_multi_device(mut self, buffer_device_address_multi_device: bool) -> Self {
             self.buffer_device_address_multi_device = buffer_device_address_multi_device.into();
             self
         }
@@ -157,17 +146,13 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceBufferDeviceAddressFeaturesEXT =
-        PhysicalDeviceBufferDeviceAddressFeaturesEXT<'static>;
+    pub type VkPhysicalDeviceBufferDeviceAddressFeaturesEXT = PhysicalDeviceBufferDeviceAddressFeaturesEXT<'static>;
     pub type VkBufferDeviceAddressCreateInfoEXT = BufferDeviceAddressCreateInfoEXT<'static>;
-    pub type VkPhysicalDeviceBufferAddressFeaturesEXT =
-        PhysicalDeviceBufferAddressFeaturesEXT<'static>;
+    pub type VkPhysicalDeviceBufferAddressFeaturesEXT = PhysicalDeviceBufferAddressFeaturesEXT<'static>;
     pub type VkBufferDeviceAddressInfoEXT = BufferDeviceAddressInfoEXT<'static>;
     impl PhysicalDeviceBufferDeviceAddressFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceBufferDeviceAddressFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceBufferDeviceAddressFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

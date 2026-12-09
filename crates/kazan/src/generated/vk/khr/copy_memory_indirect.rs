@@ -112,10 +112,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn copy_address_range(
-            mut self,
-            copy_address_range: StridedDeviceAddressRangeKHR,
-        ) -> Self {
+        pub fn copy_address_range(mut self, copy_address_range: StridedDeviceAddressRangeKHR) -> Self {
             self.copy_address_range = copy_address_range;
             self
         }
@@ -233,20 +230,14 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn image_subresources(
-            mut self,
-            image_subresources: &'a [ImageSubresourceLayers],
-        ) -> Self {
+        pub fn image_subresources(mut self, image_subresources: &'a [ImageSubresourceLayers]) -> Self {
             self.copy_count = image_subresources.len().try_into().unwrap();
             self.p_image_subresources = image_subresources.as_ptr() as _;
             self
         }
 
         #[inline]
-        pub fn copy_address_range(
-            mut self,
-            copy_address_range: StridedDeviceAddressRangeKHR,
-        ) -> Self {
+        pub fn copy_address_range(mut self, copy_address_range: StridedDeviceAddressRangeKHR) -> Self {
             self.copy_address_range = copy_address_range;
             self
         }
@@ -283,23 +274,16 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("indirect_memory_copy", &self.indirect_memory_copy)
-                .field(
-                    "indirect_memory_to_image_copy",
-                    &self.indirect_memory_to_image_copy,
-                )
+                .field("indirect_memory_to_image_copy", &self.indirect_memory_to_image_copy)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceCopyMemoryIndirectFeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_COPY_MEMORY_INDIRECT_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_COPY_MEMORY_INDIRECT_FEATURES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceCopyMemoryIndirectFeaturesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceCopyMemoryIndirectFeaturesKHR<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceCopyMemoryIndirectFeaturesKHR<'_> {}
 
     impl Default for PhysicalDeviceCopyMemoryIndirectFeaturesKHR<'_> {
@@ -322,10 +306,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn indirect_memory_to_image_copy(
-            mut self,
-            indirect_memory_to_image_copy: bool,
-        ) -> Self {
+        pub fn indirect_memory_to_image_copy(mut self, indirect_memory_to_image_copy: bool) -> Self {
             self.indirect_memory_to_image_copy = indirect_memory_to_image_copy.into();
             self
         }
@@ -354,14 +335,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceCopyMemoryIndirectPropertiesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_COPY_MEMORY_INDIRECT_PROPERTIES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_COPY_MEMORY_INDIRECT_PROPERTIES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceCopyMemoryIndirectPropertiesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceCopyMemoryIndirectPropertiesKHR<'_> {}
 
     impl Default for PhysicalDeviceCopyMemoryIndirectPropertiesKHR<'_> {
         fn default() -> Self {
@@ -391,10 +368,7 @@ pub(super) mod defs {
     impl fmt::Debug for AddressCopyFlagsKHR {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
-                (
-                    AddressCopyFlagBitsKHR::DEVICE_LOCAL_KHR.0,
-                    "DEVICE_LOCAL_KHR",
-                ),
+                (AddressCopyFlagBitsKHR::DEVICE_LOCAL_KHR.0, "DEVICE_LOCAL_KHR"),
                 (AddressCopyFlagBitsKHR::SPARSE_KHR.0, "SPARSE_KHR"),
                 (AddressCopyFlagBitsKHR::PROTECTED_KHR.0, "PROTECTED_KHR"),
             ];
@@ -450,10 +424,8 @@ pub(super) mod ffi {
     pub type VkCopyMemoryIndirectInfoKHR = CopyMemoryIndirectInfoKHR<'static>;
     pub type VkCopyMemoryToImageIndirectCommandKHR = CopyMemoryToImageIndirectCommandKHR;
     pub type VkCopyMemoryToImageIndirectInfoKHR = CopyMemoryToImageIndirectInfoKHR<'static>;
-    pub type VkPhysicalDeviceCopyMemoryIndirectFeaturesKHR =
-        PhysicalDeviceCopyMemoryIndirectFeaturesKHR<'static>;
-    pub type VkPhysicalDeviceCopyMemoryIndirectPropertiesKHR =
-        PhysicalDeviceCopyMemoryIndirectPropertiesKHR<'static>;
+    pub type VkPhysicalDeviceCopyMemoryIndirectFeaturesKHR = PhysicalDeviceCopyMemoryIndirectFeaturesKHR<'static>;
+    pub type VkPhysicalDeviceCopyMemoryIndirectPropertiesKHR = PhysicalDeviceCopyMemoryIndirectPropertiesKHR<'static>;
     pub type VkAddressCopyFlagsKHR = AddressCopyFlagsKHR;
     pub type VkAddressCopyFlagBitsKHR = AddressCopyFlagBitsKHR;
     impl CopyMemoryIndirectInfoKHR<'_> {
@@ -470,17 +442,13 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceCopyMemoryIndirectFeaturesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceCopyMemoryIndirectFeaturesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceCopyMemoryIndirectFeaturesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceCopyMemoryIndirectPropertiesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceCopyMemoryIndirectPropertiesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceCopyMemoryIndirectPropertiesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -497,9 +465,7 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                cmd_copy_memory_indirect: transmute(
-                    load(c"vkCmdCopyMemoryIndirectKHR").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_copy_memory_indirect: transmute(load(c"vkCmdCopyMemoryIndirectKHR").ok_or(MissingEntryPointError)?),
                 cmd_copy_memory_to_image_indirect: transmute(
                     load(c"vkCmdCopyMemoryToImageIndirectKHR").ok_or(MissingEntryPointError)?,
                 ),
@@ -526,11 +492,6 @@ impl DeviceFn {
         command_buffer: CommandBuffer,
         copy_memory_to_image_indirect_info: &CopyMemoryToImageIndirectInfoKHR<'_>,
     ) {
-        unsafe {
-            (self.cmd_copy_memory_to_image_indirect)(
-                command_buffer,
-                copy_memory_to_image_indirect_info,
-            )
-        }
+        unsafe { (self.cmd_copy_memory_to_image_indirect)(command_buffer, copy_memory_to_image_indirect_info) }
     }
 }

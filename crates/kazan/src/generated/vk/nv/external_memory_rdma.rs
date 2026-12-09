@@ -40,14 +40,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceExternalMemoryRDMAFeaturesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_EXTERNAL_MEMORY_RDMA_FEATURES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_EXTERNAL_MEMORY_RDMA_FEATURES_NV;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceExternalMemoryRDMAFeaturesNV<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceExternalMemoryRDMAFeaturesNV<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceExternalMemoryRDMAFeaturesNV<'_> {}
 
     impl Default for PhysicalDeviceExternalMemoryRDMAFeaturesNV<'_> {
@@ -137,14 +133,11 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkRemoteAddressNV = RemoteAddressNV;
-    pub type VkPhysicalDeviceExternalMemoryRDMAFeaturesNV =
-        PhysicalDeviceExternalMemoryRDMAFeaturesNV<'static>;
+    pub type VkPhysicalDeviceExternalMemoryRDMAFeaturesNV = PhysicalDeviceExternalMemoryRDMAFeaturesNV<'static>;
     pub type VkMemoryGetRemoteAddressInfoNV = MemoryGetRemoteAddressInfoNV<'static>;
     impl PhysicalDeviceExternalMemoryRDMAFeaturesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceExternalMemoryRDMAFeaturesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceExternalMemoryRDMAFeaturesNV {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -184,11 +177,7 @@ impl DeviceFn {
     ) -> crate::Result<RemoteAddressNV> {
         unsafe {
             let mut address = core::mem::MaybeUninit::uninit();
-            let result = (self.get_memory_remote_address)(
-                device,
-                memory_get_remote_address_info,
-                address.as_mut_ptr(),
-            );
+            let result = (self.get_memory_remote_address)(device, memory_get_remote_address_info, address.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(address.assume_init()),

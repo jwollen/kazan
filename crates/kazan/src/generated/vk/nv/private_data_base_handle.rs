@@ -38,14 +38,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDevicePrivateDataBaseHandleFeaturesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_PRIVATE_DATA_BASE_HANDLE_FEATURES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_PRIVATE_DATA_BASE_HANDLE_FEATURES_NV;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDevicePrivateDataBaseHandleFeaturesNV<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDevicePrivateDataBaseHandleFeaturesNV<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDevicePrivateDataBaseHandleFeaturesNV<'_> {}
 
     impl Default for PhysicalDevicePrivateDataBaseHandleFeaturesNV<'_> {
@@ -73,13 +69,10 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDevicePrivateDataBaseHandleFeaturesNV =
-        PhysicalDevicePrivateDataBaseHandleFeaturesNV<'static>;
+    pub type VkPhysicalDevicePrivateDataBaseHandleFeaturesNV = PhysicalDevicePrivateDataBaseHandleFeaturesNV<'static>;
     impl PhysicalDevicePrivateDataBaseHandleFeaturesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDevicePrivateDataBaseHandleFeaturesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDevicePrivateDataBaseHandleFeaturesNV {
             unsafe { core::mem::transmute(self) }
         }
     }

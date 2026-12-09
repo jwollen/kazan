@@ -38,14 +38,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PipelineRasterizationStateRasterizationOrderAMD<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PIPELINE_RASTERIZATION_STATE_RASTERIZATION_ORDER_AMD;
+        const STRUCTURE_TYPE: StructureType = StructureType::PIPELINE_RASTERIZATION_STATE_RASTERIZATION_ORDER_AMD;
     }
 
-    unsafe impl Extends<PipelineRasterizationStateCreateInfo<'_>>
-        for PipelineRasterizationStateRasterizationOrderAMD<'_>
-    {
-    }
+    unsafe impl Extends<PipelineRasterizationStateCreateInfo<'_>> for PipelineRasterizationStateRasterizationOrderAMD<'_> {}
 
     impl Default for PipelineRasterizationStateRasterizationOrderAMD<'_> {
         fn default() -> Self {
@@ -111,9 +107,7 @@ pub(super) mod ffi {
     pub type VkRasterizationOrderAMD = RasterizationOrderAMD;
     impl PipelineRasterizationStateRasterizationOrderAMD<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPipelineRasterizationStateRasterizationOrderAMD {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPipelineRasterizationStateRasterizationOrderAMD {
             unsafe { core::mem::transmute(self) }
         }
     }

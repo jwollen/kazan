@@ -38,14 +38,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceSwapchainMaintenance1FeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SWAPCHAIN_MAINTENANCE_1_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SWAPCHAIN_MAINTENANCE_1_FEATURES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceSwapchainMaintenance1FeaturesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceSwapchainMaintenance1FeaturesKHR<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceSwapchainMaintenance1FeaturesKHR<'_> {}
 
     impl Default for PhysicalDeviceSwapchainMaintenance1FeaturesKHR<'_> {
@@ -143,8 +139,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for SwapchainPresentModesCreateInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::SWAPCHAIN_PRESENT_MODES_CREATE_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::SWAPCHAIN_PRESENT_MODES_CREATE_INFO_KHR;
     }
 
     unsafe impl Extends<SwapchainCreateInfoKHR<'_>> for SwapchainPresentModesCreateInfoKHR<'_> {}
@@ -248,8 +243,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for SwapchainPresentScalingCreateInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::SWAPCHAIN_PRESENT_SCALING_CREATE_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::SWAPCHAIN_PRESENT_SCALING_CREATE_INFO_KHR;
     }
 
     unsafe impl Extends<SwapchainCreateInfoKHR<'_>> for SwapchainPresentScalingCreateInfoKHR<'_> {}
@@ -357,8 +351,7 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR =
-        PhysicalDeviceSwapchainMaintenance1FeaturesKHR<'static>;
+    pub type VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR = PhysicalDeviceSwapchainMaintenance1FeaturesKHR<'static>;
     pub type VkSwapchainPresentFenceInfoKHR = SwapchainPresentFenceInfoKHR<'static>;
     pub type VkSwapchainPresentModesCreateInfoKHR = SwapchainPresentModesCreateInfoKHR<'static>;
     pub type VkSwapchainPresentModeInfoKHR = SwapchainPresentModeInfoKHR<'static>;
@@ -366,9 +359,7 @@ pub(super) mod ffi {
     pub type VkReleaseSwapchainImagesInfoKHR = ReleaseSwapchainImagesInfoKHR<'static>;
     impl PhysicalDeviceSwapchainMaintenance1FeaturesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }

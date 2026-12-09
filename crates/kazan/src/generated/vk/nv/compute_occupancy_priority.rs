@@ -44,8 +44,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for ComputeOccupancyPriorityParametersNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::COMPUTE_OCCUPANCY_PRIORITY_PARAMETERS_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::COMPUTE_OCCUPANCY_PRIORITY_PARAMETERS_NV;
     }
 
     impl Default for ComputeOccupancyPriorityParametersNV<'_> {
@@ -91,23 +90,16 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceComputeOccupancyPriorityFeaturesNV")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "compute_occupancy_priority",
-                    &self.compute_occupancy_priority,
-                )
+                .field("compute_occupancy_priority", &self.compute_occupancy_priority)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceComputeOccupancyPriorityFeaturesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_COMPUTE_OCCUPANCY_PRIORITY_FEATURES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_COMPUTE_OCCUPANCY_PRIORITY_FEATURES_NV;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceComputeOccupancyPriorityFeaturesNV<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceComputeOccupancyPriorityFeaturesNV<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceComputeOccupancyPriorityFeaturesNV<'_> {}
 
     impl Default for PhysicalDeviceComputeOccupancyPriorityFeaturesNV<'_> {
@@ -152,9 +144,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceComputeOccupancyPriorityFeaturesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceComputeOccupancyPriorityFeaturesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceComputeOccupancyPriorityFeaturesNV {
             unsafe { core::mem::transmute(self) }
         }
     }

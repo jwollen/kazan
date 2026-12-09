@@ -633,31 +633,19 @@ pub(super) mod defs {
                     SwapchainCreateFlagBitsKHR::MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_EXT.0,
                     "MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_EXT",
                 ),
-                (
-                    SwapchainCreateFlagBitsKHR::PRESENT_TIMING_EXT.0,
-                    "PRESENT_TIMING_EXT",
-                ),
+                (SwapchainCreateFlagBitsKHR::PRESENT_TIMING_EXT.0, "PRESENT_TIMING_EXT"),
                 (
                     SwapchainCreateFlagBitsKHR::SPLIT_INSTANCE_BIND_REGIONS_KHR.0,
                     "SPLIT_INSTANCE_BIND_REGIONS_KHR",
                 ),
-                (
-                    SwapchainCreateFlagBitsKHR::PRESENT_ID_2_KHR.0,
-                    "PRESENT_ID_2_KHR",
-                ),
-                (
-                    SwapchainCreateFlagBitsKHR::PRESENT_WAIT_2_KHR.0,
-                    "PRESENT_WAIT_2_KHR",
-                ),
+                (SwapchainCreateFlagBitsKHR::PRESENT_ID_2_KHR.0, "PRESENT_ID_2_KHR"),
+                (SwapchainCreateFlagBitsKHR::PRESENT_WAIT_2_KHR.0, "PRESENT_WAIT_2_KHR"),
                 (SwapchainCreateFlagBitsKHR::PROTECTED_KHR.0, "PROTECTED_KHR"),
                 (
                     SwapchainCreateFlagBitsKHR::DEFERRED_MEMORY_ALLOCATION_KHR.0,
                     "DEFERRED_MEMORY_ALLOCATION_KHR",
                 ),
-                (
-                    SwapchainCreateFlagBitsKHR::MUTABLE_FORMAT_KHR.0,
-                    "MUTABLE_FORMAT_KHR",
-                ),
+                (SwapchainCreateFlagBitsKHR::MUTABLE_FORMAT_KHR.0, "MUTABLE_FORMAT_KHR"),
             ];
             debug_flags(f, KNOWN, self.0)
         }
@@ -704,9 +692,7 @@ pub(super) mod defs {
     impl fmt::Debug for SwapchainCreateFlagBitsKHR {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             let name = match *self {
-                Self::MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_EXT => {
-                    Some("MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_EXT")
-                }
+                Self::MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_EXT => Some("MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_EXT"),
                 Self::PRESENT_TIMING_EXT => Some("PRESENT_TIMING_EXT"),
                 Self::SPLIT_INSTANCE_BIND_REGIONS_KHR => Some("SPLIT_INSTANCE_BIND_REGIONS_KHR"),
                 Self::PRESENT_ID_2_KHR => Some("PRESENT_ID_2_KHR"),
@@ -728,20 +714,13 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct DeviceGroupPresentModeFlagsKHR(Flags);
-    vk_bitflags_wrapped!(
-        DeviceGroupPresentModeFlagsKHR,
-        Flags,
-        DeviceGroupPresentModeFlagBitsKHR
-    );
+    vk_bitflags_wrapped!(DeviceGroupPresentModeFlagsKHR, Flags, DeviceGroupPresentModeFlagBitsKHR);
 
     impl fmt::Debug for DeviceGroupPresentModeFlagsKHR {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
                 (DeviceGroupPresentModeFlagBitsKHR::LOCAL_KHR.0, "LOCAL_KHR"),
-                (
-                    DeviceGroupPresentModeFlagBitsKHR::REMOTE_KHR.0,
-                    "REMOTE_KHR",
-                ),
+                (DeviceGroupPresentModeFlagBitsKHR::REMOTE_KHR.0, "REMOTE_KHR"),
                 (DeviceGroupPresentModeFlagBitsKHR::SUM_KHR.0, "SUM_KHR"),
                 (
                     DeviceGroupPresentModeFlagBitsKHR::LOCAL_MULTI_DEVICE_KHR.0,
@@ -793,11 +772,8 @@ pub(super) mod defs {
         p_swapchain: *mut SwapchainKHR,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkDestroySwapchainKHR.html>
-    pub type PFN_vkDestroySwapchainKHR = unsafe extern "system" fn(
-        device: Device,
-        swapchain: SwapchainKHR,
-        p_allocator: *const AllocationCallbacks<'_>,
-    );
+    pub type PFN_vkDestroySwapchainKHR =
+        unsafe extern "system" fn(device: Device, swapchain: SwapchainKHR, p_allocator: *const AllocationCallbacks<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetSwapchainImagesKHR.html>
     pub type PFN_vkGetSwapchainImagesKHR = unsafe extern "system" fn(
         device: Device,
@@ -815,23 +791,19 @@ pub(super) mod defs {
         p_image_index: *mut u32,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkQueuePresentKHR.html>
-    pub type PFN_vkQueuePresentKHR = unsafe extern "system" fn(
-        queue: Queue,
-        p_present_info: *const PresentInfoKHR<'_>,
-    ) -> vk::Result;
+    pub type PFN_vkQueuePresentKHR =
+        unsafe extern "system" fn(queue: Queue, p_present_info: *const PresentInfoKHR<'_>) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetDeviceGroupPresentCapabilitiesKHR.html>
     pub type PFN_vkGetDeviceGroupPresentCapabilitiesKHR = unsafe extern "system" fn(
         device: Device,
         p_device_group_present_capabilities: *mut DeviceGroupPresentCapabilitiesKHR<'_>,
-    )
-        -> vk::Result;
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetDeviceGroupSurfacePresentModesKHR.html>
     pub type PFN_vkGetDeviceGroupSurfacePresentModesKHR = unsafe extern "system" fn(
         device: Device,
         surface: SurfaceKHR,
         p_modes: *mut DeviceGroupPresentModeFlagsKHR,
-    )
-        -> vk::Result;
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkAcquireNextImage2KHR.html>
     pub type PFN_vkAcquireNextImage2KHR = unsafe extern "system" fn(
         device: Device,
@@ -844,8 +816,7 @@ pub(super) mod defs {
         surface: SurfaceKHR,
         p_rect_count: *mut u32,
         p_rects: *mut Rect2D,
-    )
-        -> vk::Result;
+    ) -> vk::Result;
 }
 
 #[cfg(feature = "ffi")]
@@ -926,9 +897,7 @@ impl LoadInstanceFn for InstanceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                get_physical_device_present_rectangles: transmute(load(
-                    c"vkGetPhysicalDevicePresentRectanglesKHR",
-                )),
+                get_physical_device_present_rectangles: transmute(load(c"vkGetPhysicalDevicePresentRectanglesKHR")),
             })
         }
     }
@@ -987,25 +956,13 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                create_swapchain: transmute(
-                    load(c"vkCreateSwapchainKHR").ok_or(MissingEntryPointError)?,
-                ),
-                destroy_swapchain: transmute(
-                    load(c"vkDestroySwapchainKHR").ok_or(MissingEntryPointError)?,
-                ),
-                get_swapchain_images: transmute(
-                    load(c"vkGetSwapchainImagesKHR").ok_or(MissingEntryPointError)?,
-                ),
-                acquire_next_image: transmute(
-                    load(c"vkAcquireNextImageKHR").ok_or(MissingEntryPointError)?,
-                ),
+                create_swapchain: transmute(load(c"vkCreateSwapchainKHR").ok_or(MissingEntryPointError)?),
+                destroy_swapchain: transmute(load(c"vkDestroySwapchainKHR").ok_or(MissingEntryPointError)?),
+                get_swapchain_images: transmute(load(c"vkGetSwapchainImagesKHR").ok_or(MissingEntryPointError)?),
+                acquire_next_image: transmute(load(c"vkAcquireNextImageKHR").ok_or(MissingEntryPointError)?),
                 queue_present: transmute(load(c"vkQueuePresentKHR").ok_or(MissingEntryPointError)?),
-                get_device_group_present_capabilities: transmute(load(
-                    c"vkGetDeviceGroupPresentCapabilitiesKHR",
-                )),
-                get_device_group_surface_present_modes: transmute(load(
-                    c"vkGetDeviceGroupSurfacePresentModesKHR",
-                )),
+                get_device_group_present_capabilities: transmute(load(c"vkGetDeviceGroupPresentCapabilitiesKHR")),
+                get_device_group_surface_present_modes: transmute(load(c"vkGetDeviceGroupSurfacePresentModesKHR")),
                 acquire_next_image2: transmute(load(c"vkAcquireNextImage2KHR")),
             })
         }
@@ -1023,12 +980,7 @@ impl DeviceFn {
     ) -> crate::Result<SwapchainKHR> {
         unsafe {
             let mut swapchain = core::mem::MaybeUninit::uninit();
-            let result = (self.create_swapchain)(
-                device,
-                create_info,
-                allocator.to_raw_ptr(),
-                swapchain.as_mut_ptr(),
-            );
+            let result = (self.create_swapchain)(device, create_info, allocator.to_raw_ptr(), swapchain.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(swapchain.assume_init()),
@@ -1058,12 +1010,8 @@ impl DeviceFn {
     ) -> crate::Result<()> {
         unsafe {
             let call = |swapchain_image_count, swapchain_images| {
-                let result = (self.get_swapchain_images)(
-                    device,
-                    swapchain,
-                    swapchain_image_count,
-                    swapchain_images as _,
-                );
+                let result =
+                    (self.get_swapchain_images)(device, swapchain, swapchain_image_count, swapchain_images as _);
 
                 match result {
                     VkResult::SUCCESS => Ok(()),
@@ -1094,14 +1042,8 @@ impl DeviceFn {
     ) -> crate::Result<(u32, bool)> {
         unsafe {
             let mut image_index = core::mem::MaybeUninit::uninit();
-            let result = (self.acquire_next_image)(
-                device,
-                swapchain,
-                timeout,
-                semaphore,
-                fence,
-                image_index.as_mut_ptr(),
-            );
+            let result =
+                (self.acquire_next_image)(device, swapchain, timeout, semaphore, fence, image_index.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok((image_index.assume_init(), false)),
@@ -1113,11 +1055,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkQueuePresentKHR.html>
     #[inline]
-    pub unsafe fn queue_present(
-        &self,
-        queue: Queue,
-        present_info: &PresentInfoKHR<'_>,
-    ) -> crate::Result<()> {
+    pub unsafe fn queue_present(&self, queue: Queue, present_info: &PresentInfoKHR<'_>) -> crate::Result<()> {
         unsafe {
             let result = (self.queue_present)(queue, present_info);
 
@@ -1136,10 +1074,8 @@ impl DeviceFn {
         device_group_present_capabilities: &mut DeviceGroupPresentCapabilitiesKHR<'_>,
     ) -> crate::Result<()> {
         unsafe {
-            let result = (self.get_device_group_present_capabilities.unwrap())(
-                device,
-                device_group_present_capabilities,
-            );
+            let result =
+                (self.get_device_group_present_capabilities.unwrap())(device, device_group_present_capabilities);
 
             match result {
                 VkResult::SUCCESS => Ok(()),
@@ -1157,11 +1093,7 @@ impl DeviceFn {
     ) -> crate::Result<DeviceGroupPresentModeFlagsKHR> {
         unsafe {
             let mut modes = core::mem::MaybeUninit::uninit();
-            let result = (self.get_device_group_surface_present_modes.unwrap())(
-                device,
-                surface,
-                modes.as_mut_ptr(),
-            );
+            let result = (self.get_device_group_surface_present_modes.unwrap())(device, surface, modes.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(modes.assume_init()),
@@ -1179,8 +1111,7 @@ impl DeviceFn {
     ) -> crate::Result<(u32, bool)> {
         unsafe {
             let mut image_index = core::mem::MaybeUninit::uninit();
-            let result =
-                (self.acquire_next_image2.unwrap())(device, acquire_info, image_index.as_mut_ptr());
+            let result = (self.acquire_next_image2.unwrap())(device, acquire_info, image_index.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok((image_index.assume_init(), false)),

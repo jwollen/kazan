@@ -96,14 +96,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceImageSlicedViewOf3DFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_IMAGE_SLICED_VIEW_OF_3D_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_IMAGE_SLICED_VIEW_OF_3D_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceImageSlicedViewOf3DFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceImageSlicedViewOf3DFeaturesEXT<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceImageSlicedViewOf3DFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceImageSlicedViewOf3DFeaturesEXT<'_> {
@@ -132,8 +128,7 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkImageViewSlicedCreateInfoEXT = ImageViewSlicedCreateInfoEXT<'static>;
-    pub type VkPhysicalDeviceImageSlicedViewOf3DFeaturesEXT =
-        PhysicalDeviceImageSlicedViewOf3DFeaturesEXT<'static>;
+    pub type VkPhysicalDeviceImageSlicedViewOf3DFeaturesEXT = PhysicalDeviceImageSlicedViewOf3DFeaturesEXT<'static>;
     impl ImageViewSlicedCreateInfoEXT<'_> {
         #[inline]
         pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkImageViewSlicedCreateInfoEXT {
@@ -142,9 +137,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceImageSlicedViewOf3DFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceImageSlicedViewOf3DFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceImageSlicedViewOf3DFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

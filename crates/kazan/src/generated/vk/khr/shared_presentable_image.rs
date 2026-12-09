@@ -41,8 +41,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for SharedPresentSurfaceCapabilitiesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::SHARED_PRESENT_SURFACE_CAPABILITIES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::SHARED_PRESENT_SURFACE_CAPABILITIES_KHR;
     }
 
     unsafe impl Extends<SurfaceCapabilities2KHR<'_>> for SharedPresentSurfaceCapabilitiesKHR<'_> {}
@@ -98,9 +97,7 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                get_swapchain_status: transmute(
-                    load(c"vkGetSwapchainStatusKHR").ok_or(MissingEntryPointError)?,
-                ),
+                get_swapchain_status: transmute(load(c"vkGetSwapchainStatusKHR").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -109,11 +106,7 @@ impl LoadDeviceFn for DeviceFn {
 impl DeviceFn {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetSwapchainStatusKHR.html>
     #[inline]
-    pub unsafe fn get_swapchain_status(
-        &self,
-        device: Device,
-        swapchain: SwapchainKHR,
-    ) -> crate::Result<()> {
+    pub unsafe fn get_swapchain_status(&self, device: Device, swapchain: SwapchainKHR) -> crate::Result<()> {
         unsafe {
             let result = (self.get_swapchain_status)(device, swapchain);
 

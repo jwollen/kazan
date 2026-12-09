@@ -38,8 +38,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceRawAccessChainsFeaturesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_RAW_ACCESS_CHAINS_FEATURES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_RAW_ACCESS_CHAINS_FEATURES_NV;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceRawAccessChainsFeaturesNV<'_> {}
@@ -70,8 +69,7 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceRawAccessChainsFeaturesNV =
-        PhysicalDeviceRawAccessChainsFeaturesNV<'static>;
+    pub type VkPhysicalDeviceRawAccessChainsFeaturesNV = PhysicalDeviceRawAccessChainsFeaturesNV<'static>;
     impl PhysicalDeviceRawAccessChainsFeaturesNV<'_> {
         #[inline]
         pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceRawAccessChainsFeaturesNV {

@@ -40,8 +40,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for SamplerBorderColorComponentMappingCreateInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::SAMPLER_BORDER_COLOR_COMPONENT_MAPPING_CREATE_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::SAMPLER_BORDER_COLOR_COMPONENT_MAPPING_CREATE_INFO_EXT;
     }
 
     unsafe impl Extends<SamplerCreateInfo<'_>> for SamplerBorderColorComponentMappingCreateInfoEXT<'_> {}
@@ -91,23 +90,16 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("border_color_swizzle", &self.border_color_swizzle)
-                .field(
-                    "border_color_swizzle_from_image",
-                    &self.border_color_swizzle_from_image,
-                )
+                .field("border_color_swizzle_from_image", &self.border_color_swizzle_from_image)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceBorderColorSwizzleFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_BORDER_COLOR_SWIZZLE_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_BORDER_COLOR_SWIZZLE_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceBorderColorSwizzleFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceBorderColorSwizzleFeaturesEXT<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceBorderColorSwizzleFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceBorderColorSwizzleFeaturesEXT<'_> {
@@ -130,10 +122,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn border_color_swizzle_from_image(
-            mut self,
-            border_color_swizzle_from_image: bool,
-        ) -> Self {
+        pub fn border_color_swizzle_from_image(mut self, border_color_swizzle_from_image: bool) -> Self {
             self.border_color_swizzle_from_image = border_color_swizzle_from_image.into();
             self
         }
@@ -147,21 +136,16 @@ pub(super) mod ffi {
 
     pub type VkSamplerBorderColorComponentMappingCreateInfoEXT =
         SamplerBorderColorComponentMappingCreateInfoEXT<'static>;
-    pub type VkPhysicalDeviceBorderColorSwizzleFeaturesEXT =
-        PhysicalDeviceBorderColorSwizzleFeaturesEXT<'static>;
+    pub type VkPhysicalDeviceBorderColorSwizzleFeaturesEXT = PhysicalDeviceBorderColorSwizzleFeaturesEXT<'static>;
     impl SamplerBorderColorComponentMappingCreateInfoEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkSamplerBorderColorComponentMappingCreateInfoEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkSamplerBorderColorComponentMappingCreateInfoEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceBorderColorSwizzleFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceBorderColorSwizzleFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceBorderColorSwizzleFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

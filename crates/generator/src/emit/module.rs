@@ -12,12 +12,10 @@ pub fn generate_extension_set_file(registry: &xml::Registry, generated_dir: &Pat
 
     writeln!(file, "use crate::{{define_extension_set, vk::*}};\n")?;
 
-    let instance_set =
-        crate::model::module::build_extension_set("InstanceExtensionSet", registry, "instance");
+    let instance_set = crate::model::module::build_extension_set("InstanceExtensionSet", registry, "instance");
     emit_extension_set(&mut file, &instance_set)?;
 
-    let device_set =
-        crate::model::module::build_extension_set("DeviceExtensionSet", registry, "device");
+    let device_set = crate::model::module::build_extension_set("DeviceExtensionSet", registry, "device");
     emit_extension_set(&mut file, &device_set)?;
 
     Ok(())
@@ -29,11 +27,7 @@ pub fn emit_extension_set(file: &mut impl Write, def: &ExtensionSetDef) -> Resul
         if entry.provisional {
             writeln!(file, "    #[cfg(feature = \"provisional\")]")?;
         }
-        writeln!(
-            file,
-            "    ({}, {}::EXTENSION_NAME),",
-            entry.ident, entry.mod_path
-        )?;
+        writeln!(file, "    ({}, {}::EXTENSION_NAME),", entry.ident, entry.mod_path)?;
     }
     writeln!(file, "]);\n")?;
     Ok(())

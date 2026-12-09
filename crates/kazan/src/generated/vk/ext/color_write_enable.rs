@@ -38,8 +38,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceColorWriteEnableFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_COLOR_WRITE_ENABLE_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_COLOR_WRITE_ENABLE_FEATURES_EXT;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceColorWriteEnableFeaturesEXT<'_> {}
@@ -128,8 +127,7 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceColorWriteEnableFeaturesEXT =
-        PhysicalDeviceColorWriteEnableFeaturesEXT<'static>;
+    pub type VkPhysicalDeviceColorWriteEnableFeaturesEXT = PhysicalDeviceColorWriteEnableFeaturesEXT<'static>;
     pub type VkPipelineColorWriteCreateInfoEXT = PipelineColorWriteCreateInfoEXT<'static>;
     impl PhysicalDeviceColorWriteEnableFeaturesEXT<'_> {
         #[inline]
@@ -166,11 +164,7 @@ impl LoadDeviceFn for DeviceFn {
 impl DeviceFn {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetColorWriteEnableEXT.html>
     #[inline]
-    pub unsafe fn cmd_set_color_write_enable(
-        &self,
-        command_buffer: CommandBuffer,
-        color_write_enables: &[Bool32],
-    ) {
+    pub unsafe fn cmd_set_color_write_enable(&self, command_buffer: CommandBuffer, color_write_enables: &[Bool32]) {
         unsafe {
             (self.cmd_set_color_write_enable)(
                 command_buffer,

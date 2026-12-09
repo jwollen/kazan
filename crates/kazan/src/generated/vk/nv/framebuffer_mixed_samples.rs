@@ -45,27 +45,17 @@ pub(super) mod defs {
                     "coverage_modulation_table_enable",
                     &self.coverage_modulation_table_enable,
                 )
-                .field(
-                    "coverage_modulation_table_count",
-                    &self.coverage_modulation_table_count,
-                )
-                .field(
-                    "p_coverage_modulation_table",
-                    &self.p_coverage_modulation_table,
-                )
+                .field("coverage_modulation_table_count", &self.coverage_modulation_table_count)
+                .field("p_coverage_modulation_table", &self.p_coverage_modulation_table)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PipelineCoverageModulationStateCreateInfoNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PIPELINE_COVERAGE_MODULATION_STATE_CREATE_INFO_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PIPELINE_COVERAGE_MODULATION_STATE_CREATE_INFO_NV;
     }
 
-    unsafe impl Extends<PipelineMultisampleStateCreateInfo<'_>>
-        for PipelineCoverageModulationStateCreateInfoNV<'_>
-    {
-    }
+    unsafe impl Extends<PipelineMultisampleStateCreateInfo<'_>> for PipelineCoverageModulationStateCreateInfoNV<'_> {}
 
     impl Default for PipelineCoverageModulationStateCreateInfoNV<'_> {
         fn default() -> Self {
@@ -90,27 +80,20 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn coverage_modulation_mode(
-            mut self,
-            coverage_modulation_mode: CoverageModulationModeNV,
-        ) -> Self {
+        pub fn coverage_modulation_mode(mut self, coverage_modulation_mode: CoverageModulationModeNV) -> Self {
             self.coverage_modulation_mode = coverage_modulation_mode;
             self
         }
 
         #[inline]
-        pub fn coverage_modulation_table_enable(
-            mut self,
-            coverage_modulation_table_enable: bool,
-        ) -> Self {
+        pub fn coverage_modulation_table_enable(mut self, coverage_modulation_table_enable: bool) -> Self {
             self.coverage_modulation_table_enable = coverage_modulation_table_enable.into();
             self
         }
 
         #[inline]
         pub fn coverage_modulation_table(mut self, coverage_modulation_table: &'a [f32]) -> Self {
-            self.coverage_modulation_table_count =
-                coverage_modulation_table.len().try_into().unwrap();
+            self.coverage_modulation_table_count = coverage_modulation_table.len().try_into().unwrap();
             self.p_coverage_modulation_table = coverage_modulation_table.as_ptr() as _;
             self
         }
@@ -172,17 +155,13 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPipelineCoverageModulationStateCreateInfoNV =
-        PipelineCoverageModulationStateCreateInfoNV<'static>;
+    pub type VkPipelineCoverageModulationStateCreateInfoNV = PipelineCoverageModulationStateCreateInfoNV<'static>;
     pub type VkCoverageModulationModeNV = CoverageModulationModeNV;
-    pub type VkPipelineCoverageModulationStateCreateFlagsNV =
-        PipelineCoverageModulationStateCreateFlagsNV;
+    pub type VkPipelineCoverageModulationStateCreateFlagsNV = PipelineCoverageModulationStateCreateFlagsNV;
     pub type VkAttachmentSampleCountInfoNV = AttachmentSampleCountInfoNV<'static>;
     impl PipelineCoverageModulationStateCreateInfoNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPipelineCoverageModulationStateCreateInfoNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPipelineCoverageModulationStateCreateInfoNV {
             unsafe { core::mem::transmute(self) }
         }
     }

@@ -38,8 +38,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDevicePresentBarrierFeaturesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_PRESENT_BARRIER_FEATURES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_PRESENT_BARRIER_FEATURES_NV;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDevicePresentBarrierFeaturesNV<'_> {}
@@ -87,8 +86,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for SurfaceCapabilitiesPresentBarrierNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::SURFACE_CAPABILITIES_PRESENT_BARRIER_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::SURFACE_CAPABILITIES_PRESENT_BARRIER_NV;
     }
 
     unsafe impl Extends<SurfaceCapabilities2KHR<'_>> for SurfaceCapabilitiesPresentBarrierNV<'_> {}
@@ -135,8 +133,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for SwapchainPresentBarrierCreateInfoNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::SWAPCHAIN_PRESENT_BARRIER_CREATE_INFO_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::SWAPCHAIN_PRESENT_BARRIER_CREATE_INFO_NV;
     }
 
     unsafe impl Extends<SwapchainCreateInfoKHR<'_>> for SwapchainPresentBarrierCreateInfoNV<'_> {}
@@ -166,8 +163,7 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDevicePresentBarrierFeaturesNV =
-        PhysicalDevicePresentBarrierFeaturesNV<'static>;
+    pub type VkPhysicalDevicePresentBarrierFeaturesNV = PhysicalDevicePresentBarrierFeaturesNV<'static>;
     pub type VkSurfaceCapabilitiesPresentBarrierNV = SurfaceCapabilitiesPresentBarrierNV<'static>;
     pub type VkSwapchainPresentBarrierCreateInfoNV = SwapchainPresentBarrierCreateInfoNV<'static>;
     impl PhysicalDevicePresentBarrierFeaturesNV<'_> {

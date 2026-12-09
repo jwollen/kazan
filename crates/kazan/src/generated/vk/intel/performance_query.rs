@@ -130,17 +130,13 @@ pub(super) mod defs {
             f.debug_struct("QueryPoolPerformanceQueryCreateInfoINTEL")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "performance_counters_sampling",
-                    &self.performance_counters_sampling,
-                )
+                .field("performance_counters_sampling", &self.performance_counters_sampling)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for QueryPoolPerformanceQueryCreateInfoINTEL<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::QUERY_POOL_PERFORMANCE_QUERY_CREATE_INFO_INTEL;
+        const STRUCTURE_TYPE: StructureType = StructureType::QUERY_POOL_PERFORMANCE_QUERY_CREATE_INFO_INTEL;
     }
 
     unsafe impl Extends<QueryPoolCreateInfo<'_>> for QueryPoolPerformanceQueryCreateInfoINTEL<'_> {}
@@ -343,8 +339,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PerformanceConfigurationAcquireInfoINTEL<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PERFORMANCE_CONFIGURATION_ACQUIRE_INFO_INTEL;
+        const STRUCTURE_TYPE: StructureType = StructureType::PERFORMANCE_CONFIGURATION_ACQUIRE_INFO_INTEL;
     }
 
     impl Default for PerformanceConfigurationAcquireInfoINTEL<'_> {
@@ -581,8 +576,7 @@ pub(super) mod defs {
     pub type PFN_vkCmdSetPerformanceStreamMarkerINTEL = unsafe extern "system" fn(
         command_buffer: CommandBuffer,
         p_marker_info: *const PerformanceStreamMarkerInfoINTEL<'_>,
-    )
-        -> vk::Result;
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetPerformanceOverrideINTEL.html>
     pub type PFN_vkCmdSetPerformanceOverrideINTEL = unsafe extern "system" fn(
         command_buffer: CommandBuffer,
@@ -593,20 +587,13 @@ pub(super) mod defs {
         device: Device,
         p_acquire_info: *const PerformanceConfigurationAcquireInfoINTEL<'_>,
         p_configuration: *mut PerformanceConfigurationINTEL,
-    )
-        -> vk::Result;
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkReleasePerformanceConfigurationINTEL.html>
-    pub type PFN_vkReleasePerformanceConfigurationINTEL = unsafe extern "system" fn(
-        device: Device,
-        configuration: PerformanceConfigurationINTEL,
-    )
-        -> vk::Result;
+    pub type PFN_vkReleasePerformanceConfigurationINTEL =
+        unsafe extern "system" fn(device: Device, configuration: PerformanceConfigurationINTEL) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkQueueSetPerformanceConfigurationINTEL.html>
-    pub type PFN_vkQueueSetPerformanceConfigurationINTEL = unsafe extern "system" fn(
-        queue: Queue,
-        configuration: PerformanceConfigurationINTEL,
-    )
-        -> vk::Result;
+    pub type PFN_vkQueueSetPerformanceConfigurationINTEL =
+        unsafe extern "system" fn(queue: Queue, configuration: PerformanceConfigurationINTEL) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPerformanceParameterINTEL.html>
     pub type PFN_vkGetPerformanceParameterINTEL = unsafe extern "system" fn(
         device: Device,
@@ -623,13 +610,11 @@ pub(super) mod ffi {
     pub type VkPerformanceConfigurationINTEL = PerformanceConfigurationINTEL;
     pub type VkPerformanceValueINTEL = PerformanceValueINTEL<'static>;
     pub type VkInitializePerformanceApiInfoINTEL = InitializePerformanceApiInfoINTEL<'static>;
-    pub type VkQueryPoolPerformanceQueryCreateInfoINTEL =
-        QueryPoolPerformanceQueryCreateInfoINTEL<'static>;
+    pub type VkQueryPoolPerformanceQueryCreateInfoINTEL = QueryPoolPerformanceQueryCreateInfoINTEL<'static>;
     pub type VkPerformanceMarkerInfoINTEL = PerformanceMarkerInfoINTEL<'static>;
     pub type VkPerformanceStreamMarkerInfoINTEL = PerformanceStreamMarkerInfoINTEL<'static>;
     pub type VkPerformanceOverrideInfoINTEL = PerformanceOverrideInfoINTEL<'static>;
-    pub type VkPerformanceConfigurationAcquireInfoINTEL =
-        PerformanceConfigurationAcquireInfoINTEL<'static>;
+    pub type VkPerformanceConfigurationAcquireInfoINTEL = PerformanceConfigurationAcquireInfoINTEL<'static>;
     pub type VkPerformanceValueDataINTEL = PerformanceValueDataINTEL<'static>;
     pub type VkPerformanceConfigurationTypeINTEL = PerformanceConfigurationTypeINTEL;
     pub type VkQueryPoolSamplingModeINTEL = QueryPoolSamplingModeINTEL;
@@ -721,16 +706,13 @@ impl LoadDeviceFn for DeviceFn {
                     load(c"vkCmdSetPerformanceOverrideINTEL").ok_or(MissingEntryPointError)?,
                 ),
                 acquire_performance_configuration: transmute(
-                    load(c"vkAcquirePerformanceConfigurationINTEL")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkAcquirePerformanceConfigurationINTEL").ok_or(MissingEntryPointError)?,
                 ),
                 release_performance_configuration: transmute(
-                    load(c"vkReleasePerformanceConfigurationINTEL")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkReleasePerformanceConfigurationINTEL").ok_or(MissingEntryPointError)?,
                 ),
                 queue_set_performance_configuration: transmute(
-                    load(c"vkQueueSetPerformanceConfigurationINTEL")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkQueueSetPerformanceConfigurationINTEL").ok_or(MissingEntryPointError)?,
                 ),
                 get_performance_parameter: transmute(
                     load(c"vkGetPerformanceParameterINTEL").ok_or(MissingEntryPointError)?,
@@ -824,11 +806,7 @@ impl DeviceFn {
     ) -> crate::Result<PerformanceConfigurationINTEL> {
         unsafe {
             let mut configuration = core::mem::MaybeUninit::uninit();
-            let result = (self.acquire_performance_configuration)(
-                device,
-                acquire_info,
-                configuration.as_mut_ptr(),
-            );
+            let result = (self.acquire_performance_configuration)(device, acquire_info, configuration.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(configuration.assume_init()),

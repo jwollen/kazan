@@ -43,14 +43,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceRayTracingMotionBlurFeaturesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_RAY_TRACING_MOTION_BLUR_FEATURES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_RAY_TRACING_MOTION_BLUR_FEATURES_NV;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceRayTracingMotionBlurFeaturesNV<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceRayTracingMotionBlurFeaturesNV<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceRayTracingMotionBlurFeaturesNV<'_> {}
 
     impl Default for PhysicalDeviceRayTracingMotionBlurFeaturesNV<'_> {
@@ -106,8 +102,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for AccelerationStructureGeometryMotionTrianglesDataNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::ACCELERATION_STRUCTURE_GEOMETRY_MOTION_TRIANGLES_DATA_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::ACCELERATION_STRUCTURE_GEOMETRY_MOTION_TRIANGLES_DATA_NV;
     }
 
     unsafe impl Extends<AccelerationStructureGeometryTrianglesDataKHR<'_>>
@@ -162,10 +157,7 @@ pub(super) mod defs {
         const STRUCTURE_TYPE: StructureType = StructureType::ACCELERATION_STRUCTURE_MOTION_INFO_NV;
     }
 
-    unsafe impl Extends<AccelerationStructureCreateInfoKHR<'_>>
-        for AccelerationStructureMotionInfoNV<'_>
-    {
-    }
+    unsafe impl Extends<AccelerationStructureCreateInfoKHR<'_>> for AccelerationStructureMotionInfoNV<'_> {}
 
     impl Default for AccelerationStructureMotionInfoNV<'_> {
         fn default() -> Self {
@@ -358,10 +350,7 @@ pub(super) mod defs {
             mut self,
             instance_shader_binding_table_record_offset: u32,
         ) -> Self {
-            set_bitfield::<0, 24>(
-                &mut self._bitfield_1,
-                instance_shader_binding_table_record_offset,
-            );
+            set_bitfield::<0, 24>(&mut self._bitfield_1, instance_shader_binding_table_record_offset);
             self
         }
 
@@ -372,10 +361,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn acceleration_structure_reference(
-            mut self,
-            acceleration_structure_reference: u64,
-        ) -> Self {
+        pub fn acceleration_structure_reference(mut self, acceleration_structure_reference: u64) -> Self {
             self.acceleration_structure_reference = acceleration_structure_reference;
             self
         }
@@ -436,10 +422,7 @@ pub(super) mod defs {
             mut self,
             instance_shader_binding_table_record_offset: u32,
         ) -> Self {
-            set_bitfield::<0, 24>(
-                &mut self._bitfield_1,
-                instance_shader_binding_table_record_offset,
-            );
+            set_bitfield::<0, 24>(&mut self._bitfield_1, instance_shader_binding_table_record_offset);
             self
         }
 
@@ -450,10 +433,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn acceleration_structure_reference(
-            mut self,
-            acceleration_structure_reference: u64,
-        ) -> Self {
+        pub fn acceleration_structure_reference(mut self, acceleration_structure_reference: u64) -> Self {
             self.acceleration_structure_reference = acceleration_structure_reference;
             self
         }
@@ -512,8 +492,7 @@ pub(super) mod defs {
     #[cfg(feature = "debug")]
     impl fmt::Debug for AccelerationStructureMotionInstanceDataNV {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-            f.debug_struct("AccelerationStructureMotionInstanceDataNV")
-                .finish()
+            f.debug_struct("AccelerationStructureMotionInstanceDataNV").finish()
         }
     }
 
@@ -589,36 +568,27 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceRayTracingMotionBlurFeaturesNV =
-        PhysicalDeviceRayTracingMotionBlurFeaturesNV<'static>;
+    pub type VkPhysicalDeviceRayTracingMotionBlurFeaturesNV = PhysicalDeviceRayTracingMotionBlurFeaturesNV<'static>;
     pub type VkAccelerationStructureGeometryMotionTrianglesDataNV =
         AccelerationStructureGeometryMotionTrianglesDataNV<'static>;
     pub type VkAccelerationStructureMotionInfoNV = AccelerationStructureMotionInfoNV<'static>;
     pub type VkSRTDataNV = SRTDataNV;
     pub type VkAccelerationStructureSRTMotionInstanceNV = AccelerationStructureSRTMotionInstanceNV;
-    pub type VkAccelerationStructureMatrixMotionInstanceNV =
-        AccelerationStructureMatrixMotionInstanceNV;
+    pub type VkAccelerationStructureMatrixMotionInstanceNV = AccelerationStructureMatrixMotionInstanceNV;
     pub type VkAccelerationStructureMotionInstanceNV = AccelerationStructureMotionInstanceNV;
-    pub type VkAccelerationStructureMotionInstanceDataNV =
-        AccelerationStructureMotionInstanceDataNV;
-    pub type VkAccelerationStructureMotionInstanceTypeNV =
-        AccelerationStructureMotionInstanceTypeNV;
+    pub type VkAccelerationStructureMotionInstanceDataNV = AccelerationStructureMotionInstanceDataNV;
+    pub type VkAccelerationStructureMotionInstanceTypeNV = AccelerationStructureMotionInstanceTypeNV;
     pub type VkAccelerationStructureMotionInfoFlagsNV = AccelerationStructureMotionInfoFlagsNV;
-    pub type VkAccelerationStructureMotionInstanceFlagsNV =
-        AccelerationStructureMotionInstanceFlagsNV;
+    pub type VkAccelerationStructureMotionInstanceFlagsNV = AccelerationStructureMotionInstanceFlagsNV;
     impl PhysicalDeviceRayTracingMotionBlurFeaturesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceRayTracingMotionBlurFeaturesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceRayTracingMotionBlurFeaturesNV {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl AccelerationStructureGeometryMotionTrianglesDataNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkAccelerationStructureGeometryMotionTrianglesDataNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkAccelerationStructureGeometryMotionTrianglesDataNV {
             unsafe { core::mem::transmute(self) }
         }
     }

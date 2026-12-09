@@ -92,8 +92,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceQueuePerfHintFeaturesQCOM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_QUEUE_PERF_HINT_FEATURES_QCOM;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_QUEUE_PERF_HINT_FEATURES_QCOM;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceQueuePerfHintFeaturesQCOM<'_> {}
@@ -141,14 +140,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceQueuePerfHintPropertiesQCOM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_QUEUE_PERF_HINT_PROPERTIES_QCOM;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_QUEUE_PERF_HINT_PROPERTIES_QCOM;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceQueuePerfHintPropertiesQCOM<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceQueuePerfHintPropertiesQCOM<'_> {}
 
     impl Default for PhysicalDeviceQueuePerfHintPropertiesQCOM<'_> {
         fn default() -> Self {
@@ -208,10 +203,8 @@ pub(super) mod defs {
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkQueueSetPerfHintQCOM.html>
-    pub type PFN_vkQueueSetPerfHintQCOM = unsafe extern "system" fn(
-        queue: Queue,
-        p_perf_hint_info: *const PerfHintInfoQCOM<'_>,
-    ) -> vk::Result;
+    pub type PFN_vkQueueSetPerfHintQCOM =
+        unsafe extern "system" fn(queue: Queue, p_perf_hint_info: *const PerfHintInfoQCOM<'_>) -> vk::Result;
 }
 
 #[cfg(feature = "ffi")]
@@ -220,10 +213,8 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkPerfHintInfoQCOM = PerfHintInfoQCOM<'static>;
-    pub type VkPhysicalDeviceQueuePerfHintFeaturesQCOM =
-        PhysicalDeviceQueuePerfHintFeaturesQCOM<'static>;
-    pub type VkPhysicalDeviceQueuePerfHintPropertiesQCOM =
-        PhysicalDeviceQueuePerfHintPropertiesQCOM<'static>;
+    pub type VkPhysicalDeviceQueuePerfHintFeaturesQCOM = PhysicalDeviceQueuePerfHintFeaturesQCOM<'static>;
+    pub type VkPhysicalDeviceQueuePerfHintPropertiesQCOM = PhysicalDeviceQueuePerfHintPropertiesQCOM<'static>;
     pub type VkPerfHintTypeQCOM = PerfHintTypeQCOM;
     impl PerfHintInfoQCOM<'_> {
         #[inline]
@@ -255,9 +246,7 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                queue_set_perf_hint: transmute(
-                    load(c"vkQueueSetPerfHintQCOM").ok_or(MissingEntryPointError)?,
-                ),
+                queue_set_perf_hint: transmute(load(c"vkQueueSetPerfHintQCOM").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -266,11 +255,7 @@ impl LoadDeviceFn for DeviceFn {
 impl DeviceFn {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkQueueSetPerfHintQCOM.html>
     #[inline]
-    pub unsafe fn queue_set_perf_hint(
-        &self,
-        queue: Queue,
-        perf_hint_info: &PerfHintInfoQCOM<'_>,
-    ) -> crate::Result<()> {
+    pub unsafe fn queue_set_perf_hint(&self, queue: Queue, perf_hint_info: &PerfHintInfoQCOM<'_>) -> crate::Result<()> {
         unsafe {
             let result = (self.queue_set_perf_hint)(queue, perf_hint_info);
 

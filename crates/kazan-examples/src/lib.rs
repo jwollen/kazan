@@ -7,9 +7,7 @@
     unused_qualifications
 )]
 
-use std::{
-    borrow::Cow, cell::RefCell, default::Default, error::Error, ffi, ops::Drop, os::raw::c_char,
-};
+use std::{borrow::Cow, cell::RefCell, default::Default, error::Error, ffi, ops::Drop, os::raw::c_char};
 
 pub use kazan::read_spv;
 use kazan::{
@@ -59,22 +57,17 @@ pub fn record_submit_commandbuffer<F: FnOnce(&vk1_0::DeviceFn, vk::CommandBuffer
 ) {
     unsafe {
         device_fn
-            .reset_command_buffer(
-                command_buffer,
-                vk::CommandBufferResetFlagBits::RELEASE_RESOURCES.into(),
-            )
+            .reset_command_buffer(command_buffer, vk::CommandBufferResetFlagBits::RELEASE_RESOURCES.into())
             .expect("Reset command buffer failed.");
 
-        let command_buffer_begin_info = vk::CommandBufferBeginInfo::default()
-            .flags(vk::CommandBufferUsageFlagBits::ONE_TIME_SUBMIT.into());
+        let command_buffer_begin_info =
+            vk::CommandBufferBeginInfo::default().flags(vk::CommandBufferUsageFlagBits::ONE_TIME_SUBMIT.into());
 
         device_fn
             .begin_command_buffer(command_buffer, &command_buffer_begin_info)
             .expect("Begin commandbuffer");
         f(device_fn, command_buffer);
-        device_fn
-            .end_command_buffer(command_buffer)
-            .expect("End commandbuffer");
+        device_fn.end_command_buffer(command_buffer).expect("End commandbuffer");
 
         let command_buffers = vec![command_buffer];
 
@@ -110,9 +103,7 @@ unsafe extern "system" fn vulkan_debug_callback(
         unsafe { ffi::CStr::from_ptr(callback_data.p_message).to_string_lossy() }
     };
 
-    println!(
-        "{message_severity:?}:\n{message_type:?} [{message_id_name} ({message_id_number})] : {message}\n",
-    );
+    println!("{message_severity:?}:\n{message_type:?} [{message_id_name} ({message_id_number})] : {message}\n",);
 
     vk::FALSE
 }
@@ -126,8 +117,7 @@ pub fn find_memorytype_index(
         .iter()
         .enumerate()
         .find(|(index, memory_type)| {
-            (1 << index) & memory_req.memory_type_bits != 0
-                && memory_type.property_flags & flags == flags
+            (1 << index) & memory_req.memory_type_bits != 0 && memory_type.property_flags & flags == flags
         })
         .map(|(index, _memory_type)| index as _)
 }
@@ -199,23 +189,15 @@ impl ExampleBase {
                     let mut frame_index = self.frame_index.borrow_mut();
 
                     // The fence from 3 frames ago, that will also be signaled this frame
-                    let draw_commands_reuse_fence =
-                        self.draw_commands_reuse_fences[*frame_index % MAX_FRAME_LATENCY];
+                    let draw_commands_reuse_fence = self.draw_commands_reuse_fences[*frame_index % MAX_FRAME_LATENCY];
                     unsafe {
-                        self.device_fn.wait_for_fences(
-                            self.device,
-                            &[draw_commands_reuse_fence],
-                            true,
-                            u64::MAX,
-                        )
+                        self.device_fn
+                            .wait_for_fences(self.device, &[draw_commands_reuse_fence], true, u64::MAX)
                     }
                     .expect("Wait for fence failed.");
 
-                    unsafe {
-                        self.device_fn
-                            .reset_fences(self.device, &[draw_commands_reuse_fence])
-                    }
-                    .expect("Reset fences failed.");
+                    unsafe { self.device_fn.reset_fences(self.device, &[draw_commands_reuse_fence]) }
+                        .expect("Reset fences failed.");
 
                     f(*frame_index);
                     *frame_index += 1;
@@ -241,23 +223,18 @@ impl ExampleBase {
             let app_name = c"VulkanTriangle";
 
             let layer_names = [c"VK_LAYER_KHRONOS_validation"];
-            let layers_names_raw: Vec<*const c_char> = layer_names
-                .iter()
-                .map(|raw_name| raw_name.as_ptr())
-                .collect();
+            let layers_names_raw: Vec<*const c_char> = layer_names.iter().map(|raw_name| raw_name.as_ptr()).collect();
 
             let display_handle = window.display_handle()?.as_raw();
             let required = kazan::window::required_extensions(display_handle)?;
-            let mut extension_names: Vec<*const c_char> =
-                required.names().map(|n| n.as_ptr()).collect();
+            let mut extension_names: Vec<*const c_char> = required.names().map(|n| n.as_ptr()).collect();
             extension_names.push(debug_utils::EXTENSION_NAME.as_ptr());
 
             #[cfg(any(target_os = "macos", target_os = "ios"))]
             {
                 extension_names.push(vk::khr::portability_enumeration::EXTENSION_NAME.as_ptr());
                 // Enabling this extension is a requirement when using `VK_KHR_portability_subset`
-                extension_names
-                    .push(vk::khr::get_physical_device_properties2::EXTENSION_NAME.as_ptr());
+                extension_names.push(vk::khr::get_physical_device_properties2::EXTENSION_NAME.as_ptr());
             }
 
             let appinfo = vk::ApplicationInfo::default()
@@ -310,8 +287,7 @@ impl ExampleBase {
             let window_fn = kazan::window::InstanceFn::load(&entry, instance);
 
             let window_handle = window.window_handle()?.as_raw();
-            let surface =
-                window_fn.create_surface(instance, display_handle, window_handle, None)?;
+            let surface = window_fn.create_surface(instance, display_handle, window_handle, None)?;
 
             let mut pdevices = Vec::new();
             instance_fn
@@ -321,29 +297,18 @@ impl ExampleBase {
                 .iter()
                 .find_map(|pdevice| {
                     let mut queue_family_props = Vec::new();
-                    instance_fn.get_physical_device_queue_family_properties(
-                        *pdevice,
-                        &mut queue_family_props,
-                    );
-                    queue_family_props
-                        .iter()
-                        .enumerate()
-                        .find_map(|(index, info)| {
-                            let supports_graphic_and_surface =
-                                info.queue_flags.contains_bit(vk::QueueFlagBits::GRAPHICS)
-                                    && surface_fn
-                                        .get_physical_device_surface_support(
-                                            *pdevice,
-                                            index as u32,
-                                            surface,
-                                        )
-                                        .unwrap();
-                            if supports_graphic_and_surface {
-                                Some((*pdevice, index))
-                            } else {
-                                None
-                            }
-                        })
+                    instance_fn.get_physical_device_queue_family_properties(*pdevice, &mut queue_family_props);
+                    queue_family_props.iter().enumerate().find_map(|(index, info)| {
+                        let supports_graphic_and_surface = info.queue_flags.contains_bit(vk::QueueFlagBits::GRAPHICS)
+                            && surface_fn
+                                .get_physical_device_surface_support(*pdevice, index as u32, surface)
+                                .unwrap();
+                        if supports_graphic_and_surface {
+                            Some((*pdevice, index))
+                        } else {
+                            None
+                        }
+                    })
                 })
                 .expect("Couldn't find suitable device.");
             let queue_family_index = queue_family_index as u32;
@@ -367,9 +332,7 @@ impl ExampleBase {
                 .enabled_extension_names(&device_extension_names_raw)
                 .enabled_features(&features);
 
-            let device = instance_fn
-                .create_device(pdevice, &device_create_info, None)
-                .unwrap();
+            let device = instance_fn.create_device(pdevice, &device_create_info, None).unwrap();
 
             let device_fn = vk1_0::DeviceFn::load(&instance_fn, device).unwrap();
 
@@ -385,9 +348,7 @@ impl ExampleBase {
                 .get_physical_device_surface_capabilities(pdevice, surface)
                 .unwrap();
             let mut desired_image_count = surface_capabilities.min_image_count + 1;
-            if surface_capabilities.max_image_count > 0
-                && desired_image_count > surface_capabilities.max_image_count
-            {
+            if surface_capabilities.max_image_count > 0 && desired_image_count > surface_capabilities.max_image_count {
                 desired_image_count = surface_capabilities.max_image_count;
             }
             let surface_resolution = match surface_capabilities.current_extent.width {
@@ -438,9 +399,7 @@ impl ExampleBase {
                 .flags(vk::CommandPoolCreateFlagBits::RESET_COMMAND_BUFFER.into())
                 .queue_family_index(queue_family_index);
 
-            let pool = device_fn
-                .create_command_pool(device, &pool_create_info, None)
-                .unwrap();
+            let pool = device_fn.create_command_pool(device, &pool_create_info, None).unwrap();
 
             let command_buffer_allocate_info = vk::CommandBufferAllocateInfo::default()
                 .command_buffer_count(2 + MAX_FRAME_LATENCY as u32)
@@ -449,17 +408,11 @@ impl ExampleBase {
 
             let mut command_buffers = vec![vk::CommandBuffer::null(); 2 + MAX_FRAME_LATENCY];
             device_fn
-                .allocate_command_buffers(
-                    device,
-                    &command_buffer_allocate_info,
-                    &mut command_buffers,
-                )
+                .allocate_command_buffers(device, &command_buffer_allocate_info, &mut command_buffers)
                 .unwrap();
             let setup_command_buffer = command_buffers[0];
             let app_setup_command_buffer = command_buffers[1];
-            let draw_command_buffers = command_buffers[2..][..MAX_FRAME_LATENCY]
-                .try_into()
-                .unwrap();
+            let draw_command_buffers = command_buffers[2..][..MAX_FRAME_LATENCY].try_into().unwrap();
 
             let mut present_images = Vec::new();
             swapchain_fn
@@ -485,13 +438,10 @@ impl ExampleBase {
                             layer_count: 1,
                         })
                         .image(image);
-                    device_fn
-                        .create_image_view(device, &create_view_info, None)
-                        .unwrap()
+                    device_fn.create_image_view(device, &create_view_info, None).unwrap()
                 })
                 .collect();
-            let device_memory_properties =
-                instance_fn.get_physical_device_memory_properties(pdevice);
+            let device_memory_properties = instance_fn.get_physical_device_memory_properties(pdevice);
             let depth_image_create_info = vk::ImageCreateInfo::default()
                 .image_type(vk::ImageType::_2D)
                 .format(vk::Format::D16_UNORM)
@@ -503,11 +453,8 @@ impl ExampleBase {
                 .usage(vk::ImageUsageFlagBits::DEPTH_STENCIL_ATTACHMENT.into())
                 .sharing_mode(vk::SharingMode::EXCLUSIVE);
 
-            let depth_image = device_fn
-                .create_image(device, &depth_image_create_info, None)
-                .unwrap();
-            let depth_image_memory_req =
-                device_fn.get_image_memory_requirements(device, depth_image);
+            let depth_image = device_fn.create_image(device, &depth_image_create_info, None).unwrap();
+            let depth_image_memory_req = device_fn.get_image_memory_requirements(device, depth_image);
             let depth_image_memory_index = find_memorytype_index(
                 &depth_image_memory_req,
                 &device_memory_properties,
@@ -594,8 +541,7 @@ impl ExampleBase {
                 })
                 .collect();
 
-            let fence_create_info =
-                vk::FenceCreateInfo::default().flags(vk::FenceCreateFlagBits::SIGNALED.into());
+            let fence_create_info = vk::FenceCreateInfo::default().flags(vk::FenceCreateFlagBits::SIGNALED.into());
 
             let draw_commands_reuse_fences = std::array::from_fn(|_| {
                 device_fn
@@ -646,38 +592,27 @@ impl Drop for ExampleBase {
         unsafe {
             self.device_fn.device_wait_idle(self.device).unwrap();
             for &semaphore in &self.present_complete_semaphores {
-                self.device_fn
-                    .destroy_semaphore(self.device, semaphore, None);
+                self.device_fn.destroy_semaphore(self.device, semaphore, None);
             }
             for &semaphore in &self.rendering_complete_semaphores {
-                self.device_fn
-                    .destroy_semaphore(self.device, semaphore, None);
+                self.device_fn.destroy_semaphore(self.device, semaphore, None);
             }
             for &fence in &self.draw_commands_reuse_fences {
                 self.device_fn.destroy_fence(self.device, fence, None);
             }
-            self.device_fn
-                .free_memory(self.device, self.depth_image_memory, None);
+            self.device_fn.free_memory(self.device, self.depth_image_memory, None);
             self.device_fn
                 .destroy_image_view(self.device, self.depth_image_view, None);
-            self.device_fn
-                .destroy_image(self.device, self.depth_image, None);
+            self.device_fn.destroy_image(self.device, self.depth_image, None);
             for &image_view in &self.present_image_views {
-                self.device_fn
-                    .destroy_image_view(self.device, image_view, None);
+                self.device_fn.destroy_image_view(self.device, image_view, None);
             }
-            self.device_fn
-                .destroy_command_pool(self.device, self.pool, None);
-            self.swapchain_fn
-                .destroy_swapchain(self.device, self.swapchain, None);
+            self.device_fn.destroy_command_pool(self.device, self.pool, None);
+            self.swapchain_fn.destroy_swapchain(self.device, self.swapchain, None);
             self.device_fn.destroy_device(self.device, None);
-            self.surface_fn
-                .destroy_surface(self.instance, self.surface, None);
-            self.debug_utils_fn.destroy_debug_utils_messenger(
-                self.instance,
-                self.debug_call_back,
-                None,
-            );
+            self.surface_fn.destroy_surface(self.instance, self.surface, None);
+            self.debug_utils_fn
+                .destroy_debug_utils_messenger(self.instance, self.debug_call_back, None);
             self.instance_fn.destroy_instance(self.instance, None);
         }
     }

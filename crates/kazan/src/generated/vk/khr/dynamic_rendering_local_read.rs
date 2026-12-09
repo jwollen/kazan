@@ -23,8 +23,7 @@ pub(super) mod defs {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkRenderingInputAttachmentIndexInfoKHR.html>
     pub type RenderingInputAttachmentIndexInfoKHR<'a> = RenderingInputAttachmentIndexInfo<'a>;
     pub type PFN_vkCmdSetRenderingAttachmentLocationsKHR = PFN_vkCmdSetRenderingAttachmentLocations;
-    pub type PFN_vkCmdSetRenderingInputAttachmentIndicesKHR =
-        PFN_vkCmdSetRenderingInputAttachmentIndices;
+    pub type PFN_vkCmdSetRenderingInputAttachmentIndicesKHR = PFN_vkCmdSetRenderingInputAttachmentIndices;
 }
 
 #[cfg(feature = "ffi")]
@@ -50,12 +49,10 @@ impl LoadDeviceFn for DeviceFn {
         unsafe {
             Ok(Self {
                 cmd_set_rendering_attachment_locations: transmute(
-                    load(c"vkCmdSetRenderingAttachmentLocationsKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkCmdSetRenderingAttachmentLocationsKHR").ok_or(MissingEntryPointError)?,
                 ),
                 cmd_set_rendering_input_attachment_indices: transmute(
-                    load(c"vkCmdSetRenderingInputAttachmentIndicesKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkCmdSetRenderingInputAttachmentIndicesKHR").ok_or(MissingEntryPointError)?,
                 ),
             })
         }
@@ -80,11 +77,6 @@ impl DeviceFn {
         command_buffer: CommandBuffer,
         input_attachment_index_info: &RenderingInputAttachmentIndexInfo<'_>,
     ) {
-        unsafe {
-            (self.cmd_set_rendering_input_attachment_indices)(
-                command_buffer,
-                input_attachment_index_info,
-            )
-        }
+        unsafe { (self.cmd_set_rendering_input_attachment_indices)(command_buffer, input_attachment_index_info) }
     }
 }

@@ -43,14 +43,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceCooperativeMatrixFeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_FEATURES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceCooperativeMatrixFeaturesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceCooperativeMatrixFeaturesKHR<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceCooperativeMatrixFeaturesKHR<'_> {}
 
     impl Default for PhysicalDeviceCooperativeMatrixFeaturesKHR<'_> {
@@ -77,8 +73,7 @@ pub(super) mod defs {
             mut self,
             cooperative_matrix_robust_buffer_access: bool,
         ) -> Self {
-            self.cooperative_matrix_robust_buffer_access =
-                cooperative_matrix_robust_buffer_access.into();
+            self.cooperative_matrix_robust_buffer_access = cooperative_matrix_robust_buffer_access.into();
             self
         }
     }
@@ -226,14 +221,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceCooperativeMatrixPropertiesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_PROPERTIES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_PROPERTIES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceCooperativeMatrixPropertiesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceCooperativeMatrixPropertiesKHR<'_> {}
 
     impl Default for PhysicalDeviceCooperativeMatrixPropertiesKHR<'_> {
         fn default() -> Self {
@@ -397,12 +388,11 @@ pub(super) mod defs {
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR.html>
-    pub type PFN_vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR =
-        unsafe extern "system" fn(
-            physical_device: PhysicalDevice,
-            p_property_count: *mut u32,
-            p_properties: *mut CooperativeMatrixPropertiesKHR<'_>,
-        ) -> vk::Result;
+    pub type PFN_vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR = unsafe extern "system" fn(
+        physical_device: PhysicalDevice,
+        p_property_count: *mut u32,
+        p_properties: *mut CooperativeMatrixPropertiesKHR<'_>,
+    ) -> vk::Result;
 }
 
 #[cfg(feature = "ffi")]
@@ -410,18 +400,14 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceCooperativeMatrixFeaturesKHR =
-        PhysicalDeviceCooperativeMatrixFeaturesKHR<'static>;
+    pub type VkPhysicalDeviceCooperativeMatrixFeaturesKHR = PhysicalDeviceCooperativeMatrixFeaturesKHR<'static>;
     pub type VkCooperativeMatrixPropertiesKHR = CooperativeMatrixPropertiesKHR<'static>;
-    pub type VkPhysicalDeviceCooperativeMatrixPropertiesKHR =
-        PhysicalDeviceCooperativeMatrixPropertiesKHR<'static>;
+    pub type VkPhysicalDeviceCooperativeMatrixPropertiesKHR = PhysicalDeviceCooperativeMatrixPropertiesKHR<'static>;
     pub type VkScopeKHR = ScopeKHR;
     pub type VkComponentTypeKHR = ComponentTypeKHR;
     impl PhysicalDeviceCooperativeMatrixFeaturesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceCooperativeMatrixFeaturesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceCooperativeMatrixFeaturesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -433,17 +419,14 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceCooperativeMatrixPropertiesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceCooperativeMatrixPropertiesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceCooperativeMatrixPropertiesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
 }
 
 pub struct InstanceFn {
-    get_physical_device_cooperative_matrix_properties:
-        PFN_vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR,
+    get_physical_device_cooperative_matrix_properties: PFN_vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR,
 }
 
 impl LoadInstanceFn for InstanceFn {
@@ -453,8 +436,7 @@ impl LoadInstanceFn for InstanceFn {
         unsafe {
             Ok(Self {
                 get_physical_device_cooperative_matrix_properties: transmute(
-                    load(c"vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR").ok_or(MissingEntryPointError)?,
                 ),
             })
         }

@@ -16,8 +16,7 @@ pub(super) mod defs {
     use core::ptr;
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceVulkanMemoryModelFeaturesKHR.html>
-    pub type PhysicalDeviceVulkanMemoryModelFeaturesKHR<'a> =
-        PhysicalDeviceVulkanMemoryModelFeatures<'a>;
+    pub type PhysicalDeviceVulkanMemoryModelFeaturesKHR<'a> = PhysicalDeviceVulkanMemoryModelFeatures<'a>;
 }
 
 #[cfg(feature = "ffi")]
@@ -25,6 +24,5 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceVulkanMemoryModelFeaturesKHR =
-        PhysicalDeviceVulkanMemoryModelFeaturesKHR<'static>;
+    pub type VkPhysicalDeviceVulkanMemoryModelFeaturesKHR = PhysicalDeviceVulkanMemoryModelFeaturesKHR<'static>;
 }

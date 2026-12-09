@@ -99,10 +99,7 @@ pub(super) mod defs {
 
     impl<'a> DisplayPlaneProperties2KHR<'a> {
         #[inline]
-        pub fn display_plane_properties(
-            mut self,
-            display_plane_properties: DisplayPlanePropertiesKHR,
-        ) -> Self {
+        pub fn display_plane_properties(mut self, display_plane_properties: DisplayPlanePropertiesKHR) -> Self {
             self.display_plane_properties = display_plane_properties;
             self
         }
@@ -147,10 +144,7 @@ pub(super) mod defs {
 
     impl<'a> DisplayModeProperties2KHR<'a> {
         #[inline]
-        pub fn display_mode_properties(
-            mut self,
-            display_mode_properties: DisplayModePropertiesKHR,
-        ) -> Self {
+        pub fn display_mode_properties(mut self, display_mode_properties: DisplayModePropertiesKHR) -> Self {
             self.display_mode_properties = display_mode_properties;
             self
         }
@@ -260,15 +254,13 @@ pub(super) mod defs {
         physical_device: PhysicalDevice,
         p_property_count: *mut u32,
         p_properties: *mut DisplayProperties2KHR<'_>,
-    )
-        -> vk::Result;
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceDisplayPlaneProperties2KHR.html>
-    pub type PFN_vkGetPhysicalDeviceDisplayPlaneProperties2KHR =
-        unsafe extern "system" fn(
-            physical_device: PhysicalDevice,
-            p_property_count: *mut u32,
-            p_properties: *mut DisplayPlaneProperties2KHR<'_>,
-        ) -> vk::Result;
+    pub type PFN_vkGetPhysicalDeviceDisplayPlaneProperties2KHR = unsafe extern "system" fn(
+        physical_device: PhysicalDevice,
+        p_property_count: *mut u32,
+        p_properties: *mut DisplayPlaneProperties2KHR<'_>,
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetDisplayModeProperties2KHR.html>
     pub type PFN_vkGetDisplayModeProperties2KHR = unsafe extern "system" fn(
         physical_device: PhysicalDevice,
@@ -328,8 +320,7 @@ pub(super) mod ffi {
 
 pub struct InstanceFn {
     get_physical_device_display_properties2: PFN_vkGetPhysicalDeviceDisplayProperties2KHR,
-    get_physical_device_display_plane_properties2:
-        PFN_vkGetPhysicalDeviceDisplayPlaneProperties2KHR,
+    get_physical_device_display_plane_properties2: PFN_vkGetPhysicalDeviceDisplayPlaneProperties2KHR,
     get_display_mode_properties2: PFN_vkGetDisplayModeProperties2KHR,
     get_display_plane_capabilities2: PFN_vkGetDisplayPlaneCapabilities2KHR,
 }
@@ -341,12 +332,10 @@ impl LoadInstanceFn for InstanceFn {
         unsafe {
             Ok(Self {
                 get_physical_device_display_properties2: transmute(
-                    load(c"vkGetPhysicalDeviceDisplayProperties2KHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceDisplayProperties2KHR").ok_or(MissingEntryPointError)?,
                 ),
                 get_physical_device_display_plane_properties2: transmute(
-                    load(c"vkGetPhysicalDeviceDisplayPlaneProperties2KHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceDisplayPlaneProperties2KHR").ok_or(MissingEntryPointError)?,
                 ),
                 get_display_mode_properties2: transmute(
                     load(c"vkGetDisplayModeProperties2KHR").ok_or(MissingEntryPointError)?,
@@ -369,11 +358,8 @@ impl InstanceFn {
     ) -> crate::Result<()> {
         unsafe {
             let call = |property_count, properties| {
-                let result = (self.get_physical_device_display_properties2)(
-                    physical_device,
-                    property_count,
-                    properties as _,
-                );
+                let result =
+                    (self.get_physical_device_display_properties2)(physical_device, property_count, properties as _);
 
                 match result {
                     VkResult::SUCCESS => Ok(()),
@@ -434,12 +420,8 @@ impl InstanceFn {
     ) -> crate::Result<()> {
         unsafe {
             let call = |property_count, properties| {
-                let result = (self.get_display_mode_properties2)(
-                    physical_device,
-                    display,
-                    property_count,
-                    properties as _,
-                );
+                let result =
+                    (self.get_display_mode_properties2)(physical_device, display, property_count, properties as _);
 
                 match result {
                     VkResult::SUCCESS => Ok(()),
@@ -467,11 +449,7 @@ impl InstanceFn {
         capabilities: &mut DisplayPlaneCapabilities2KHR<'_>,
     ) -> crate::Result<()> {
         unsafe {
-            let result = (self.get_display_plane_capabilities2)(
-                physical_device,
-                display_plane_info,
-                capabilities,
-            );
+            let result = (self.get_display_plane_capabilities2)(physical_device, display_plane_info, capabilities);
 
             match result {
                 VkResult::SUCCESS => Ok(()),

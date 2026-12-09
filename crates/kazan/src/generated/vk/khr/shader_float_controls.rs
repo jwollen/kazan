@@ -18,8 +18,7 @@ pub(super) mod defs {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkShaderFloatControlsIndependenceKHR.html>
     pub type ShaderFloatControlsIndependenceKHR = ShaderFloatControlsIndependence;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceFloatControlsPropertiesKHR.html>
-    pub type PhysicalDeviceFloatControlsPropertiesKHR<'a> =
-        PhysicalDeviceFloatControlsProperties<'a>;
+    pub type PhysicalDeviceFloatControlsPropertiesKHR<'a> = PhysicalDeviceFloatControlsProperties<'a>;
 }
 
 #[cfg(feature = "ffi")]
@@ -28,6 +27,5 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkShaderFloatControlsIndependenceKHR = ShaderFloatControlsIndependenceKHR;
-    pub type VkPhysicalDeviceFloatControlsPropertiesKHR =
-        PhysicalDeviceFloatControlsPropertiesKHR<'static>;
+    pub type VkPhysicalDeviceFloatControlsPropertiesKHR = PhysicalDeviceFloatControlsPropertiesKHR<'static>;
 }

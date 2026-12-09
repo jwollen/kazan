@@ -33,27 +33,17 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceShaderImageAtomicInt64FeaturesEXT")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "shader_image_int64_atomics",
-                    &self.shader_image_int64_atomics,
-                )
-                .field(
-                    "sparse_image_int64_atomics",
-                    &self.sparse_image_int64_atomics,
-                )
+                .field("shader_image_int64_atomics", &self.shader_image_int64_atomics)
+                .field("sparse_image_int64_atomics", &self.sparse_image_int64_atomics)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderImageAtomicInt64FeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_IMAGE_ATOMIC_INT64_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_IMAGE_ATOMIC_INT64_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceShaderImageAtomicInt64FeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceShaderImageAtomicInt64FeaturesEXT<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceShaderImageAtomicInt64FeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceShaderImageAtomicInt64FeaturesEXT<'_> {
@@ -92,9 +82,7 @@ pub(super) mod ffi {
         PhysicalDeviceShaderImageAtomicInt64FeaturesEXT<'static>;
     impl PhysicalDeviceShaderImageAtomicInt64FeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceShaderImageAtomicInt64FeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceShaderImageAtomicInt64FeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

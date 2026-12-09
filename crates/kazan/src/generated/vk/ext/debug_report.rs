@@ -347,9 +347,7 @@ impl LoadInstanceFn for InstanceFn {
                 destroy_debug_report_callback: transmute(
                     load(c"vkDestroyDebugReportCallbackEXT").ok_or(MissingEntryPointError)?,
                 ),
-                debug_report_message: transmute(
-                    load(c"vkDebugReportMessageEXT").ok_or(MissingEntryPointError)?,
-                ),
+                debug_report_message: transmute(load(c"vkDebugReportMessageEXT").ok_or(MissingEntryPointError)?),
             })
         }
     }

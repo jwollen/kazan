@@ -24,8 +24,7 @@ pub(super) mod defs {
     pub type PFN_vkGetDeviceInternalHandleNV =
         unsafe extern "system" fn(device: Device, p_handle: *mut InternalHandleNV);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetQueueInternalHandleNV.html>
-    pub type PFN_vkGetQueueInternalHandleNV =
-        unsafe extern "system" fn(queue: Queue, p_handle: *mut InternalHandleNV);
+    pub type PFN_vkGetQueueInternalHandleNV = unsafe extern "system" fn(queue: Queue, p_handle: *mut InternalHandleNV);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetCommandBufferInternalHandleNV.html>
     pub type PFN_vkGetCommandBufferInternalHandleNV =
         unsafe extern "system" fn(command_buffer: CommandBuffer, p_handle: *mut InternalHandleNV);
@@ -60,10 +59,7 @@ impl LoadInstanceFn for InstanceFn {
 impl InstanceFn {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceInternalHandleNV.html>
     #[inline]
-    pub unsafe fn get_physical_device_internal_handle(
-        &self,
-        physical_device: PhysicalDevice,
-    ) -> InternalHandleNV {
+    pub unsafe fn get_physical_device_internal_handle(&self, physical_device: PhysicalDevice) -> InternalHandleNV {
         unsafe {
             let mut handle = core::mem::MaybeUninit::uninit();
             (self.get_physical_device_internal_handle)(physical_device, handle.as_mut_ptr());
@@ -121,10 +117,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetCommandBufferInternalHandleNV.html>
     #[inline]
-    pub unsafe fn get_command_buffer_internal_handle(
-        &self,
-        command_buffer: CommandBuffer,
-    ) -> InternalHandleNV {
+    pub unsafe fn get_command_buffer_internal_handle(&self, command_buffer: CommandBuffer) -> InternalHandleNV {
         unsafe {
             let mut handle = core::mem::MaybeUninit::uninit();
             (self.get_command_buffer_internal_handle)(command_buffer, handle.as_mut_ptr());

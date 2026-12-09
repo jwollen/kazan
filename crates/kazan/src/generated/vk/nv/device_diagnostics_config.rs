@@ -38,8 +38,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceDiagnosticsConfigFeaturesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_DIAGNOSTICS_CONFIG_FEATURES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_DIAGNOSTICS_CONFIG_FEATURES_NV;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceDiagnosticsConfigFeaturesNV<'_> {}
@@ -87,8 +86,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DeviceDiagnosticsConfigCreateInfoNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DEVICE_DIAGNOSTICS_CONFIG_CREATE_INFO_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::DEVICE_DIAGNOSTICS_CONFIG_CREATE_INFO_NV;
     }
 
     unsafe impl Extends<DeviceCreateInfo<'_>> for DeviceDiagnosticsConfigCreateInfoNV<'_> {}
@@ -116,11 +114,7 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct DeviceDiagnosticsConfigFlagsNV(Flags);
-    vk_bitflags_wrapped!(
-        DeviceDiagnosticsConfigFlagsNV,
-        Flags,
-        DeviceDiagnosticsConfigFlagBitsNV
-    );
+    vk_bitflags_wrapped!(DeviceDiagnosticsConfigFlagsNV, Flags, DeviceDiagnosticsConfigFlagBitsNV);
 
     impl fmt::Debug for DeviceDiagnosticsConfigFlagsNV {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -181,8 +175,7 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceDiagnosticsConfigFeaturesNV =
-        PhysicalDeviceDiagnosticsConfigFeaturesNV<'static>;
+    pub type VkPhysicalDeviceDiagnosticsConfigFeaturesNV = PhysicalDeviceDiagnosticsConfigFeaturesNV<'static>;
     pub type VkDeviceDiagnosticsConfigCreateInfoNV = DeviceDiagnosticsConfigCreateInfoNV<'static>;
     pub type VkDeviceDiagnosticsConfigFlagsNV = DeviceDiagnosticsConfigFlagsNV;
     pub type VkDeviceDiagnosticsConfigFlagBitsNV = DeviceDiagnosticsConfigFlagBitsNV;

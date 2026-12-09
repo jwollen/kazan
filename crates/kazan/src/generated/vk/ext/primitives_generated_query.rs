@@ -34,10 +34,7 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDevicePrimitivesGeneratedQueryFeaturesEXT")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "primitives_generated_query",
-                    &self.primitives_generated_query,
-                )
+                .field("primitives_generated_query", &self.primitives_generated_query)
                 .field(
                     "primitives_generated_query_with_rasterizer_discard",
                     &self.primitives_generated_query_with_rasterizer_discard,
@@ -51,18 +48,11 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDevicePrimitivesGeneratedQueryFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_PRIMITIVES_GENERATED_QUERY_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_PRIMITIVES_GENERATED_QUERY_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDevicePrimitivesGeneratedQueryFeaturesEXT<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDevicePrimitivesGeneratedQueryFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDevicePrimitivesGeneratedQueryFeaturesEXT<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDevicePrimitivesGeneratedQueryFeaturesEXT<'_> {}
 
     impl Default for PhysicalDevicePrimitivesGeneratedQueryFeaturesEXT<'_> {
         fn default() -> Self {
@@ -115,9 +105,7 @@ pub(super) mod ffi {
         PhysicalDevicePrimitivesGeneratedQueryFeaturesEXT<'static>;
     impl PhysicalDevicePrimitivesGeneratedQueryFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDevicePrimitivesGeneratedQueryFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDevicePrimitivesGeneratedQueryFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

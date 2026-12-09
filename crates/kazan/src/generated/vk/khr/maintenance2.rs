@@ -22,11 +22,9 @@ pub(super) mod defs {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkInputAttachmentAspectReferenceKHR.html>
     pub type InputAttachmentAspectReferenceKHR = InputAttachmentAspectReference;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkRenderPassInputAttachmentAspectCreateInfoKHR.html>
-    pub type RenderPassInputAttachmentAspectCreateInfoKHR<'a> =
-        RenderPassInputAttachmentAspectCreateInfo<'a>;
+    pub type RenderPassInputAttachmentAspectCreateInfoKHR<'a> = RenderPassInputAttachmentAspectCreateInfo<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDevicePointClippingPropertiesKHR.html>
-    pub type PhysicalDevicePointClippingPropertiesKHR<'a> =
-        PhysicalDevicePointClippingProperties<'a>;
+    pub type PhysicalDevicePointClippingPropertiesKHR<'a> = PhysicalDevicePointClippingProperties<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkImageViewUsageCreateInfoKHR.html>
     pub type ImageViewUsageCreateInfoKHR<'a> = ImageViewUsageCreateInfo<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPipelineTessellationDomainOriginStateCreateInfoKHR.html>
@@ -42,10 +40,8 @@ pub(super) mod ffi {
     pub type VkPointClippingBehaviorKHR = PointClippingBehaviorKHR;
     pub type VkTessellationDomainOriginKHR = TessellationDomainOriginKHR;
     pub type VkInputAttachmentAspectReferenceKHR = InputAttachmentAspectReferenceKHR;
-    pub type VkRenderPassInputAttachmentAspectCreateInfoKHR =
-        RenderPassInputAttachmentAspectCreateInfoKHR<'static>;
-    pub type VkPhysicalDevicePointClippingPropertiesKHR =
-        PhysicalDevicePointClippingPropertiesKHR<'static>;
+    pub type VkRenderPassInputAttachmentAspectCreateInfoKHR = RenderPassInputAttachmentAspectCreateInfoKHR<'static>;
+    pub type VkPhysicalDevicePointClippingPropertiesKHR = PhysicalDevicePointClippingPropertiesKHR<'static>;
     pub type VkImageViewUsageCreateInfoKHR = ImageViewUsageCreateInfoKHR<'static>;
     pub type VkPipelineTessellationDomainOriginStateCreateInfoKHR =
         PipelineTessellationDomainOriginStateCreateInfoKHR<'static>;

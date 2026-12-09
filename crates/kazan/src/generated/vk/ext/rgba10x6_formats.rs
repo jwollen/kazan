@@ -41,8 +41,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceRGBA10X6FormatsFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_RGBA10X6_FORMATS_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_RGBA10X6_FORMATS_FEATURES_EXT;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceRGBA10X6FormatsFeaturesEXT<'_> {}
@@ -65,8 +64,7 @@ pub(super) mod defs {
             mut self,
             format_rgba10x6_without_y_cb_cr_sampler: bool,
         ) -> Self {
-            self.format_rgba10x6_without_y_cb_cr_sampler =
-                format_rgba10x6_without_y_cb_cr_sampler.into();
+            self.format_rgba10x6_without_y_cb_cr_sampler = format_rgba10x6_without_y_cb_cr_sampler.into();
             self
         }
     }
@@ -77,8 +75,7 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceRGBA10X6FormatsFeaturesEXT =
-        PhysicalDeviceRGBA10X6FormatsFeaturesEXT<'static>;
+    pub type VkPhysicalDeviceRGBA10X6FormatsFeaturesEXT = PhysicalDeviceRGBA10X6FormatsFeaturesEXT<'static>;
     impl PhysicalDeviceRGBA10X6FormatsFeaturesEXT<'_> {
         #[inline]
         pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceRGBA10X6FormatsFeaturesEXT {

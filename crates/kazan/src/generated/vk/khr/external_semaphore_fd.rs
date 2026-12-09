@@ -186,12 +186,8 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                import_semaphore_fd: transmute(
-                    load(c"vkImportSemaphoreFdKHR").ok_or(MissingEntryPointError)?,
-                ),
-                get_semaphore_fd: transmute(
-                    load(c"vkGetSemaphoreFdKHR").ok_or(MissingEntryPointError)?,
-                ),
+                import_semaphore_fd: transmute(load(c"vkImportSemaphoreFdKHR").ok_or(MissingEntryPointError)?),
+                get_semaphore_fd: transmute(load(c"vkGetSemaphoreFdKHR").ok_or(MissingEntryPointError)?),
             })
         }
     }

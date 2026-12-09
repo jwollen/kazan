@@ -18,8 +18,7 @@ pub(super) mod defs {
     handle_nondispatchable!(
         ValidationCacheEXT,
         VALIDATION_CACHE_EXT,
-        doc =
-            "<https://registry.khronos.org/vulkan/specs/latest/man/html/VkValidationCacheEXT.html>"
+        doc = "<https://registry.khronos.org/vulkan/specs/latest/man/html/VkValidationCacheEXT.html>"
     );
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkValidationCacheCreateInfoEXT.html>
@@ -103,15 +102,11 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for ShaderModuleValidationCacheCreateInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::SHADER_MODULE_VALIDATION_CACHE_CREATE_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::SHADER_MODULE_VALIDATION_CACHE_CREATE_INFO_EXT;
     }
 
     unsafe impl Extends<ShaderModuleCreateInfo<'_>> for ShaderModuleValidationCacheCreateInfoEXT<'_> {}
-    unsafe impl Extends<PipelineShaderStageCreateInfo<'_>>
-        for ShaderModuleValidationCacheCreateInfoEXT<'_>
-    {
-    }
+    unsafe impl Extends<PipelineShaderStageCreateInfo<'_>> for ShaderModuleValidationCacheCreateInfoEXT<'_> {}
 
     impl Default for ShaderModuleValidationCacheCreateInfoEXT<'_> {
         fn default() -> Self {
@@ -212,8 +207,7 @@ pub(super) mod ffi {
 
     pub type VkValidationCacheEXT = ValidationCacheEXT;
     pub type VkValidationCacheCreateInfoEXT = ValidationCacheCreateInfoEXT<'static>;
-    pub type VkShaderModuleValidationCacheCreateInfoEXT =
-        ShaderModuleValidationCacheCreateInfoEXT<'static>;
+    pub type VkShaderModuleValidationCacheCreateInfoEXT = ShaderModuleValidationCacheCreateInfoEXT<'static>;
     pub type VkValidationCacheHeaderVersionEXT = ValidationCacheHeaderVersionEXT;
     pub type VkValidationCacheCreateFlagsEXT = ValidationCacheCreateFlagsEXT;
     impl ValidationCacheCreateInfoEXT<'_> {
@@ -243,15 +237,11 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                create_validation_cache: transmute(
-                    load(c"vkCreateValidationCacheEXT").ok_or(MissingEntryPointError)?,
-                ),
+                create_validation_cache: transmute(load(c"vkCreateValidationCacheEXT").ok_or(MissingEntryPointError)?),
                 destroy_validation_cache: transmute(
                     load(c"vkDestroyValidationCacheEXT").ok_or(MissingEntryPointError)?,
                 ),
-                merge_validation_caches: transmute(
-                    load(c"vkMergeValidationCachesEXT").ok_or(MissingEntryPointError)?,
-                ),
+                merge_validation_caches: transmute(load(c"vkMergeValidationCachesEXT").ok_or(MissingEntryPointError)?),
                 get_validation_cache_data: transmute(
                     load(c"vkGetValidationCacheDataEXT").ok_or(MissingEntryPointError)?,
                 ),
@@ -329,12 +319,7 @@ impl DeviceFn {
     ) -> crate::Result<()> {
         unsafe {
             let call = |data_size, data| {
-                let result = (self.get_validation_cache_data)(
-                    device,
-                    validation_cache,
-                    data_size,
-                    data as _,
-                );
+                let result = (self.get_validation_cache_data)(device, validation_cache, data_size, data as _);
 
                 match result {
                     VkResult::SUCCESS => Ok(()),

@@ -535,10 +535,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn use_combined_image_sampler_index(
-            mut self,
-            use_combined_image_sampler_index: bool,
-        ) -> Self {
+        pub fn use_combined_image_sampler_index(mut self, use_combined_image_sampler_index: bool) -> Self {
             self.use_combined_image_sampler_index = use_combined_image_sampler_index.into();
             self
         }
@@ -669,10 +666,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn use_combined_image_sampler_index(
-            mut self,
-            use_combined_image_sampler_index: bool,
-        ) -> Self {
+        pub fn use_combined_image_sampler_index(mut self, use_combined_image_sampler_index: bool) -> Self {
             self.use_combined_image_sampler_index = use_combined_image_sampler_index.into();
             self
         }
@@ -797,10 +791,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn use_combined_image_sampler_index(
-            mut self,
-            use_combined_image_sampler_index: bool,
-        ) -> Self {
+        pub fn use_combined_image_sampler_index(mut self, use_combined_image_sampler_index: bool) -> Self {
             self.use_combined_image_sampler_index = use_combined_image_sampler_index.into();
             self
         }
@@ -886,10 +877,7 @@ pub(super) mod defs {
                     &self.use_combined_image_sampler_index,
                 )
                 .field("sampler_heap_offset", &self.sampler_heap_offset)
-                .field(
-                    "sampler_shader_record_offset",
-                    &self.sampler_shader_record_offset,
-                )
+                .field("sampler_shader_record_offset", &self.sampler_shader_record_offset)
                 .field("sampler_heap_index_stride", &self.sampler_heap_index_stride)
                 .field("sampler_heap_array_stride", &self.sampler_heap_array_stride)
                 .finish()
@@ -946,10 +934,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn use_combined_image_sampler_index(
-            mut self,
-            use_combined_image_sampler_index: bool,
-        ) -> Self {
+        pub fn use_combined_image_sampler_index(mut self, use_combined_image_sampler_index: bool) -> Self {
             self.use_combined_image_sampler_index = use_combined_image_sampler_index.into();
             self
         }
@@ -1118,14 +1103,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for ShaderDescriptorSetAndBindingMappingInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::SHADER_DESCRIPTOR_SET_AND_BINDING_MAPPING_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::SHADER_DESCRIPTOR_SET_AND_BINDING_MAPPING_INFO_EXT;
     }
 
-    unsafe impl Extends<PipelineShaderStageCreateInfo<'_>>
-        for ShaderDescriptorSetAndBindingMappingInfoEXT<'_>
-    {
-    }
+    unsafe impl Extends<PipelineShaderStageCreateInfo<'_>> for ShaderDescriptorSetAndBindingMappingInfoEXT<'_> {}
     unsafe impl Extends<ShaderCreateInfoEXT<'_>> for ShaderDescriptorSetAndBindingMappingInfoEXT<'_> {}
 
     impl Default for ShaderDescriptorSetAndBindingMappingInfoEXT<'_> {
@@ -1172,8 +1153,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for SamplerCustomBorderColorIndexCreateInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::SAMPLER_CUSTOM_BORDER_COLOR_INDEX_CREATE_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::SAMPLER_CUSTOM_BORDER_COLOR_INDEX_CREATE_INFO_EXT;
     }
 
     unsafe impl Extends<SamplerCreateInfo<'_>> for SamplerCustomBorderColorIndexCreateInfoEXT<'_> {}
@@ -1270,14 +1250,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for IndirectCommandsLayoutPushDataTokenNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::INDIRECT_COMMANDS_LAYOUT_PUSH_DATA_TOKEN_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::INDIRECT_COMMANDS_LAYOUT_PUSH_DATA_TOKEN_NV;
     }
 
-    unsafe impl Extends<IndirectCommandsLayoutTokenNV<'_>>
-        for IndirectCommandsLayoutPushDataTokenNV<'_>
-    {
-    }
+    unsafe impl Extends<IndirectCommandsLayoutTokenNV<'_>> for IndirectCommandsLayoutPushDataTokenNV<'_> {}
 
     impl Default for IndirectCommandsLayoutPushDataTokenNV<'_> {
         fn default() -> Self {
@@ -1349,10 +1325,7 @@ pub(super) mod defs {
 
     impl<'a> SubsampledImageFormatPropertiesEXT<'a> {
         #[inline]
-        pub fn subsampled_image_descriptor_count(
-            mut self,
-            subsampled_image_descriptor_count: u32,
-        ) -> Self {
+        pub fn subsampled_image_descriptor_count(mut self, subsampled_image_descriptor_count: u32) -> Self {
             self.subsampled_image_descriptor_count = subsampled_image_descriptor_count;
             self
         }
@@ -1377,17 +1350,13 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("descriptor_heap", &self.descriptor_heap)
-                .field(
-                    "descriptor_heap_capture_replay",
-                    &self.descriptor_heap_capture_replay,
-                )
+                .field("descriptor_heap_capture_replay", &self.descriptor_heap_capture_replay)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceDescriptorHeapFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_DESCRIPTOR_HEAP_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_DESCRIPTOR_HEAP_FEATURES_EXT;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceDescriptorHeapFeaturesEXT<'_> {}
@@ -1413,10 +1382,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn descriptor_heap_capture_replay(
-            mut self,
-            descriptor_heap_capture_replay: bool,
-        ) -> Self {
+        pub fn descriptor_heap_capture_replay(mut self, descriptor_heap_capture_replay: bool) -> Self {
             self.descriptor_heap_capture_replay = descriptor_heap_capture_replay.into();
             self
         }
@@ -1461,10 +1427,7 @@ pub(super) mod defs {
                 .field("resource_heap_alignment", &self.resource_heap_alignment)
                 .field("max_sampler_heap_size", &self.max_sampler_heap_size)
                 .field("max_resource_heap_size", &self.max_resource_heap_size)
-                .field(
-                    "min_sampler_heap_reserved_range",
-                    &self.min_sampler_heap_reserved_range,
-                )
+                .field("min_sampler_heap_reserved_range", &self.min_sampler_heap_reserved_range)
                 .field(
                     "min_sampler_heap_reserved_range_with_embedded",
                     &self.min_sampler_heap_reserved_range_with_embedded,
@@ -1476,18 +1439,9 @@ pub(super) mod defs {
                 .field("sampler_descriptor_size", &self.sampler_descriptor_size)
                 .field("image_descriptor_size", &self.image_descriptor_size)
                 .field("buffer_descriptor_size", &self.buffer_descriptor_size)
-                .field(
-                    "sampler_descriptor_alignment",
-                    &self.sampler_descriptor_alignment,
-                )
-                .field(
-                    "image_descriptor_alignment",
-                    &self.image_descriptor_alignment,
-                )
-                .field(
-                    "buffer_descriptor_alignment",
-                    &self.buffer_descriptor_alignment,
-                )
+                .field("sampler_descriptor_alignment", &self.sampler_descriptor_alignment)
+                .field("image_descriptor_alignment", &self.image_descriptor_alignment)
+                .field("buffer_descriptor_alignment", &self.buffer_descriptor_alignment)
                 .field("max_push_data_size", &self.max_push_data_size)
                 .field(
                     "image_capture_replay_opaque_data_size",
@@ -1497,28 +1451,18 @@ pub(super) mod defs {
                     "max_descriptor_heap_embedded_samplers",
                     &self.max_descriptor_heap_embedded_samplers,
                 )
-                .field(
-                    "sampler_ycbcr_conversion_count",
-                    &self.sampler_ycbcr_conversion_count,
-                )
+                .field("sampler_ycbcr_conversion_count", &self.sampler_ycbcr_conversion_count)
                 .field("sparse_descriptor_heaps", &self.sparse_descriptor_heaps)
-                .field(
-                    "protected_descriptor_heaps",
-                    &self.protected_descriptor_heaps,
-                )
+                .field("protected_descriptor_heaps", &self.protected_descriptor_heaps)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceDescriptorHeapPropertiesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_DESCRIPTOR_HEAP_PROPERTIES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_DESCRIPTOR_HEAP_PROPERTIES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceDescriptorHeapPropertiesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceDescriptorHeapPropertiesEXT<'_> {}
 
     impl Default for PhysicalDeviceDescriptorHeapPropertiesEXT<'_> {
         fn default() -> Self {
@@ -1575,10 +1519,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn min_sampler_heap_reserved_range(
-            mut self,
-            min_sampler_heap_reserved_range: DeviceSize,
-        ) -> Self {
+        pub fn min_sampler_heap_reserved_range(mut self, min_sampler_heap_reserved_range: DeviceSize) -> Self {
             self.min_sampler_heap_reserved_range = min_sampler_heap_reserved_range;
             self
         }
@@ -1588,16 +1529,12 @@ pub(super) mod defs {
             mut self,
             min_sampler_heap_reserved_range_with_embedded: DeviceSize,
         ) -> Self {
-            self.min_sampler_heap_reserved_range_with_embedded =
-                min_sampler_heap_reserved_range_with_embedded;
+            self.min_sampler_heap_reserved_range_with_embedded = min_sampler_heap_reserved_range_with_embedded;
             self
         }
 
         #[inline]
-        pub fn min_resource_heap_reserved_range(
-            mut self,
-            min_resource_heap_reserved_range: DeviceSize,
-        ) -> Self {
+        pub fn min_resource_heap_reserved_range(mut self, min_resource_heap_reserved_range: DeviceSize) -> Self {
             self.min_resource_heap_reserved_range = min_resource_heap_reserved_range;
             self
         }
@@ -1621,28 +1558,19 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn sampler_descriptor_alignment(
-            mut self,
-            sampler_descriptor_alignment: DeviceSize,
-        ) -> Self {
+        pub fn sampler_descriptor_alignment(mut self, sampler_descriptor_alignment: DeviceSize) -> Self {
             self.sampler_descriptor_alignment = sampler_descriptor_alignment;
             self
         }
 
         #[inline]
-        pub fn image_descriptor_alignment(
-            mut self,
-            image_descriptor_alignment: DeviceSize,
-        ) -> Self {
+        pub fn image_descriptor_alignment(mut self, image_descriptor_alignment: DeviceSize) -> Self {
             self.image_descriptor_alignment = image_descriptor_alignment;
             self
         }
 
         #[inline]
-        pub fn buffer_descriptor_alignment(
-            mut self,
-            buffer_descriptor_alignment: DeviceSize,
-        ) -> Self {
+        pub fn buffer_descriptor_alignment(mut self, buffer_descriptor_alignment: DeviceSize) -> Self {
             self.buffer_descriptor_alignment = buffer_descriptor_alignment;
             self
         }
@@ -1654,28 +1582,19 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn image_capture_replay_opaque_data_size(
-            mut self,
-            image_capture_replay_opaque_data_size: usize,
-        ) -> Self {
+        pub fn image_capture_replay_opaque_data_size(mut self, image_capture_replay_opaque_data_size: usize) -> Self {
             self.image_capture_replay_opaque_data_size = image_capture_replay_opaque_data_size;
             self
         }
 
         #[inline]
-        pub fn max_descriptor_heap_embedded_samplers(
-            mut self,
-            max_descriptor_heap_embedded_samplers: u32,
-        ) -> Self {
+        pub fn max_descriptor_heap_embedded_samplers(mut self, max_descriptor_heap_embedded_samplers: u32) -> Self {
             self.max_descriptor_heap_embedded_samplers = max_descriptor_heap_embedded_samplers;
             self
         }
 
         #[inline]
-        pub fn sampler_ycbcr_conversion_count(
-            mut self,
-            sampler_ycbcr_conversion_count: u32,
-        ) -> Self {
+        pub fn sampler_ycbcr_conversion_count(mut self, sampler_ycbcr_conversion_count: u32) -> Self {
             self.sampler_ycbcr_conversion_count = sampler_ycbcr_conversion_count;
             self
         }
@@ -1718,14 +1637,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for CommandBufferInheritanceDescriptorHeapInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::COMMAND_BUFFER_INHERITANCE_DESCRIPTOR_HEAP_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::COMMAND_BUFFER_INHERITANCE_DESCRIPTOR_HEAP_INFO_EXT;
     }
 
-    unsafe impl Extends<CommandBufferInheritanceInfo<'_>>
-        for CommandBufferInheritanceDescriptorHeapInfoEXT<'_>
-    {
-    }
+    unsafe impl Extends<CommandBufferInheritanceInfo<'_>> for CommandBufferInheritanceDescriptorHeapInfoEXT<'_> {}
 
     impl Default for CommandBufferInheritanceDescriptorHeapInfoEXT<'_> {
         fn default() -> Self {
@@ -1741,19 +1656,13 @@ pub(super) mod defs {
 
     impl<'a> CommandBufferInheritanceDescriptorHeapInfoEXT<'a> {
         #[inline]
-        pub fn sampler_heap_bind_info(
-            mut self,
-            sampler_heap_bind_info: &'a BindHeapInfoEXT<'a>,
-        ) -> Self {
+        pub fn sampler_heap_bind_info(mut self, sampler_heap_bind_info: &'a BindHeapInfoEXT<'a>) -> Self {
             self.p_sampler_heap_bind_info = sampler_heap_bind_info;
             self
         }
 
         #[inline]
-        pub fn resource_heap_bind_info(
-            mut self,
-            resource_heap_bind_info: &'a BindHeapInfoEXT<'a>,
-        ) -> Self {
+        pub fn resource_heap_bind_info(mut self, resource_heap_bind_info: &'a BindHeapInfoEXT<'a>) -> Self {
             self.p_resource_heap_bind_info = resource_heap_bind_info;
             self
         }
@@ -1779,10 +1688,7 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("tensor_descriptor_size", &self.tensor_descriptor_size)
-                .field(
-                    "tensor_descriptor_alignment",
-                    &self.tensor_descriptor_alignment,
-                )
+                .field("tensor_descriptor_alignment", &self.tensor_descriptor_alignment)
                 .field(
                     "tensor_capture_replay_opaque_data_size",
                     &self.tensor_capture_replay_opaque_data_size,
@@ -1792,14 +1698,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceDescriptorHeapTensorPropertiesARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_DESCRIPTOR_HEAP_TENSOR_PROPERTIES_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_DESCRIPTOR_HEAP_TENSOR_PROPERTIES_ARM;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceDescriptorHeapTensorPropertiesARM<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceDescriptorHeapTensorPropertiesARM<'_> {}
 
     impl Default for PhysicalDeviceDescriptorHeapTensorPropertiesARM<'_> {
         fn default() -> Self {
@@ -1822,19 +1724,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn tensor_descriptor_alignment(
-            mut self,
-            tensor_descriptor_alignment: DeviceSize,
-        ) -> Self {
+        pub fn tensor_descriptor_alignment(mut self, tensor_descriptor_alignment: DeviceSize) -> Self {
             self.tensor_descriptor_alignment = tensor_descriptor_alignment;
             self
         }
 
         #[inline]
-        pub fn tensor_capture_replay_opaque_data_size(
-            mut self,
-            tensor_capture_replay_opaque_data_size: usize,
-        ) -> Self {
+        pub fn tensor_capture_replay_opaque_data_size(mut self, tensor_capture_replay_opaque_data_size: usize) -> Self {
             self.tensor_capture_replay_opaque_data_size = tensor_capture_replay_opaque_data_size;
             self
         }
@@ -1931,16 +1827,12 @@ pub(super) mod defs {
                 Self::HEAP_WITH_CONSTANT_OFFSET_EXT => Some("HEAP_WITH_CONSTANT_OFFSET_EXT"),
                 Self::HEAP_WITH_PUSH_INDEX_EXT => Some("HEAP_WITH_PUSH_INDEX_EXT"),
                 Self::HEAP_WITH_INDIRECT_INDEX_EXT => Some("HEAP_WITH_INDIRECT_INDEX_EXT"),
-                Self::HEAP_WITH_INDIRECT_INDEX_ARRAY_EXT => {
-                    Some("HEAP_WITH_INDIRECT_INDEX_ARRAY_EXT")
-                }
+                Self::HEAP_WITH_INDIRECT_INDEX_ARRAY_EXT => Some("HEAP_WITH_INDIRECT_INDEX_ARRAY_EXT"),
                 Self::RESOURCE_HEAP_DATA_EXT => Some("RESOURCE_HEAP_DATA_EXT"),
                 Self::PUSH_DATA_EXT => Some("PUSH_DATA_EXT"),
                 Self::PUSH_ADDRESS_EXT => Some("PUSH_ADDRESS_EXT"),
                 Self::INDIRECT_ADDRESS_EXT => Some("INDIRECT_ADDRESS_EXT"),
-                Self::HEAP_WITH_SHADER_RECORD_INDEX_EXT => {
-                    Some("HEAP_WITH_SHADER_RECORD_INDEX_EXT")
-                }
+                Self::HEAP_WITH_SHADER_RECORD_INDEX_EXT => Some("HEAP_WITH_SHADER_RECORD_INDEX_EXT"),
                 Self::SHADER_RECORD_DATA_EXT => Some("SHADER_RECORD_DATA_EXT"),
                 Self::SHADER_RECORD_ADDRESS_EXT => Some("SHADER_RECORD_ADDRESS_EXT"),
                 _ => None,
@@ -1957,11 +1849,7 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct SpirvResourceTypeFlagsEXT(Flags);
-    vk_bitflags_wrapped!(
-        SpirvResourceTypeFlagsEXT,
-        Flags,
-        SpirvResourceTypeFlagBitsEXT
-    );
+    vk_bitflags_wrapped!(SpirvResourceTypeFlagsEXT, Flags, SpirvResourceTypeFlagBitsEXT);
 
     impl SpirvResourceTypeFlagsEXT {
         pub const ALL: Self = Self(0x7FFFFFFF);
@@ -1971,10 +1859,7 @@ pub(super) mod defs {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
                 (SpirvResourceTypeFlagBitsEXT::SAMPLER_EXT.0, "SAMPLER_EXT"),
-                (
-                    SpirvResourceTypeFlagBitsEXT::SAMPLED_IMAGE_EXT.0,
-                    "SAMPLED_IMAGE_EXT",
-                ),
+                (SpirvResourceTypeFlagBitsEXT::SAMPLED_IMAGE_EXT.0, "SAMPLED_IMAGE_EXT"),
                 (
                     SpirvResourceTypeFlagBitsEXT::READ_ONLY_IMAGE_EXT.0,
                     "READ_ONLY_IMAGE_EXT",
@@ -1987,10 +1872,7 @@ pub(super) mod defs {
                     SpirvResourceTypeFlagBitsEXT::COMBINED_SAMPLED_IMAGE_EXT.0,
                     "COMBINED_SAMPLED_IMAGE_EXT",
                 ),
-                (
-                    SpirvResourceTypeFlagBitsEXT::UNIFORM_BUFFER_EXT.0,
-                    "UNIFORM_BUFFER_EXT",
-                ),
+                (SpirvResourceTypeFlagBitsEXT::UNIFORM_BUFFER_EXT.0, "UNIFORM_BUFFER_EXT"),
                 (
                     SpirvResourceTypeFlagBitsEXT::READ_ONLY_STORAGE_BUFFER_EXT.0,
                     "READ_ONLY_STORAGE_BUFFER_EXT",
@@ -2066,20 +1948,14 @@ pub(super) mod defs {
         p_descriptors: *const HostAddressRangeEXT<'_>,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdBindSamplerHeapEXT.html>
-    pub type PFN_vkCmdBindSamplerHeapEXT = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_bind_info: *const BindHeapInfoEXT<'_>,
-    );
+    pub type PFN_vkCmdBindSamplerHeapEXT =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_bind_info: *const BindHeapInfoEXT<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdBindResourceHeapEXT.html>
-    pub type PFN_vkCmdBindResourceHeapEXT = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_bind_info: *const BindHeapInfoEXT<'_>,
-    );
+    pub type PFN_vkCmdBindResourceHeapEXT =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_bind_info: *const BindHeapInfoEXT<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdPushDataEXT.html>
-    pub type PFN_vkCmdPushDataEXT = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_push_data_info: *const PushDataInfoEXT<'_>,
-    );
+    pub type PFN_vkCmdPushDataEXT =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_push_data_info: *const PushDataInfoEXT<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkRegisterCustomBorderColorEXT.html>
     pub type PFN_vkRegisterCustomBorderColorEXT = unsafe extern "system" fn(
         device: Device,
@@ -2088,8 +1964,7 @@ pub(super) mod defs {
         p_index: *mut u32,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkUnregisterCustomBorderColorEXT.html>
-    pub type PFN_vkUnregisterCustomBorderColorEXT =
-        unsafe extern "system" fn(device: Device, index: u32);
+    pub type PFN_vkUnregisterCustomBorderColorEXT = unsafe extern "system" fn(device: Device, index: u32);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetImageOpaqueCaptureDataEXT.html>
     pub type PFN_vkGetImageOpaqueCaptureDataEXT = unsafe extern "system" fn(
         device: Device,
@@ -2098,11 +1973,8 @@ pub(super) mod defs {
         p_datas: *mut HostAddressRangeEXT<'_>,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceDescriptorSizeEXT.html>
-    pub type PFN_vkGetPhysicalDeviceDescriptorSizeEXT = unsafe extern "system" fn(
-        physical_device: PhysicalDevice,
-        descriptor_type: DescriptorType,
-    )
-        -> DeviceSize;
+    pub type PFN_vkGetPhysicalDeviceDescriptorSizeEXT =
+        unsafe extern "system" fn(physical_device: PhysicalDevice, descriptor_type: DescriptorType) -> DeviceSize;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetTensorOpaqueCaptureDataARM.html>
     pub type PFN_vkGetTensorOpaqueCaptureDataARM = unsafe extern "system" fn(
         device: Device,
@@ -2124,33 +1996,22 @@ pub(super) mod ffi {
     pub type VkResourceDescriptorInfoEXT = ResourceDescriptorInfoEXT<'static>;
     pub type VkBindHeapInfoEXT = BindHeapInfoEXT<'static>;
     pub type VkPushDataInfoEXT = PushDataInfoEXT<'static>;
-    pub type VkDescriptorMappingSourceConstantOffsetEXT =
-        DescriptorMappingSourceConstantOffsetEXT<'static>;
+    pub type VkDescriptorMappingSourceConstantOffsetEXT = DescriptorMappingSourceConstantOffsetEXT<'static>;
     pub type VkDescriptorMappingSourcePushIndexEXT = DescriptorMappingSourcePushIndexEXT<'static>;
-    pub type VkDescriptorMappingSourceIndirectIndexEXT =
-        DescriptorMappingSourceIndirectIndexEXT<'static>;
-    pub type VkDescriptorMappingSourceIndirectIndexArrayEXT =
-        DescriptorMappingSourceIndirectIndexArrayEXT<'static>;
+    pub type VkDescriptorMappingSourceIndirectIndexEXT = DescriptorMappingSourceIndirectIndexEXT<'static>;
+    pub type VkDescriptorMappingSourceIndirectIndexArrayEXT = DescriptorMappingSourceIndirectIndexArrayEXT<'static>;
     pub type VkDescriptorMappingSourceHeapDataEXT = DescriptorMappingSourceHeapDataEXT;
-    pub type VkDescriptorMappingSourceShaderRecordIndexEXT =
-        DescriptorMappingSourceShaderRecordIndexEXT<'static>;
-    pub type VkDescriptorMappingSourceIndirectAddressEXT =
-        DescriptorMappingSourceIndirectAddressEXT;
+    pub type VkDescriptorMappingSourceShaderRecordIndexEXT = DescriptorMappingSourceShaderRecordIndexEXT<'static>;
+    pub type VkDescriptorMappingSourceIndirectAddressEXT = DescriptorMappingSourceIndirectAddressEXT;
     pub type VkDescriptorSetAndBindingMappingEXT = DescriptorSetAndBindingMappingEXT<'static>;
-    pub type VkShaderDescriptorSetAndBindingMappingInfoEXT =
-        ShaderDescriptorSetAndBindingMappingInfoEXT<'static>;
-    pub type VkSamplerCustomBorderColorIndexCreateInfoEXT =
-        SamplerCustomBorderColorIndexCreateInfoEXT<'static>;
+    pub type VkShaderDescriptorSetAndBindingMappingInfoEXT = ShaderDescriptorSetAndBindingMappingInfoEXT<'static>;
+    pub type VkSamplerCustomBorderColorIndexCreateInfoEXT = SamplerCustomBorderColorIndexCreateInfoEXT<'static>;
     pub type VkOpaqueCaptureDataCreateInfoEXT = OpaqueCaptureDataCreateInfoEXT<'static>;
-    pub type VkIndirectCommandsLayoutPushDataTokenNV =
-        IndirectCommandsLayoutPushDataTokenNV<'static>;
+    pub type VkIndirectCommandsLayoutPushDataTokenNV = IndirectCommandsLayoutPushDataTokenNV<'static>;
     pub type VkSubsampledImageFormatPropertiesEXT = SubsampledImageFormatPropertiesEXT<'static>;
-    pub type VkPhysicalDeviceDescriptorHeapFeaturesEXT =
-        PhysicalDeviceDescriptorHeapFeaturesEXT<'static>;
-    pub type VkPhysicalDeviceDescriptorHeapPropertiesEXT =
-        PhysicalDeviceDescriptorHeapPropertiesEXT<'static>;
-    pub type VkCommandBufferInheritanceDescriptorHeapInfoEXT =
-        CommandBufferInheritanceDescriptorHeapInfoEXT<'static>;
+    pub type VkPhysicalDeviceDescriptorHeapFeaturesEXT = PhysicalDeviceDescriptorHeapFeaturesEXT<'static>;
+    pub type VkPhysicalDeviceDescriptorHeapPropertiesEXT = PhysicalDeviceDescriptorHeapPropertiesEXT<'static>;
+    pub type VkCommandBufferInheritanceDescriptorHeapInfoEXT = CommandBufferInheritanceDescriptorHeapInfoEXT<'static>;
     pub type VkPhysicalDeviceDescriptorHeapTensorPropertiesARM =
         PhysicalDeviceDescriptorHeapTensorPropertiesARM<'static>;
     pub type VkResourceDescriptorDataEXT = ResourceDescriptorDataEXT<'static>;
@@ -2221,17 +2082,13 @@ pub(super) mod ffi {
     }
     impl DescriptorMappingSourceIndirectIndexArrayEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkDescriptorMappingSourceIndirectIndexArrayEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkDescriptorMappingSourceIndirectIndexArrayEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl DescriptorMappingSourceShaderRecordIndexEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkDescriptorMappingSourceShaderRecordIndexEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkDescriptorMappingSourceShaderRecordIndexEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -2243,17 +2100,13 @@ pub(super) mod ffi {
     }
     impl ShaderDescriptorSetAndBindingMappingInfoEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkShaderDescriptorSetAndBindingMappingInfoEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkShaderDescriptorSetAndBindingMappingInfoEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl SamplerCustomBorderColorIndexCreateInfoEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkSamplerCustomBorderColorIndexCreateInfoEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkSamplerCustomBorderColorIndexCreateInfoEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -2289,17 +2142,13 @@ pub(super) mod ffi {
     }
     impl CommandBufferInheritanceDescriptorHeapInfoEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkCommandBufferInheritanceDescriptorHeapInfoEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkCommandBufferInheritanceDescriptorHeapInfoEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceDescriptorHeapTensorPropertiesARM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceDescriptorHeapTensorPropertiesARM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceDescriptorHeapTensorPropertiesARM {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -2371,20 +2220,14 @@ impl LoadDeviceFn for DeviceFn {
                 write_resource_descriptors: transmute(
                     load(c"vkWriteResourceDescriptorsEXT").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_bind_sampler_heap: transmute(
-                    load(c"vkCmdBindSamplerHeapEXT").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_bind_resource_heap: transmute(
-                    load(c"vkCmdBindResourceHeapEXT").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_bind_sampler_heap: transmute(load(c"vkCmdBindSamplerHeapEXT").ok_or(MissingEntryPointError)?),
+                cmd_bind_resource_heap: transmute(load(c"vkCmdBindResourceHeapEXT").ok_or(MissingEntryPointError)?),
                 cmd_push_data: transmute(load(c"vkCmdPushDataEXT").ok_or(MissingEntryPointError)?),
                 get_image_opaque_capture_data: transmute(
                     load(c"vkGetImageOpaqueCaptureDataEXT").ok_or(MissingEntryPointError)?,
                 ),
                 register_custom_border_color: transmute(load(c"vkRegisterCustomBorderColorEXT")),
-                unregister_custom_border_color: transmute(load(
-                    c"vkUnregisterCustomBorderColorEXT",
-                )),
+                unregister_custom_border_color: transmute(load(c"vkUnregisterCustomBorderColorEXT")),
                 get_tensor_opaque_capture_data: transmute(load(c"vkGetTensorOpaqueCaptureDataARM")),
             })
         }
@@ -2442,31 +2285,19 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdBindSamplerHeapEXT.html>
     #[inline]
-    pub unsafe fn cmd_bind_sampler_heap(
-        &self,
-        command_buffer: CommandBuffer,
-        bind_info: &BindHeapInfoEXT<'_>,
-    ) {
+    pub unsafe fn cmd_bind_sampler_heap(&self, command_buffer: CommandBuffer, bind_info: &BindHeapInfoEXT<'_>) {
         unsafe { (self.cmd_bind_sampler_heap)(command_buffer, bind_info) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdBindResourceHeapEXT.html>
     #[inline]
-    pub unsafe fn cmd_bind_resource_heap(
-        &self,
-        command_buffer: CommandBuffer,
-        bind_info: &BindHeapInfoEXT<'_>,
-    ) {
+    pub unsafe fn cmd_bind_resource_heap(&self, command_buffer: CommandBuffer, bind_info: &BindHeapInfoEXT<'_>) {
         unsafe { (self.cmd_bind_resource_heap)(command_buffer, bind_info) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdPushDataEXT.html>
     #[inline]
-    pub unsafe fn cmd_push_data(
-        &self,
-        command_buffer: CommandBuffer,
-        push_data_info: &PushDataInfoEXT<'_>,
-    ) {
+    pub unsafe fn cmd_push_data(&self, command_buffer: CommandBuffer, push_data_info: &PushDataInfoEXT<'_>) {
         unsafe { (self.cmd_push_data)(command_buffer, push_data_info) }
     }
 

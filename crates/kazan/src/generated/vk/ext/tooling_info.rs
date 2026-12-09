@@ -59,11 +59,8 @@ impl InstanceFn {
     ) -> crate::Result<()> {
         unsafe {
             let call = |tool_count, tool_properties| {
-                let result = (self.get_physical_device_tool_properties)(
-                    physical_device,
-                    tool_count,
-                    tool_properties as _,
-                );
+                let result =
+                    (self.get_physical_device_tool_properties)(physical_device, tool_count, tool_properties as _);
 
                 match result {
                     VkResult::SUCCESS => Ok(()),

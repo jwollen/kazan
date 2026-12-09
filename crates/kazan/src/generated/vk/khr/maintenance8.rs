@@ -38,8 +38,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceMaintenance8FeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_MAINTENANCE_8_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_MAINTENANCE_8_FEATURES_KHR;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceMaintenance8FeaturesKHR<'_> {}
@@ -167,8 +166,7 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceMaintenance8FeaturesKHR =
-        PhysicalDeviceMaintenance8FeaturesKHR<'static>;
+    pub type VkPhysicalDeviceMaintenance8FeaturesKHR = PhysicalDeviceMaintenance8FeaturesKHR<'static>;
     pub type VkMemoryBarrierAccessFlags3KHR = MemoryBarrierAccessFlags3KHR<'static>;
     pub type VkAccessFlags3KHR = AccessFlags3KHR;
     pub type VkAccessFlagBits3KHR = AccessFlagBits3KHR;

@@ -38,8 +38,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceDepthClipEnableFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_DEPTH_CLIP_ENABLE_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_DEPTH_CLIP_ENABLE_FEATURES_EXT;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceDepthClipEnableFeaturesEXT<'_> {}
@@ -89,14 +88,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PipelineRasterizationDepthClipStateCreateInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PIPELINE_RASTERIZATION_DEPTH_CLIP_STATE_CREATE_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PIPELINE_RASTERIZATION_DEPTH_CLIP_STATE_CREATE_INFO_EXT;
     }
 
-    unsafe impl Extends<PipelineRasterizationStateCreateInfo<'_>>
-        for PipelineRasterizationDepthClipStateCreateInfoEXT<'_>
-    {
-    }
+    unsafe impl Extends<PipelineRasterizationStateCreateInfo<'_>> for PipelineRasterizationDepthClipStateCreateInfoEXT<'_> {}
 
     impl Default for PipelineRasterizationDepthClipStateCreateInfoEXT<'_> {
         fn default() -> Self {
@@ -142,12 +137,10 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceDepthClipEnableFeaturesEXT =
-        PhysicalDeviceDepthClipEnableFeaturesEXT<'static>;
+    pub type VkPhysicalDeviceDepthClipEnableFeaturesEXT = PhysicalDeviceDepthClipEnableFeaturesEXT<'static>;
     pub type VkPipelineRasterizationDepthClipStateCreateInfoEXT =
         PipelineRasterizationDepthClipStateCreateInfoEXT<'static>;
-    pub type VkPipelineRasterizationDepthClipStateCreateFlagsEXT =
-        PipelineRasterizationDepthClipStateCreateFlagsEXT;
+    pub type VkPipelineRasterizationDepthClipStateCreateFlagsEXT = PipelineRasterizationDepthClipStateCreateFlagsEXT;
     impl PhysicalDeviceDepthClipEnableFeaturesEXT<'_> {
         #[inline]
         pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceDepthClipEnableFeaturesEXT {
@@ -156,9 +149,7 @@ pub(super) mod ffi {
     }
     impl PipelineRasterizationDepthClipStateCreateInfoEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPipelineRasterizationDepthClipStateCreateInfoEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPipelineRasterizationDepthClipStateCreateInfoEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

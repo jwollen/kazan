@@ -39,10 +39,7 @@ pub(super) mod defs {
             f.debug_struct("DevicePrivateDataCreateInfo")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "private_data_slot_request_count",
-                    &self.private_data_slot_request_count,
-                )
+                .field("private_data_slot_request_count", &self.private_data_slot_request_count)
                 .finish()
         }
     }
@@ -66,10 +63,7 @@ pub(super) mod defs {
 
     impl<'a> DevicePrivateDataCreateInfo<'a> {
         #[inline]
-        pub fn private_data_slot_request_count(
-            mut self,
-            private_data_slot_request_count: u32,
-        ) -> Self {
+        pub fn private_data_slot_request_count(mut self, private_data_slot_request_count: u32) -> Self {
             self.private_data_slot_request_count = private_data_slot_request_count;
             self
         }
@@ -295,8 +289,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceInlineUniformBlockFeatures<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_FEATURES;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceInlineUniformBlockFeatures<'_> {}
@@ -353,10 +346,7 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceInlineUniformBlockProperties")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "max_inline_uniform_block_size",
-                    &self.max_inline_uniform_block_size,
-                )
+                .field("max_inline_uniform_block_size", &self.max_inline_uniform_block_size)
                 .field(
                     "max_per_stage_descriptor_inline_uniform_blocks",
                     &self.max_per_stage_descriptor_inline_uniform_blocks,
@@ -378,14 +368,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceInlineUniformBlockProperties<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_PROPERTIES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_PROPERTIES;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceInlineUniformBlockProperties<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceInlineUniformBlockProperties<'_> {}
 
     impl Default for PhysicalDeviceInlineUniformBlockProperties<'_> {
         fn default() -> Self {
@@ -394,8 +380,7 @@ pub(super) mod defs {
                 p_next: ptr::null_mut(),
                 max_inline_uniform_block_size: Default::default(),
                 max_per_stage_descriptor_inline_uniform_blocks: Default::default(),
-                max_per_stage_descriptor_update_after_bind_inline_uniform_blocks: Default::default(
-                ),
+                max_per_stage_descriptor_update_after_bind_inline_uniform_blocks: Default::default(),
                 max_descriptor_set_inline_uniform_blocks: Default::default(),
                 max_descriptor_set_update_after_bind_inline_uniform_blocks: Default::default(),
                 _marker: PhantomData,
@@ -415,8 +400,7 @@ pub(super) mod defs {
             mut self,
             max_per_stage_descriptor_inline_uniform_blocks: u32,
         ) -> Self {
-            self.max_per_stage_descriptor_inline_uniform_blocks =
-                max_per_stage_descriptor_inline_uniform_blocks;
+            self.max_per_stage_descriptor_inline_uniform_blocks = max_per_stage_descriptor_inline_uniform_blocks;
             self
         }
 
@@ -435,8 +419,7 @@ pub(super) mod defs {
             mut self,
             max_descriptor_set_inline_uniform_blocks: u32,
         ) -> Self {
-            self.max_descriptor_set_inline_uniform_blocks =
-                max_descriptor_set_inline_uniform_blocks;
+            self.max_descriptor_set_inline_uniform_blocks = max_descriptor_set_inline_uniform_blocks;
             self
         }
 
@@ -476,8 +459,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for WriteDescriptorSetInlineUniformBlock<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::WRITE_DESCRIPTOR_SET_INLINE_UNIFORM_BLOCK;
+        const STRUCTURE_TYPE: StructureType = StructureType::WRITE_DESCRIPTOR_SET_INLINE_UNIFORM_BLOCK;
     }
 
     unsafe impl Extends<WriteDescriptorSet<'_>> for WriteDescriptorSetInlineUniformBlock<'_> {}
@@ -529,14 +511,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DescriptorPoolInlineUniformBlockCreateInfo<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DESCRIPTOR_POOL_INLINE_UNIFORM_BLOCK_CREATE_INFO;
+        const STRUCTURE_TYPE: StructureType = StructureType::DESCRIPTOR_POOL_INLINE_UNIFORM_BLOCK_CREATE_INFO;
     }
 
-    unsafe impl Extends<DescriptorPoolCreateInfo<'_>>
-        for DescriptorPoolInlineUniformBlockCreateInfo<'_>
-    {
-    }
+    unsafe impl Extends<DescriptorPoolCreateInfo<'_>> for DescriptorPoolInlineUniformBlockCreateInfo<'_> {}
 
     impl Default for DescriptorPoolInlineUniformBlockCreateInfo<'_> {
         fn default() -> Self {
@@ -551,10 +529,7 @@ pub(super) mod defs {
 
     impl<'a> DescriptorPoolInlineUniformBlockCreateInfo<'a> {
         #[inline]
-        pub fn max_inline_uniform_block_bindings(
-            mut self,
-            max_inline_uniform_block_bindings: u32,
-        ) -> Self {
+        pub fn max_inline_uniform_block_bindings(mut self, max_inline_uniform_block_bindings: u32) -> Self {
             self.max_inline_uniform_block_bindings = max_inline_uniform_block_bindings;
             self
         }
@@ -631,8 +606,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceMaintenance4Properties<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_MAINTENANCE_4_PROPERTIES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_MAINTENANCE_4_PROPERTIES;
     }
 
     unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceMaintenance4Properties<'_> {}
@@ -673,23 +647,16 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceTextureCompressionASTCHDRFeatures")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "texture_compression_astc_hdr",
-                    &self.texture_compression_astc_hdr,
-                )
+                .field("texture_compression_astc_hdr", &self.texture_compression_astc_hdr)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceTextureCompressionASTCHDRFeatures<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_TEXTURE_COMPRESSION_ASTC_HDR_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_TEXTURE_COMPRESSION_ASTC_HDR_FEATURES;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceTextureCompressionASTCHDRFeatures<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceTextureCompressionASTCHDRFeatures<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceTextureCompressionASTCHDRFeatures<'_> {}
 
     impl Default for PhysicalDeviceTextureCompressionASTCHDRFeatures<'_> {
@@ -754,10 +721,7 @@ pub(super) mod defs {
             f.debug_struct("PipelineCreationFeedbackCreateInfo")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "p_pipeline_creation_feedback",
-                    &self.p_pipeline_creation_feedback,
-                )
+                .field("p_pipeline_creation_feedback", &self.p_pipeline_creation_feedback)
                 .field(
                     "pipeline_stage_creation_feedback_count",
                     &self.pipeline_stage_creation_feedback_count,
@@ -777,15 +741,9 @@ pub(super) mod defs {
     unsafe impl Extends<GraphicsPipelineCreateInfo<'_>> for PipelineCreationFeedbackCreateInfo<'_> {}
     unsafe impl Extends<ComputePipelineCreateInfo<'_>> for PipelineCreationFeedbackCreateInfo<'_> {}
     unsafe impl Extends<RayTracingPipelineCreateInfoNV<'_>> for PipelineCreationFeedbackCreateInfo<'_> {}
-    unsafe impl Extends<RayTracingPipelineCreateInfoKHR<'_>>
-        for PipelineCreationFeedbackCreateInfo<'_>
-    {
-    }
+    unsafe impl Extends<RayTracingPipelineCreateInfoKHR<'_>> for PipelineCreationFeedbackCreateInfo<'_> {}
     #[cfg(feature = "provisional")]
-    unsafe impl Extends<ExecutionGraphPipelineCreateInfoAMDX<'_>>
-        for PipelineCreationFeedbackCreateInfo<'_>
-    {
-    }
+    unsafe impl Extends<ExecutionGraphPipelineCreateInfoAMDX<'_>> for PipelineCreationFeedbackCreateInfo<'_> {}
     unsafe impl Extends<DataGraphPipelineCreateInfoARM<'_>> for PipelineCreationFeedbackCreateInfo<'_> {}
 
     impl Default for PipelineCreationFeedbackCreateInfo<'_> {
@@ -816,10 +774,8 @@ pub(super) mod defs {
             mut self,
             pipeline_stage_creation_feedbacks: &'a mut [PipelineCreationFeedback],
         ) -> Self {
-            self.pipeline_stage_creation_feedback_count =
-                pipeline_stage_creation_feedbacks.len().try_into().unwrap();
-            self.p_pipeline_stage_creation_feedbacks =
-                pipeline_stage_creation_feedbacks.as_mut_ptr() as _;
+            self.pipeline_stage_creation_feedback_count = pipeline_stage_creation_feedbacks.len().try_into().unwrap();
+            self.p_pipeline_stage_creation_feedbacks = pipeline_stage_creation_feedbacks.as_mut_ptr() as _;
             self
         }
     }
@@ -854,14 +810,8 @@ pub(super) mod defs {
             StructureType::PHYSICAL_DEVICE_SHADER_DEMOTE_TO_HELPER_INVOCATION_FEATURES;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceShaderDemoteToHelperInvocationFeatures<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceShaderDemoteToHelperInvocationFeatures<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceShaderDemoteToHelperInvocationFeatures<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceShaderDemoteToHelperInvocationFeatures<'_> {}
 
     impl Default for PhysicalDeviceShaderDemoteToHelperInvocationFeatures<'_> {
         fn default() -> Self {
@@ -876,10 +826,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceShaderDemoteToHelperInvocationFeatures<'a> {
         #[inline]
-        pub fn shader_demote_to_helper_invocation(
-            mut self,
-            shader_demote_to_helper_invocation: bool,
-        ) -> Self {
+        pub fn shader_demote_to_helper_invocation(mut self, shader_demote_to_helper_invocation: bool) -> Self {
             self.shader_demote_to_helper_invocation = shader_demote_to_helper_invocation.into();
             self
         }
@@ -926,14 +873,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceTexelBufferAlignmentProperties<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_TEXEL_BUFFER_ALIGNMENT_PROPERTIES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_TEXEL_BUFFER_ALIGNMENT_PROPERTIES;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceTexelBufferAlignmentProperties<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceTexelBufferAlignmentProperties<'_> {}
 
     impl Default for PhysicalDeviceTexelBufferAlignmentProperties<'_> {
         fn default() -> Self {
@@ -955,8 +898,7 @@ pub(super) mod defs {
             mut self,
             storage_texel_buffer_offset_alignment_bytes: DeviceSize,
         ) -> Self {
-            self.storage_texel_buffer_offset_alignment_bytes =
-                storage_texel_buffer_offset_alignment_bytes;
+            self.storage_texel_buffer_offset_alignment_bytes = storage_texel_buffer_offset_alignment_bytes;
             self
         }
 
@@ -975,8 +917,7 @@ pub(super) mod defs {
             mut self,
             uniform_texel_buffer_offset_alignment_bytes: DeviceSize,
         ) -> Self {
-            self.uniform_texel_buffer_offset_alignment_bytes =
-                uniform_texel_buffer_offset_alignment_bytes;
+            self.uniform_texel_buffer_offset_alignment_bytes = uniform_texel_buffer_offset_alignment_bytes;
             self
         }
 
@@ -1016,8 +957,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceSubgroupSizeControlFeatures<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SUBGROUP_SIZE_CONTROL_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SUBGROUP_SIZE_CONTROL_FEATURES;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceSubgroupSizeControlFeatures<'_> {}
@@ -1071,27 +1011,17 @@ pub(super) mod defs {
                 .field("p_next", &self.p_next)
                 .field("min_subgroup_size", &self.min_subgroup_size)
                 .field("max_subgroup_size", &self.max_subgroup_size)
-                .field(
-                    "max_compute_workgroup_subgroups",
-                    &self.max_compute_workgroup_subgroups,
-                )
-                .field(
-                    "required_subgroup_size_stages",
-                    &self.required_subgroup_size_stages,
-                )
+                .field("max_compute_workgroup_subgroups", &self.max_compute_workgroup_subgroups)
+                .field("required_subgroup_size_stages", &self.required_subgroup_size_stages)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceSubgroupSizeControlProperties<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SUBGROUP_SIZE_CONTROL_PROPERTIES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SUBGROUP_SIZE_CONTROL_PROPERTIES;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceSubgroupSizeControlProperties<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceSubgroupSizeControlProperties<'_> {}
 
     impl Default for PhysicalDeviceSubgroupSizeControlProperties<'_> {
         fn default() -> Self {
@@ -1121,19 +1051,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn max_compute_workgroup_subgroups(
-            mut self,
-            max_compute_workgroup_subgroups: u32,
-        ) -> Self {
+        pub fn max_compute_workgroup_subgroups(mut self, max_compute_workgroup_subgroups: u32) -> Self {
             self.max_compute_workgroup_subgroups = max_compute_workgroup_subgroups;
             self
         }
 
         #[inline]
-        pub fn required_subgroup_size_stages(
-            mut self,
-            required_subgroup_size_stages: ShaderStageFlags,
-        ) -> Self {
+        pub fn required_subgroup_size_stages(mut self, required_subgroup_size_stages: ShaderStageFlags) -> Self {
             self.required_subgroup_size_stages = required_subgroup_size_stages;
             self
         }
@@ -1162,18 +1086,11 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PipelineShaderStageRequiredSubgroupSizeCreateInfo<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PIPELINE_SHADER_STAGE_REQUIRED_SUBGROUP_SIZE_CREATE_INFO;
+        const STRUCTURE_TYPE: StructureType = StructureType::PIPELINE_SHADER_STAGE_REQUIRED_SUBGROUP_SIZE_CREATE_INFO;
     }
 
-    unsafe impl Extends<PipelineShaderStageCreateInfo<'_>>
-        for PipelineShaderStageRequiredSubgroupSizeCreateInfo<'_>
-    {
-    }
-    unsafe impl Extends<ShaderCreateInfoEXT<'_>>
-        for PipelineShaderStageRequiredSubgroupSizeCreateInfo<'_>
-    {
-    }
+    unsafe impl Extends<PipelineShaderStageCreateInfo<'_>> for PipelineShaderStageRequiredSubgroupSizeCreateInfo<'_> {}
+    unsafe impl Extends<ShaderCreateInfoEXT<'_>> for PipelineShaderStageRequiredSubgroupSizeCreateInfo<'_> {}
 
     impl Default for PipelineShaderStageRequiredSubgroupSizeCreateInfo<'_> {
         fn default() -> Self {
@@ -1211,27 +1128,17 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDevicePipelineCreationCacheControlFeatures")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "pipeline_creation_cache_control",
-                    &self.pipeline_creation_cache_control,
-                )
+                .field("pipeline_creation_cache_control", &self.pipeline_creation_cache_control)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDevicePipelineCreationCacheControlFeatures<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_PIPELINE_CREATION_CACHE_CONTROL_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_PIPELINE_CREATION_CACHE_CONTROL_FEATURES;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDevicePipelineCreationCacheControlFeatures<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDevicePipelineCreationCacheControlFeatures<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDevicePipelineCreationCacheControlFeatures<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDevicePipelineCreationCacheControlFeatures<'_> {}
 
     impl Default for PhysicalDevicePipelineCreationCacheControlFeatures<'_> {
         fn default() -> Self {
@@ -1246,10 +1153,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDevicePipelineCreationCacheControlFeatures<'a> {
         #[inline]
-        pub fn pipeline_creation_cache_control(
-            mut self,
-            pipeline_creation_cache_control: bool,
-        ) -> Self {
+        pub fn pipeline_creation_cache_control(mut self, pipeline_creation_cache_control: bool) -> Self {
             self.pipeline_creation_cache_control = pipeline_creation_cache_control.into();
             self
         }
@@ -1292,35 +1196,23 @@ pub(super) mod defs {
                     "descriptor_binding_inline_uniform_block_update_after_bind",
                     &self.descriptor_binding_inline_uniform_block_update_after_bind,
                 )
-                .field(
-                    "pipeline_creation_cache_control",
-                    &self.pipeline_creation_cache_control,
-                )
+                .field("pipeline_creation_cache_control", &self.pipeline_creation_cache_control)
                 .field("private_data", &self.private_data)
                 .field(
                     "shader_demote_to_helper_invocation",
                     &self.shader_demote_to_helper_invocation,
                 )
-                .field(
-                    "shader_terminate_invocation",
-                    &self.shader_terminate_invocation,
-                )
+                .field("shader_terminate_invocation", &self.shader_terminate_invocation)
                 .field("subgroup_size_control", &self.subgroup_size_control)
                 .field("compute_full_subgroups", &self.compute_full_subgroups)
                 .field("synchronization2", &self.synchronization2)
-                .field(
-                    "texture_compression_astc_hdr",
-                    &self.texture_compression_astc_hdr,
-                )
+                .field("texture_compression_astc_hdr", &self.texture_compression_astc_hdr)
                 .field(
                     "shader_zero_initialize_workgroup_memory",
                     &self.shader_zero_initialize_workgroup_memory,
                 )
                 .field("dynamic_rendering", &self.dynamic_rendering)
-                .field(
-                    "shader_integer_dot_product",
-                    &self.shader_integer_dot_product,
-                )
+                .field("shader_integer_dot_product", &self.shader_integer_dot_product)
                 .field("maintenance4", &self.maintenance4)
                 .finish()
         }
@@ -1382,10 +1274,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn pipeline_creation_cache_control(
-            mut self,
-            pipeline_creation_cache_control: bool,
-        ) -> Self {
+        pub fn pipeline_creation_cache_control(mut self, pipeline_creation_cache_control: bool) -> Self {
             self.pipeline_creation_cache_control = pipeline_creation_cache_control.into();
             self
         }
@@ -1397,10 +1286,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn shader_demote_to_helper_invocation(
-            mut self,
-            shader_demote_to_helper_invocation: bool,
-        ) -> Self {
+        pub fn shader_demote_to_helper_invocation(mut self, shader_demote_to_helper_invocation: bool) -> Self {
             self.shader_demote_to_helper_invocation = shader_demote_to_helper_invocation.into();
             self
         }
@@ -1440,8 +1326,7 @@ pub(super) mod defs {
             mut self,
             shader_zero_initialize_workgroup_memory: bool,
         ) -> Self {
-            self.shader_zero_initialize_workgroup_memory =
-                shader_zero_initialize_workgroup_memory.into();
+            self.shader_zero_initialize_workgroup_memory = shader_zero_initialize_workgroup_memory.into();
             self
         }
 
@@ -1501,8 +1386,7 @@ pub(super) mod defs {
         pub integer_dot_product_accumulating_saturating8_bit_mixed_signedness_accelerated: Bool32,
         pub integer_dot_product_accumulating_saturating4x8_bit_packed_unsigned_accelerated: Bool32,
         pub integer_dot_product_accumulating_saturating4x8_bit_packed_signed_accelerated: Bool32,
-        pub integer_dot_product_accumulating_saturating4x8_bit_packed_mixed_signedness_accelerated:
-            Bool32,
+        pub integer_dot_product_accumulating_saturating4x8_bit_packed_mixed_signedness_accelerated: Bool32,
         pub integer_dot_product_accumulating_saturating16_bit_unsigned_accelerated: Bool32,
         pub integer_dot_product_accumulating_saturating16_bit_signed_accelerated: Bool32,
         pub integer_dot_product_accumulating_saturating16_bit_mixed_signedness_accelerated: Bool32,
@@ -1524,54 +1408,168 @@ pub(super) mod defs {
     impl fmt::Debug for PhysicalDeviceVulkan13Properties<'_> {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             f.debug_struct("PhysicalDeviceVulkan13Properties")
-.field("s_type", &self.s_type)
-.field("p_next", &self.p_next)
-.field("min_subgroup_size", &self.min_subgroup_size)
-.field("max_subgroup_size", &self.max_subgroup_size)
-.field("max_compute_workgroup_subgroups", &self.max_compute_workgroup_subgroups)
-.field("required_subgroup_size_stages", &self.required_subgroup_size_stages)
-.field("max_inline_uniform_block_size", &self.max_inline_uniform_block_size)
-.field("max_per_stage_descriptor_inline_uniform_blocks", &self.max_per_stage_descriptor_inline_uniform_blocks)
-.field("max_per_stage_descriptor_update_after_bind_inline_uniform_blocks", &self.max_per_stage_descriptor_update_after_bind_inline_uniform_blocks)
-.field("max_descriptor_set_inline_uniform_blocks", &self.max_descriptor_set_inline_uniform_blocks)
-.field("max_descriptor_set_update_after_bind_inline_uniform_blocks", &self.max_descriptor_set_update_after_bind_inline_uniform_blocks)
-.field("max_inline_uniform_total_size", &self.max_inline_uniform_total_size)
-.field("integer_dot_product8_bit_unsigned_accelerated", &self.integer_dot_product8_bit_unsigned_accelerated)
-.field("integer_dot_product8_bit_signed_accelerated", &self.integer_dot_product8_bit_signed_accelerated)
-.field("integer_dot_product8_bit_mixed_signedness_accelerated", &self.integer_dot_product8_bit_mixed_signedness_accelerated)
-.field("integer_dot_product4x8_bit_packed_unsigned_accelerated", &self.integer_dot_product4x8_bit_packed_unsigned_accelerated)
-.field("integer_dot_product4x8_bit_packed_signed_accelerated", &self.integer_dot_product4x8_bit_packed_signed_accelerated)
-.field("integer_dot_product4x8_bit_packed_mixed_signedness_accelerated", &self.integer_dot_product4x8_bit_packed_mixed_signedness_accelerated)
-.field("integer_dot_product16_bit_unsigned_accelerated", &self.integer_dot_product16_bit_unsigned_accelerated)
-.field("integer_dot_product16_bit_signed_accelerated", &self.integer_dot_product16_bit_signed_accelerated)
-.field("integer_dot_product16_bit_mixed_signedness_accelerated", &self.integer_dot_product16_bit_mixed_signedness_accelerated)
-.field("integer_dot_product32_bit_unsigned_accelerated", &self.integer_dot_product32_bit_unsigned_accelerated)
-.field("integer_dot_product32_bit_signed_accelerated", &self.integer_dot_product32_bit_signed_accelerated)
-.field("integer_dot_product32_bit_mixed_signedness_accelerated", &self.integer_dot_product32_bit_mixed_signedness_accelerated)
-.field("integer_dot_product64_bit_unsigned_accelerated", &self.integer_dot_product64_bit_unsigned_accelerated)
-.field("integer_dot_product64_bit_signed_accelerated", &self.integer_dot_product64_bit_signed_accelerated)
-.field("integer_dot_product64_bit_mixed_signedness_accelerated", &self.integer_dot_product64_bit_mixed_signedness_accelerated)
-.field("integer_dot_product_accumulating_saturating8_bit_unsigned_accelerated", &self.integer_dot_product_accumulating_saturating8_bit_unsigned_accelerated)
-.field("integer_dot_product_accumulating_saturating8_bit_signed_accelerated", &self.integer_dot_product_accumulating_saturating8_bit_signed_accelerated)
-.field("integer_dot_product_accumulating_saturating8_bit_mixed_signedness_accelerated", &self.integer_dot_product_accumulating_saturating8_bit_mixed_signedness_accelerated)
-.field("integer_dot_product_accumulating_saturating4x8_bit_packed_unsigned_accelerated", &self.integer_dot_product_accumulating_saturating4x8_bit_packed_unsigned_accelerated)
-.field("integer_dot_product_accumulating_saturating4x8_bit_packed_signed_accelerated", &self.integer_dot_product_accumulating_saturating4x8_bit_packed_signed_accelerated)
-.field("integer_dot_product_accumulating_saturating4x8_bit_packed_mixed_signedness_accelerated", &self.integer_dot_product_accumulating_saturating4x8_bit_packed_mixed_signedness_accelerated)
-.field("integer_dot_product_accumulating_saturating16_bit_unsigned_accelerated", &self.integer_dot_product_accumulating_saturating16_bit_unsigned_accelerated)
-.field("integer_dot_product_accumulating_saturating16_bit_signed_accelerated", &self.integer_dot_product_accumulating_saturating16_bit_signed_accelerated)
-.field("integer_dot_product_accumulating_saturating16_bit_mixed_signedness_accelerated", &self.integer_dot_product_accumulating_saturating16_bit_mixed_signedness_accelerated)
-.field("integer_dot_product_accumulating_saturating32_bit_unsigned_accelerated", &self.integer_dot_product_accumulating_saturating32_bit_unsigned_accelerated)
-.field("integer_dot_product_accumulating_saturating32_bit_signed_accelerated", &self.integer_dot_product_accumulating_saturating32_bit_signed_accelerated)
-.field("integer_dot_product_accumulating_saturating32_bit_mixed_signedness_accelerated", &self.integer_dot_product_accumulating_saturating32_bit_mixed_signedness_accelerated)
-.field("integer_dot_product_accumulating_saturating64_bit_unsigned_accelerated", &self.integer_dot_product_accumulating_saturating64_bit_unsigned_accelerated)
-.field("integer_dot_product_accumulating_saturating64_bit_signed_accelerated", &self.integer_dot_product_accumulating_saturating64_bit_signed_accelerated)
-.field("integer_dot_product_accumulating_saturating64_bit_mixed_signedness_accelerated", &self.integer_dot_product_accumulating_saturating64_bit_mixed_signedness_accelerated)
-.field("storage_texel_buffer_offset_alignment_bytes", &self.storage_texel_buffer_offset_alignment_bytes)
-.field("storage_texel_buffer_offset_single_texel_alignment", &self.storage_texel_buffer_offset_single_texel_alignment)
-.field("uniform_texel_buffer_offset_alignment_bytes", &self.uniform_texel_buffer_offset_alignment_bytes)
-.field("uniform_texel_buffer_offset_single_texel_alignment", &self.uniform_texel_buffer_offset_single_texel_alignment)
-.field("max_buffer_size", &self.max_buffer_size)
-.finish()
+                .field("s_type", &self.s_type)
+                .field("p_next", &self.p_next)
+                .field("min_subgroup_size", &self.min_subgroup_size)
+                .field("max_subgroup_size", &self.max_subgroup_size)
+                .field("max_compute_workgroup_subgroups", &self.max_compute_workgroup_subgroups)
+                .field("required_subgroup_size_stages", &self.required_subgroup_size_stages)
+                .field("max_inline_uniform_block_size", &self.max_inline_uniform_block_size)
+                .field(
+                    "max_per_stage_descriptor_inline_uniform_blocks",
+                    &self.max_per_stage_descriptor_inline_uniform_blocks,
+                )
+                .field(
+                    "max_per_stage_descriptor_update_after_bind_inline_uniform_blocks",
+                    &self.max_per_stage_descriptor_update_after_bind_inline_uniform_blocks,
+                )
+                .field(
+                    "max_descriptor_set_inline_uniform_blocks",
+                    &self.max_descriptor_set_inline_uniform_blocks,
+                )
+                .field(
+                    "max_descriptor_set_update_after_bind_inline_uniform_blocks",
+                    &self.max_descriptor_set_update_after_bind_inline_uniform_blocks,
+                )
+                .field("max_inline_uniform_total_size", &self.max_inline_uniform_total_size)
+                .field(
+                    "integer_dot_product8_bit_unsigned_accelerated",
+                    &self.integer_dot_product8_bit_unsigned_accelerated,
+                )
+                .field(
+                    "integer_dot_product8_bit_signed_accelerated",
+                    &self.integer_dot_product8_bit_signed_accelerated,
+                )
+                .field(
+                    "integer_dot_product8_bit_mixed_signedness_accelerated",
+                    &self.integer_dot_product8_bit_mixed_signedness_accelerated,
+                )
+                .field(
+                    "integer_dot_product4x8_bit_packed_unsigned_accelerated",
+                    &self.integer_dot_product4x8_bit_packed_unsigned_accelerated,
+                )
+                .field(
+                    "integer_dot_product4x8_bit_packed_signed_accelerated",
+                    &self.integer_dot_product4x8_bit_packed_signed_accelerated,
+                )
+                .field(
+                    "integer_dot_product4x8_bit_packed_mixed_signedness_accelerated",
+                    &self.integer_dot_product4x8_bit_packed_mixed_signedness_accelerated,
+                )
+                .field(
+                    "integer_dot_product16_bit_unsigned_accelerated",
+                    &self.integer_dot_product16_bit_unsigned_accelerated,
+                )
+                .field(
+                    "integer_dot_product16_bit_signed_accelerated",
+                    &self.integer_dot_product16_bit_signed_accelerated,
+                )
+                .field(
+                    "integer_dot_product16_bit_mixed_signedness_accelerated",
+                    &self.integer_dot_product16_bit_mixed_signedness_accelerated,
+                )
+                .field(
+                    "integer_dot_product32_bit_unsigned_accelerated",
+                    &self.integer_dot_product32_bit_unsigned_accelerated,
+                )
+                .field(
+                    "integer_dot_product32_bit_signed_accelerated",
+                    &self.integer_dot_product32_bit_signed_accelerated,
+                )
+                .field(
+                    "integer_dot_product32_bit_mixed_signedness_accelerated",
+                    &self.integer_dot_product32_bit_mixed_signedness_accelerated,
+                )
+                .field(
+                    "integer_dot_product64_bit_unsigned_accelerated",
+                    &self.integer_dot_product64_bit_unsigned_accelerated,
+                )
+                .field(
+                    "integer_dot_product64_bit_signed_accelerated",
+                    &self.integer_dot_product64_bit_signed_accelerated,
+                )
+                .field(
+                    "integer_dot_product64_bit_mixed_signedness_accelerated",
+                    &self.integer_dot_product64_bit_mixed_signedness_accelerated,
+                )
+                .field(
+                    "integer_dot_product_accumulating_saturating8_bit_unsigned_accelerated",
+                    &self.integer_dot_product_accumulating_saturating8_bit_unsigned_accelerated,
+                )
+                .field(
+                    "integer_dot_product_accumulating_saturating8_bit_signed_accelerated",
+                    &self.integer_dot_product_accumulating_saturating8_bit_signed_accelerated,
+                )
+                .field(
+                    "integer_dot_product_accumulating_saturating8_bit_mixed_signedness_accelerated",
+                    &self.integer_dot_product_accumulating_saturating8_bit_mixed_signedness_accelerated,
+                )
+                .field(
+                    "integer_dot_product_accumulating_saturating4x8_bit_packed_unsigned_accelerated",
+                    &self.integer_dot_product_accumulating_saturating4x8_bit_packed_unsigned_accelerated,
+                )
+                .field(
+                    "integer_dot_product_accumulating_saturating4x8_bit_packed_signed_accelerated",
+                    &self.integer_dot_product_accumulating_saturating4x8_bit_packed_signed_accelerated,
+                )
+                .field(
+                    "integer_dot_product_accumulating_saturating4x8_bit_packed_mixed_signedness_accelerated",
+                    &self.integer_dot_product_accumulating_saturating4x8_bit_packed_mixed_signedness_accelerated,
+                )
+                .field(
+                    "integer_dot_product_accumulating_saturating16_bit_unsigned_accelerated",
+                    &self.integer_dot_product_accumulating_saturating16_bit_unsigned_accelerated,
+                )
+                .field(
+                    "integer_dot_product_accumulating_saturating16_bit_signed_accelerated",
+                    &self.integer_dot_product_accumulating_saturating16_bit_signed_accelerated,
+                )
+                .field(
+                    "integer_dot_product_accumulating_saturating16_bit_mixed_signedness_accelerated",
+                    &self.integer_dot_product_accumulating_saturating16_bit_mixed_signedness_accelerated,
+                )
+                .field(
+                    "integer_dot_product_accumulating_saturating32_bit_unsigned_accelerated",
+                    &self.integer_dot_product_accumulating_saturating32_bit_unsigned_accelerated,
+                )
+                .field(
+                    "integer_dot_product_accumulating_saturating32_bit_signed_accelerated",
+                    &self.integer_dot_product_accumulating_saturating32_bit_signed_accelerated,
+                )
+                .field(
+                    "integer_dot_product_accumulating_saturating32_bit_mixed_signedness_accelerated",
+                    &self.integer_dot_product_accumulating_saturating32_bit_mixed_signedness_accelerated,
+                )
+                .field(
+                    "integer_dot_product_accumulating_saturating64_bit_unsigned_accelerated",
+                    &self.integer_dot_product_accumulating_saturating64_bit_unsigned_accelerated,
+                )
+                .field(
+                    "integer_dot_product_accumulating_saturating64_bit_signed_accelerated",
+                    &self.integer_dot_product_accumulating_saturating64_bit_signed_accelerated,
+                )
+                .field(
+                    "integer_dot_product_accumulating_saturating64_bit_mixed_signedness_accelerated",
+                    &self.integer_dot_product_accumulating_saturating64_bit_mixed_signedness_accelerated,
+                )
+                .field(
+                    "storage_texel_buffer_offset_alignment_bytes",
+                    &self.storage_texel_buffer_offset_alignment_bytes,
+                )
+                .field(
+                    "storage_texel_buffer_offset_single_texel_alignment",
+                    &self.storage_texel_buffer_offset_single_texel_alignment,
+                )
+                .field(
+                    "uniform_texel_buffer_offset_alignment_bytes",
+                    &self.uniform_texel_buffer_offset_alignment_bytes,
+                )
+                .field(
+                    "uniform_texel_buffer_offset_single_texel_alignment",
+                    &self.uniform_texel_buffer_offset_single_texel_alignment,
+                )
+                .field("max_buffer_size", &self.max_buffer_size)
+                .finish()
         }
     }
 
@@ -1584,56 +1582,56 @@ pub(super) mod defs {
     impl Default for PhysicalDeviceVulkan13Properties<'_> {
         fn default() -> Self {
             Self {
-s_type: Self::STRUCTURE_TYPE
-,
-p_next: ptr::null_mut(),
-min_subgroup_size: Default::default(),
-max_subgroup_size: Default::default(),
-max_compute_workgroup_subgroups: Default::default(),
-required_subgroup_size_stages: Default::default(),
-max_inline_uniform_block_size: Default::default(),
-max_per_stage_descriptor_inline_uniform_blocks: Default::default(),
-max_per_stage_descriptor_update_after_bind_inline_uniform_blocks: Default::default(),
-max_descriptor_set_inline_uniform_blocks: Default::default(),
-max_descriptor_set_update_after_bind_inline_uniform_blocks: Default::default(),
-max_inline_uniform_total_size: Default::default(),
-integer_dot_product8_bit_unsigned_accelerated: Default::default(),
-integer_dot_product8_bit_signed_accelerated: Default::default(),
-integer_dot_product8_bit_mixed_signedness_accelerated: Default::default(),
-integer_dot_product4x8_bit_packed_unsigned_accelerated: Default::default(),
-integer_dot_product4x8_bit_packed_signed_accelerated: Default::default(),
-integer_dot_product4x8_bit_packed_mixed_signedness_accelerated: Default::default(),
-integer_dot_product16_bit_unsigned_accelerated: Default::default(),
-integer_dot_product16_bit_signed_accelerated: Default::default(),
-integer_dot_product16_bit_mixed_signedness_accelerated: Default::default(),
-integer_dot_product32_bit_unsigned_accelerated: Default::default(),
-integer_dot_product32_bit_signed_accelerated: Default::default(),
-integer_dot_product32_bit_mixed_signedness_accelerated: Default::default(),
-integer_dot_product64_bit_unsigned_accelerated: Default::default(),
-integer_dot_product64_bit_signed_accelerated: Default::default(),
-integer_dot_product64_bit_mixed_signedness_accelerated: Default::default(),
-integer_dot_product_accumulating_saturating8_bit_unsigned_accelerated: Default::default(),
-integer_dot_product_accumulating_saturating8_bit_signed_accelerated: Default::default(),
-integer_dot_product_accumulating_saturating8_bit_mixed_signedness_accelerated: Default::default(),
-integer_dot_product_accumulating_saturating4x8_bit_packed_unsigned_accelerated: Default::default(),
-integer_dot_product_accumulating_saturating4x8_bit_packed_signed_accelerated: Default::default(),
-integer_dot_product_accumulating_saturating4x8_bit_packed_mixed_signedness_accelerated: Default::default(),
-integer_dot_product_accumulating_saturating16_bit_unsigned_accelerated: Default::default(),
-integer_dot_product_accumulating_saturating16_bit_signed_accelerated: Default::default(),
-integer_dot_product_accumulating_saturating16_bit_mixed_signedness_accelerated: Default::default(),
-integer_dot_product_accumulating_saturating32_bit_unsigned_accelerated: Default::default(),
-integer_dot_product_accumulating_saturating32_bit_signed_accelerated: Default::default(),
-integer_dot_product_accumulating_saturating32_bit_mixed_signedness_accelerated: Default::default(),
-integer_dot_product_accumulating_saturating64_bit_unsigned_accelerated: Default::default(),
-integer_dot_product_accumulating_saturating64_bit_signed_accelerated: Default::default(),
-integer_dot_product_accumulating_saturating64_bit_mixed_signedness_accelerated: Default::default(),
-storage_texel_buffer_offset_alignment_bytes: Default::default(),
-storage_texel_buffer_offset_single_texel_alignment: Default::default(),
-uniform_texel_buffer_offset_alignment_bytes: Default::default(),
-uniform_texel_buffer_offset_single_texel_alignment: Default::default(),
-max_buffer_size: Default::default(),
-_marker: PhantomData
-}
+                s_type: Self::STRUCTURE_TYPE,
+                p_next: ptr::null_mut(),
+                min_subgroup_size: Default::default(),
+                max_subgroup_size: Default::default(),
+                max_compute_workgroup_subgroups: Default::default(),
+                required_subgroup_size_stages: Default::default(),
+                max_inline_uniform_block_size: Default::default(),
+                max_per_stage_descriptor_inline_uniform_blocks: Default::default(),
+                max_per_stage_descriptor_update_after_bind_inline_uniform_blocks: Default::default(),
+                max_descriptor_set_inline_uniform_blocks: Default::default(),
+                max_descriptor_set_update_after_bind_inline_uniform_blocks: Default::default(),
+                max_inline_uniform_total_size: Default::default(),
+                integer_dot_product8_bit_unsigned_accelerated: Default::default(),
+                integer_dot_product8_bit_signed_accelerated: Default::default(),
+                integer_dot_product8_bit_mixed_signedness_accelerated: Default::default(),
+                integer_dot_product4x8_bit_packed_unsigned_accelerated: Default::default(),
+                integer_dot_product4x8_bit_packed_signed_accelerated: Default::default(),
+                integer_dot_product4x8_bit_packed_mixed_signedness_accelerated: Default::default(),
+                integer_dot_product16_bit_unsigned_accelerated: Default::default(),
+                integer_dot_product16_bit_signed_accelerated: Default::default(),
+                integer_dot_product16_bit_mixed_signedness_accelerated: Default::default(),
+                integer_dot_product32_bit_unsigned_accelerated: Default::default(),
+                integer_dot_product32_bit_signed_accelerated: Default::default(),
+                integer_dot_product32_bit_mixed_signedness_accelerated: Default::default(),
+                integer_dot_product64_bit_unsigned_accelerated: Default::default(),
+                integer_dot_product64_bit_signed_accelerated: Default::default(),
+                integer_dot_product64_bit_mixed_signedness_accelerated: Default::default(),
+                integer_dot_product_accumulating_saturating8_bit_unsigned_accelerated: Default::default(),
+                integer_dot_product_accumulating_saturating8_bit_signed_accelerated: Default::default(),
+                integer_dot_product_accumulating_saturating8_bit_mixed_signedness_accelerated: Default::default(),
+                integer_dot_product_accumulating_saturating4x8_bit_packed_unsigned_accelerated: Default::default(),
+                integer_dot_product_accumulating_saturating4x8_bit_packed_signed_accelerated: Default::default(),
+                integer_dot_product_accumulating_saturating4x8_bit_packed_mixed_signedness_accelerated:
+                    Default::default(),
+                integer_dot_product_accumulating_saturating16_bit_unsigned_accelerated: Default::default(),
+                integer_dot_product_accumulating_saturating16_bit_signed_accelerated: Default::default(),
+                integer_dot_product_accumulating_saturating16_bit_mixed_signedness_accelerated: Default::default(),
+                integer_dot_product_accumulating_saturating32_bit_unsigned_accelerated: Default::default(),
+                integer_dot_product_accumulating_saturating32_bit_signed_accelerated: Default::default(),
+                integer_dot_product_accumulating_saturating32_bit_mixed_signedness_accelerated: Default::default(),
+                integer_dot_product_accumulating_saturating64_bit_unsigned_accelerated: Default::default(),
+                integer_dot_product_accumulating_saturating64_bit_signed_accelerated: Default::default(),
+                integer_dot_product_accumulating_saturating64_bit_mixed_signedness_accelerated: Default::default(),
+                storage_texel_buffer_offset_alignment_bytes: Default::default(),
+                storage_texel_buffer_offset_single_texel_alignment: Default::default(),
+                uniform_texel_buffer_offset_alignment_bytes: Default::default(),
+                uniform_texel_buffer_offset_single_texel_alignment: Default::default(),
+                max_buffer_size: Default::default(),
+                _marker: PhantomData,
+            }
         }
     }
 
@@ -1651,19 +1649,13 @@ _marker: PhantomData
         }
 
         #[inline]
-        pub fn max_compute_workgroup_subgroups(
-            mut self,
-            max_compute_workgroup_subgroups: u32,
-        ) -> Self {
+        pub fn max_compute_workgroup_subgroups(mut self, max_compute_workgroup_subgroups: u32) -> Self {
             self.max_compute_workgroup_subgroups = max_compute_workgroup_subgroups;
             self
         }
 
         #[inline]
-        pub fn required_subgroup_size_stages(
-            mut self,
-            required_subgroup_size_stages: ShaderStageFlags,
-        ) -> Self {
+        pub fn required_subgroup_size_stages(mut self, required_subgroup_size_stages: ShaderStageFlags) -> Self {
             self.required_subgroup_size_stages = required_subgroup_size_stages;
             self
         }
@@ -1679,8 +1671,7 @@ _marker: PhantomData
             mut self,
             max_per_stage_descriptor_inline_uniform_blocks: u32,
         ) -> Self {
-            self.max_per_stage_descriptor_inline_uniform_blocks =
-                max_per_stage_descriptor_inline_uniform_blocks;
+            self.max_per_stage_descriptor_inline_uniform_blocks = max_per_stage_descriptor_inline_uniform_blocks;
             self
         }
 
@@ -1699,8 +1690,7 @@ _marker: PhantomData
             mut self,
             max_descriptor_set_inline_uniform_blocks: u32,
         ) -> Self {
-            self.max_descriptor_set_inline_uniform_blocks =
-                max_descriptor_set_inline_uniform_blocks;
+            self.max_descriptor_set_inline_uniform_blocks = max_descriptor_set_inline_uniform_blocks;
             self
         }
 
@@ -1725,8 +1715,7 @@ _marker: PhantomData
             mut self,
             integer_dot_product8_bit_unsigned_accelerated: bool,
         ) -> Self {
-            self.integer_dot_product8_bit_unsigned_accelerated =
-                integer_dot_product8_bit_unsigned_accelerated.into();
+            self.integer_dot_product8_bit_unsigned_accelerated = integer_dot_product8_bit_unsigned_accelerated.into();
             self
         }
 
@@ -1735,8 +1724,7 @@ _marker: PhantomData
             mut self,
             integer_dot_product8_bit_signed_accelerated: bool,
         ) -> Self {
-            self.integer_dot_product8_bit_signed_accelerated =
-                integer_dot_product8_bit_signed_accelerated.into();
+            self.integer_dot_product8_bit_signed_accelerated = integer_dot_product8_bit_signed_accelerated.into();
             self
         }
 
@@ -1785,8 +1773,7 @@ _marker: PhantomData
             mut self,
             integer_dot_product16_bit_unsigned_accelerated: bool,
         ) -> Self {
-            self.integer_dot_product16_bit_unsigned_accelerated =
-                integer_dot_product16_bit_unsigned_accelerated.into();
+            self.integer_dot_product16_bit_unsigned_accelerated = integer_dot_product16_bit_unsigned_accelerated.into();
             self
         }
 
@@ -1795,8 +1782,7 @@ _marker: PhantomData
             mut self,
             integer_dot_product16_bit_signed_accelerated: bool,
         ) -> Self {
-            self.integer_dot_product16_bit_signed_accelerated =
-                integer_dot_product16_bit_signed_accelerated.into();
+            self.integer_dot_product16_bit_signed_accelerated = integer_dot_product16_bit_signed_accelerated.into();
             self
         }
 
@@ -1815,8 +1801,7 @@ _marker: PhantomData
             mut self,
             integer_dot_product32_bit_unsigned_accelerated: bool,
         ) -> Self {
-            self.integer_dot_product32_bit_unsigned_accelerated =
-                integer_dot_product32_bit_unsigned_accelerated.into();
+            self.integer_dot_product32_bit_unsigned_accelerated = integer_dot_product32_bit_unsigned_accelerated.into();
             self
         }
 
@@ -1825,8 +1810,7 @@ _marker: PhantomData
             mut self,
             integer_dot_product32_bit_signed_accelerated: bool,
         ) -> Self {
-            self.integer_dot_product32_bit_signed_accelerated =
-                integer_dot_product32_bit_signed_accelerated.into();
+            self.integer_dot_product32_bit_signed_accelerated = integer_dot_product32_bit_signed_accelerated.into();
             self
         }
 
@@ -1845,8 +1829,7 @@ _marker: PhantomData
             mut self,
             integer_dot_product64_bit_unsigned_accelerated: bool,
         ) -> Self {
-            self.integer_dot_product64_bit_unsigned_accelerated =
-                integer_dot_product64_bit_unsigned_accelerated.into();
+            self.integer_dot_product64_bit_unsigned_accelerated = integer_dot_product64_bit_unsigned_accelerated.into();
             self
         }
 
@@ -1855,8 +1838,7 @@ _marker: PhantomData
             mut self,
             integer_dot_product64_bit_signed_accelerated: bool,
         ) -> Self {
-            self.integer_dot_product64_bit_signed_accelerated =
-                integer_dot_product64_bit_signed_accelerated.into();
+            self.integer_dot_product64_bit_signed_accelerated = integer_dot_product64_bit_signed_accelerated.into();
             self
         }
 
@@ -1896,8 +1878,7 @@ _marker: PhantomData
             integer_dot_product_accumulating_saturating8_bit_mixed_signedness_accelerated: bool,
         ) -> Self {
             self.integer_dot_product_accumulating_saturating8_bit_mixed_signedness_accelerated =
-                integer_dot_product_accumulating_saturating8_bit_mixed_signedness_accelerated
-                    .into();
+                integer_dot_product_accumulating_saturating8_bit_mixed_signedness_accelerated.into();
             self
         }
 
@@ -1907,8 +1888,7 @@ _marker: PhantomData
             integer_dot_product_accumulating_saturating4x8_bit_packed_unsigned_accelerated: bool,
         ) -> Self {
             self.integer_dot_product_accumulating_saturating4x8_bit_packed_unsigned_accelerated =
-                integer_dot_product_accumulating_saturating4x8_bit_packed_unsigned_accelerated
-                    .into();
+                integer_dot_product_accumulating_saturating4x8_bit_packed_unsigned_accelerated.into();
             self
         }
 
@@ -1927,7 +1907,8 @@ _marker: PhantomData
             mut self,
             integer_dot_product_accumulating_saturating4x8_bit_packed_mixed_signedness_accelerated: bool,
         ) -> Self {
-            self.integer_dot_product_accumulating_saturating4x8_bit_packed_mixed_signedness_accelerated = integer_dot_product_accumulating_saturating4x8_bit_packed_mixed_signedness_accelerated.into();
+            self.integer_dot_product_accumulating_saturating4x8_bit_packed_mixed_signedness_accelerated =
+                integer_dot_product_accumulating_saturating4x8_bit_packed_mixed_signedness_accelerated.into();
             self
         }
 
@@ -1957,8 +1938,7 @@ _marker: PhantomData
             integer_dot_product_accumulating_saturating16_bit_mixed_signedness_accelerated: bool,
         ) -> Self {
             self.integer_dot_product_accumulating_saturating16_bit_mixed_signedness_accelerated =
-                integer_dot_product_accumulating_saturating16_bit_mixed_signedness_accelerated
-                    .into();
+                integer_dot_product_accumulating_saturating16_bit_mixed_signedness_accelerated.into();
             self
         }
 
@@ -1988,8 +1968,7 @@ _marker: PhantomData
             integer_dot_product_accumulating_saturating32_bit_mixed_signedness_accelerated: bool,
         ) -> Self {
             self.integer_dot_product_accumulating_saturating32_bit_mixed_signedness_accelerated =
-                integer_dot_product_accumulating_saturating32_bit_mixed_signedness_accelerated
-                    .into();
+                integer_dot_product_accumulating_saturating32_bit_mixed_signedness_accelerated.into();
             self
         }
 
@@ -2019,8 +1998,7 @@ _marker: PhantomData
             integer_dot_product_accumulating_saturating64_bit_mixed_signedness_accelerated: bool,
         ) -> Self {
             self.integer_dot_product_accumulating_saturating64_bit_mixed_signedness_accelerated =
-                integer_dot_product_accumulating_saturating64_bit_mixed_signedness_accelerated
-                    .into();
+                integer_dot_product_accumulating_saturating64_bit_mixed_signedness_accelerated.into();
             self
         }
 
@@ -2029,8 +2007,7 @@ _marker: PhantomData
             mut self,
             storage_texel_buffer_offset_alignment_bytes: DeviceSize,
         ) -> Self {
-            self.storage_texel_buffer_offset_alignment_bytes =
-                storage_texel_buffer_offset_alignment_bytes;
+            self.storage_texel_buffer_offset_alignment_bytes = storage_texel_buffer_offset_alignment_bytes;
             self
         }
 
@@ -2049,8 +2026,7 @@ _marker: PhantomData
             mut self,
             uniform_texel_buffer_offset_alignment_bytes: DeviceSize,
         ) -> Self {
-            self.uniform_texel_buffer_offset_alignment_bytes =
-                uniform_texel_buffer_offset_alignment_bytes;
+            self.uniform_texel_buffer_offset_alignment_bytes = uniform_texel_buffer_offset_alignment_bytes;
             self
         }
 
@@ -2122,19 +2098,13 @@ _marker: PhantomData
 
     impl<'a> PhysicalDeviceToolProperties<'a> {
         #[inline]
-        pub fn name(
-            mut self,
-            name: &CStr,
-        ) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
+        pub fn name(mut self, name: &CStr) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
             self.name.write_c_str(name)?;
             Ok(self)
         }
 
         #[inline]
-        pub fn version(
-            mut self,
-            version: &CStr,
-        ) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
+        pub fn version(mut self, version: &CStr) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
             self.version.write_c_str(version)?;
             Ok(self)
         }
@@ -2146,19 +2116,13 @@ _marker: PhantomData
         }
 
         #[inline]
-        pub fn description(
-            mut self,
-            description: &CStr,
-        ) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
+        pub fn description(mut self, description: &CStr) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
             self.description.write_c_str(description)?;
             Ok(self)
         }
 
         #[inline]
-        pub fn layer(
-            mut self,
-            layer: &CStr,
-        ) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
+        pub fn layer(mut self, layer: &CStr) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
             self.layer.write_c_str(layer)?;
             Ok(self)
         }
@@ -2190,18 +2154,11 @@ _marker: PhantomData
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceZeroInitializeWorkgroupMemoryFeatures<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_ZERO_INITIALIZE_WORKGROUP_MEMORY_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_ZERO_INITIALIZE_WORKGROUP_MEMORY_FEATURES;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceZeroInitializeWorkgroupMemoryFeatures<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceZeroInitializeWorkgroupMemoryFeatures<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceZeroInitializeWorkgroupMemoryFeatures<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceZeroInitializeWorkgroupMemoryFeatures<'_> {}
 
     impl Default for PhysicalDeviceZeroInitializeWorkgroupMemoryFeatures<'_> {
         fn default() -> Self {
@@ -2220,8 +2177,7 @@ _marker: PhantomData
             mut self,
             shader_zero_initialize_workgroup_memory: bool,
         ) -> Self {
-            self.shader_zero_initialize_workgroup_memory =
-                shader_zero_initialize_workgroup_memory.into();
+            self.shader_zero_initialize_workgroup_memory = shader_zero_initialize_workgroup_memory.into();
             self
         }
     }
@@ -2249,8 +2205,7 @@ _marker: PhantomData
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceImageRobustnessFeatures<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_IMAGE_ROBUSTNESS_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_IMAGE_ROBUSTNESS_FEATURES;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceImageRobustnessFeatures<'_> {}
@@ -3162,23 +3117,16 @@ _marker: PhantomData
             f.debug_struct("PhysicalDeviceShaderTerminateInvocationFeatures")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "shader_terminate_invocation",
-                    &self.shader_terminate_invocation,
-                )
+                .field("shader_terminate_invocation", &self.shader_terminate_invocation)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderTerminateInvocationFeatures<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_TERMINATE_INVOCATION_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_TERMINATE_INVOCATION_FEATURES;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceShaderTerminateInvocationFeatures<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceShaderTerminateInvocationFeatures<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceShaderTerminateInvocationFeatures<'_> {}
 
     impl Default for PhysicalDeviceShaderTerminateInvocationFeatures<'_> {
@@ -3543,15 +3491,9 @@ _marker: PhantomData
                 .field("dependency_flags", &self.dependency_flags)
                 .field("memory_barrier_count", &self.memory_barrier_count)
                 .field("p_memory_barriers", &self.p_memory_barriers)
-                .field(
-                    "buffer_memory_barrier_count",
-                    &self.buffer_memory_barrier_count,
-                )
+                .field("buffer_memory_barrier_count", &self.buffer_memory_barrier_count)
                 .field("p_buffer_memory_barriers", &self.p_buffer_memory_barriers)
-                .field(
-                    "image_memory_barrier_count",
-                    &self.image_memory_barrier_count,
-                )
+                .field("image_memory_barrier_count", &self.image_memory_barrier_count)
                 .field("p_image_memory_barriers", &self.p_image_memory_barriers)
                 .finish()
         }
@@ -3593,20 +3535,14 @@ _marker: PhantomData
         }
 
         #[inline]
-        pub fn buffer_memory_barriers(
-            mut self,
-            buffer_memory_barriers: &'a [BufferMemoryBarrier2<'_>],
-        ) -> Self {
+        pub fn buffer_memory_barriers(mut self, buffer_memory_barriers: &'a [BufferMemoryBarrier2<'_>]) -> Self {
             self.buffer_memory_barrier_count = buffer_memory_barriers.len().try_into().unwrap();
             self.p_buffer_memory_barriers = buffer_memory_barriers.as_ptr() as _;
             self
         }
 
         #[inline]
-        pub fn image_memory_barriers(
-            mut self,
-            image_memory_barriers: &'a [ImageMemoryBarrier2<'_>],
-        ) -> Self {
+        pub fn image_memory_barriers(mut self, image_memory_barriers: &'a [ImageMemoryBarrier2<'_>]) -> Self {
             self.image_memory_barrier_count = image_memory_barriers.len().try_into().unwrap();
             self.p_image_memory_barriers = image_memory_barriers.as_ptr() as _;
             self
@@ -3767,10 +3703,7 @@ _marker: PhantomData
                 .field("p_wait_semaphore_infos", &self.p_wait_semaphore_infos)
                 .field("command_buffer_info_count", &self.command_buffer_info_count)
                 .field("p_command_buffer_infos", &self.p_command_buffer_infos)
-                .field(
-                    "signal_semaphore_info_count",
-                    &self.signal_semaphore_info_count,
-                )
+                .field("signal_semaphore_info_count", &self.signal_semaphore_info_count)
                 .field("p_signal_semaphore_infos", &self.p_signal_semaphore_infos)
                 .finish()
         }
@@ -3805,30 +3738,21 @@ _marker: PhantomData
         }
 
         #[inline]
-        pub fn wait_semaphore_infos(
-            mut self,
-            wait_semaphore_infos: &'a [SemaphoreSubmitInfo<'_>],
-        ) -> Self {
+        pub fn wait_semaphore_infos(mut self, wait_semaphore_infos: &'a [SemaphoreSubmitInfo<'_>]) -> Self {
             self.wait_semaphore_info_count = wait_semaphore_infos.len().try_into().unwrap();
             self.p_wait_semaphore_infos = wait_semaphore_infos.as_ptr() as _;
             self
         }
 
         #[inline]
-        pub fn command_buffer_infos(
-            mut self,
-            command_buffer_infos: &'a [CommandBufferSubmitInfo<'_>],
-        ) -> Self {
+        pub fn command_buffer_infos(mut self, command_buffer_infos: &'a [CommandBufferSubmitInfo<'_>]) -> Self {
             self.command_buffer_info_count = command_buffer_infos.len().try_into().unwrap();
             self.p_command_buffer_infos = command_buffer_infos.as_ptr() as _;
             self
         }
 
         #[inline]
-        pub fn signal_semaphore_infos(
-            mut self,
-            signal_semaphore_infos: &'a [SemaphoreSubmitInfo<'_>],
-        ) -> Self {
+        pub fn signal_semaphore_infos(mut self, signal_semaphore_infos: &'a [SemaphoreSubmitInfo<'_>]) -> Self {
             self.signal_semaphore_info_count = signal_semaphore_infos.len().try_into().unwrap();
             self.p_signal_semaphore_infos = signal_semaphore_infos.as_ptr() as _;
             self
@@ -3858,8 +3782,7 @@ _marker: PhantomData
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceSynchronization2Features<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SYNCHRONIZATION_2_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SYNCHRONIZATION_2_FEATURES;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceSynchronization2Features<'_> {}
@@ -3901,23 +3824,16 @@ _marker: PhantomData
             f.debug_struct("PhysicalDeviceShaderIntegerDotProductFeatures")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "shader_integer_dot_product",
-                    &self.shader_integer_dot_product,
-                )
+                .field("shader_integer_dot_product", &self.shader_integer_dot_product)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderIntegerDotProductFeatures<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_INTEGER_DOT_PRODUCT_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_INTEGER_DOT_PRODUCT_FEATURES;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceShaderIntegerDotProductFeatures<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceShaderIntegerDotProductFeatures<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceShaderIntegerDotProductFeatures<'_> {}
 
     impl Default for PhysicalDeviceShaderIntegerDotProductFeatures<'_> {
@@ -3966,8 +3882,7 @@ _marker: PhantomData
         pub integer_dot_product_accumulating_saturating8_bit_mixed_signedness_accelerated: Bool32,
         pub integer_dot_product_accumulating_saturating4x8_bit_packed_unsigned_accelerated: Bool32,
         pub integer_dot_product_accumulating_saturating4x8_bit_packed_signed_accelerated: Bool32,
-        pub integer_dot_product_accumulating_saturating4x8_bit_packed_mixed_signedness_accelerated:
-            Bool32,
+        pub integer_dot_product_accumulating_saturating4x8_bit_packed_mixed_signedness_accelerated: Bool32,
         pub integer_dot_product_accumulating_saturating16_bit_unsigned_accelerated: Bool32,
         pub integer_dot_product_accumulating_saturating16_bit_signed_accelerated: Bool32,
         pub integer_dot_product_accumulating_saturating16_bit_mixed_signedness_accelerated: Bool32,
@@ -3984,90 +3899,176 @@ _marker: PhantomData
     impl fmt::Debug for PhysicalDeviceShaderIntegerDotProductProperties<'_> {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             f.debug_struct("PhysicalDeviceShaderIntegerDotProductProperties")
-.field("s_type", &self.s_type)
-.field("p_next", &self.p_next)
-.field("integer_dot_product8_bit_unsigned_accelerated", &self.integer_dot_product8_bit_unsigned_accelerated)
-.field("integer_dot_product8_bit_signed_accelerated", &self.integer_dot_product8_bit_signed_accelerated)
-.field("integer_dot_product8_bit_mixed_signedness_accelerated", &self.integer_dot_product8_bit_mixed_signedness_accelerated)
-.field("integer_dot_product4x8_bit_packed_unsigned_accelerated", &self.integer_dot_product4x8_bit_packed_unsigned_accelerated)
-.field("integer_dot_product4x8_bit_packed_signed_accelerated", &self.integer_dot_product4x8_bit_packed_signed_accelerated)
-.field("integer_dot_product4x8_bit_packed_mixed_signedness_accelerated", &self.integer_dot_product4x8_bit_packed_mixed_signedness_accelerated)
-.field("integer_dot_product16_bit_unsigned_accelerated", &self.integer_dot_product16_bit_unsigned_accelerated)
-.field("integer_dot_product16_bit_signed_accelerated", &self.integer_dot_product16_bit_signed_accelerated)
-.field("integer_dot_product16_bit_mixed_signedness_accelerated", &self.integer_dot_product16_bit_mixed_signedness_accelerated)
-.field("integer_dot_product32_bit_unsigned_accelerated", &self.integer_dot_product32_bit_unsigned_accelerated)
-.field("integer_dot_product32_bit_signed_accelerated", &self.integer_dot_product32_bit_signed_accelerated)
-.field("integer_dot_product32_bit_mixed_signedness_accelerated", &self.integer_dot_product32_bit_mixed_signedness_accelerated)
-.field("integer_dot_product64_bit_unsigned_accelerated", &self.integer_dot_product64_bit_unsigned_accelerated)
-.field("integer_dot_product64_bit_signed_accelerated", &self.integer_dot_product64_bit_signed_accelerated)
-.field("integer_dot_product64_bit_mixed_signedness_accelerated", &self.integer_dot_product64_bit_mixed_signedness_accelerated)
-.field("integer_dot_product_accumulating_saturating8_bit_unsigned_accelerated", &self.integer_dot_product_accumulating_saturating8_bit_unsigned_accelerated)
-.field("integer_dot_product_accumulating_saturating8_bit_signed_accelerated", &self.integer_dot_product_accumulating_saturating8_bit_signed_accelerated)
-.field("integer_dot_product_accumulating_saturating8_bit_mixed_signedness_accelerated", &self.integer_dot_product_accumulating_saturating8_bit_mixed_signedness_accelerated)
-.field("integer_dot_product_accumulating_saturating4x8_bit_packed_unsigned_accelerated", &self.integer_dot_product_accumulating_saturating4x8_bit_packed_unsigned_accelerated)
-.field("integer_dot_product_accumulating_saturating4x8_bit_packed_signed_accelerated", &self.integer_dot_product_accumulating_saturating4x8_bit_packed_signed_accelerated)
-.field("integer_dot_product_accumulating_saturating4x8_bit_packed_mixed_signedness_accelerated", &self.integer_dot_product_accumulating_saturating4x8_bit_packed_mixed_signedness_accelerated)
-.field("integer_dot_product_accumulating_saturating16_bit_unsigned_accelerated", &self.integer_dot_product_accumulating_saturating16_bit_unsigned_accelerated)
-.field("integer_dot_product_accumulating_saturating16_bit_signed_accelerated", &self.integer_dot_product_accumulating_saturating16_bit_signed_accelerated)
-.field("integer_dot_product_accumulating_saturating16_bit_mixed_signedness_accelerated", &self.integer_dot_product_accumulating_saturating16_bit_mixed_signedness_accelerated)
-.field("integer_dot_product_accumulating_saturating32_bit_unsigned_accelerated", &self.integer_dot_product_accumulating_saturating32_bit_unsigned_accelerated)
-.field("integer_dot_product_accumulating_saturating32_bit_signed_accelerated", &self.integer_dot_product_accumulating_saturating32_bit_signed_accelerated)
-.field("integer_dot_product_accumulating_saturating32_bit_mixed_signedness_accelerated", &self.integer_dot_product_accumulating_saturating32_bit_mixed_signedness_accelerated)
-.field("integer_dot_product_accumulating_saturating64_bit_unsigned_accelerated", &self.integer_dot_product_accumulating_saturating64_bit_unsigned_accelerated)
-.field("integer_dot_product_accumulating_saturating64_bit_signed_accelerated", &self.integer_dot_product_accumulating_saturating64_bit_signed_accelerated)
-.field("integer_dot_product_accumulating_saturating64_bit_mixed_signedness_accelerated", &self.integer_dot_product_accumulating_saturating64_bit_mixed_signedness_accelerated)
-.finish()
+                .field("s_type", &self.s_type)
+                .field("p_next", &self.p_next)
+                .field(
+                    "integer_dot_product8_bit_unsigned_accelerated",
+                    &self.integer_dot_product8_bit_unsigned_accelerated,
+                )
+                .field(
+                    "integer_dot_product8_bit_signed_accelerated",
+                    &self.integer_dot_product8_bit_signed_accelerated,
+                )
+                .field(
+                    "integer_dot_product8_bit_mixed_signedness_accelerated",
+                    &self.integer_dot_product8_bit_mixed_signedness_accelerated,
+                )
+                .field(
+                    "integer_dot_product4x8_bit_packed_unsigned_accelerated",
+                    &self.integer_dot_product4x8_bit_packed_unsigned_accelerated,
+                )
+                .field(
+                    "integer_dot_product4x8_bit_packed_signed_accelerated",
+                    &self.integer_dot_product4x8_bit_packed_signed_accelerated,
+                )
+                .field(
+                    "integer_dot_product4x8_bit_packed_mixed_signedness_accelerated",
+                    &self.integer_dot_product4x8_bit_packed_mixed_signedness_accelerated,
+                )
+                .field(
+                    "integer_dot_product16_bit_unsigned_accelerated",
+                    &self.integer_dot_product16_bit_unsigned_accelerated,
+                )
+                .field(
+                    "integer_dot_product16_bit_signed_accelerated",
+                    &self.integer_dot_product16_bit_signed_accelerated,
+                )
+                .field(
+                    "integer_dot_product16_bit_mixed_signedness_accelerated",
+                    &self.integer_dot_product16_bit_mixed_signedness_accelerated,
+                )
+                .field(
+                    "integer_dot_product32_bit_unsigned_accelerated",
+                    &self.integer_dot_product32_bit_unsigned_accelerated,
+                )
+                .field(
+                    "integer_dot_product32_bit_signed_accelerated",
+                    &self.integer_dot_product32_bit_signed_accelerated,
+                )
+                .field(
+                    "integer_dot_product32_bit_mixed_signedness_accelerated",
+                    &self.integer_dot_product32_bit_mixed_signedness_accelerated,
+                )
+                .field(
+                    "integer_dot_product64_bit_unsigned_accelerated",
+                    &self.integer_dot_product64_bit_unsigned_accelerated,
+                )
+                .field(
+                    "integer_dot_product64_bit_signed_accelerated",
+                    &self.integer_dot_product64_bit_signed_accelerated,
+                )
+                .field(
+                    "integer_dot_product64_bit_mixed_signedness_accelerated",
+                    &self.integer_dot_product64_bit_mixed_signedness_accelerated,
+                )
+                .field(
+                    "integer_dot_product_accumulating_saturating8_bit_unsigned_accelerated",
+                    &self.integer_dot_product_accumulating_saturating8_bit_unsigned_accelerated,
+                )
+                .field(
+                    "integer_dot_product_accumulating_saturating8_bit_signed_accelerated",
+                    &self.integer_dot_product_accumulating_saturating8_bit_signed_accelerated,
+                )
+                .field(
+                    "integer_dot_product_accumulating_saturating8_bit_mixed_signedness_accelerated",
+                    &self.integer_dot_product_accumulating_saturating8_bit_mixed_signedness_accelerated,
+                )
+                .field(
+                    "integer_dot_product_accumulating_saturating4x8_bit_packed_unsigned_accelerated",
+                    &self.integer_dot_product_accumulating_saturating4x8_bit_packed_unsigned_accelerated,
+                )
+                .field(
+                    "integer_dot_product_accumulating_saturating4x8_bit_packed_signed_accelerated",
+                    &self.integer_dot_product_accumulating_saturating4x8_bit_packed_signed_accelerated,
+                )
+                .field(
+                    "integer_dot_product_accumulating_saturating4x8_bit_packed_mixed_signedness_accelerated",
+                    &self.integer_dot_product_accumulating_saturating4x8_bit_packed_mixed_signedness_accelerated,
+                )
+                .field(
+                    "integer_dot_product_accumulating_saturating16_bit_unsigned_accelerated",
+                    &self.integer_dot_product_accumulating_saturating16_bit_unsigned_accelerated,
+                )
+                .field(
+                    "integer_dot_product_accumulating_saturating16_bit_signed_accelerated",
+                    &self.integer_dot_product_accumulating_saturating16_bit_signed_accelerated,
+                )
+                .field(
+                    "integer_dot_product_accumulating_saturating16_bit_mixed_signedness_accelerated",
+                    &self.integer_dot_product_accumulating_saturating16_bit_mixed_signedness_accelerated,
+                )
+                .field(
+                    "integer_dot_product_accumulating_saturating32_bit_unsigned_accelerated",
+                    &self.integer_dot_product_accumulating_saturating32_bit_unsigned_accelerated,
+                )
+                .field(
+                    "integer_dot_product_accumulating_saturating32_bit_signed_accelerated",
+                    &self.integer_dot_product_accumulating_saturating32_bit_signed_accelerated,
+                )
+                .field(
+                    "integer_dot_product_accumulating_saturating32_bit_mixed_signedness_accelerated",
+                    &self.integer_dot_product_accumulating_saturating32_bit_mixed_signedness_accelerated,
+                )
+                .field(
+                    "integer_dot_product_accumulating_saturating64_bit_unsigned_accelerated",
+                    &self.integer_dot_product_accumulating_saturating64_bit_unsigned_accelerated,
+                )
+                .field(
+                    "integer_dot_product_accumulating_saturating64_bit_signed_accelerated",
+                    &self.integer_dot_product_accumulating_saturating64_bit_signed_accelerated,
+                )
+                .field(
+                    "integer_dot_product_accumulating_saturating64_bit_mixed_signedness_accelerated",
+                    &self.integer_dot_product_accumulating_saturating64_bit_mixed_signedness_accelerated,
+                )
+                .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderIntegerDotProductProperties<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_INTEGER_DOT_PRODUCT_PROPERTIES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_INTEGER_DOT_PRODUCT_PROPERTIES;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceShaderIntegerDotProductProperties<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceShaderIntegerDotProductProperties<'_> {}
 
     impl Default for PhysicalDeviceShaderIntegerDotProductProperties<'_> {
         fn default() -> Self {
             Self {
-s_type: Self::STRUCTURE_TYPE
-,
-p_next: ptr::null_mut(),
-integer_dot_product8_bit_unsigned_accelerated: Default::default(),
-integer_dot_product8_bit_signed_accelerated: Default::default(),
-integer_dot_product8_bit_mixed_signedness_accelerated: Default::default(),
-integer_dot_product4x8_bit_packed_unsigned_accelerated: Default::default(),
-integer_dot_product4x8_bit_packed_signed_accelerated: Default::default(),
-integer_dot_product4x8_bit_packed_mixed_signedness_accelerated: Default::default(),
-integer_dot_product16_bit_unsigned_accelerated: Default::default(),
-integer_dot_product16_bit_signed_accelerated: Default::default(),
-integer_dot_product16_bit_mixed_signedness_accelerated: Default::default(),
-integer_dot_product32_bit_unsigned_accelerated: Default::default(),
-integer_dot_product32_bit_signed_accelerated: Default::default(),
-integer_dot_product32_bit_mixed_signedness_accelerated: Default::default(),
-integer_dot_product64_bit_unsigned_accelerated: Default::default(),
-integer_dot_product64_bit_signed_accelerated: Default::default(),
-integer_dot_product64_bit_mixed_signedness_accelerated: Default::default(),
-integer_dot_product_accumulating_saturating8_bit_unsigned_accelerated: Default::default(),
-integer_dot_product_accumulating_saturating8_bit_signed_accelerated: Default::default(),
-integer_dot_product_accumulating_saturating8_bit_mixed_signedness_accelerated: Default::default(),
-integer_dot_product_accumulating_saturating4x8_bit_packed_unsigned_accelerated: Default::default(),
-integer_dot_product_accumulating_saturating4x8_bit_packed_signed_accelerated: Default::default(),
-integer_dot_product_accumulating_saturating4x8_bit_packed_mixed_signedness_accelerated: Default::default(),
-integer_dot_product_accumulating_saturating16_bit_unsigned_accelerated: Default::default(),
-integer_dot_product_accumulating_saturating16_bit_signed_accelerated: Default::default(),
-integer_dot_product_accumulating_saturating16_bit_mixed_signedness_accelerated: Default::default(),
-integer_dot_product_accumulating_saturating32_bit_unsigned_accelerated: Default::default(),
-integer_dot_product_accumulating_saturating32_bit_signed_accelerated: Default::default(),
-integer_dot_product_accumulating_saturating32_bit_mixed_signedness_accelerated: Default::default(),
-integer_dot_product_accumulating_saturating64_bit_unsigned_accelerated: Default::default(),
-integer_dot_product_accumulating_saturating64_bit_signed_accelerated: Default::default(),
-integer_dot_product_accumulating_saturating64_bit_mixed_signedness_accelerated: Default::default(),
-_marker: PhantomData
-}
+                s_type: Self::STRUCTURE_TYPE,
+                p_next: ptr::null_mut(),
+                integer_dot_product8_bit_unsigned_accelerated: Default::default(),
+                integer_dot_product8_bit_signed_accelerated: Default::default(),
+                integer_dot_product8_bit_mixed_signedness_accelerated: Default::default(),
+                integer_dot_product4x8_bit_packed_unsigned_accelerated: Default::default(),
+                integer_dot_product4x8_bit_packed_signed_accelerated: Default::default(),
+                integer_dot_product4x8_bit_packed_mixed_signedness_accelerated: Default::default(),
+                integer_dot_product16_bit_unsigned_accelerated: Default::default(),
+                integer_dot_product16_bit_signed_accelerated: Default::default(),
+                integer_dot_product16_bit_mixed_signedness_accelerated: Default::default(),
+                integer_dot_product32_bit_unsigned_accelerated: Default::default(),
+                integer_dot_product32_bit_signed_accelerated: Default::default(),
+                integer_dot_product32_bit_mixed_signedness_accelerated: Default::default(),
+                integer_dot_product64_bit_unsigned_accelerated: Default::default(),
+                integer_dot_product64_bit_signed_accelerated: Default::default(),
+                integer_dot_product64_bit_mixed_signedness_accelerated: Default::default(),
+                integer_dot_product_accumulating_saturating8_bit_unsigned_accelerated: Default::default(),
+                integer_dot_product_accumulating_saturating8_bit_signed_accelerated: Default::default(),
+                integer_dot_product_accumulating_saturating8_bit_mixed_signedness_accelerated: Default::default(),
+                integer_dot_product_accumulating_saturating4x8_bit_packed_unsigned_accelerated: Default::default(),
+                integer_dot_product_accumulating_saturating4x8_bit_packed_signed_accelerated: Default::default(),
+                integer_dot_product_accumulating_saturating4x8_bit_packed_mixed_signedness_accelerated:
+                    Default::default(),
+                integer_dot_product_accumulating_saturating16_bit_unsigned_accelerated: Default::default(),
+                integer_dot_product_accumulating_saturating16_bit_signed_accelerated: Default::default(),
+                integer_dot_product_accumulating_saturating16_bit_mixed_signedness_accelerated: Default::default(),
+                integer_dot_product_accumulating_saturating32_bit_unsigned_accelerated: Default::default(),
+                integer_dot_product_accumulating_saturating32_bit_signed_accelerated: Default::default(),
+                integer_dot_product_accumulating_saturating32_bit_mixed_signedness_accelerated: Default::default(),
+                integer_dot_product_accumulating_saturating64_bit_unsigned_accelerated: Default::default(),
+                integer_dot_product_accumulating_saturating64_bit_signed_accelerated: Default::default(),
+                integer_dot_product_accumulating_saturating64_bit_mixed_signedness_accelerated: Default::default(),
+                _marker: PhantomData,
+            }
         }
     }
 
@@ -4077,8 +4078,7 @@ _marker: PhantomData
             mut self,
             integer_dot_product8_bit_unsigned_accelerated: bool,
         ) -> Self {
-            self.integer_dot_product8_bit_unsigned_accelerated =
-                integer_dot_product8_bit_unsigned_accelerated.into();
+            self.integer_dot_product8_bit_unsigned_accelerated = integer_dot_product8_bit_unsigned_accelerated.into();
             self
         }
 
@@ -4087,8 +4087,7 @@ _marker: PhantomData
             mut self,
             integer_dot_product8_bit_signed_accelerated: bool,
         ) -> Self {
-            self.integer_dot_product8_bit_signed_accelerated =
-                integer_dot_product8_bit_signed_accelerated.into();
+            self.integer_dot_product8_bit_signed_accelerated = integer_dot_product8_bit_signed_accelerated.into();
             self
         }
 
@@ -4137,8 +4136,7 @@ _marker: PhantomData
             mut self,
             integer_dot_product16_bit_unsigned_accelerated: bool,
         ) -> Self {
-            self.integer_dot_product16_bit_unsigned_accelerated =
-                integer_dot_product16_bit_unsigned_accelerated.into();
+            self.integer_dot_product16_bit_unsigned_accelerated = integer_dot_product16_bit_unsigned_accelerated.into();
             self
         }
 
@@ -4147,8 +4145,7 @@ _marker: PhantomData
             mut self,
             integer_dot_product16_bit_signed_accelerated: bool,
         ) -> Self {
-            self.integer_dot_product16_bit_signed_accelerated =
-                integer_dot_product16_bit_signed_accelerated.into();
+            self.integer_dot_product16_bit_signed_accelerated = integer_dot_product16_bit_signed_accelerated.into();
             self
         }
 
@@ -4167,8 +4164,7 @@ _marker: PhantomData
             mut self,
             integer_dot_product32_bit_unsigned_accelerated: bool,
         ) -> Self {
-            self.integer_dot_product32_bit_unsigned_accelerated =
-                integer_dot_product32_bit_unsigned_accelerated.into();
+            self.integer_dot_product32_bit_unsigned_accelerated = integer_dot_product32_bit_unsigned_accelerated.into();
             self
         }
 
@@ -4177,8 +4173,7 @@ _marker: PhantomData
             mut self,
             integer_dot_product32_bit_signed_accelerated: bool,
         ) -> Self {
-            self.integer_dot_product32_bit_signed_accelerated =
-                integer_dot_product32_bit_signed_accelerated.into();
+            self.integer_dot_product32_bit_signed_accelerated = integer_dot_product32_bit_signed_accelerated.into();
             self
         }
 
@@ -4197,8 +4192,7 @@ _marker: PhantomData
             mut self,
             integer_dot_product64_bit_unsigned_accelerated: bool,
         ) -> Self {
-            self.integer_dot_product64_bit_unsigned_accelerated =
-                integer_dot_product64_bit_unsigned_accelerated.into();
+            self.integer_dot_product64_bit_unsigned_accelerated = integer_dot_product64_bit_unsigned_accelerated.into();
             self
         }
 
@@ -4207,8 +4201,7 @@ _marker: PhantomData
             mut self,
             integer_dot_product64_bit_signed_accelerated: bool,
         ) -> Self {
-            self.integer_dot_product64_bit_signed_accelerated =
-                integer_dot_product64_bit_signed_accelerated.into();
+            self.integer_dot_product64_bit_signed_accelerated = integer_dot_product64_bit_signed_accelerated.into();
             self
         }
 
@@ -4248,8 +4241,7 @@ _marker: PhantomData
             integer_dot_product_accumulating_saturating8_bit_mixed_signedness_accelerated: bool,
         ) -> Self {
             self.integer_dot_product_accumulating_saturating8_bit_mixed_signedness_accelerated =
-                integer_dot_product_accumulating_saturating8_bit_mixed_signedness_accelerated
-                    .into();
+                integer_dot_product_accumulating_saturating8_bit_mixed_signedness_accelerated.into();
             self
         }
 
@@ -4259,8 +4251,7 @@ _marker: PhantomData
             integer_dot_product_accumulating_saturating4x8_bit_packed_unsigned_accelerated: bool,
         ) -> Self {
             self.integer_dot_product_accumulating_saturating4x8_bit_packed_unsigned_accelerated =
-                integer_dot_product_accumulating_saturating4x8_bit_packed_unsigned_accelerated
-                    .into();
+                integer_dot_product_accumulating_saturating4x8_bit_packed_unsigned_accelerated.into();
             self
         }
 
@@ -4279,7 +4270,8 @@ _marker: PhantomData
             mut self,
             integer_dot_product_accumulating_saturating4x8_bit_packed_mixed_signedness_accelerated: bool,
         ) -> Self {
-            self.integer_dot_product_accumulating_saturating4x8_bit_packed_mixed_signedness_accelerated = integer_dot_product_accumulating_saturating4x8_bit_packed_mixed_signedness_accelerated.into();
+            self.integer_dot_product_accumulating_saturating4x8_bit_packed_mixed_signedness_accelerated =
+                integer_dot_product_accumulating_saturating4x8_bit_packed_mixed_signedness_accelerated.into();
             self
         }
 
@@ -4309,8 +4301,7 @@ _marker: PhantomData
             integer_dot_product_accumulating_saturating16_bit_mixed_signedness_accelerated: bool,
         ) -> Self {
             self.integer_dot_product_accumulating_saturating16_bit_mixed_signedness_accelerated =
-                integer_dot_product_accumulating_saturating16_bit_mixed_signedness_accelerated
-                    .into();
+                integer_dot_product_accumulating_saturating16_bit_mixed_signedness_accelerated.into();
             self
         }
 
@@ -4340,8 +4331,7 @@ _marker: PhantomData
             integer_dot_product_accumulating_saturating32_bit_mixed_signedness_accelerated: bool,
         ) -> Self {
             self.integer_dot_product_accumulating_saturating32_bit_mixed_signedness_accelerated =
-                integer_dot_product_accumulating_saturating32_bit_mixed_signedness_accelerated
-                    .into();
+                integer_dot_product_accumulating_saturating32_bit_mixed_signedness_accelerated.into();
             self
         }
 
@@ -4371,8 +4361,7 @@ _marker: PhantomData
             integer_dot_product_accumulating_saturating64_bit_mixed_signedness_accelerated: bool,
         ) -> Self {
             self.integer_dot_product_accumulating_saturating64_bit_mixed_signedness_accelerated =
-                integer_dot_product_accumulating_saturating64_bit_mixed_signedness_accelerated
-                    .into();
+                integer_dot_product_accumulating_saturating64_bit_mixed_signedness_accelerated.into();
             self
         }
     }
@@ -4424,19 +4413,13 @@ _marker: PhantomData
 
     impl<'a> FormatProperties3<'a> {
         #[inline]
-        pub fn linear_tiling_features(
-            mut self,
-            linear_tiling_features: FormatFeatureFlags2,
-        ) -> Self {
+        pub fn linear_tiling_features(mut self, linear_tiling_features: FormatFeatureFlags2) -> Self {
             self.linear_tiling_features = linear_tiling_features;
             self
         }
 
         #[inline]
-        pub fn optimal_tiling_features(
-            mut self,
-            optimal_tiling_features: FormatFeatureFlags2,
-        ) -> Self {
+        pub fn optimal_tiling_features(mut self, optimal_tiling_features: FormatFeatureFlags2) -> Self {
             self.optimal_tiling_features = optimal_tiling_features;
             self
         }
@@ -4471,10 +4454,7 @@ _marker: PhantomData
                 .field("p_next", &self.p_next)
                 .field("view_mask", &self.view_mask)
                 .field("color_attachment_count", &self.color_attachment_count)
-                .field(
-                    "p_color_attachment_formats",
-                    &self.p_color_attachment_formats,
-                )
+                .field("p_color_attachment_formats", &self.p_color_attachment_formats)
                 .field("depth_attachment_format", &self.depth_attachment_format)
                 .field("stencil_attachment_format", &self.stencil_attachment_format)
                 .finish()
@@ -4613,29 +4593,20 @@ _marker: PhantomData
         }
 
         #[inline]
-        pub fn color_attachments(
-            mut self,
-            color_attachments: &'a [RenderingAttachmentInfo<'_>],
-        ) -> Self {
+        pub fn color_attachments(mut self, color_attachments: &'a [RenderingAttachmentInfo<'_>]) -> Self {
             self.color_attachment_count = color_attachments.len().try_into().unwrap();
             self.p_color_attachments = color_attachments.as_ptr() as _;
             self
         }
 
         #[inline]
-        pub fn depth_attachment(
-            mut self,
-            depth_attachment: &'a RenderingAttachmentInfo<'a>,
-        ) -> Self {
+        pub fn depth_attachment(mut self, depth_attachment: &'a RenderingAttachmentInfo<'a>) -> Self {
             self.p_depth_attachment = depth_attachment;
             self
         }
 
         #[inline]
-        pub fn stencil_attachment(
-            mut self,
-            stencil_attachment: &'a RenderingAttachmentInfo<'a>,
-        ) -> Self {
+        pub fn stencil_attachment(mut self, stencil_attachment: &'a RenderingAttachmentInfo<'a>) -> Self {
             self.p_stencil_attachment = stencil_attachment;
             self
         }
@@ -4772,8 +4743,7 @@ _marker: PhantomData
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceDynamicRenderingFeatures<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_DYNAMIC_RENDERING_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_DYNAMIC_RENDERING_FEATURES;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceDynamicRenderingFeatures<'_> {}
@@ -4824,10 +4794,7 @@ _marker: PhantomData
                 .field("flags", &self.flags)
                 .field("view_mask", &self.view_mask)
                 .field("color_attachment_count", &self.color_attachment_count)
-                .field(
-                    "p_color_attachment_formats",
-                    &self.p_color_attachment_formats,
-                )
+                .field("p_color_attachment_formats", &self.p_color_attachment_formats)
                 .field("depth_attachment_format", &self.depth_attachment_format)
                 .field("stencil_attachment_format", &self.stencil_attachment_format)
                 .field("rasterization_samples", &self.rasterization_samples)
@@ -4836,14 +4803,10 @@ _marker: PhantomData
     }
 
     unsafe impl<'a> TaggedStructure<'a> for CommandBufferInheritanceRenderingInfo<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::COMMAND_BUFFER_INHERITANCE_RENDERING_INFO;
+        const STRUCTURE_TYPE: StructureType = StructureType::COMMAND_BUFFER_INHERITANCE_RENDERING_INFO;
     }
 
-    unsafe impl Extends<CommandBufferInheritanceInfo<'_>>
-        for CommandBufferInheritanceRenderingInfo<'_>
-    {
-    }
+    unsafe impl Extends<CommandBufferInheritanceInfo<'_>> for CommandBufferInheritanceRenderingInfo<'_> {}
 
     impl Default for CommandBufferInheritanceRenderingInfo<'_> {
         fn default() -> Self {
@@ -4905,11 +4868,7 @@ _marker: PhantomData
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct PrivateDataSlotCreateFlags(Flags);
-    vk_bitflags_wrapped!(
-        PrivateDataSlotCreateFlags,
-        Flags,
-        PrivateDataSlotCreateFlagBits
-    );
+    vk_bitflags_wrapped!(PrivateDataSlotCreateFlags, Flags, PrivateDataSlotCreateFlagBits);
 
     impl fmt::Debug for PrivateDataSlotCreateFlags {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -4949,11 +4908,7 @@ _marker: PhantomData
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct PipelineCreationFeedbackFlags(Flags);
-    vk_bitflags_wrapped!(
-        PipelineCreationFeedbackFlags,
-        Flags,
-        PipelineCreationFeedbackFlagBits
-    );
+    vk_bitflags_wrapped!(PipelineCreationFeedbackFlags, Flags, PipelineCreationFeedbackFlagBits);
 
     impl fmt::Debug for PipelineCreationFeedbackFlags {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -5016,30 +4971,15 @@ _marker: PhantomData
     impl fmt::Debug for AccessFlags2 {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags64, &str)] = &[
-                (
-                    AccessFlagBits2::INDIRECT_COMMAND_READ.0,
-                    "INDIRECT_COMMAND_READ",
-                ),
+                (AccessFlagBits2::INDIRECT_COMMAND_READ.0, "INDIRECT_COMMAND_READ"),
                 (AccessFlagBits2::INDEX_READ.0, "INDEX_READ"),
-                (
-                    AccessFlagBits2::VERTEX_ATTRIBUTE_READ.0,
-                    "VERTEX_ATTRIBUTE_READ",
-                ),
+                (AccessFlagBits2::VERTEX_ATTRIBUTE_READ.0, "VERTEX_ATTRIBUTE_READ"),
                 (AccessFlagBits2::UNIFORM_READ.0, "UNIFORM_READ"),
-                (
-                    AccessFlagBits2::INPUT_ATTACHMENT_READ.0,
-                    "INPUT_ATTACHMENT_READ",
-                ),
+                (AccessFlagBits2::INPUT_ATTACHMENT_READ.0, "INPUT_ATTACHMENT_READ"),
                 (AccessFlagBits2::SHADER_READ.0, "SHADER_READ"),
                 (AccessFlagBits2::SHADER_WRITE.0, "SHADER_WRITE"),
-                (
-                    AccessFlagBits2::COLOR_ATTACHMENT_READ.0,
-                    "COLOR_ATTACHMENT_READ",
-                ),
-                (
-                    AccessFlagBits2::COLOR_ATTACHMENT_WRITE.0,
-                    "COLOR_ATTACHMENT_WRITE",
-                ),
+                (AccessFlagBits2::COLOR_ATTACHMENT_READ.0, "COLOR_ATTACHMENT_READ"),
+                (AccessFlagBits2::COLOR_ATTACHMENT_WRITE.0, "COLOR_ATTACHMENT_WRITE"),
                 (
                     AccessFlagBits2::DEPTH_STENCIL_ATTACHMENT_READ.0,
                     "DEPTH_STENCIL_ATTACHMENT_READ",
@@ -5054,38 +4994,17 @@ _marker: PhantomData
                 (AccessFlagBits2::HOST_WRITE.0, "HOST_WRITE"),
                 (AccessFlagBits2::MEMORY_READ.0, "MEMORY_READ"),
                 (AccessFlagBits2::MEMORY_WRITE.0, "MEMORY_WRITE"),
-                (
-                    AccessFlagBits2::SHADER_SAMPLED_READ.0,
-                    "SHADER_SAMPLED_READ",
-                ),
-                (
-                    AccessFlagBits2::SHADER_STORAGE_READ.0,
-                    "SHADER_STORAGE_READ",
-                ),
-                (
-                    AccessFlagBits2::SHADER_STORAGE_WRITE.0,
-                    "SHADER_STORAGE_WRITE",
-                ),
-                (
-                    AccessFlagBits2::DATA_GRAPH_READ_ARM.0,
-                    "DATA_GRAPH_READ_ARM",
-                ),
-                (
-                    AccessFlagBits2::DATA_GRAPH_WRITE_ARM.0,
-                    "DATA_GRAPH_WRITE_ARM",
-                ),
+                (AccessFlagBits2::SHADER_SAMPLED_READ.0, "SHADER_SAMPLED_READ"),
+                (AccessFlagBits2::SHADER_STORAGE_READ.0, "SHADER_STORAGE_READ"),
+                (AccessFlagBits2::SHADER_STORAGE_WRITE.0, "SHADER_STORAGE_WRITE"),
+                (AccessFlagBits2::DATA_GRAPH_READ_ARM.0, "DATA_GRAPH_READ_ARM"),
+                (AccessFlagBits2::DATA_GRAPH_WRITE_ARM.0, "DATA_GRAPH_WRITE_ARM"),
                 (
                     AccessFlagBits2::DESCRIPTOR_BUFFER_READ_EXT.0,
                     "DESCRIPTOR_BUFFER_READ_EXT",
                 ),
-                (
-                    AccessFlagBits2::SAMPLER_HEAP_READ_EXT.0,
-                    "SAMPLER_HEAP_READ_EXT",
-                ),
-                (
-                    AccessFlagBits2::RESOURCE_HEAP_READ_EXT.0,
-                    "RESOURCE_HEAP_READ_EXT",
-                ),
+                (AccessFlagBits2::SAMPLER_HEAP_READ_EXT.0, "SAMPLER_HEAP_READ_EXT"),
+                (AccessFlagBits2::RESOURCE_HEAP_READ_EXT.0, "RESOURCE_HEAP_READ_EXT"),
                 (
                     AccessFlagBits2::MEMORY_DECOMPRESSION_READ_EXT.0,
                     "MEMORY_DECOMPRESSION_READ_EXT",
@@ -5148,30 +5067,12 @@ _marker: PhantomData
                     AccessFlagBits2::TRANSFORM_FEEDBACK_COUNTER_WRITE_EXT.0,
                     "TRANSFORM_FEEDBACK_COUNTER_WRITE_EXT",
                 ),
-                (
-                    AccessFlagBits2::VIDEO_DECODE_READ_KHR.0,
-                    "VIDEO_DECODE_READ_KHR",
-                ),
-                (
-                    AccessFlagBits2::VIDEO_DECODE_WRITE_KHR.0,
-                    "VIDEO_DECODE_WRITE_KHR",
-                ),
-                (
-                    AccessFlagBits2::VIDEO_ENCODE_READ_KHR.0,
-                    "VIDEO_ENCODE_READ_KHR",
-                ),
-                (
-                    AccessFlagBits2::VIDEO_ENCODE_WRITE_KHR.0,
-                    "VIDEO_ENCODE_WRITE_KHR",
-                ),
-                (
-                    AccessFlagBits2::OPTICAL_FLOW_READ_NV.0,
-                    "OPTICAL_FLOW_READ_NV",
-                ),
-                (
-                    AccessFlagBits2::OPTICAL_FLOW_WRITE_NV.0,
-                    "OPTICAL_FLOW_WRITE_NV",
-                ),
+                (AccessFlagBits2::VIDEO_DECODE_READ_KHR.0, "VIDEO_DECODE_READ_KHR"),
+                (AccessFlagBits2::VIDEO_DECODE_WRITE_KHR.0, "VIDEO_DECODE_WRITE_KHR"),
+                (AccessFlagBits2::VIDEO_ENCODE_READ_KHR.0, "VIDEO_ENCODE_READ_KHR"),
+                (AccessFlagBits2::VIDEO_ENCODE_WRITE_KHR.0, "VIDEO_ENCODE_WRITE_KHR"),
+                (AccessFlagBits2::OPTICAL_FLOW_READ_NV.0, "OPTICAL_FLOW_READ_NV"),
+                (AccessFlagBits2::OPTICAL_FLOW_WRITE_NV.0, "OPTICAL_FLOW_WRITE_NV"),
                 (
                     AccessFlagBits2::SHADER_TILE_ATTACHMENT_READ_QCOM.0,
                     "SHADER_TILE_ATTACHMENT_READ_QCOM",
@@ -5271,8 +5172,7 @@ _marker: PhantomData
         pub const SHADER_STORAGE_WRITE_KHR: Self = Self::SHADER_STORAGE_WRITE;
         pub const COMMAND_PREPROCESS_READ_NV: Self = Self::COMMAND_PREPROCESS_READ_EXT;
         pub const COMMAND_PREPROCESS_WRITE_NV: Self = Self::COMMAND_PREPROCESS_WRITE_EXT;
-        pub const SHADING_RATE_IMAGE_READ_NV: Self =
-            Self::FRAGMENT_SHADING_RATE_ATTACHMENT_READ_KHR;
+        pub const SHADING_RATE_IMAGE_READ_NV: Self = Self::FRAGMENT_SHADING_RATE_ATTACHMENT_READ_KHR;
         pub const ACCELERATION_STRUCTURE_READ_NV: Self = Self::ACCELERATION_STRUCTURE_READ_KHR;
         pub const ACCELERATION_STRUCTURE_WRITE_NV: Self = Self::ACCELERATION_STRUCTURE_WRITE_KHR;
 
@@ -5329,23 +5229,15 @@ _marker: PhantomData
                 Self::SHADER_BINDING_TABLE_READ_KHR => Some("SHADER_BINDING_TABLE_READ_KHR"),
                 Self::COMMAND_PREPROCESS_READ_EXT => Some("COMMAND_PREPROCESS_READ_EXT"),
                 Self::COMMAND_PREPROCESS_WRITE_EXT => Some("COMMAND_PREPROCESS_WRITE_EXT"),
-                Self::COLOR_ATTACHMENT_READ_NONCOHERENT_EXT => {
-                    Some("COLOR_ATTACHMENT_READ_NONCOHERENT_EXT")
-                }
+                Self::COLOR_ATTACHMENT_READ_NONCOHERENT_EXT => Some("COLOR_ATTACHMENT_READ_NONCOHERENT_EXT"),
                 Self::CONDITIONAL_RENDERING_READ_EXT => Some("CONDITIONAL_RENDERING_READ_EXT"),
                 Self::ACCELERATION_STRUCTURE_READ_KHR => Some("ACCELERATION_STRUCTURE_READ_KHR"),
                 Self::ACCELERATION_STRUCTURE_WRITE_KHR => Some("ACCELERATION_STRUCTURE_WRITE_KHR"),
-                Self::FRAGMENT_SHADING_RATE_ATTACHMENT_READ_KHR => {
-                    Some("FRAGMENT_SHADING_RATE_ATTACHMENT_READ_KHR")
-                }
+                Self::FRAGMENT_SHADING_RATE_ATTACHMENT_READ_KHR => Some("FRAGMENT_SHADING_RATE_ATTACHMENT_READ_KHR"),
                 Self::FRAGMENT_DENSITY_MAP_READ_EXT => Some("FRAGMENT_DENSITY_MAP_READ_EXT"),
                 Self::TRANSFORM_FEEDBACK_WRITE_EXT => Some("TRANSFORM_FEEDBACK_WRITE_EXT"),
-                Self::TRANSFORM_FEEDBACK_COUNTER_READ_EXT => {
-                    Some("TRANSFORM_FEEDBACK_COUNTER_READ_EXT")
-                }
-                Self::TRANSFORM_FEEDBACK_COUNTER_WRITE_EXT => {
-                    Some("TRANSFORM_FEEDBACK_COUNTER_WRITE_EXT")
-                }
+                Self::TRANSFORM_FEEDBACK_COUNTER_READ_EXT => Some("TRANSFORM_FEEDBACK_COUNTER_READ_EXT"),
+                Self::TRANSFORM_FEEDBACK_COUNTER_WRITE_EXT => Some("TRANSFORM_FEEDBACK_COUNTER_WRITE_EXT"),
                 Self::VIDEO_DECODE_READ_KHR => Some("VIDEO_DECODE_READ_KHR"),
                 Self::VIDEO_DECODE_WRITE_KHR => Some("VIDEO_DECODE_WRITE_KHR"),
                 Self::VIDEO_ENCODE_READ_KHR => Some("VIDEO_ENCODE_READ_KHR"),
@@ -5353,9 +5245,7 @@ _marker: PhantomData
                 Self::OPTICAL_FLOW_READ_NV => Some("OPTICAL_FLOW_READ_NV"),
                 Self::OPTICAL_FLOW_WRITE_NV => Some("OPTICAL_FLOW_WRITE_NV"),
                 Self::SHADER_TILE_ATTACHMENT_READ_QCOM => Some("SHADER_TILE_ATTACHMENT_READ_QCOM"),
-                Self::SHADER_TILE_ATTACHMENT_WRITE_QCOM => {
-                    Some("SHADER_TILE_ATTACHMENT_WRITE_QCOM")
-                }
+                Self::SHADER_TILE_ATTACHMENT_WRITE_QCOM => Some("SHADER_TILE_ATTACHMENT_WRITE_QCOM"),
                 _ => None,
             };
             if let Some(name) = name {
@@ -5393,14 +5283,8 @@ _marker: PhantomData
                 ),
                 (PipelineStageFlagBits2::GEOMETRY_SHADER.0, "GEOMETRY_SHADER"),
                 (PipelineStageFlagBits2::FRAGMENT_SHADER.0, "FRAGMENT_SHADER"),
-                (
-                    PipelineStageFlagBits2::EARLY_FRAGMENT_TESTS.0,
-                    "EARLY_FRAGMENT_TESTS",
-                ),
-                (
-                    PipelineStageFlagBits2::LATE_FRAGMENT_TESTS.0,
-                    "LATE_FRAGMENT_TESTS",
-                ),
+                (PipelineStageFlagBits2::EARLY_FRAGMENT_TESTS.0, "EARLY_FRAGMENT_TESTS"),
+                (PipelineStageFlagBits2::LATE_FRAGMENT_TESTS.0, "LATE_FRAGMENT_TESTS"),
                 (
                     PipelineStageFlagBits2::COLOR_ATTACHMENT_OUTPUT.0,
                     "COLOR_ATTACHMENT_OUTPUT",
@@ -5429,10 +5313,7 @@ _marker: PhantomData
                     PipelineStageFlagBits2::MEMORY_DECOMPRESSION_EXT.0,
                     "MEMORY_DECOMPRESSION_EXT",
                 ),
-                (
-                    PipelineStageFlagBits2::MICROMAP_BUILD_EXT.0,
-                    "MICROMAP_BUILD_EXT",
-                ),
+                (PipelineStageFlagBits2::MICROMAP_BUILD_EXT.0, "MICROMAP_BUILD_EXT"),
                 (
                     PipelineStageFlagBits2::CLUSTER_CULLING_SHADER_HUAWEI.0,
                     "CLUSTER_CULLING_SHADER_HUAWEI",
@@ -5441,14 +5322,8 @@ _marker: PhantomData
                     PipelineStageFlagBits2::INVOCATION_MASK_HUAWEI.0,
                     "INVOCATION_MASK_HUAWEI",
                 ),
-                (
-                    PipelineStageFlagBits2::SUBPASS_SHADER_HUAWEI.0,
-                    "SUBPASS_SHADER_HUAWEI",
-                ),
-                (
-                    PipelineStageFlagBits2::COPY_INDIRECT_KHR.0,
-                    "COPY_INDIRECT_KHR",
-                ),
+                (PipelineStageFlagBits2::SUBPASS_SHADER_HUAWEI.0, "SUBPASS_SHADER_HUAWEI"),
+                (PipelineStageFlagBits2::COPY_INDIRECT_KHR.0, "COPY_INDIRECT_KHR"),
                 (
                     PipelineStageFlagBits2::ACCELERATION_STRUCTURE_COPY_KHR.0,
                     "ACCELERATION_STRUCTURE_COPY_KHR",
@@ -5483,14 +5358,8 @@ _marker: PhantomData
                     PipelineStageFlagBits2::ACCELERATION_STRUCTURE_BUILD_KHR.0,
                     "ACCELERATION_STRUCTURE_BUILD_KHR",
                 ),
-                (
-                    PipelineStageFlagBits2::VIDEO_DECODE_KHR.0,
-                    "VIDEO_DECODE_KHR",
-                ),
-                (
-                    PipelineStageFlagBits2::VIDEO_ENCODE_KHR.0,
-                    "VIDEO_ENCODE_KHR",
-                ),
+                (PipelineStageFlagBits2::VIDEO_DECODE_KHR.0, "VIDEO_DECODE_KHR"),
+                (PipelineStageFlagBits2::VIDEO_ENCODE_KHR.0, "VIDEO_ENCODE_KHR"),
                 (
                     PipelineStageFlagBits2::CONVERT_COOPERATIVE_VECTOR_MATRIX_NV.0,
                     "CONVERT_COOPERATIVE_VECTOR_MATRIX_NV",
@@ -5653,17 +5522,13 @@ _marker: PhantomData
                 Self::TASK_SHADER_EXT => Some("TASK_SHADER_EXT"),
                 Self::MESH_SHADER_EXT => Some("MESH_SHADER_EXT"),
                 Self::RAY_TRACING_SHADER_KHR => Some("RAY_TRACING_SHADER_KHR"),
-                Self::FRAGMENT_SHADING_RATE_ATTACHMENT_KHR => {
-                    Some("FRAGMENT_SHADING_RATE_ATTACHMENT_KHR")
-                }
+                Self::FRAGMENT_SHADING_RATE_ATTACHMENT_KHR => Some("FRAGMENT_SHADING_RATE_ATTACHMENT_KHR"),
                 Self::FRAGMENT_DENSITY_PROCESS_EXT => Some("FRAGMENT_DENSITY_PROCESS_EXT"),
                 Self::TRANSFORM_FEEDBACK_EXT => Some("TRANSFORM_FEEDBACK_EXT"),
                 Self::ACCELERATION_STRUCTURE_BUILD_KHR => Some("ACCELERATION_STRUCTURE_BUILD_KHR"),
                 Self::VIDEO_DECODE_KHR => Some("VIDEO_DECODE_KHR"),
                 Self::VIDEO_ENCODE_KHR => Some("VIDEO_ENCODE_KHR"),
-                Self::CONVERT_COOPERATIVE_VECTOR_MATRIX_NV => {
-                    Some("CONVERT_COOPERATIVE_VECTOR_MATRIX_NV")
-                }
+                Self::CONVERT_COOPERATIVE_VECTOR_MATRIX_NV => Some("CONVERT_COOPERATIVE_VECTOR_MATRIX_NV"),
                 Self::OPTICAL_FLOW_NV => Some("OPTICAL_FLOW_NV"),
                 _ => None,
             };
@@ -5689,59 +5554,173 @@ _marker: PhantomData
                 (FormatFeatureFlagBits2::STORAGE_IMAGE_ATOMIC.0, "STORAGE_IMAGE_ATOMIC"),
                 (FormatFeatureFlagBits2::UNIFORM_TEXEL_BUFFER.0, "UNIFORM_TEXEL_BUFFER"),
                 (FormatFeatureFlagBits2::STORAGE_TEXEL_BUFFER.0, "STORAGE_TEXEL_BUFFER"),
-                (FormatFeatureFlagBits2::STORAGE_TEXEL_BUFFER_ATOMIC.0, "STORAGE_TEXEL_BUFFER_ATOMIC"),
+                (
+                    FormatFeatureFlagBits2::STORAGE_TEXEL_BUFFER_ATOMIC.0,
+                    "STORAGE_TEXEL_BUFFER_ATOMIC",
+                ),
                 (FormatFeatureFlagBits2::VERTEX_BUFFER.0, "VERTEX_BUFFER"),
                 (FormatFeatureFlagBits2::COLOR_ATTACHMENT.0, "COLOR_ATTACHMENT"),
-                (FormatFeatureFlagBits2::COLOR_ATTACHMENT_BLEND.0, "COLOR_ATTACHMENT_BLEND"),
-                (FormatFeatureFlagBits2::DEPTH_STENCIL_ATTACHMENT.0, "DEPTH_STENCIL_ATTACHMENT"),
+                (
+                    FormatFeatureFlagBits2::COLOR_ATTACHMENT_BLEND.0,
+                    "COLOR_ATTACHMENT_BLEND",
+                ),
+                (
+                    FormatFeatureFlagBits2::DEPTH_STENCIL_ATTACHMENT.0,
+                    "DEPTH_STENCIL_ATTACHMENT",
+                ),
                 (FormatFeatureFlagBits2::BLIT_SRC.0, "BLIT_SRC"),
                 (FormatFeatureFlagBits2::BLIT_DST.0, "BLIT_DST"),
-                (FormatFeatureFlagBits2::SAMPLED_IMAGE_FILTER_LINEAR.0, "SAMPLED_IMAGE_FILTER_LINEAR"),
+                (
+                    FormatFeatureFlagBits2::SAMPLED_IMAGE_FILTER_LINEAR.0,
+                    "SAMPLED_IMAGE_FILTER_LINEAR",
+                ),
                 (FormatFeatureFlagBits2::TRANSFER_SRC.0, "TRANSFER_SRC"),
                 (FormatFeatureFlagBits2::TRANSFER_DST.0, "TRANSFER_DST"),
-                (FormatFeatureFlagBits2::SAMPLED_IMAGE_FILTER_MINMAX.0, "SAMPLED_IMAGE_FILTER_MINMAX"),
-                (FormatFeatureFlagBits2::MIDPOINT_CHROMA_SAMPLES.0, "MIDPOINT_CHROMA_SAMPLES"),
-                (FormatFeatureFlagBits2::SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER.0, "SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER"),
-                (FormatFeatureFlagBits2::SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER.0, "SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER"),
-                (FormatFeatureFlagBits2::SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT.0, "SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT"),
-                (FormatFeatureFlagBits2::SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE.0, "SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE"),
+                (
+                    FormatFeatureFlagBits2::SAMPLED_IMAGE_FILTER_MINMAX.0,
+                    "SAMPLED_IMAGE_FILTER_MINMAX",
+                ),
+                (
+                    FormatFeatureFlagBits2::MIDPOINT_CHROMA_SAMPLES.0,
+                    "MIDPOINT_CHROMA_SAMPLES",
+                ),
+                (
+                    FormatFeatureFlagBits2::SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER.0,
+                    "SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER",
+                ),
+                (
+                    FormatFeatureFlagBits2::SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER.0,
+                    "SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER",
+                ),
+                (
+                    FormatFeatureFlagBits2::SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT.0,
+                    "SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT",
+                ),
+                (
+                    FormatFeatureFlagBits2::SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE.0,
+                    "SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE",
+                ),
                 (FormatFeatureFlagBits2::DISJOINT.0, "DISJOINT"),
-                (FormatFeatureFlagBits2::COSITED_CHROMA_SAMPLES.0, "COSITED_CHROMA_SAMPLES"),
-                (FormatFeatureFlagBits2::STORAGE_READ_WITHOUT_FORMAT.0, "STORAGE_READ_WITHOUT_FORMAT"),
-                (FormatFeatureFlagBits2::STORAGE_WRITE_WITHOUT_FORMAT.0, "STORAGE_WRITE_WITHOUT_FORMAT"),
-                (FormatFeatureFlagBits2::SAMPLED_IMAGE_DEPTH_COMPARISON.0, "SAMPLED_IMAGE_DEPTH_COMPARISON"),
+                (
+                    FormatFeatureFlagBits2::COSITED_CHROMA_SAMPLES.0,
+                    "COSITED_CHROMA_SAMPLES",
+                ),
+                (
+                    FormatFeatureFlagBits2::STORAGE_READ_WITHOUT_FORMAT.0,
+                    "STORAGE_READ_WITHOUT_FORMAT",
+                ),
+                (
+                    FormatFeatureFlagBits2::STORAGE_WRITE_WITHOUT_FORMAT.0,
+                    "STORAGE_WRITE_WITHOUT_FORMAT",
+                ),
+                (
+                    FormatFeatureFlagBits2::SAMPLED_IMAGE_DEPTH_COMPARISON.0,
+                    "SAMPLED_IMAGE_DEPTH_COMPARISON",
+                ),
                 (FormatFeatureFlagBits2::TENSOR_DATA_GRAPH_ARM.0, "TENSOR_DATA_GRAPH_ARM"),
-                (FormatFeatureFlagBits2::DATA_GRAPH_OPTICAL_FLOW_IMAGE_ARM.0, "DATA_GRAPH_OPTICAL_FLOW_IMAGE_ARM"),
-                (FormatFeatureFlagBits2::DATA_GRAPH_OPTICAL_FLOW_VECTOR_ARM.0, "DATA_GRAPH_OPTICAL_FLOW_VECTOR_ARM"),
-                (FormatFeatureFlagBits2::DATA_GRAPH_OPTICAL_FLOW_COST_ARM.0, "DATA_GRAPH_OPTICAL_FLOW_COST_ARM"),
+                (
+                    FormatFeatureFlagBits2::DATA_GRAPH_OPTICAL_FLOW_IMAGE_ARM.0,
+                    "DATA_GRAPH_OPTICAL_FLOW_IMAGE_ARM",
+                ),
+                (
+                    FormatFeatureFlagBits2::DATA_GRAPH_OPTICAL_FLOW_VECTOR_ARM.0,
+                    "DATA_GRAPH_OPTICAL_FLOW_VECTOR_ARM",
+                ),
+                (
+                    FormatFeatureFlagBits2::DATA_GRAPH_OPTICAL_FLOW_COST_ARM.0,
+                    "DATA_GRAPH_OPTICAL_FLOW_COST_ARM",
+                ),
                 (FormatFeatureFlagBits2::TENSOR_SHADER_ARM.0, "TENSOR_SHADER_ARM"),
-                (FormatFeatureFlagBits2::TENSOR_IMAGE_ALIASING_ARM.0, "TENSOR_IMAGE_ALIASING_ARM"),
-                (FormatFeatureFlagBits2::FRAGMENT_DENSITY_MAP_EXT.0, "FRAGMENT_DENSITY_MAP_EXT"),
-                (FormatFeatureFlagBits2::SAMPLED_IMAGE_FILTER_LINEAR_2D_IMG.0, "SAMPLED_IMAGE_FILTER_LINEAR_2D_IMG"),
-                (FormatFeatureFlagBits2::ACCELERATION_STRUCTURE_VERTEX_BUFFER_KHR.0, "ACCELERATION_STRUCTURE_VERTEX_BUFFER_KHR"),
-                (FormatFeatureFlagBits2::COPY_IMAGE_INDIRECT_DST_KHR.0, "COPY_IMAGE_INDIRECT_DST_KHR"),
-                (FormatFeatureFlagBits2::FRAGMENT_SHADING_RATE_ATTACHMENT_KHR.0, "FRAGMENT_SHADING_RATE_ATTACHMENT_KHR"),
-                (FormatFeatureFlagBits2::DEPTH_COPY_ON_COMPUTE_QUEUE_KHR.0, "DEPTH_COPY_ON_COMPUTE_QUEUE_KHR"),
-                (FormatFeatureFlagBits2::DEPTH_COPY_ON_TRANSFER_QUEUE_KHR.0, "DEPTH_COPY_ON_TRANSFER_QUEUE_KHR"),
-                (FormatFeatureFlagBits2::STENCIL_COPY_ON_COMPUTE_QUEUE_KHR.0, "STENCIL_COPY_ON_COMPUTE_QUEUE_KHR"),
-                (FormatFeatureFlagBits2::STENCIL_COPY_ON_TRANSFER_QUEUE_KHR.0, "STENCIL_COPY_ON_TRANSFER_QUEUE_KHR"),
-                (FormatFeatureFlagBits2::VIDEO_DECODE_OUTPUT_KHR.0, "VIDEO_DECODE_OUTPUT_KHR"),
+                (
+                    FormatFeatureFlagBits2::TENSOR_IMAGE_ALIASING_ARM.0,
+                    "TENSOR_IMAGE_ALIASING_ARM",
+                ),
+                (
+                    FormatFeatureFlagBits2::FRAGMENT_DENSITY_MAP_EXT.0,
+                    "FRAGMENT_DENSITY_MAP_EXT",
+                ),
+                (
+                    FormatFeatureFlagBits2::SAMPLED_IMAGE_FILTER_LINEAR_2D_IMG.0,
+                    "SAMPLED_IMAGE_FILTER_LINEAR_2D_IMG",
+                ),
+                (
+                    FormatFeatureFlagBits2::ACCELERATION_STRUCTURE_VERTEX_BUFFER_KHR.0,
+                    "ACCELERATION_STRUCTURE_VERTEX_BUFFER_KHR",
+                ),
+                (
+                    FormatFeatureFlagBits2::COPY_IMAGE_INDIRECT_DST_KHR.0,
+                    "COPY_IMAGE_INDIRECT_DST_KHR",
+                ),
+                (
+                    FormatFeatureFlagBits2::FRAGMENT_SHADING_RATE_ATTACHMENT_KHR.0,
+                    "FRAGMENT_SHADING_RATE_ATTACHMENT_KHR",
+                ),
+                (
+                    FormatFeatureFlagBits2::DEPTH_COPY_ON_COMPUTE_QUEUE_KHR.0,
+                    "DEPTH_COPY_ON_COMPUTE_QUEUE_KHR",
+                ),
+                (
+                    FormatFeatureFlagBits2::DEPTH_COPY_ON_TRANSFER_QUEUE_KHR.0,
+                    "DEPTH_COPY_ON_TRANSFER_QUEUE_KHR",
+                ),
+                (
+                    FormatFeatureFlagBits2::STENCIL_COPY_ON_COMPUTE_QUEUE_KHR.0,
+                    "STENCIL_COPY_ON_COMPUTE_QUEUE_KHR",
+                ),
+                (
+                    FormatFeatureFlagBits2::STENCIL_COPY_ON_TRANSFER_QUEUE_KHR.0,
+                    "STENCIL_COPY_ON_TRANSFER_QUEUE_KHR",
+                ),
+                (
+                    FormatFeatureFlagBits2::VIDEO_DECODE_OUTPUT_KHR.0,
+                    "VIDEO_DECODE_OUTPUT_KHR",
+                ),
                 (FormatFeatureFlagBits2::VIDEO_DECODE_DPB_KHR.0, "VIDEO_DECODE_DPB_KHR"),
-                (FormatFeatureFlagBits2::VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_KHR.0, "VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_KHR"),
-                (FormatFeatureFlagBits2::VIDEO_ENCODE_EMPHASIS_MAP_KHR.0, "VIDEO_ENCODE_EMPHASIS_MAP_KHR"),
-                (FormatFeatureFlagBits2::VIDEO_ENCODE_INPUT_KHR.0, "VIDEO_ENCODE_INPUT_KHR"),
+                (
+                    FormatFeatureFlagBits2::VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_KHR.0,
+                    "VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_KHR",
+                ),
+                (
+                    FormatFeatureFlagBits2::VIDEO_ENCODE_EMPHASIS_MAP_KHR.0,
+                    "VIDEO_ENCODE_EMPHASIS_MAP_KHR",
+                ),
+                (
+                    FormatFeatureFlagBits2::VIDEO_ENCODE_INPUT_KHR.0,
+                    "VIDEO_ENCODE_INPUT_KHR",
+                ),
                 (FormatFeatureFlagBits2::VIDEO_ENCODE_DPB_KHR.0, "VIDEO_ENCODE_DPB_KHR"),
-                (FormatFeatureFlagBits2::LINEAR_COLOR_ATTACHMENT_NV.0, "LINEAR_COLOR_ATTACHMENT_NV"),
+                (
+                    FormatFeatureFlagBits2::LINEAR_COLOR_ATTACHMENT_NV.0,
+                    "LINEAR_COLOR_ATTACHMENT_NV",
+                ),
                 (FormatFeatureFlagBits2::OPTICAL_FLOW_IMAGE_NV.0, "OPTICAL_FLOW_IMAGE_NV"),
-                (FormatFeatureFlagBits2::OPTICAL_FLOW_VECTOR_NV.0, "OPTICAL_FLOW_VECTOR_NV"),
+                (
+                    FormatFeatureFlagBits2::OPTICAL_FLOW_VECTOR_NV.0,
+                    "OPTICAL_FLOW_VECTOR_NV",
+                ),
                 (FormatFeatureFlagBits2::OPTICAL_FLOW_COST_NV.0, "OPTICAL_FLOW_COST_NV"),
-                (FormatFeatureFlagBits2::ACCELERATION_STRUCTURE_RADIUS_BUFFER_NV.0, "ACCELERATION_STRUCTURE_RADIUS_BUFFER_NV"),
+                (
+                    FormatFeatureFlagBits2::ACCELERATION_STRUCTURE_RADIUS_BUFFER_NV.0,
+                    "ACCELERATION_STRUCTURE_RADIUS_BUFFER_NV",
+                ),
                 (FormatFeatureFlagBits2::WEIGHT_IMAGE_QCOM.0, "WEIGHT_IMAGE_QCOM"),
-                (FormatFeatureFlagBits2::WEIGHT_SAMPLED_IMAGE_QCOM.0, "WEIGHT_SAMPLED_IMAGE_QCOM"),
+                (
+                    FormatFeatureFlagBits2::WEIGHT_SAMPLED_IMAGE_QCOM.0,
+                    "WEIGHT_SAMPLED_IMAGE_QCOM",
+                ),
                 (FormatFeatureFlagBits2::BLOCK_MATCHING_QCOM.0, "BLOCK_MATCHING_QCOM"),
-                (FormatFeatureFlagBits2::BOX_FILTER_SAMPLED_QCOM.0, "BOX_FILTER_SAMPLED_QCOM"),
-                (FormatFeatureFlagBits2::BLOCK_MATCHING_SXD_QCOM.0, "BLOCK_MATCHING_SXD_QCOM"),
-                (FormatFeatureFlagBits2::SAMPLED_IMAGE_FILTER_CUBIC.0, "SAMPLED_IMAGE_FILTER_CUBIC"),
+                (
+                    FormatFeatureFlagBits2::BOX_FILTER_SAMPLED_QCOM.0,
+                    "BOX_FILTER_SAMPLED_QCOM",
+                ),
+                (
+                    FormatFeatureFlagBits2::BLOCK_MATCHING_SXD_QCOM.0,
+                    "BLOCK_MATCHING_SXD_QCOM",
+                ),
+                (
+                    FormatFeatureFlagBits2::SAMPLED_IMAGE_FILTER_CUBIC.0,
+                    "SAMPLED_IMAGE_FILTER_CUBIC",
+                ),
                 (FormatFeatureFlagBits2::HOST_IMAGE_TRANSFER.0, "HOST_IMAGE_TRANSFER"),
             ];
             debug_flags(f, KNOWN, self.0)
@@ -5772,12 +5751,9 @@ _marker: PhantomData
         pub const SAMPLED_IMAGE_FILTER_MINMAX: Self = Self(1 << 16);
         pub const MIDPOINT_CHROMA_SAMPLES: Self = Self(1 << 17);
         pub const SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER: Self = Self(1 << 18);
-        pub const SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER: Self =
-            Self(1 << 19);
-        pub const SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT: Self =
-            Self(1 << 20);
-        pub const SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE: Self =
-            Self(1 << 21);
+        pub const SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER: Self = Self(1 << 19);
+        pub const SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT: Self = Self(1 << 20);
+        pub const SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE: Self = Self(1 << 21);
         pub const DISJOINT: Self = Self(1 << 22);
         pub const COSITED_CHROMA_SAMPLES: Self = Self(1 << 23);
         pub const STORAGE_READ_WITHOUT_FORMAT: Self = Self(1 << 31);
@@ -5833,8 +5809,8 @@ _marker: PhantomData
             Self::SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER;
         pub const SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_KHR: Self =
             Self::SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT;
-        pub const SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE_KHR:
-            Self = Self::SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE;
+        pub const SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE_KHR: Self =
+            Self::SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE;
         pub const DISJOINT_KHR: Self = Self::DISJOINT;
         pub const COSITED_CHROMA_SAMPLES_KHR: Self = Self::COSITED_CHROMA_SAMPLES;
         pub const STORAGE_READ_WITHOUT_FORMAT_KHR: Self = Self::STORAGE_READ_WITHOUT_FORMAT;
@@ -5931,39 +5907,23 @@ _marker: PhantomData
                 Self::STORAGE_WRITE_WITHOUT_FORMAT => Some("STORAGE_WRITE_WITHOUT_FORMAT"),
                 Self::SAMPLED_IMAGE_DEPTH_COMPARISON => Some("SAMPLED_IMAGE_DEPTH_COMPARISON"),
                 Self::TENSOR_DATA_GRAPH_ARM => Some("TENSOR_DATA_GRAPH_ARM"),
-                Self::DATA_GRAPH_OPTICAL_FLOW_IMAGE_ARM => {
-                    Some("DATA_GRAPH_OPTICAL_FLOW_IMAGE_ARM")
-                }
-                Self::DATA_GRAPH_OPTICAL_FLOW_VECTOR_ARM => {
-                    Some("DATA_GRAPH_OPTICAL_FLOW_VECTOR_ARM")
-                }
+                Self::DATA_GRAPH_OPTICAL_FLOW_IMAGE_ARM => Some("DATA_GRAPH_OPTICAL_FLOW_IMAGE_ARM"),
+                Self::DATA_GRAPH_OPTICAL_FLOW_VECTOR_ARM => Some("DATA_GRAPH_OPTICAL_FLOW_VECTOR_ARM"),
                 Self::DATA_GRAPH_OPTICAL_FLOW_COST_ARM => Some("DATA_GRAPH_OPTICAL_FLOW_COST_ARM"),
                 Self::TENSOR_SHADER_ARM => Some("TENSOR_SHADER_ARM"),
                 Self::TENSOR_IMAGE_ALIASING_ARM => Some("TENSOR_IMAGE_ALIASING_ARM"),
                 Self::FRAGMENT_DENSITY_MAP_EXT => Some("FRAGMENT_DENSITY_MAP_EXT"),
-                Self::SAMPLED_IMAGE_FILTER_LINEAR_2D_IMG => {
-                    Some("SAMPLED_IMAGE_FILTER_LINEAR_2D_IMG")
-                }
-                Self::ACCELERATION_STRUCTURE_VERTEX_BUFFER_KHR => {
-                    Some("ACCELERATION_STRUCTURE_VERTEX_BUFFER_KHR")
-                }
+                Self::SAMPLED_IMAGE_FILTER_LINEAR_2D_IMG => Some("SAMPLED_IMAGE_FILTER_LINEAR_2D_IMG"),
+                Self::ACCELERATION_STRUCTURE_VERTEX_BUFFER_KHR => Some("ACCELERATION_STRUCTURE_VERTEX_BUFFER_KHR"),
                 Self::COPY_IMAGE_INDIRECT_DST_KHR => Some("COPY_IMAGE_INDIRECT_DST_KHR"),
-                Self::FRAGMENT_SHADING_RATE_ATTACHMENT_KHR => {
-                    Some("FRAGMENT_SHADING_RATE_ATTACHMENT_KHR")
-                }
+                Self::FRAGMENT_SHADING_RATE_ATTACHMENT_KHR => Some("FRAGMENT_SHADING_RATE_ATTACHMENT_KHR"),
                 Self::DEPTH_COPY_ON_COMPUTE_QUEUE_KHR => Some("DEPTH_COPY_ON_COMPUTE_QUEUE_KHR"),
                 Self::DEPTH_COPY_ON_TRANSFER_QUEUE_KHR => Some("DEPTH_COPY_ON_TRANSFER_QUEUE_KHR"),
-                Self::STENCIL_COPY_ON_COMPUTE_QUEUE_KHR => {
-                    Some("STENCIL_COPY_ON_COMPUTE_QUEUE_KHR")
-                }
-                Self::STENCIL_COPY_ON_TRANSFER_QUEUE_KHR => {
-                    Some("STENCIL_COPY_ON_TRANSFER_QUEUE_KHR")
-                }
+                Self::STENCIL_COPY_ON_COMPUTE_QUEUE_KHR => Some("STENCIL_COPY_ON_COMPUTE_QUEUE_KHR"),
+                Self::STENCIL_COPY_ON_TRANSFER_QUEUE_KHR => Some("STENCIL_COPY_ON_TRANSFER_QUEUE_KHR"),
                 Self::VIDEO_DECODE_OUTPUT_KHR => Some("VIDEO_DECODE_OUTPUT_KHR"),
                 Self::VIDEO_DECODE_DPB_KHR => Some("VIDEO_DECODE_DPB_KHR"),
-                Self::VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_KHR => {
-                    Some("VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_KHR")
-                }
+                Self::VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_KHR => Some("VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_KHR"),
                 Self::VIDEO_ENCODE_EMPHASIS_MAP_KHR => Some("VIDEO_ENCODE_EMPHASIS_MAP_KHR"),
                 Self::VIDEO_ENCODE_INPUT_KHR => Some("VIDEO_ENCODE_INPUT_KHR"),
                 Self::VIDEO_ENCODE_DPB_KHR => Some("VIDEO_ENCODE_DPB_KHR"),
@@ -5971,9 +5931,7 @@ _marker: PhantomData
                 Self::OPTICAL_FLOW_IMAGE_NV => Some("OPTICAL_FLOW_IMAGE_NV"),
                 Self::OPTICAL_FLOW_VECTOR_NV => Some("OPTICAL_FLOW_VECTOR_NV"),
                 Self::OPTICAL_FLOW_COST_NV => Some("OPTICAL_FLOW_COST_NV"),
-                Self::ACCELERATION_STRUCTURE_RADIUS_BUFFER_NV => {
-                    Some("ACCELERATION_STRUCTURE_RADIUS_BUFFER_NV")
-                }
+                Self::ACCELERATION_STRUCTURE_RADIUS_BUFFER_NV => Some("ACCELERATION_STRUCTURE_RADIUS_BUFFER_NV"),
                 Self::WEIGHT_IMAGE_QCOM => Some("WEIGHT_IMAGE_QCOM"),
                 Self::WEIGHT_SAMPLED_IMAGE_QCOM => Some("WEIGHT_SAMPLED_IMAGE_QCOM"),
                 Self::BLOCK_MATCHING_QCOM => Some("BLOCK_MATCHING_QCOM"),
@@ -6006,14 +5964,8 @@ _marker: PhantomData
                 ),
                 (RenderingFlagBits::SUSPENDING.0, "SUSPENDING"),
                 (RenderingFlagBits::RESUMING.0, "RESUMING"),
-                (
-                    RenderingFlagBits::FRAGMENT_REGION_EXT.0,
-                    "FRAGMENT_REGION_EXT",
-                ),
-                (
-                    RenderingFlagBits::CUSTOM_RESOLVE_EXT.0,
-                    "CUSTOM_RESOLVE_EXT",
-                ),
+                (RenderingFlagBits::FRAGMENT_REGION_EXT.0, "FRAGMENT_REGION_EXT"),
+                (RenderingFlagBits::CUSTOM_RESOLVE_EXT.0, "CUSTOM_RESOLVE_EXT"),
                 (
                     RenderingFlagBits::ENABLE_LEGACY_DITHERING_EXT.0,
                     "ENABLE_LEGACY_DITHERING_EXT",
@@ -6022,10 +5974,7 @@ _marker: PhantomData
                     RenderingFlagBits::LOCAL_READ_CONCURRENT_ACCESS_CONTROL_KHR.0,
                     "LOCAL_READ_CONCURRENT_ACCESS_CONTROL_KHR",
                 ),
-                (
-                    RenderingFlagBits::CONTENTS_INLINE_KHR.0,
-                    "CONTENTS_INLINE_KHR",
-                ),
+                (RenderingFlagBits::CONTENTS_INLINE_KHR.0, "CONTENTS_INLINE_KHR"),
                 (
                     RenderingFlagBits::PER_LAYER_FRAGMENT_DENSITY_VALVE.0,
                     "PER_LAYER_FRAGMENT_DENSITY_VALVE",
@@ -6055,8 +6004,7 @@ _marker: PhantomData
         pub const CONTENTS_INLINE_EXT: Self = Self::CONTENTS_INLINE_KHR;
 
         // VK_KHR_dynamic_rendering
-        pub const CONTENTS_SECONDARY_COMMAND_BUFFERS_KHR: Self =
-            Self::CONTENTS_SECONDARY_COMMAND_BUFFERS;
+        pub const CONTENTS_SECONDARY_COMMAND_BUFFERS_KHR: Self = Self::CONTENTS_SECONDARY_COMMAND_BUFFERS;
         pub const SUSPENDING_KHR: Self = Self::SUSPENDING;
         pub const RESUMING_KHR: Self = Self::RESUMING;
 
@@ -6074,17 +6022,13 @@ _marker: PhantomData
     impl fmt::Debug for RenderingFlagBits {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             let name = match *self {
-                Self::CONTENTS_SECONDARY_COMMAND_BUFFERS => {
-                    Some("CONTENTS_SECONDARY_COMMAND_BUFFERS")
-                }
+                Self::CONTENTS_SECONDARY_COMMAND_BUFFERS => Some("CONTENTS_SECONDARY_COMMAND_BUFFERS"),
                 Self::SUSPENDING => Some("SUSPENDING"),
                 Self::RESUMING => Some("RESUMING"),
                 Self::FRAGMENT_REGION_EXT => Some("FRAGMENT_REGION_EXT"),
                 Self::CUSTOM_RESOLVE_EXT => Some("CUSTOM_RESOLVE_EXT"),
                 Self::ENABLE_LEGACY_DITHERING_EXT => Some("ENABLE_LEGACY_DITHERING_EXT"),
-                Self::LOCAL_READ_CONCURRENT_ACCESS_CONTROL_KHR => {
-                    Some("LOCAL_READ_CONCURRENT_ACCESS_CONTROL_KHR")
-                }
+                Self::LOCAL_READ_CONCURRENT_ACCESS_CONTROL_KHR => Some("LOCAL_READ_CONCURRENT_ACCESS_CONTROL_KHR"),
                 Self::CONTENTS_INLINE_KHR => Some("CONTENTS_INLINE_KHR"),
                 Self::PER_LAYER_FRAGMENT_DENSITY_VALVE => Some("PER_LAYER_FRAGMENT_DENSITY_VALVE"),
                 _ => None,
@@ -6109,22 +6053,10 @@ _marker: PhantomData
                 (ToolPurposeFlagBits::VALIDATION.0, "VALIDATION"),
                 (ToolPurposeFlagBits::PROFILING.0, "PROFILING"),
                 (ToolPurposeFlagBits::TRACING.0, "TRACING"),
-                (
-                    ToolPurposeFlagBits::ADDITIONAL_FEATURES.0,
-                    "ADDITIONAL_FEATURES",
-                ),
-                (
-                    ToolPurposeFlagBits::MODIFYING_FEATURES.0,
-                    "MODIFYING_FEATURES",
-                ),
-                (
-                    ToolPurposeFlagBits::DEBUG_REPORTING_EXT.0,
-                    "DEBUG_REPORTING_EXT",
-                ),
-                (
-                    ToolPurposeFlagBits::DEBUG_MARKERS_EXT.0,
-                    "DEBUG_MARKERS_EXT",
-                ),
+                (ToolPurposeFlagBits::ADDITIONAL_FEATURES.0, "ADDITIONAL_FEATURES"),
+                (ToolPurposeFlagBits::MODIFYING_FEATURES.0, "MODIFYING_FEATURES"),
+                (ToolPurposeFlagBits::DEBUG_REPORTING_EXT.0, "DEBUG_REPORTING_EXT"),
+                (ToolPurposeFlagBits::DEBUG_MARKERS_EXT.0, "DEBUG_MARKERS_EXT"),
             ];
             debug_flags(f, KNOWN, self.0)
         }
@@ -6235,28 +6167,18 @@ _marker: PhantomData
         p_tool_properties: *mut PhysicalDeviceToolProperties<'_>,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCullMode.html>
-    pub type PFN_vkCmdSetCullMode =
-        unsafe extern "system" fn(command_buffer: CommandBuffer, cull_mode: CullModeFlags);
+    pub type PFN_vkCmdSetCullMode = unsafe extern "system" fn(command_buffer: CommandBuffer, cull_mode: CullModeFlags);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetFrontFace.html>
-    pub type PFN_vkCmdSetFrontFace =
-        unsafe extern "system" fn(command_buffer: CommandBuffer, front_face: FrontFace);
+    pub type PFN_vkCmdSetFrontFace = unsafe extern "system" fn(command_buffer: CommandBuffer, front_face: FrontFace);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetPrimitiveTopology.html>
-    pub type PFN_vkCmdSetPrimitiveTopology = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        primitive_topology: PrimitiveTopology,
-    );
+    pub type PFN_vkCmdSetPrimitiveTopology =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, primitive_topology: PrimitiveTopology);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetViewportWithCount.html>
-    pub type PFN_vkCmdSetViewportWithCount = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        viewport_count: u32,
-        p_viewports: *const Viewport,
-    );
+    pub type PFN_vkCmdSetViewportWithCount =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, viewport_count: u32, p_viewports: *const Viewport);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetScissorWithCount.html>
-    pub type PFN_vkCmdSetScissorWithCount = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        scissor_count: u32,
-        p_scissors: *const Rect2D,
-    );
+    pub type PFN_vkCmdSetScissorWithCount =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, scissor_count: u32, p_scissors: *const Rect2D);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdBindVertexBuffers2.html>
     pub type PFN_vkCmdBindVertexBuffers2 = unsafe extern "system" fn(
         command_buffer: CommandBuffer,
@@ -6330,20 +6252,14 @@ _marker: PhantomData
         p_data: *mut u64,
     );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdCopyBuffer2.html>
-    pub type PFN_vkCmdCopyBuffer2 = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_copy_buffer_info: *const CopyBufferInfo2<'_>,
-    );
+    pub type PFN_vkCmdCopyBuffer2 =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_copy_buffer_info: *const CopyBufferInfo2<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdCopyImage2.html>
-    pub type PFN_vkCmdCopyImage2 = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_copy_image_info: *const CopyImageInfo2<'_>,
-    );
+    pub type PFN_vkCmdCopyImage2 =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_copy_image_info: *const CopyImageInfo2<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdBlitImage2.html>
-    pub type PFN_vkCmdBlitImage2 = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_blit_image_info: *const BlitImageInfo2<'_>,
-    );
+    pub type PFN_vkCmdBlitImage2 =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_blit_image_info: *const BlitImageInfo2<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdCopyBufferToImage2.html>
     pub type PFN_vkCmdCopyBufferToImage2 = unsafe extern "system" fn(
         command_buffer: CommandBuffer,
@@ -6355,10 +6271,8 @@ _marker: PhantomData
         p_copy_image_to_buffer_info: *const CopyImageToBufferInfo2<'_>,
     );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdResolveImage2.html>
-    pub type PFN_vkCmdResolveImage2 = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_resolve_image_info: *const ResolveImageInfo2<'_>,
-    );
+    pub type PFN_vkCmdResolveImage2 =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_resolve_image_info: *const ResolveImageInfo2<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetEvent2.html>
     pub type PFN_vkCmdSetEvent2 = unsafe extern "system" fn(
         command_buffer: CommandBuffer,
@@ -6366,11 +6280,8 @@ _marker: PhantomData
         p_dependency_info: *const DependencyInfo<'_>,
     );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdResetEvent2.html>
-    pub type PFN_vkCmdResetEvent2 = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        event: Event,
-        stage_mask: PipelineStageFlags2,
-    );
+    pub type PFN_vkCmdResetEvent2 =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, event: Event, stage_mask: PipelineStageFlags2);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdWaitEvents2.html>
     pub type PFN_vkCmdWaitEvents2 = unsafe extern "system" fn(
         command_buffer: CommandBuffer,
@@ -6379,10 +6290,8 @@ _marker: PhantomData
         p_dependency_infos: *const DependencyInfo<'_>,
     );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdPipelineBarrier2.html>
-    pub type PFN_vkCmdPipelineBarrier2 = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_dependency_info: *const DependencyInfo<'_>,
-    );
+    pub type PFN_vkCmdPipelineBarrier2 =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_dependency_info: *const DependencyInfo<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkQueueSubmit2.html>
     pub type PFN_vkQueueSubmit2 = unsafe extern "system" fn(
         queue: Queue,
@@ -6398,10 +6307,8 @@ _marker: PhantomData
         query: u32,
     );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdBeginRendering.html>
-    pub type PFN_vkCmdBeginRendering = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_rendering_info: *const RenderingInfo<'_>,
-    );
+    pub type PFN_vkCmdBeginRendering =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_rendering_info: *const RenderingInfo<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdEndRendering.html>
     pub type PFN_vkCmdEndRendering = unsafe extern "system" fn(command_buffer: CommandBuffer);
 }
@@ -6418,13 +6325,10 @@ pub(super) mod ffi {
     pub type VkPhysicalDevicePrivateDataFeatures = PhysicalDevicePrivateDataFeatures<'static>;
     pub type VkDeviceBufferMemoryRequirements = DeviceBufferMemoryRequirements<'static>;
     pub type VkDeviceImageMemoryRequirements = DeviceImageMemoryRequirements<'static>;
-    pub type VkPhysicalDeviceInlineUniformBlockFeatures =
-        PhysicalDeviceInlineUniformBlockFeatures<'static>;
-    pub type VkPhysicalDeviceInlineUniformBlockProperties =
-        PhysicalDeviceInlineUniformBlockProperties<'static>;
+    pub type VkPhysicalDeviceInlineUniformBlockFeatures = PhysicalDeviceInlineUniformBlockFeatures<'static>;
+    pub type VkPhysicalDeviceInlineUniformBlockProperties = PhysicalDeviceInlineUniformBlockProperties<'static>;
     pub type VkWriteDescriptorSetInlineUniformBlock = WriteDescriptorSetInlineUniformBlock<'static>;
-    pub type VkDescriptorPoolInlineUniformBlockCreateInfo =
-        DescriptorPoolInlineUniformBlockCreateInfo<'static>;
+    pub type VkDescriptorPoolInlineUniformBlockCreateInfo = DescriptorPoolInlineUniformBlockCreateInfo<'static>;
     pub type VkPhysicalDeviceMaintenance4Features = PhysicalDeviceMaintenance4Features<'static>;
     pub type VkPhysicalDeviceMaintenance4Properties = PhysicalDeviceMaintenance4Properties<'static>;
     pub type VkPhysicalDeviceTextureCompressionASTCHDRFeatures =
@@ -6433,12 +6337,9 @@ pub(super) mod ffi {
     pub type VkPipelineCreationFeedbackCreateInfo = PipelineCreationFeedbackCreateInfo<'static>;
     pub type VkPhysicalDeviceShaderDemoteToHelperInvocationFeatures =
         PhysicalDeviceShaderDemoteToHelperInvocationFeatures<'static>;
-    pub type VkPhysicalDeviceTexelBufferAlignmentProperties =
-        PhysicalDeviceTexelBufferAlignmentProperties<'static>;
-    pub type VkPhysicalDeviceSubgroupSizeControlFeatures =
-        PhysicalDeviceSubgroupSizeControlFeatures<'static>;
-    pub type VkPhysicalDeviceSubgroupSizeControlProperties =
-        PhysicalDeviceSubgroupSizeControlProperties<'static>;
+    pub type VkPhysicalDeviceTexelBufferAlignmentProperties = PhysicalDeviceTexelBufferAlignmentProperties<'static>;
+    pub type VkPhysicalDeviceSubgroupSizeControlFeatures = PhysicalDeviceSubgroupSizeControlFeatures<'static>;
+    pub type VkPhysicalDeviceSubgroupSizeControlProperties = PhysicalDeviceSubgroupSizeControlProperties<'static>;
     pub type VkPipelineShaderStageRequiredSubgroupSizeCreateInfo =
         PipelineShaderStageRequiredSubgroupSizeCreateInfo<'static>;
     pub type VkPhysicalDevicePipelineCreationCacheControlFeatures =
@@ -6448,8 +6349,7 @@ pub(super) mod ffi {
     pub type VkPhysicalDeviceToolProperties = PhysicalDeviceToolProperties<'static>;
     pub type VkPhysicalDeviceZeroInitializeWorkgroupMemoryFeatures =
         PhysicalDeviceZeroInitializeWorkgroupMemoryFeatures<'static>;
-    pub type VkPhysicalDeviceImageRobustnessFeatures =
-        PhysicalDeviceImageRobustnessFeatures<'static>;
+    pub type VkPhysicalDeviceImageRobustnessFeatures = PhysicalDeviceImageRobustnessFeatures<'static>;
     pub type VkBufferCopy2 = BufferCopy2<'static>;
     pub type VkImageCopy2 = ImageCopy2<'static>;
     pub type VkImageBlit2 = ImageBlit2<'static>;
@@ -6470,20 +6370,16 @@ pub(super) mod ffi {
     pub type VkSemaphoreSubmitInfo = SemaphoreSubmitInfo<'static>;
     pub type VkCommandBufferSubmitInfo = CommandBufferSubmitInfo<'static>;
     pub type VkSubmitInfo2 = SubmitInfo2<'static>;
-    pub type VkPhysicalDeviceSynchronization2Features =
-        PhysicalDeviceSynchronization2Features<'static>;
-    pub type VkPhysicalDeviceShaderIntegerDotProductFeatures =
-        PhysicalDeviceShaderIntegerDotProductFeatures<'static>;
+    pub type VkPhysicalDeviceSynchronization2Features = PhysicalDeviceSynchronization2Features<'static>;
+    pub type VkPhysicalDeviceShaderIntegerDotProductFeatures = PhysicalDeviceShaderIntegerDotProductFeatures<'static>;
     pub type VkPhysicalDeviceShaderIntegerDotProductProperties =
         PhysicalDeviceShaderIntegerDotProductProperties<'static>;
     pub type VkFormatProperties3 = FormatProperties3<'static>;
     pub type VkPipelineRenderingCreateInfo = PipelineRenderingCreateInfo<'static>;
     pub type VkRenderingInfo = RenderingInfo<'static>;
     pub type VkRenderingAttachmentInfo = RenderingAttachmentInfo<'static>;
-    pub type VkPhysicalDeviceDynamicRenderingFeatures =
-        PhysicalDeviceDynamicRenderingFeatures<'static>;
-    pub type VkCommandBufferInheritanceRenderingInfo =
-        CommandBufferInheritanceRenderingInfo<'static>;
+    pub type VkPhysicalDeviceDynamicRenderingFeatures = PhysicalDeviceDynamicRenderingFeatures<'static>;
+    pub type VkCommandBufferInheritanceRenderingInfo = CommandBufferInheritanceRenderingInfo<'static>;
     pub type VkPrivateDataSlotCreateFlags = PrivateDataSlotCreateFlags;
     pub type VkPrivateDataSlotCreateFlagBits = PrivateDataSlotCreateFlagBits;
     pub type VkPipelineCreationFeedbackFlags = PipelineCreationFeedbackFlags;
@@ -6538,9 +6434,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceInlineUniformBlockProperties<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceInlineUniformBlockProperties {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceInlineUniformBlockProperties {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -6552,9 +6446,7 @@ pub(super) mod ffi {
     }
     impl DescriptorPoolInlineUniformBlockCreateInfo<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkDescriptorPoolInlineUniformBlockCreateInfo {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkDescriptorPoolInlineUniformBlockCreateInfo {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -6572,9 +6464,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceTextureCompressionASTCHDRFeatures<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceTextureCompressionASTCHDRFeatures {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceTextureCompressionASTCHDRFeatures {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -6586,17 +6476,13 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceShaderDemoteToHelperInvocationFeatures<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceShaderDemoteToHelperInvocationFeatures {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceShaderDemoteToHelperInvocationFeatures {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceTexelBufferAlignmentProperties<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceTexelBufferAlignmentProperties {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceTexelBufferAlignmentProperties {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -6608,25 +6494,19 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceSubgroupSizeControlProperties<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceSubgroupSizeControlProperties {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceSubgroupSizeControlProperties {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PipelineShaderStageRequiredSubgroupSizeCreateInfo<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPipelineShaderStageRequiredSubgroupSizeCreateInfo {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPipelineShaderStageRequiredSubgroupSizeCreateInfo {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDevicePipelineCreationCacheControlFeatures<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDevicePipelineCreationCacheControlFeatures {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDevicePipelineCreationCacheControlFeatures {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -6650,9 +6530,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceZeroInitializeWorkgroupMemoryFeatures<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceZeroInitializeWorkgroupMemoryFeatures {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceZeroInitializeWorkgroupMemoryFeatures {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -6730,9 +6608,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceShaderTerminateInvocationFeatures<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceShaderTerminateInvocationFeatures {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceShaderTerminateInvocationFeatures {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -6786,17 +6662,13 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceShaderIntegerDotProductFeatures<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceShaderIntegerDotProductFeatures {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceShaderIntegerDotProductFeatures {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceShaderIntegerDotProductProperties<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceShaderIntegerDotProductProperties {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceShaderIntegerDotProductProperties {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -6866,11 +6738,8 @@ impl InstanceFn {
     ) -> crate::Result<()> {
         unsafe {
             let call = |tool_count, tool_properties| {
-                let result = (self.get_physical_device_tool_properties)(
-                    physical_device,
-                    tool_count,
-                    tool_properties as _,
-                );
+                let result =
+                    (self.get_physical_device_tool_properties)(physical_device, tool_count, tool_properties as _);
 
                 match result {
                     VkResult::SUCCESS => Ok(()),
@@ -6935,35 +6804,17 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                create_private_data_slot: transmute(
-                    load(c"vkCreatePrivateDataSlot").ok_or(MissingEntryPointError)?,
-                ),
-                destroy_private_data_slot: transmute(
-                    load(c"vkDestroyPrivateDataSlot").ok_or(MissingEntryPointError)?,
-                ),
-                set_private_data: transmute(
-                    load(c"vkSetPrivateData").ok_or(MissingEntryPointError)?,
-                ),
-                get_private_data: transmute(
-                    load(c"vkGetPrivateData").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_pipeline_barrier2: transmute(
-                    load(c"vkCmdPipelineBarrier2").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_write_timestamp2: transmute(
-                    load(c"vkCmdWriteTimestamp2").ok_or(MissingEntryPointError)?,
-                ),
+                create_private_data_slot: transmute(load(c"vkCreatePrivateDataSlot").ok_or(MissingEntryPointError)?),
+                destroy_private_data_slot: transmute(load(c"vkDestroyPrivateDataSlot").ok_or(MissingEntryPointError)?),
+                set_private_data: transmute(load(c"vkSetPrivateData").ok_or(MissingEntryPointError)?),
+                get_private_data: transmute(load(c"vkGetPrivateData").ok_or(MissingEntryPointError)?),
+                cmd_pipeline_barrier2: transmute(load(c"vkCmdPipelineBarrier2").ok_or(MissingEntryPointError)?),
+                cmd_write_timestamp2: transmute(load(c"vkCmdWriteTimestamp2").ok_or(MissingEntryPointError)?),
                 queue_submit2: transmute(load(c"vkQueueSubmit2").ok_or(MissingEntryPointError)?),
-                cmd_copy_buffer2: transmute(
-                    load(c"vkCmdCopyBuffer2").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_copy_buffer2: transmute(load(c"vkCmdCopyBuffer2").ok_or(MissingEntryPointError)?),
                 cmd_copy_image2: transmute(load(c"vkCmdCopyImage2").ok_or(MissingEntryPointError)?),
-                cmd_copy_buffer_to_image2: transmute(
-                    load(c"vkCmdCopyBufferToImage2").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_copy_image_to_buffer2: transmute(
-                    load(c"vkCmdCopyImageToBuffer2").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_copy_buffer_to_image2: transmute(load(c"vkCmdCopyBufferToImage2").ok_or(MissingEntryPointError)?),
+                cmd_copy_image_to_buffer2: transmute(load(c"vkCmdCopyImageToBuffer2").ok_or(MissingEntryPointError)?),
                 get_device_buffer_memory_requirements: transmute(
                     load(c"vkGetDeviceBufferMemoryRequirements").ok_or(MissingEntryPointError)?,
                 ),
@@ -6971,68 +6822,39 @@ impl LoadDeviceFn for DeviceFn {
                     load(c"vkGetDeviceImageMemoryRequirements").ok_or(MissingEntryPointError)?,
                 ),
                 get_device_image_sparse_memory_requirements: transmute(
-                    load(c"vkGetDeviceImageSparseMemoryRequirements")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetDeviceImageSparseMemoryRequirements").ok_or(MissingEntryPointError)?,
                 ),
                 cmd_set_event2: transmute(load(c"vkCmdSetEvent2").ok_or(MissingEntryPointError)?),
-                cmd_reset_event2: transmute(
-                    load(c"vkCmdResetEvent2").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_wait_events2: transmute(
-                    load(c"vkCmdWaitEvents2").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_reset_event2: transmute(load(c"vkCmdResetEvent2").ok_or(MissingEntryPointError)?),
+                cmd_wait_events2: transmute(load(c"vkCmdWaitEvents2").ok_or(MissingEntryPointError)?),
                 cmd_blit_image2: transmute(load(c"vkCmdBlitImage2").ok_or(MissingEntryPointError)?),
-                cmd_resolve_image2: transmute(
-                    load(c"vkCmdResolveImage2").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_begin_rendering: transmute(
-                    load(c"vkCmdBeginRendering").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_end_rendering: transmute(
-                    load(c"vkCmdEndRendering").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_set_cull_mode: transmute(
-                    load(c"vkCmdSetCullMode").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_set_front_face: transmute(
-                    load(c"vkCmdSetFrontFace").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_resolve_image2: transmute(load(c"vkCmdResolveImage2").ok_or(MissingEntryPointError)?),
+                cmd_begin_rendering: transmute(load(c"vkCmdBeginRendering").ok_or(MissingEntryPointError)?),
+                cmd_end_rendering: transmute(load(c"vkCmdEndRendering").ok_or(MissingEntryPointError)?),
+                cmd_set_cull_mode: transmute(load(c"vkCmdSetCullMode").ok_or(MissingEntryPointError)?),
+                cmd_set_front_face: transmute(load(c"vkCmdSetFrontFace").ok_or(MissingEntryPointError)?),
                 cmd_set_primitive_topology: transmute(
                     load(c"vkCmdSetPrimitiveTopology").ok_or(MissingEntryPointError)?,
                 ),
                 cmd_set_viewport_with_count: transmute(
                     load(c"vkCmdSetViewportWithCount").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_set_scissor_with_count: transmute(
-                    load(c"vkCmdSetScissorWithCount").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_bind_vertex_buffers2: transmute(
-                    load(c"vkCmdBindVertexBuffers2").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_set_depth_test_enable: transmute(
-                    load(c"vkCmdSetDepthTestEnable").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_set_depth_write_enable: transmute(
-                    load(c"vkCmdSetDepthWriteEnable").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_set_depth_compare_op: transmute(
-                    load(c"vkCmdSetDepthCompareOp").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_set_scissor_with_count: transmute(load(c"vkCmdSetScissorWithCount").ok_or(MissingEntryPointError)?),
+                cmd_bind_vertex_buffers2: transmute(load(c"vkCmdBindVertexBuffers2").ok_or(MissingEntryPointError)?),
+                cmd_set_depth_test_enable: transmute(load(c"vkCmdSetDepthTestEnable").ok_or(MissingEntryPointError)?),
+                cmd_set_depth_write_enable: transmute(load(c"vkCmdSetDepthWriteEnable").ok_or(MissingEntryPointError)?),
+                cmd_set_depth_compare_op: transmute(load(c"vkCmdSetDepthCompareOp").ok_or(MissingEntryPointError)?),
                 cmd_set_depth_bounds_test_enable: transmute(
                     load(c"vkCmdSetDepthBoundsTestEnable").ok_or(MissingEntryPointError)?,
                 ),
                 cmd_set_stencil_test_enable: transmute(
                     load(c"vkCmdSetStencilTestEnable").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_set_stencil_op: transmute(
-                    load(c"vkCmdSetStencilOp").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_set_stencil_op: transmute(load(c"vkCmdSetStencilOp").ok_or(MissingEntryPointError)?),
                 cmd_set_rasterizer_discard_enable: transmute(
                     load(c"vkCmdSetRasterizerDiscardEnable").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_set_depth_bias_enable: transmute(
-                    load(c"vkCmdSetDepthBiasEnable").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_set_depth_bias_enable: transmute(load(c"vkCmdSetDepthBiasEnable").ok_or(MissingEntryPointError)?),
                 cmd_set_primitive_restart_enable: transmute(
                     load(c"vkCmdSetPrimitiveRestartEnable").ok_or(MissingEntryPointError)?,
                 ),
@@ -7074,9 +6896,7 @@ impl DeviceFn {
         private_data_slot: PrivateDataSlot,
         allocator: Option<&AllocationCallbacks<'_>>,
     ) {
-        unsafe {
-            (self.destroy_private_data_slot)(device, private_data_slot, allocator.to_raw_ptr())
-        }
+        unsafe { (self.destroy_private_data_slot)(device, private_data_slot, allocator.to_raw_ptr()) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkSetPrivateData.html>
@@ -7090,13 +6910,7 @@ impl DeviceFn {
         data: u64,
     ) -> crate::Result<()> {
         unsafe {
-            let result = (self.set_private_data)(
-                device,
-                object_type,
-                object_handle,
-                private_data_slot,
-                data,
-            );
+            let result = (self.set_private_data)(device, object_type, object_handle, private_data_slot, data);
 
             match result {
                 VkResult::SUCCESS => Ok(()),
@@ -7116,24 +6930,14 @@ impl DeviceFn {
     ) -> u64 {
         unsafe {
             let mut data = core::mem::MaybeUninit::uninit();
-            (self.get_private_data)(
-                device,
-                object_type,
-                object_handle,
-                private_data_slot,
-                data.as_mut_ptr(),
-            );
+            (self.get_private_data)(device, object_type, object_handle, private_data_slot, data.as_mut_ptr());
             data.assume_init()
         }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdPipelineBarrier2.html>
     #[inline]
-    pub unsafe fn cmd_pipeline_barrier2(
-        &self,
-        command_buffer: CommandBuffer,
-        dependency_info: &DependencyInfo<'_>,
-    ) {
+    pub unsafe fn cmd_pipeline_barrier2(&self, command_buffer: CommandBuffer, dependency_info: &DependencyInfo<'_>) {
         unsafe { (self.cmd_pipeline_barrier2)(command_buffer, dependency_info) }
     }
 
@@ -7151,19 +6955,9 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkQueueSubmit2.html>
     #[inline]
-    pub unsafe fn queue_submit2(
-        &self,
-        queue: Queue,
-        submits: &[SubmitInfo2<'_>],
-        fence: Fence,
-    ) -> crate::Result<()> {
+    pub unsafe fn queue_submit2(&self, queue: Queue, submits: &[SubmitInfo2<'_>], fence: Fence) -> crate::Result<()> {
         unsafe {
-            let result = (self.queue_submit2)(
-                queue,
-                submits.len().try_into().unwrap(),
-                submits.as_ptr() as _,
-                fence,
-            );
+            let result = (self.queue_submit2)(queue, submits.len().try_into().unwrap(), submits.as_ptr() as _, fence);
 
             match result {
                 VkResult::SUCCESS => Ok(()),
@@ -7174,21 +6968,13 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdCopyBuffer2.html>
     #[inline]
-    pub unsafe fn cmd_copy_buffer2(
-        &self,
-        command_buffer: CommandBuffer,
-        copy_buffer_info: &CopyBufferInfo2<'_>,
-    ) {
+    pub unsafe fn cmd_copy_buffer2(&self, command_buffer: CommandBuffer, copy_buffer_info: &CopyBufferInfo2<'_>) {
         unsafe { (self.cmd_copy_buffer2)(command_buffer, copy_buffer_info) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdCopyImage2.html>
     #[inline]
-    pub unsafe fn cmd_copy_image2(
-        &self,
-        command_buffer: CommandBuffer,
-        copy_image_info: &CopyImageInfo2<'_>,
-    ) {
+    pub unsafe fn cmd_copy_image2(&self, command_buffer: CommandBuffer, copy_image_info: &CopyImageInfo2<'_>) {
         unsafe { (self.cmd_copy_image2)(command_buffer, copy_image_info) }
     }
 
@@ -7256,10 +7042,7 @@ impl DeviceFn {
             let capacity = len.try_into().expect("failed to convert `N` to usize");
             let sparse_memory_requirements_buf = sparse_memory_requirements.reserve(capacity);
             len = sparse_memory_requirements_buf.len().try_into().unwrap();
-            call(
-                &mut len,
-                sparse_memory_requirements_buf.as_mut_ptr() as *mut _,
-            );
+            call(&mut len, sparse_memory_requirements_buf.as_mut_ptr() as *mut _);
             sparse_memory_requirements.set_len(len.try_into().unwrap());
         }
     }
@@ -7307,31 +7090,19 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdBlitImage2.html>
     #[inline]
-    pub unsafe fn cmd_blit_image2(
-        &self,
-        command_buffer: CommandBuffer,
-        blit_image_info: &BlitImageInfo2<'_>,
-    ) {
+    pub unsafe fn cmd_blit_image2(&self, command_buffer: CommandBuffer, blit_image_info: &BlitImageInfo2<'_>) {
         unsafe { (self.cmd_blit_image2)(command_buffer, blit_image_info) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdResolveImage2.html>
     #[inline]
-    pub unsafe fn cmd_resolve_image2(
-        &self,
-        command_buffer: CommandBuffer,
-        resolve_image_info: &ResolveImageInfo2<'_>,
-    ) {
+    pub unsafe fn cmd_resolve_image2(&self, command_buffer: CommandBuffer, resolve_image_info: &ResolveImageInfo2<'_>) {
         unsafe { (self.cmd_resolve_image2)(command_buffer, resolve_image_info) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdBeginRendering.html>
     #[inline]
-    pub unsafe fn cmd_begin_rendering(
-        &self,
-        command_buffer: CommandBuffer,
-        rendering_info: &RenderingInfo<'_>,
-    ) {
+    pub unsafe fn cmd_begin_rendering(&self, command_buffer: CommandBuffer, rendering_info: &RenderingInfo<'_>) {
         unsafe { (self.cmd_begin_rendering)(command_buffer, rendering_info) }
     }
 
@@ -7343,11 +7114,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCullMode.html>
     #[inline]
-    pub unsafe fn cmd_set_cull_mode(
-        &self,
-        command_buffer: CommandBuffer,
-        cull_mode: CullModeFlags,
-    ) {
+    pub unsafe fn cmd_set_cull_mode(&self, command_buffer: CommandBuffer, cull_mode: CullModeFlags) {
         unsafe { (self.cmd_set_cull_mode)(command_buffer, cull_mode) }
     }
 
@@ -7369,11 +7136,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetViewportWithCount.html>
     #[inline]
-    pub unsafe fn cmd_set_viewport_with_count(
-        &self,
-        command_buffer: CommandBuffer,
-        viewports: &[Viewport],
-    ) {
+    pub unsafe fn cmd_set_viewport_with_count(&self, command_buffer: CommandBuffer, viewports: &[Viewport]) {
         unsafe {
             (self.cmd_set_viewport_with_count)(
                 command_buffer,
@@ -7385,11 +7148,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetScissorWithCount.html>
     #[inline]
-    pub unsafe fn cmd_set_scissor_with_count(
-        &self,
-        command_buffer: CommandBuffer,
-        scissors: &[Rect2D],
-    ) {
+    pub unsafe fn cmd_set_scissor_with_count(&self, command_buffer: CommandBuffer, scissors: &[Rect2D]) {
         unsafe {
             (self.cmd_set_scissor_with_count)(
                 command_buffer,
@@ -7428,31 +7187,19 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetDepthTestEnable.html>
     #[inline]
-    pub unsafe fn cmd_set_depth_test_enable(
-        &self,
-        command_buffer: CommandBuffer,
-        depth_test_enable: bool,
-    ) {
+    pub unsafe fn cmd_set_depth_test_enable(&self, command_buffer: CommandBuffer, depth_test_enable: bool) {
         unsafe { (self.cmd_set_depth_test_enable)(command_buffer, depth_test_enable.into()) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetDepthWriteEnable.html>
     #[inline]
-    pub unsafe fn cmd_set_depth_write_enable(
-        &self,
-        command_buffer: CommandBuffer,
-        depth_write_enable: bool,
-    ) {
+    pub unsafe fn cmd_set_depth_write_enable(&self, command_buffer: CommandBuffer, depth_write_enable: bool) {
         unsafe { (self.cmd_set_depth_write_enable)(command_buffer, depth_write_enable.into()) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetDepthCompareOp.html>
     #[inline]
-    pub unsafe fn cmd_set_depth_compare_op(
-        &self,
-        command_buffer: CommandBuffer,
-        depth_compare_op: CompareOp,
-    ) {
+    pub unsafe fn cmd_set_depth_compare_op(&self, command_buffer: CommandBuffer, depth_compare_op: CompareOp) {
         unsafe { (self.cmd_set_depth_compare_op)(command_buffer, depth_compare_op) }
     }
 
@@ -7463,18 +7210,12 @@ impl DeviceFn {
         command_buffer: CommandBuffer,
         depth_bounds_test_enable: bool,
     ) {
-        unsafe {
-            (self.cmd_set_depth_bounds_test_enable)(command_buffer, depth_bounds_test_enable.into())
-        }
+        unsafe { (self.cmd_set_depth_bounds_test_enable)(command_buffer, depth_bounds_test_enable.into()) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetStencilTestEnable.html>
     #[inline]
-    pub unsafe fn cmd_set_stencil_test_enable(
-        &self,
-        command_buffer: CommandBuffer,
-        stencil_test_enable: bool,
-    ) {
+    pub unsafe fn cmd_set_stencil_test_enable(&self, command_buffer: CommandBuffer, stencil_test_enable: bool) {
         unsafe { (self.cmd_set_stencil_test_enable)(command_buffer, stencil_test_enable.into()) }
     }
 
@@ -7489,16 +7230,7 @@ impl DeviceFn {
         depth_fail_op: StencilOp,
         compare_op: CompareOp,
     ) {
-        unsafe {
-            (self.cmd_set_stencil_op)(
-                command_buffer,
-                face_mask,
-                fail_op,
-                pass_op,
-                depth_fail_op,
-                compare_op,
-            )
-        }
+        unsafe { (self.cmd_set_stencil_op)(command_buffer, face_mask, fail_op, pass_op, depth_fail_op, compare_op) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetRasterizerDiscardEnable.html>
@@ -7508,21 +7240,12 @@ impl DeviceFn {
         command_buffer: CommandBuffer,
         rasterizer_discard_enable: bool,
     ) {
-        unsafe {
-            (self.cmd_set_rasterizer_discard_enable)(
-                command_buffer,
-                rasterizer_discard_enable.into(),
-            )
-        }
+        unsafe { (self.cmd_set_rasterizer_discard_enable)(command_buffer, rasterizer_discard_enable.into()) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetDepthBiasEnable.html>
     #[inline]
-    pub unsafe fn cmd_set_depth_bias_enable(
-        &self,
-        command_buffer: CommandBuffer,
-        depth_bias_enable: bool,
-    ) {
+    pub unsafe fn cmd_set_depth_bias_enable(&self, command_buffer: CommandBuffer, depth_bias_enable: bool) {
         unsafe { (self.cmd_set_depth_bias_enable)(command_buffer, depth_bias_enable.into()) }
     }
 
@@ -7533,8 +7256,6 @@ impl DeviceFn {
         command_buffer: CommandBuffer,
         primitive_restart_enable: bool,
     ) {
-        unsafe {
-            (self.cmd_set_primitive_restart_enable)(command_buffer, primitive_restart_enable.into())
-        }
+        unsafe { (self.cmd_set_primitive_restart_enable)(command_buffer, primitive_restart_enable.into()) }
     }
 }

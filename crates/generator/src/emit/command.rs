@@ -7,11 +7,7 @@ use crate::{analysis::Analysis, write_doc_link, xml};
 
 use crate::model::command as mc;
 
-pub fn generate_commands(
-    file: &mut impl Write,
-    analysis: &Analysis,
-    requires: &[&xml::Require],
-) -> Result<()> {
+pub fn generate_commands(file: &mut impl Write, analysis: &Analysis, requires: &[&xml::Require]) -> Result<()> {
     let dispatch_structs = crate::build::command::build_dispatch_structs(analysis, requires);
     for ds in &dispatch_structs {
         emit_dispatch_struct(file, ds)?;
@@ -117,9 +113,7 @@ fn emit_command_wrapper(file: &mut impl Write, wrapper: &mc::CommandWrapper) -> 
     writeln!(file, "unsafe {{")?;
     match &wrapper.body {
         mc::CommandBody::Direct(direct) => emit_direct_fn_body(file, wrapper, direct)?,
-        mc::CommandBody::Enumeration(enumeration) => {
-            emit_enumeration_fn_body(file, wrapper, enumeration)?
-        }
+        mc::CommandBody::Enumeration(enumeration) => emit_enumeration_fn_body(file, wrapper, enumeration)?,
         mc::CommandBody::Override(body) => write!(file, "{body}")?,
     }
     writeln!(file, "}} }}\n")?;
@@ -134,10 +128,7 @@ fn format_return_type(return_type: &mc::CommandReturn) -> Option<String> {
             if params.len() == 1 {
                 Some(params[0].ty.to_tokens())
             } else {
-                Some(format!(
-                    "({})",
-                    params.iter().map(|p| p.ty.to_tokens()).join(", ")
-                ))
+                Some(format!("({})", params.iter().map(|p| p.ty.to_tokens()).join(", ")))
             }
         }
         mc::CommandReturn::Fallible(inner) => {
@@ -145,9 +136,7 @@ fn format_return_type(return_type: &mc::CommandReturn) -> Option<String> {
             let inner_str = inner_str.as_deref().unwrap_or("()");
             Some(format!("crate::Result<{inner_str}>"))
         }
-        mc::CommandReturn::FallibleMultiSuccess {
-            inner, status_type, ..
-        } => {
+        mc::CommandReturn::FallibleMultiSuccess { inner, status_type, .. } => {
             let inner_str = format_return_type(inner);
             let status = status_type.to_tokens();
             match inner_str {
@@ -158,31 +147,19 @@ fn format_return_type(return_type: &mc::CommandReturn) -> Option<String> {
     }
 }
 
-fn emit_direct_fn_body(
-    file: &mut impl Write,
-    wrapper: &mc::CommandWrapper,
-    direct: &mc::DirectCall,
-) -> Result<()> {
+fn emit_direct_fn_body(file: &mut impl Write, wrapper: &mc::CommandWrapper, direct: &mc::DirectCall) -> Result<()> {
     // MaybeUninit for output params
-    if let mc::CommandReturn::Fallible(inner)
-    | mc::CommandReturn::FallibleMultiSuccess { inner, .. } = &wrapper.return_type
+    if let mc::CommandReturn::Fallible(inner) | mc::CommandReturn::FallibleMultiSuccess { inner, .. } =
+        &wrapper.return_type
     {
         if let mc::CommandReturn::OutputParams(params) = inner.as_ref() {
             for param in params {
-                writeln!(
-                    file,
-                    "let mut {} = core::mem::MaybeUninit::uninit();",
-                    param.name
-                )?;
+                writeln!(file, "let mut {} = core::mem::MaybeUninit::uninit();", param.name)?;
             }
         }
     } else if let mc::CommandReturn::OutputParams(params) = &wrapper.return_type {
         for param in params {
-            writeln!(
-                file,
-                "let mut {} = core::mem::MaybeUninit::uninit();",
-                param.name
-            )?;
+            writeln!(file, "let mut {} = core::mem::MaybeUninit::uninit();", param.name)?;
         }
     }
 
@@ -252,11 +229,12 @@ fn emit_direct_fn_body(
 fn emit_output_params_return(file: &mut impl Write, wrapper: &mc::CommandWrapper) -> Result<()> {
     let params = match &wrapper.return_type {
         mc::CommandReturn::OutputParams(params) => params,
-        mc::CommandReturn::Fallible(inner)
-        | mc::CommandReturn::FallibleMultiSuccess { inner, .. } => match inner.as_ref() {
-            mc::CommandReturn::OutputParams(params) => params,
-            _ => return Ok(()),
-        },
+        mc::CommandReturn::Fallible(inner) | mc::CommandReturn::FallibleMultiSuccess { inner, .. } => {
+            match inner.as_ref() {
+                mc::CommandReturn::OutputParams(params) => params,
+                _ => return Ok(()),
+            }
+        }
         _ => return Ok(()),
     };
 
@@ -264,11 +242,7 @@ fn emit_output_params_return(file: &mut impl Write, wrapper: &mc::CommandWrapper
     let value = if params.len() == 1 {
         let p = &params[0];
         let init = format!("{}.assume_init()", p.name);
-        if p.bool_convert {
-            format!("{init} != 0")
-        } else {
-            init
-        }
+        if p.bool_convert { format!("{init} != 0") } else { init }
     } else {
         format!(
             "({})",
@@ -276,11 +250,7 @@ fn emit_output_params_return(file: &mut impl Write, wrapper: &mc::CommandWrapper
                 .iter()
                 .map(|p| {
                     let init = format!("{}.assume_init()", p.name);
-                    if p.bool_convert {
-                        format!("{init} != 0")
-                    } else {
-                        init
-                    }
+                    if p.bool_convert { format!("{init} != 0") } else { init }
                 })
                 .join(", ")
         )
@@ -351,11 +321,7 @@ fn emit_enumeration_fn_body(
         writeln!(file, "std::ptr::null_mut(), ")?;
     }
     for (i, extra) in enumeration.extra_output_params.iter().enumerate() {
-        let is_optional = enumeration
-            .extra_optional_flags
-            .get(i)
-            .copied()
-            .unwrap_or(false);
+        let is_optional = enumeration.extra_optional_flags.get(i).copied().unwrap_or(false);
         if is_optional {
             writeln!(file, "None, ")?;
         } else {
@@ -433,15 +399,9 @@ fn emit_ffi_arg(file: &mut impl Write, arg: &mc::FfiArg) -> Result<()> {
         mc::FfiArg::LenFromSlice { slice } => {
             writeln!(file, "{slice}.len().try_into().unwrap(),")?;
         }
-        mc::FfiArg::LenFromSliceOrLen {
-            param,
-            option_wrapped,
-        } => {
+        mc::FfiArg::LenFromSliceOrLen { param, option_wrapped } => {
             if *option_wrapped {
-                writeln!(
-                    file,
-                    "{param}.as_ref().map_or(0, SliceOrLen::len).try_into().unwrap(),"
-                )?;
+                writeln!(file, "{param}.as_ref().map_or(0, SliceOrLen::len).try_into().unwrap(),")?;
             } else {
                 writeln!(file, "{param}.len().try_into().unwrap(),")?;
             }

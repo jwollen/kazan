@@ -224,9 +224,7 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                get_memory_metal_handle: transmute(
-                    load(c"vkGetMemoryMetalHandleEXT").ok_or(MissingEntryPointError)?,
-                ),
+                get_memory_metal_handle: transmute(load(c"vkGetMemoryMetalHandleEXT").ok_or(MissingEntryPointError)?),
                 get_memory_metal_handle_properties: transmute(
                     load(c"vkGetMemoryMetalHandlePropertiesEXT").ok_or(MissingEntryPointError)?,
                 ),
@@ -245,8 +243,7 @@ impl DeviceFn {
     ) -> crate::Result<*mut c_void> {
         unsafe {
             let mut handle = core::mem::MaybeUninit::uninit();
-            let result =
-                (self.get_memory_metal_handle)(device, get_metal_handle_info, handle.as_mut_ptr());
+            let result = (self.get_memory_metal_handle)(device, get_metal_handle_info, handle.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(handle.assume_init()),
@@ -265,12 +262,8 @@ impl DeviceFn {
         memory_metal_handle_properties: &mut MemoryMetalHandlePropertiesEXT<'_>,
     ) -> crate::Result<()> {
         unsafe {
-            let result = (self.get_memory_metal_handle_properties)(
-                device,
-                handle_type,
-                handle,
-                memory_metal_handle_properties,
-            );
+            let result =
+                (self.get_memory_metal_handle_properties)(device, handle_type, handle, memory_metal_handle_properties);
 
             match result {
                 VkResult::SUCCESS => Ok(()),

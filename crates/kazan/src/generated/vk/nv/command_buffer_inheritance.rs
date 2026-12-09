@@ -32,23 +32,16 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceCommandBufferInheritanceFeaturesNV")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "command_buffer_inheritance",
-                    &self.command_buffer_inheritance,
-                )
+                .field("command_buffer_inheritance", &self.command_buffer_inheritance)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceCommandBufferInheritanceFeaturesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_COMMAND_BUFFER_INHERITANCE_FEATURES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_COMMAND_BUFFER_INHERITANCE_FEATURES_NV;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceCommandBufferInheritanceFeaturesNV<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceCommandBufferInheritanceFeaturesNV<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceCommandBufferInheritanceFeaturesNV<'_> {}
 
     impl Default for PhysicalDeviceCommandBufferInheritanceFeaturesNV<'_> {
@@ -80,9 +73,7 @@ pub(super) mod ffi {
         PhysicalDeviceCommandBufferInheritanceFeaturesNV<'static>;
     impl PhysicalDeviceCommandBufferInheritanceFeaturesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceCommandBufferInheritanceFeaturesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceCommandBufferInheritanceFeaturesNV {
             unsafe { core::mem::transmute(self) }
         }
     }

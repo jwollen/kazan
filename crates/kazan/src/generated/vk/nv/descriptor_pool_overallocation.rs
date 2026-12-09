@@ -32,27 +32,17 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceDescriptorPoolOverallocationFeaturesNV")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "descriptor_pool_overallocation",
-                    &self.descriptor_pool_overallocation,
-                )
+                .field("descriptor_pool_overallocation", &self.descriptor_pool_overallocation)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceDescriptorPoolOverallocationFeaturesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_DESCRIPTOR_POOL_OVERALLOCATION_FEATURES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_DESCRIPTOR_POOL_OVERALLOCATION_FEATURES_NV;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceDescriptorPoolOverallocationFeaturesNV<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceDescriptorPoolOverallocationFeaturesNV<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceDescriptorPoolOverallocationFeaturesNV<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceDescriptorPoolOverallocationFeaturesNV<'_> {}
 
     impl Default for PhysicalDeviceDescriptorPoolOverallocationFeaturesNV<'_> {
         fn default() -> Self {
@@ -67,10 +57,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceDescriptorPoolOverallocationFeaturesNV<'a> {
         #[inline]
-        pub fn descriptor_pool_overallocation(
-            mut self,
-            descriptor_pool_overallocation: bool,
-        ) -> Self {
+        pub fn descriptor_pool_overallocation(mut self, descriptor_pool_overallocation: bool) -> Self {
             self.descriptor_pool_overallocation = descriptor_pool_overallocation.into();
             self
         }
@@ -86,9 +73,7 @@ pub(super) mod ffi {
         PhysicalDeviceDescriptorPoolOverallocationFeaturesNV<'static>;
     impl PhysicalDeviceDescriptorPoolOverallocationFeaturesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceDescriptorPoolOverallocationFeaturesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceDescriptorPoolOverallocationFeaturesNV {
             unsafe { core::mem::transmute(self) }
         }
     }

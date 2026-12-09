@@ -40,14 +40,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderModuleIdentifierFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_MODULE_IDENTIFIER_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_MODULE_IDENTIFIER_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceShaderModuleIdentifierFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceShaderModuleIdentifierFeaturesEXT<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceShaderModuleIdentifierFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceShaderModuleIdentifierFeaturesEXT<'_> {
@@ -95,14 +91,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderModuleIdentifierPropertiesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_MODULE_IDENTIFIER_PROPERTIES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_MODULE_IDENTIFIER_PROPERTIES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceShaderModuleIdentifierPropertiesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceShaderModuleIdentifierPropertiesEXT<'_> {}
 
     impl Default for PhysicalDeviceShaderModuleIdentifierPropertiesEXT<'_> {
         fn default() -> Self {
@@ -151,14 +143,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PipelineShaderStageModuleIdentifierCreateInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PIPELINE_SHADER_STAGE_MODULE_IDENTIFIER_CREATE_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PIPELINE_SHADER_STAGE_MODULE_IDENTIFIER_CREATE_INFO_EXT;
     }
 
-    unsafe impl Extends<PipelineShaderStageCreateInfo<'_>>
-        for PipelineShaderStageModuleIdentifierCreateInfoEXT<'_>
-    {
-    }
+    unsafe impl Extends<PipelineShaderStageCreateInfo<'_>> for PipelineShaderStageModuleIdentifierCreateInfoEXT<'_> {}
 
     impl Default for PipelineShaderStageModuleIdentifierCreateInfoEXT<'_> {
         fn default() -> Self {
@@ -258,25 +246,19 @@ pub(super) mod ffi {
     pub type VkShaderModuleIdentifierEXT = ShaderModuleIdentifierEXT<'static>;
     impl PhysicalDeviceShaderModuleIdentifierFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceShaderModuleIdentifierFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceShaderModuleIdentifierFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceShaderModuleIdentifierPropertiesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceShaderModuleIdentifierPropertiesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceShaderModuleIdentifierPropertiesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PipelineShaderStageModuleIdentifierCreateInfoEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPipelineShaderStageModuleIdentifierCreateInfoEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPipelineShaderStageModuleIdentifierCreateInfoEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -303,8 +285,7 @@ impl LoadDeviceFn for DeviceFn {
                     load(c"vkGetShaderModuleIdentifierEXT").ok_or(MissingEntryPointError)?,
                 ),
                 get_shader_module_create_info_identifier: transmute(
-                    load(c"vkGetShaderModuleCreateInfoIdentifierEXT")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetShaderModuleCreateInfoIdentifierEXT").ok_or(MissingEntryPointError)?,
                 ),
             })
         }

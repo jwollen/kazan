@@ -40,8 +40,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for ImportMemoryZirconHandleInfoFUCHSIA<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::IMPORT_MEMORY_ZIRCON_HANDLE_INFO_FUCHSIA;
+        const STRUCTURE_TYPE: StructureType = StructureType::IMPORT_MEMORY_ZIRCON_HANDLE_INFO_FUCHSIA;
     }
 
     unsafe impl Extends<MemoryAllocateInfo<'_>> for ImportMemoryZirconHandleInfoFUCHSIA<'_> {}
@@ -95,8 +94,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for MemoryZirconHandlePropertiesFUCHSIA<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::MEMORY_ZIRCON_HANDLE_PROPERTIES_FUCHSIA;
+        const STRUCTURE_TYPE: StructureType = StructureType::MEMORY_ZIRCON_HANDLE_PROPERTIES_FUCHSIA;
     }
 
     impl Default for MemoryZirconHandlePropertiesFUCHSIA<'_> {
@@ -184,8 +182,7 @@ pub(super) mod defs {
         handle_type: ExternalMemoryHandleTypeFlagBits,
         zircon_handle: zx_handle_t,
         p_memory_zircon_handle_properties: *mut MemoryZirconHandlePropertiesFUCHSIA<'_>,
-    )
-        -> vk::Result;
+    ) -> vk::Result;
 }
 
 #[cfg(feature = "ffi")]
@@ -231,8 +228,7 @@ impl LoadDeviceFn for DeviceFn {
                     load(c"vkGetMemoryZirconHandleFUCHSIA").ok_or(MissingEntryPointError)?,
                 ),
                 get_memory_zircon_handle_properties: transmute(
-                    load(c"vkGetMemoryZirconHandlePropertiesFUCHSIA")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetMemoryZirconHandlePropertiesFUCHSIA").ok_or(MissingEntryPointError)?,
                 ),
             })
         }
@@ -249,11 +245,7 @@ impl DeviceFn {
     ) -> crate::Result<zx_handle_t> {
         unsafe {
             let mut zircon_handle = core::mem::MaybeUninit::uninit();
-            let result = (self.get_memory_zircon_handle)(
-                device,
-                get_zircon_handle_info,
-                zircon_handle.as_mut_ptr(),
-            );
+            let result = (self.get_memory_zircon_handle)(device, get_zircon_handle_info, zircon_handle.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(zircon_handle.assume_init()),

@@ -32,10 +32,7 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceInternallySynchronizedQueuesFeaturesKHR")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "internally_synchronized_queues",
-                    &self.internally_synchronized_queues,
-                )
+                .field("internally_synchronized_queues", &self.internally_synchronized_queues)
                 .finish()
         }
     }
@@ -45,14 +42,8 @@ pub(super) mod defs {
             StructureType::PHYSICAL_DEVICE_INTERNALLY_SYNCHRONIZED_QUEUES_FEATURES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceInternallySynchronizedQueuesFeaturesKHR<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceInternallySynchronizedQueuesFeaturesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceInternallySynchronizedQueuesFeaturesKHR<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceInternallySynchronizedQueuesFeaturesKHR<'_> {}
 
     impl Default for PhysicalDeviceInternallySynchronizedQueuesFeaturesKHR<'_> {
         fn default() -> Self {
@@ -67,10 +58,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceInternallySynchronizedQueuesFeaturesKHR<'a> {
         #[inline]
-        pub fn internally_synchronized_queues(
-            mut self,
-            internally_synchronized_queues: bool,
-        ) -> Self {
+        pub fn internally_synchronized_queues(mut self, internally_synchronized_queues: bool) -> Self {
             self.internally_synchronized_queues = internally_synchronized_queues.into();
             self
         }
@@ -86,9 +74,7 @@ pub(super) mod ffi {
         PhysicalDeviceInternallySynchronizedQueuesFeaturesKHR<'static>;
     impl PhysicalDeviceInternallySynchronizedQueuesFeaturesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceInternallySynchronizedQueuesFeaturesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceInternallySynchronizedQueuesFeaturesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }

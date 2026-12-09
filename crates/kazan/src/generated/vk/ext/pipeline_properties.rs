@@ -57,10 +57,7 @@ pub(super) mod defs {
 
     impl<'a> PipelinePropertiesIdentifierEXT<'a> {
         #[inline]
-        pub fn pipeline_identifier(
-            mut self,
-            pipeline_identifier: [u8; UUID_SIZE as usize],
-        ) -> Self {
+        pub fn pipeline_identifier(mut self, pipeline_identifier: [u8; UUID_SIZE as usize]) -> Self {
             self.pipeline_identifier = pipeline_identifier;
             self
         }
@@ -83,23 +80,16 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDevicePipelinePropertiesFeaturesEXT")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "pipeline_properties_identifier",
-                    &self.pipeline_properties_identifier,
-                )
+                .field("pipeline_properties_identifier", &self.pipeline_properties_identifier)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDevicePipelinePropertiesFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_PIPELINE_PROPERTIES_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_PIPELINE_PROPERTIES_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDevicePipelinePropertiesFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDevicePipelinePropertiesFeaturesEXT<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDevicePipelinePropertiesFeaturesEXT<'_> {}
 
     impl Default for PhysicalDevicePipelinePropertiesFeaturesEXT<'_> {
@@ -115,10 +105,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDevicePipelinePropertiesFeaturesEXT<'a> {
         #[inline]
-        pub fn pipeline_properties_identifier(
-            mut self,
-            pipeline_properties_identifier: bool,
-        ) -> Self {
+        pub fn pipeline_properties_identifier(mut self, pipeline_properties_identifier: bool) -> Self {
             self.pipeline_properties_identifier = pipeline_properties_identifier.into();
             self
         }
@@ -138,8 +125,7 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkPipelinePropertiesIdentifierEXT = PipelinePropertiesIdentifierEXT<'static>;
-    pub type VkPhysicalDevicePipelinePropertiesFeaturesEXT =
-        PhysicalDevicePipelinePropertiesFeaturesEXT<'static>;
+    pub type VkPhysicalDevicePipelinePropertiesFeaturesEXT = PhysicalDevicePipelinePropertiesFeaturesEXT<'static>;
     pub type VkPipelineInfoEXT = PipelineInfoEXT<'static>;
     impl PipelinePropertiesIdentifierEXT<'_> {
         #[inline]
@@ -149,9 +135,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDevicePipelinePropertiesFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDevicePipelinePropertiesFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDevicePipelinePropertiesFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -167,9 +151,7 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                get_pipeline_properties: transmute(
-                    load(c"vkGetPipelinePropertiesEXT").ok_or(MissingEntryPointError)?,
-                ),
+                get_pipeline_properties: transmute(load(c"vkGetPipelinePropertiesEXT").ok_or(MissingEntryPointError)?),
             })
         }
     }

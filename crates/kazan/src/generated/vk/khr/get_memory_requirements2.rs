@@ -37,8 +37,7 @@ pub(super) mod ffi {
 
     pub type VkBufferMemoryRequirementsInfo2KHR = BufferMemoryRequirementsInfo2KHR<'static>;
     pub type VkImageMemoryRequirementsInfo2KHR = ImageMemoryRequirementsInfo2KHR<'static>;
-    pub type VkImageSparseMemoryRequirementsInfo2KHR =
-        ImageSparseMemoryRequirementsInfo2KHR<'static>;
+    pub type VkImageSparseMemoryRequirementsInfo2KHR = ImageSparseMemoryRequirementsInfo2KHR<'static>;
     pub type VkMemoryRequirements2KHR = MemoryRequirements2KHR<'static>;
     pub type VkSparseImageMemoryRequirements2KHR = SparseImageMemoryRequirements2KHR<'static>;
 }
@@ -62,8 +61,7 @@ impl LoadDeviceFn for DeviceFn {
                     load(c"vkGetBufferMemoryRequirements2KHR").ok_or(MissingEntryPointError)?,
                 ),
                 get_image_sparse_memory_requirements2: transmute(
-                    load(c"vkGetImageSparseMemoryRequirements2KHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetImageSparseMemoryRequirements2KHR").ok_or(MissingEntryPointError)?,
                 ),
             })
         }
@@ -115,10 +113,7 @@ impl DeviceFn {
             let capacity = len.try_into().expect("failed to convert `N` to usize");
             let sparse_memory_requirements_buf = sparse_memory_requirements.reserve(capacity);
             len = sparse_memory_requirements_buf.len().try_into().unwrap();
-            call(
-                &mut len,
-                sparse_memory_requirements_buf.as_mut_ptr() as *mut _,
-            );
+            call(&mut len, sparse_memory_requirements_buf.as_mut_ptr() as *mut _);
             sparse_memory_requirements.set_len(len.try_into().unwrap());
         }
     }

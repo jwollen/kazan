@@ -16,8 +16,7 @@ pub(super) mod defs {
     use core::ptr;
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceDepthClampZeroOneFeaturesEXT.html>
-    pub type PhysicalDeviceDepthClampZeroOneFeaturesEXT<'a> =
-        PhysicalDeviceDepthClampZeroOneFeaturesKHR<'a>;
+    pub type PhysicalDeviceDepthClampZeroOneFeaturesEXT<'a> = PhysicalDeviceDepthClampZeroOneFeaturesKHR<'a>;
 }
 
 #[cfg(feature = "ffi")]
@@ -25,6 +24,5 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceDepthClampZeroOneFeaturesEXT =
-        PhysicalDeviceDepthClampZeroOneFeaturesEXT<'static>;
+    pub type VkPhysicalDeviceDepthClampZeroOneFeaturesEXT = PhysicalDeviceDepthClampZeroOneFeaturesEXT<'static>;
 }

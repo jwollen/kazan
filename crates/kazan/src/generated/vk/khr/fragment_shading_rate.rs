@@ -46,8 +46,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for FragmentShadingRateAttachmentInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::FRAGMENT_SHADING_RATE_ATTACHMENT_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::FRAGMENT_SHADING_RATE_ATTACHMENT_INFO_KHR;
     }
 
     unsafe impl Extends<SubpassDescription2<'_>> for FragmentShadingRateAttachmentInfoKHR<'_> {}
@@ -75,10 +74,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn shading_rate_attachment_texel_size(
-            mut self,
-            shading_rate_attachment_texel_size: Extent2D,
-        ) -> Self {
+        pub fn shading_rate_attachment_texel_size(mut self, shading_rate_attachment_texel_size: Extent2D) -> Self {
             self.shading_rate_attachment_texel_size = shading_rate_attachment_texel_size;
             self
         }
@@ -109,14 +105,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PipelineFragmentShadingRateStateCreateInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PIPELINE_FRAGMENT_SHADING_RATE_STATE_CREATE_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PIPELINE_FRAGMENT_SHADING_RATE_STATE_CREATE_INFO_KHR;
     }
 
-    unsafe impl Extends<GraphicsPipelineCreateInfo<'_>>
-        for PipelineFragmentShadingRateStateCreateInfoKHR<'_>
-    {
-    }
+    unsafe impl Extends<GraphicsPipelineCreateInfo<'_>> for PipelineFragmentShadingRateStateCreateInfoKHR<'_> {}
 
     impl Default for PipelineFragmentShadingRateStateCreateInfoKHR<'_> {
         fn default() -> Self {
@@ -163,14 +155,8 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceFragmentShadingRateFeaturesKHR")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "pipeline_fragment_shading_rate",
-                    &self.pipeline_fragment_shading_rate,
-                )
-                .field(
-                    "primitive_fragment_shading_rate",
-                    &self.primitive_fragment_shading_rate,
-                )
+                .field("pipeline_fragment_shading_rate", &self.pipeline_fragment_shading_rate)
+                .field("primitive_fragment_shading_rate", &self.primitive_fragment_shading_rate)
                 .field(
                     "attachment_fragment_shading_rate",
                     &self.attachment_fragment_shading_rate,
@@ -180,14 +166,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceFragmentShadingRateFeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_FEATURES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceFragmentShadingRateFeaturesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceFragmentShadingRateFeaturesKHR<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceFragmentShadingRateFeaturesKHR<'_> {}
 
     impl Default for PhysicalDeviceFragmentShadingRateFeaturesKHR<'_> {
@@ -205,28 +187,19 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceFragmentShadingRateFeaturesKHR<'a> {
         #[inline]
-        pub fn pipeline_fragment_shading_rate(
-            mut self,
-            pipeline_fragment_shading_rate: bool,
-        ) -> Self {
+        pub fn pipeline_fragment_shading_rate(mut self, pipeline_fragment_shading_rate: bool) -> Self {
             self.pipeline_fragment_shading_rate = pipeline_fragment_shading_rate.into();
             self
         }
 
         #[inline]
-        pub fn primitive_fragment_shading_rate(
-            mut self,
-            primitive_fragment_shading_rate: bool,
-        ) -> Self {
+        pub fn primitive_fragment_shading_rate(mut self, primitive_fragment_shading_rate: bool) -> Self {
             self.primitive_fragment_shading_rate = primitive_fragment_shading_rate.into();
             self
         }
 
         #[inline]
-        pub fn attachment_fragment_shading_rate(
-            mut self,
-            attachment_fragment_shading_rate: bool,
-        ) -> Self {
+        pub fn attachment_fragment_shading_rate(mut self, attachment_fragment_shading_rate: bool) -> Self {
             self.attachment_fragment_shading_rate = attachment_fragment_shading_rate.into();
             self
         }
@@ -290,10 +263,7 @@ pub(super) mod defs {
                     &self.fragment_shading_rate_non_trivial_combiner_ops,
                 )
                 .field("max_fragment_size", &self.max_fragment_size)
-                .field(
-                    "max_fragment_size_aspect_ratio",
-                    &self.max_fragment_size_aspect_ratio,
-                )
+                .field("max_fragment_size_aspect_ratio", &self.max_fragment_size_aspect_ratio)
                 .field(
                     "max_fragment_shading_rate_coverage_samples",
                     &self.max_fragment_shading_rate_coverage_samples,
@@ -335,14 +305,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceFragmentShadingRatePropertiesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_PROPERTIES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_PROPERTIES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceFragmentShadingRatePropertiesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceFragmentShadingRatePropertiesKHR<'_> {}
 
     impl Default for PhysicalDeviceFragmentShadingRatePropertiesKHR<'_> {
         fn default() -> Self {
@@ -377,8 +343,7 @@ pub(super) mod defs {
             mut self,
             min_fragment_shading_rate_attachment_texel_size: Extent2D,
         ) -> Self {
-            self.min_fragment_shading_rate_attachment_texel_size =
-                min_fragment_shading_rate_attachment_texel_size;
+            self.min_fragment_shading_rate_attachment_texel_size = min_fragment_shading_rate_attachment_texel_size;
             self
         }
 
@@ -387,8 +352,7 @@ pub(super) mod defs {
             mut self,
             max_fragment_shading_rate_attachment_texel_size: Extent2D,
         ) -> Self {
-            self.max_fragment_shading_rate_attachment_texel_size =
-                max_fragment_shading_rate_attachment_texel_size;
+            self.max_fragment_shading_rate_attachment_texel_size = max_fragment_shading_rate_attachment_texel_size;
             self
         }
 
@@ -413,10 +377,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn layered_shading_rate_attachments(
-            mut self,
-            layered_shading_rate_attachments: bool,
-        ) -> Self {
+        pub fn layered_shading_rate_attachments(mut self, layered_shading_rate_attachments: bool) -> Self {
             self.layered_shading_rate_attachments = layered_shading_rate_attachments.into();
             self
         }
@@ -426,8 +387,7 @@ pub(super) mod defs {
             mut self,
             fragment_shading_rate_non_trivial_combiner_ops: bool,
         ) -> Self {
-            self.fragment_shading_rate_non_trivial_combiner_ops =
-                fragment_shading_rate_non_trivial_combiner_ops.into();
+            self.fragment_shading_rate_non_trivial_combiner_ops = fragment_shading_rate_non_trivial_combiner_ops.into();
             self
         }
 
@@ -438,10 +398,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn max_fragment_size_aspect_ratio(
-            mut self,
-            max_fragment_size_aspect_ratio: u32,
-        ) -> Self {
+        pub fn max_fragment_size_aspect_ratio(mut self, max_fragment_size_aspect_ratio: u32) -> Self {
             self.max_fragment_size_aspect_ratio = max_fragment_size_aspect_ratio;
             self
         }
@@ -451,8 +408,7 @@ pub(super) mod defs {
             mut self,
             max_fragment_shading_rate_coverage_samples: u32,
         ) -> Self {
-            self.max_fragment_shading_rate_coverage_samples =
-                max_fragment_shading_rate_coverage_samples;
+            self.max_fragment_shading_rate_coverage_samples = max_fragment_shading_rate_coverage_samples;
             self
         }
 
@@ -461,8 +417,7 @@ pub(super) mod defs {
             mut self,
             max_fragment_shading_rate_rasterization_samples: SampleCountFlagBits,
         ) -> Self {
-            self.max_fragment_shading_rate_rasterization_samples =
-                max_fragment_shading_rate_rasterization_samples;
+            self.max_fragment_shading_rate_rasterization_samples = max_fragment_shading_rate_rasterization_samples;
             self
         }
 
@@ -477,12 +432,8 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn fragment_shading_rate_with_sample_mask(
-            mut self,
-            fragment_shading_rate_with_sample_mask: bool,
-        ) -> Self {
-            self.fragment_shading_rate_with_sample_mask =
-                fragment_shading_rate_with_sample_mask.into();
+        pub fn fragment_shading_rate_with_sample_mask(mut self, fragment_shading_rate_with_sample_mask: bool) -> Self {
+            self.fragment_shading_rate_with_sample_mask = fragment_shading_rate_with_sample_mask.into();
             self
         }
 
@@ -491,8 +442,7 @@ pub(super) mod defs {
             mut self,
             fragment_shading_rate_with_shader_sample_mask: bool,
         ) -> Self {
-            self.fragment_shading_rate_with_shader_sample_mask =
-                fragment_shading_rate_with_shader_sample_mask.into();
+            self.fragment_shading_rate_with_shader_sample_mask = fragment_shading_rate_with_shader_sample_mask.into();
             self
         }
 
@@ -531,8 +481,7 @@ pub(super) mod defs {
             mut self,
             fragment_shading_rate_strict_multiply_combiner: bool,
         ) -> Self {
-            self.fragment_shading_rate_strict_multiply_combiner =
-                fragment_shading_rate_strict_multiply_combiner.into();
+            self.fragment_shading_rate_strict_multiply_combiner = fragment_shading_rate_strict_multiply_combiner.into();
             self
         }
     }
@@ -562,8 +511,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceFragmentShadingRateKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_KHR;
     }
 
     impl Default for PhysicalDeviceFragmentShadingRateKHR<'_> {
@@ -622,8 +570,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for RenderingFragmentShadingRateAttachmentInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT_INFO_KHR;
     }
 
     unsafe impl Extends<RenderingInfo<'_>> for RenderingFragmentShadingRateAttachmentInfoKHR<'_> {}
@@ -655,10 +602,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn shading_rate_attachment_texel_size(
-            mut self,
-            shading_rate_attachment_texel_size: Extent2D,
-        ) -> Self {
+        pub fn shading_rate_attachment_texel_size(mut self, shading_rate_attachment_texel_size: Extent2D) -> Self {
             self.shading_rate_attachment_texel_size = shading_rate_attachment_texel_size;
             self
         }
@@ -711,12 +655,11 @@ pub(super) mod defs {
         combiner_ops: *const [FragmentShadingRateCombinerOpKHR; 2],
     );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceFragmentShadingRatesKHR.html>
-    pub type PFN_vkGetPhysicalDeviceFragmentShadingRatesKHR =
-        unsafe extern "system" fn(
-            physical_device: PhysicalDevice,
-            p_fragment_shading_rate_count: *mut u32,
-            p_fragment_shading_rates: *mut PhysicalDeviceFragmentShadingRateKHR<'_>,
-        ) -> vk::Result;
+    pub type PFN_vkGetPhysicalDeviceFragmentShadingRatesKHR = unsafe extern "system" fn(
+        physical_device: PhysicalDevice,
+        p_fragment_shading_rate_count: *mut u32,
+        p_fragment_shading_rates: *mut PhysicalDeviceFragmentShadingRateKHR<'_>,
+    ) -> vk::Result;
 }
 
 #[cfg(feature = "ffi")]
@@ -725,15 +668,11 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkFragmentShadingRateAttachmentInfoKHR = FragmentShadingRateAttachmentInfoKHR<'static>;
-    pub type VkPipelineFragmentShadingRateStateCreateInfoKHR =
-        PipelineFragmentShadingRateStateCreateInfoKHR<'static>;
-    pub type VkPhysicalDeviceFragmentShadingRateFeaturesKHR =
-        PhysicalDeviceFragmentShadingRateFeaturesKHR<'static>;
-    pub type VkPhysicalDeviceFragmentShadingRatePropertiesKHR =
-        PhysicalDeviceFragmentShadingRatePropertiesKHR<'static>;
+    pub type VkPipelineFragmentShadingRateStateCreateInfoKHR = PipelineFragmentShadingRateStateCreateInfoKHR<'static>;
+    pub type VkPhysicalDeviceFragmentShadingRateFeaturesKHR = PhysicalDeviceFragmentShadingRateFeaturesKHR<'static>;
+    pub type VkPhysicalDeviceFragmentShadingRatePropertiesKHR = PhysicalDeviceFragmentShadingRatePropertiesKHR<'static>;
     pub type VkPhysicalDeviceFragmentShadingRateKHR = PhysicalDeviceFragmentShadingRateKHR<'static>;
-    pub type VkRenderingFragmentShadingRateAttachmentInfoKHR =
-        RenderingFragmentShadingRateAttachmentInfoKHR<'static>;
+    pub type VkRenderingFragmentShadingRateAttachmentInfoKHR = RenderingFragmentShadingRateAttachmentInfoKHR<'static>;
     pub type VkFragmentShadingRateCombinerOpKHR = FragmentShadingRateCombinerOpKHR;
     impl FragmentShadingRateAttachmentInfoKHR<'_> {
         #[inline]
@@ -743,25 +682,19 @@ pub(super) mod ffi {
     }
     impl PipelineFragmentShadingRateStateCreateInfoKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPipelineFragmentShadingRateStateCreateInfoKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPipelineFragmentShadingRateStateCreateInfoKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceFragmentShadingRateFeaturesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceFragmentShadingRateFeaturesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceFragmentShadingRateFeaturesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceFragmentShadingRatePropertiesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceFragmentShadingRatePropertiesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceFragmentShadingRatePropertiesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -773,9 +706,7 @@ pub(super) mod ffi {
     }
     impl RenderingFragmentShadingRateAttachmentInfoKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkRenderingFragmentShadingRateAttachmentInfoKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkRenderingFragmentShadingRateAttachmentInfoKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -792,8 +723,7 @@ impl LoadInstanceFn for InstanceFn {
         unsafe {
             Ok(Self {
                 get_physical_device_fragment_shading_rates: transmute(
-                    load(c"vkGetPhysicalDeviceFragmentShadingRatesKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceFragmentShadingRatesKHR").ok_or(MissingEntryPointError)?,
                 ),
             })
         }

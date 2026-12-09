@@ -38,8 +38,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceMaintenance9FeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_MAINTENANCE_9_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_MAINTENANCE_9_FEATURES_KHR;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceMaintenance9FeaturesKHR<'_> {}
@@ -82,21 +81,14 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceMaintenance9PropertiesKHR")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "image2_d_view_of3_d_sparse",
-                    &self.image2_d_view_of3_d_sparse,
-                )
-                .field(
-                    "default_vertex_attribute_value",
-                    &self.default_vertex_attribute_value,
-                )
+                .field("image2_d_view_of3_d_sparse", &self.image2_d_view_of3_d_sparse)
+                .field("default_vertex_attribute_value", &self.default_vertex_attribute_value)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceMaintenance9PropertiesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_MAINTENANCE_9_PROPERTIES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_MAINTENANCE_9_PROPERTIES_KHR;
     }
 
     unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceMaintenance9PropertiesKHR<'_> {}
@@ -156,8 +148,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for QueueFamilyOwnershipTransferPropertiesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::QUEUE_FAMILY_OWNERSHIP_TRANSFER_PROPERTIES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::QUEUE_FAMILY_OWNERSHIP_TRANSFER_PROPERTIES_KHR;
     }
 
     unsafe impl Extends<QueueFamilyProperties2<'_>> for QueueFamilyOwnershipTransferPropertiesKHR<'_> {}
@@ -179,8 +170,7 @@ pub(super) mod defs {
             mut self,
             optimal_image_transfer_to_queue_families: u32,
         ) -> Self {
-            self.optimal_image_transfer_to_queue_families =
-                optimal_image_transfer_to_queue_families;
+            self.optimal_image_transfer_to_queue_families = optimal_image_transfer_to_queue_families;
             self
         }
     }
@@ -225,12 +215,9 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceMaintenance9FeaturesKHR =
-        PhysicalDeviceMaintenance9FeaturesKHR<'static>;
-    pub type VkPhysicalDeviceMaintenance9PropertiesKHR =
-        PhysicalDeviceMaintenance9PropertiesKHR<'static>;
-    pub type VkQueueFamilyOwnershipTransferPropertiesKHR =
-        QueueFamilyOwnershipTransferPropertiesKHR<'static>;
+    pub type VkPhysicalDeviceMaintenance9FeaturesKHR = PhysicalDeviceMaintenance9FeaturesKHR<'static>;
+    pub type VkPhysicalDeviceMaintenance9PropertiesKHR = PhysicalDeviceMaintenance9PropertiesKHR<'static>;
+    pub type VkQueueFamilyOwnershipTransferPropertiesKHR = QueueFamilyOwnershipTransferPropertiesKHR<'static>;
     pub type VkDefaultVertexAttributeValueKHR = DefaultVertexAttributeValueKHR;
     impl PhysicalDeviceMaintenance9FeaturesKHR<'_> {
         #[inline]

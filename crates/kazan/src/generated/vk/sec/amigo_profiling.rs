@@ -38,8 +38,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceAmigoProfilingFeaturesSEC<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_AMIGO_PROFILING_FEATURES_SEC;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_AMIGO_PROFILING_FEATURES_SEC;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceAmigoProfilingFeaturesSEC<'_> {}
@@ -126,8 +125,7 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceAmigoProfilingFeaturesSEC =
-        PhysicalDeviceAmigoProfilingFeaturesSEC<'static>;
+    pub type VkPhysicalDeviceAmigoProfilingFeaturesSEC = PhysicalDeviceAmigoProfilingFeaturesSEC<'static>;
     pub type VkAmigoProfilingSubmitInfoSEC = AmigoProfilingSubmitInfoSEC<'static>;
     impl PhysicalDeviceAmigoProfilingFeaturesSEC<'_> {
         #[inline]

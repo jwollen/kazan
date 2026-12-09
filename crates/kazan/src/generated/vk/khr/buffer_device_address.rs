@@ -16,21 +16,18 @@ pub(super) mod defs {
     use core::ptr;
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceBufferDeviceAddressFeaturesKHR.html>
-    pub type PhysicalDeviceBufferDeviceAddressFeaturesKHR<'a> =
-        PhysicalDeviceBufferDeviceAddressFeatures<'a>;
+    pub type PhysicalDeviceBufferDeviceAddressFeaturesKHR<'a> = PhysicalDeviceBufferDeviceAddressFeatures<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkBufferDeviceAddressInfoKHR.html>
     pub type BufferDeviceAddressInfoKHR<'a> = BufferDeviceAddressInfo<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkBufferOpaqueCaptureAddressCreateInfoKHR.html>
     pub type BufferOpaqueCaptureAddressCreateInfoKHR<'a> = BufferOpaqueCaptureAddressCreateInfo<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkMemoryOpaqueCaptureAddressAllocateInfoKHR.html>
-    pub type MemoryOpaqueCaptureAddressAllocateInfoKHR<'a> =
-        MemoryOpaqueCaptureAddressAllocateInfo<'a>;
+    pub type MemoryOpaqueCaptureAddressAllocateInfoKHR<'a> = MemoryOpaqueCaptureAddressAllocateInfo<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkDeviceMemoryOpaqueCaptureAddressInfoKHR.html>
     pub type DeviceMemoryOpaqueCaptureAddressInfoKHR<'a> = DeviceMemoryOpaqueCaptureAddressInfo<'a>;
     pub type PFN_vkGetBufferOpaqueCaptureAddressKHR = PFN_vkGetBufferOpaqueCaptureAddress;
     pub type PFN_vkGetBufferDeviceAddressKHR = PFN_vkGetBufferDeviceAddress;
-    pub type PFN_vkGetDeviceMemoryOpaqueCaptureAddressKHR =
-        PFN_vkGetDeviceMemoryOpaqueCaptureAddress;
+    pub type PFN_vkGetDeviceMemoryOpaqueCaptureAddressKHR = PFN_vkGetDeviceMemoryOpaqueCaptureAddress;
 }
 
 #[cfg(feature = "ffi")]
@@ -38,15 +35,11 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceBufferDeviceAddressFeaturesKHR =
-        PhysicalDeviceBufferDeviceAddressFeaturesKHR<'static>;
+    pub type VkPhysicalDeviceBufferDeviceAddressFeaturesKHR = PhysicalDeviceBufferDeviceAddressFeaturesKHR<'static>;
     pub type VkBufferDeviceAddressInfoKHR = BufferDeviceAddressInfoKHR<'static>;
-    pub type VkBufferOpaqueCaptureAddressCreateInfoKHR =
-        BufferOpaqueCaptureAddressCreateInfoKHR<'static>;
-    pub type VkMemoryOpaqueCaptureAddressAllocateInfoKHR =
-        MemoryOpaqueCaptureAddressAllocateInfoKHR<'static>;
-    pub type VkDeviceMemoryOpaqueCaptureAddressInfoKHR =
-        DeviceMemoryOpaqueCaptureAddressInfoKHR<'static>;
+    pub type VkBufferOpaqueCaptureAddressCreateInfoKHR = BufferOpaqueCaptureAddressCreateInfoKHR<'static>;
+    pub type VkMemoryOpaqueCaptureAddressAllocateInfoKHR = MemoryOpaqueCaptureAddressAllocateInfoKHR<'static>;
+    pub type VkDeviceMemoryOpaqueCaptureAddressInfoKHR = DeviceMemoryOpaqueCaptureAddressInfoKHR<'static>;
 }
 
 pub struct DeviceFn {
@@ -68,8 +61,7 @@ impl LoadDeviceFn for DeviceFn {
                     load(c"vkGetBufferOpaqueCaptureAddressKHR").ok_or(MissingEntryPointError)?,
                 ),
                 get_device_memory_opaque_capture_address: transmute(
-                    load(c"vkGetDeviceMemoryOpaqueCaptureAddressKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetDeviceMemoryOpaqueCaptureAddressKHR").ok_or(MissingEntryPointError)?,
                 ),
             })
         }
@@ -89,11 +81,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetBufferOpaqueCaptureAddressKHR.html>
     #[inline]
-    pub unsafe fn get_buffer_opaque_capture_address(
-        &self,
-        device: Device,
-        info: &BufferDeviceAddressInfo<'_>,
-    ) -> u64 {
+    pub unsafe fn get_buffer_opaque_capture_address(&self, device: Device, info: &BufferDeviceAddressInfo<'_>) -> u64 {
         unsafe { (self.get_buffer_opaque_capture_address)(device, info) }
     }
 

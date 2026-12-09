@@ -16,8 +16,7 @@ pub(super) mod defs {
     use core::ptr;
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceImagelessFramebufferFeaturesKHR.html>
-    pub type PhysicalDeviceImagelessFramebufferFeaturesKHR<'a> =
-        PhysicalDeviceImagelessFramebufferFeatures<'a>;
+    pub type PhysicalDeviceImagelessFramebufferFeaturesKHR<'a> = PhysicalDeviceImagelessFramebufferFeatures<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkFramebufferAttachmentsCreateInfoKHR.html>
     pub type FramebufferAttachmentsCreateInfoKHR<'a> = FramebufferAttachmentsCreateInfo<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkFramebufferAttachmentImageInfoKHR.html>
@@ -31,8 +30,7 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceImagelessFramebufferFeaturesKHR =
-        PhysicalDeviceImagelessFramebufferFeaturesKHR<'static>;
+    pub type VkPhysicalDeviceImagelessFramebufferFeaturesKHR = PhysicalDeviceImagelessFramebufferFeaturesKHR<'static>;
     pub type VkFramebufferAttachmentsCreateInfoKHR = FramebufferAttachmentsCreateInfoKHR<'static>;
     pub type VkFramebufferAttachmentImageInfoKHR = FramebufferAttachmentImageInfoKHR<'static>;
     pub type VkRenderPassAttachmentBeginInfoKHR = RenderPassAttachmentBeginInfoKHR<'static>;

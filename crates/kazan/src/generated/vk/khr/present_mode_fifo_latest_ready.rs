@@ -32,10 +32,7 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDevicePresentModeFifoLatestReadyFeaturesKHR")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "present_mode_fifo_latest_ready",
-                    &self.present_mode_fifo_latest_ready,
-                )
+                .field("present_mode_fifo_latest_ready", &self.present_mode_fifo_latest_ready)
                 .finish()
         }
     }
@@ -45,14 +42,8 @@ pub(super) mod defs {
             StructureType::PHYSICAL_DEVICE_PRESENT_MODE_FIFO_LATEST_READY_FEATURES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDevicePresentModeFifoLatestReadyFeaturesKHR<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDevicePresentModeFifoLatestReadyFeaturesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDevicePresentModeFifoLatestReadyFeaturesKHR<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDevicePresentModeFifoLatestReadyFeaturesKHR<'_> {}
 
     impl Default for PhysicalDevicePresentModeFifoLatestReadyFeaturesKHR<'_> {
         fn default() -> Self {
@@ -67,10 +58,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDevicePresentModeFifoLatestReadyFeaturesKHR<'a> {
         #[inline]
-        pub fn present_mode_fifo_latest_ready(
-            mut self,
-            present_mode_fifo_latest_ready: bool,
-        ) -> Self {
+        pub fn present_mode_fifo_latest_ready(mut self, present_mode_fifo_latest_ready: bool) -> Self {
             self.present_mode_fifo_latest_ready = present_mode_fifo_latest_ready.into();
             self
         }
@@ -86,9 +74,7 @@ pub(super) mod ffi {
         PhysicalDevicePresentModeFifoLatestReadyFeaturesKHR<'static>;
     impl PhysicalDevicePresentModeFifoLatestReadyFeaturesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDevicePresentModeFifoLatestReadyFeaturesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDevicePresentModeFifoLatestReadyFeaturesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }

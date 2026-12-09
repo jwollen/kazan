@@ -32,10 +32,7 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceCooperativeMatrixConversionFeaturesQCOM")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "cooperative_matrix_conversion",
-                    &self.cooperative_matrix_conversion,
-                )
+                .field("cooperative_matrix_conversion", &self.cooperative_matrix_conversion)
                 .finish()
         }
     }
@@ -45,14 +42,8 @@ pub(super) mod defs {
             StructureType::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_CONVERSION_FEATURES_QCOM;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceCooperativeMatrixConversionFeaturesQCOM<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceCooperativeMatrixConversionFeaturesQCOM<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceCooperativeMatrixConversionFeaturesQCOM<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceCooperativeMatrixConversionFeaturesQCOM<'_> {}
 
     impl Default for PhysicalDeviceCooperativeMatrixConversionFeaturesQCOM<'_> {
         fn default() -> Self {
@@ -67,10 +58,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceCooperativeMatrixConversionFeaturesQCOM<'a> {
         #[inline]
-        pub fn cooperative_matrix_conversion(
-            mut self,
-            cooperative_matrix_conversion: bool,
-        ) -> Self {
+        pub fn cooperative_matrix_conversion(mut self, cooperative_matrix_conversion: bool) -> Self {
             self.cooperative_matrix_conversion = cooperative_matrix_conversion.into();
             self
         }
@@ -86,9 +74,7 @@ pub(super) mod ffi {
         PhysicalDeviceCooperativeMatrixConversionFeaturesQCOM<'static>;
     impl PhysicalDeviceCooperativeMatrixConversionFeaturesQCOM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceCooperativeMatrixConversionFeaturesQCOM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceCooperativeMatrixConversionFeaturesQCOM {
             unsafe { core::mem::transmute(self) }
         }
     }

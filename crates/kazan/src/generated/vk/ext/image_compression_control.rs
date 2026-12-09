@@ -35,10 +35,7 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("flags", &self.flags)
-                .field(
-                    "compression_control_plane_count",
-                    &self.compression_control_plane_count,
-                )
+                .field("compression_control_plane_count", &self.compression_control_plane_count)
                 .field("p_fixed_rate_flags", &self.p_fixed_rate_flags)
                 .finish()
         }
@@ -73,10 +70,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn fixed_rate_flags(
-            mut self,
-            fixed_rate_flags: &'a mut [ImageCompressionFixedRateFlagsEXT],
-        ) -> Self {
+        pub fn fixed_rate_flags(mut self, fixed_rate_flags: &'a mut [ImageCompressionFixedRateFlagsEXT]) -> Self {
             self.compression_control_plane_count = fixed_rate_flags.len().try_into().unwrap();
             self.p_fixed_rate_flags = fixed_rate_flags.as_mut_ptr() as _;
             self
@@ -106,14 +100,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceImageCompressionControlFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_IMAGE_COMPRESSION_CONTROL_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_IMAGE_COMPRESSION_CONTROL_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceImageCompressionControlFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceImageCompressionControlFeaturesEXT<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceImageCompressionControlFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceImageCompressionControlFeaturesEXT<'_> {
@@ -184,10 +174,7 @@ pub(super) mod defs {
 
     impl<'a> ImageCompressionPropertiesEXT<'a> {
         #[inline]
-        pub fn image_compression_flags(
-            mut self,
-            image_compression_flags: ImageCompressionFlagsEXT,
-        ) -> Self {
+        pub fn image_compression_flags(mut self, image_compression_flags: ImageCompressionFlagsEXT) -> Self {
             self.image_compression_flags = image_compression_flags;
             self
         }
@@ -273,102 +260,30 @@ pub(super) mod defs {
     impl fmt::Debug for ImageCompressionFixedRateFlagsEXT {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
-                (
-                    ImageCompressionFixedRateFlagBitsEXT::_1BPC_EXT.0,
-                    "_1BPC_EXT",
-                ),
-                (
-                    ImageCompressionFixedRateFlagBitsEXT::_2BPC_EXT.0,
-                    "_2BPC_EXT",
-                ),
-                (
-                    ImageCompressionFixedRateFlagBitsEXT::_3BPC_EXT.0,
-                    "_3BPC_EXT",
-                ),
-                (
-                    ImageCompressionFixedRateFlagBitsEXT::_4BPC_EXT.0,
-                    "_4BPC_EXT",
-                ),
-                (
-                    ImageCompressionFixedRateFlagBitsEXT::_5BPC_EXT.0,
-                    "_5BPC_EXT",
-                ),
-                (
-                    ImageCompressionFixedRateFlagBitsEXT::_6BPC_EXT.0,
-                    "_6BPC_EXT",
-                ),
-                (
-                    ImageCompressionFixedRateFlagBitsEXT::_7BPC_EXT.0,
-                    "_7BPC_EXT",
-                ),
-                (
-                    ImageCompressionFixedRateFlagBitsEXT::_8BPC_EXT.0,
-                    "_8BPC_EXT",
-                ),
-                (
-                    ImageCompressionFixedRateFlagBitsEXT::_9BPC_EXT.0,
-                    "_9BPC_EXT",
-                ),
-                (
-                    ImageCompressionFixedRateFlagBitsEXT::_10BPC_EXT.0,
-                    "_10BPC_EXT",
-                ),
-                (
-                    ImageCompressionFixedRateFlagBitsEXT::_11BPC_EXT.0,
-                    "_11BPC_EXT",
-                ),
-                (
-                    ImageCompressionFixedRateFlagBitsEXT::_12BPC_EXT.0,
-                    "_12BPC_EXT",
-                ),
-                (
-                    ImageCompressionFixedRateFlagBitsEXT::_13BPC_EXT.0,
-                    "_13BPC_EXT",
-                ),
-                (
-                    ImageCompressionFixedRateFlagBitsEXT::_14BPC_EXT.0,
-                    "_14BPC_EXT",
-                ),
-                (
-                    ImageCompressionFixedRateFlagBitsEXT::_15BPC_EXT.0,
-                    "_15BPC_EXT",
-                ),
-                (
-                    ImageCompressionFixedRateFlagBitsEXT::_16BPC_EXT.0,
-                    "_16BPC_EXT",
-                ),
-                (
-                    ImageCompressionFixedRateFlagBitsEXT::_17BPC_EXT.0,
-                    "_17BPC_EXT",
-                ),
-                (
-                    ImageCompressionFixedRateFlagBitsEXT::_18BPC_EXT.0,
-                    "_18BPC_EXT",
-                ),
-                (
-                    ImageCompressionFixedRateFlagBitsEXT::_19BPC_EXT.0,
-                    "_19BPC_EXT",
-                ),
-                (
-                    ImageCompressionFixedRateFlagBitsEXT::_20BPC_EXT.0,
-                    "_20BPC_EXT",
-                ),
-                (
-                    ImageCompressionFixedRateFlagBitsEXT::_21BPC_EXT.0,
-                    "_21BPC_EXT",
-                ),
-                (
-                    ImageCompressionFixedRateFlagBitsEXT::_22BPC_EXT.0,
-                    "_22BPC_EXT",
-                ),
-                (
-                    ImageCompressionFixedRateFlagBitsEXT::_23BPC_EXT.0,
-                    "_23BPC_EXT",
-                ),
-                (
-                    ImageCompressionFixedRateFlagBitsEXT::_24BPC_EXT.0,
-                    "_24BPC_EXT",
-                ),
+                (ImageCompressionFixedRateFlagBitsEXT::_1BPC_EXT.0, "_1BPC_EXT"),
+                (ImageCompressionFixedRateFlagBitsEXT::_2BPC_EXT.0, "_2BPC_EXT"),
+                (ImageCompressionFixedRateFlagBitsEXT::_3BPC_EXT.0, "_3BPC_EXT"),
+                (ImageCompressionFixedRateFlagBitsEXT::_4BPC_EXT.0, "_4BPC_EXT"),
+                (ImageCompressionFixedRateFlagBitsEXT::_5BPC_EXT.0, "_5BPC_EXT"),
+                (ImageCompressionFixedRateFlagBitsEXT::_6BPC_EXT.0, "_6BPC_EXT"),
+                (ImageCompressionFixedRateFlagBitsEXT::_7BPC_EXT.0, "_7BPC_EXT"),
+                (ImageCompressionFixedRateFlagBitsEXT::_8BPC_EXT.0, "_8BPC_EXT"),
+                (ImageCompressionFixedRateFlagBitsEXT::_9BPC_EXT.0, "_9BPC_EXT"),
+                (ImageCompressionFixedRateFlagBitsEXT::_10BPC_EXT.0, "_10BPC_EXT"),
+                (ImageCompressionFixedRateFlagBitsEXT::_11BPC_EXT.0, "_11BPC_EXT"),
+                (ImageCompressionFixedRateFlagBitsEXT::_12BPC_EXT.0, "_12BPC_EXT"),
+                (ImageCompressionFixedRateFlagBitsEXT::_13BPC_EXT.0, "_13BPC_EXT"),
+                (ImageCompressionFixedRateFlagBitsEXT::_14BPC_EXT.0, "_14BPC_EXT"),
+                (ImageCompressionFixedRateFlagBitsEXT::_15BPC_EXT.0, "_15BPC_EXT"),
+                (ImageCompressionFixedRateFlagBitsEXT::_16BPC_EXT.0, "_16BPC_EXT"),
+                (ImageCompressionFixedRateFlagBitsEXT::_17BPC_EXT.0, "_17BPC_EXT"),
+                (ImageCompressionFixedRateFlagBitsEXT::_18BPC_EXT.0, "_18BPC_EXT"),
+                (ImageCompressionFixedRateFlagBitsEXT::_19BPC_EXT.0, "_19BPC_EXT"),
+                (ImageCompressionFixedRateFlagBitsEXT::_20BPC_EXT.0, "_20BPC_EXT"),
+                (ImageCompressionFixedRateFlagBitsEXT::_21BPC_EXT.0, "_21BPC_EXT"),
+                (ImageCompressionFixedRateFlagBitsEXT::_22BPC_EXT.0, "_22BPC_EXT"),
+                (ImageCompressionFixedRateFlagBitsEXT::_23BPC_EXT.0, "_23BPC_EXT"),
+                (ImageCompressionFixedRateFlagBitsEXT::_24BPC_EXT.0, "_24BPC_EXT"),
             ];
             debug_flags(f, KNOWN, self.0)
         }
@@ -465,9 +380,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceImageCompressionControlFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceImageCompressionControlFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceImageCompressionControlFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

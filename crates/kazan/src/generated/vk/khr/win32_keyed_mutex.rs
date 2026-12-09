@@ -50,8 +50,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for Win32KeyedMutexAcquireReleaseInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO_KHR;
     }
 
     unsafe impl Extends<SubmitInfo<'_>> for Win32KeyedMutexAcquireReleaseInfoKHR<'_> {}
@@ -92,11 +91,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn releases(
-            mut self,
-            release_syncs: &'a [DeviceMemory],
-            release_keys: &'a [u64],
-        ) -> Self {
+        pub fn releases(mut self, release_syncs: &'a [DeviceMemory], release_keys: &'a [u64]) -> Self {
             self.release_count = release_syncs.len().try_into().unwrap();
             assert_eq!(release_keys.len(), self.release_count as usize);
             self.p_release_syncs = release_syncs.as_ptr() as _;

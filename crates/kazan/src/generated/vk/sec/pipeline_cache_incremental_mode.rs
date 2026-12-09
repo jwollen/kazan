@@ -32,10 +32,7 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDevicePipelineCacheIncrementalModeFeaturesSEC")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "pipeline_cache_incremental_mode",
-                    &self.pipeline_cache_incremental_mode,
-                )
+                .field("pipeline_cache_incremental_mode", &self.pipeline_cache_incremental_mode)
                 .finish()
         }
     }
@@ -45,14 +42,8 @@ pub(super) mod defs {
             StructureType::PHYSICAL_DEVICE_PIPELINE_CACHE_INCREMENTAL_MODE_FEATURES_SEC;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDevicePipelineCacheIncrementalModeFeaturesSEC<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDevicePipelineCacheIncrementalModeFeaturesSEC<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDevicePipelineCacheIncrementalModeFeaturesSEC<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDevicePipelineCacheIncrementalModeFeaturesSEC<'_> {}
 
     impl Default for PhysicalDevicePipelineCacheIncrementalModeFeaturesSEC<'_> {
         fn default() -> Self {
@@ -67,10 +58,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDevicePipelineCacheIncrementalModeFeaturesSEC<'a> {
         #[inline]
-        pub fn pipeline_cache_incremental_mode(
-            mut self,
-            pipeline_cache_incremental_mode: bool,
-        ) -> Self {
+        pub fn pipeline_cache_incremental_mode(mut self, pipeline_cache_incremental_mode: bool) -> Self {
             self.pipeline_cache_incremental_mode = pipeline_cache_incremental_mode.into();
             self
         }
@@ -86,9 +74,7 @@ pub(super) mod ffi {
         PhysicalDevicePipelineCacheIncrementalModeFeaturesSEC<'static>;
     impl PhysicalDevicePipelineCacheIncrementalModeFeaturesSEC<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDevicePipelineCacheIncrementalModeFeaturesSEC {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDevicePipelineCacheIncrementalModeFeaturesSEC {
             unsafe { core::mem::transmute(self) }
         }
     }

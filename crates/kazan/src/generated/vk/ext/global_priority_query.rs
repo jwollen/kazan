@@ -16,8 +16,7 @@ pub(super) mod defs {
     use core::ptr;
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceGlobalPriorityQueryFeaturesEXT.html>
-    pub type PhysicalDeviceGlobalPriorityQueryFeaturesEXT<'a> =
-        PhysicalDeviceGlobalPriorityQueryFeatures<'a>;
+    pub type PhysicalDeviceGlobalPriorityQueryFeaturesEXT<'a> = PhysicalDeviceGlobalPriorityQueryFeatures<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkQueueFamilyGlobalPriorityPropertiesEXT.html>
     pub type QueueFamilyGlobalPriorityPropertiesEXT<'a> = QueueFamilyGlobalPriorityProperties<'a>;
 }
@@ -27,8 +26,6 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceGlobalPriorityQueryFeaturesEXT =
-        PhysicalDeviceGlobalPriorityQueryFeaturesEXT<'static>;
-    pub type VkQueueFamilyGlobalPriorityPropertiesEXT =
-        QueueFamilyGlobalPriorityPropertiesEXT<'static>;
+    pub type VkPhysicalDeviceGlobalPriorityQueryFeaturesEXT = PhysicalDeviceGlobalPriorityQueryFeaturesEXT<'static>;
+    pub type VkQueueFamilyGlobalPriorityPropertiesEXT = QueueFamilyGlobalPriorityPropertiesEXT<'static>;
 }

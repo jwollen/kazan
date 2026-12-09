@@ -32,27 +32,17 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceRelaxedLineRasterizationFeaturesIMG")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "relaxed_line_rasterization",
-                    &self.relaxed_line_rasterization,
-                )
+                .field("relaxed_line_rasterization", &self.relaxed_line_rasterization)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceRelaxedLineRasterizationFeaturesIMG<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_RELAXED_LINE_RASTERIZATION_FEATURES_IMG;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_RELAXED_LINE_RASTERIZATION_FEATURES_IMG;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceRelaxedLineRasterizationFeaturesIMG<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceRelaxedLineRasterizationFeaturesIMG<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceRelaxedLineRasterizationFeaturesIMG<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceRelaxedLineRasterizationFeaturesIMG<'_> {}
 
     impl Default for PhysicalDeviceRelaxedLineRasterizationFeaturesIMG<'_> {
         fn default() -> Self {
@@ -83,9 +73,7 @@ pub(super) mod ffi {
         PhysicalDeviceRelaxedLineRasterizationFeaturesIMG<'static>;
     impl PhysicalDeviceRelaxedLineRasterizationFeaturesIMG<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceRelaxedLineRasterizationFeaturesIMG {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceRelaxedLineRasterizationFeaturesIMG {
             unsafe { core::mem::transmute(self) }
         }
     }

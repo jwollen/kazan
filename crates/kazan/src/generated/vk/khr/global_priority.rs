@@ -20,8 +20,7 @@ pub(super) mod defs {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkDeviceQueueGlobalPriorityCreateInfoKHR.html>
     pub type DeviceQueueGlobalPriorityCreateInfoKHR<'a> = DeviceQueueGlobalPriorityCreateInfo<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceGlobalPriorityQueryFeaturesKHR.html>
-    pub type PhysicalDeviceGlobalPriorityQueryFeaturesKHR<'a> =
-        PhysicalDeviceGlobalPriorityQueryFeatures<'a>;
+    pub type PhysicalDeviceGlobalPriorityQueryFeaturesKHR<'a> = PhysicalDeviceGlobalPriorityQueryFeatures<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkQueueFamilyGlobalPriorityPropertiesKHR.html>
     pub type QueueFamilyGlobalPriorityPropertiesKHR<'a> = QueueFamilyGlobalPriorityProperties<'a>;
 }
@@ -32,10 +31,7 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkQueueGlobalPriorityKHR = QueueGlobalPriorityKHR;
-    pub type VkDeviceQueueGlobalPriorityCreateInfoKHR =
-        DeviceQueueGlobalPriorityCreateInfoKHR<'static>;
-    pub type VkPhysicalDeviceGlobalPriorityQueryFeaturesKHR =
-        PhysicalDeviceGlobalPriorityQueryFeaturesKHR<'static>;
-    pub type VkQueueFamilyGlobalPriorityPropertiesKHR =
-        QueueFamilyGlobalPriorityPropertiesKHR<'static>;
+    pub type VkDeviceQueueGlobalPriorityCreateInfoKHR = DeviceQueueGlobalPriorityCreateInfoKHR<'static>;
+    pub type VkPhysicalDeviceGlobalPriorityQueryFeaturesKHR = PhysicalDeviceGlobalPriorityQueryFeaturesKHR<'static>;
+    pub type VkQueueFamilyGlobalPriorityPropertiesKHR = QueueFamilyGlobalPriorityPropertiesKHR<'static>;
 }

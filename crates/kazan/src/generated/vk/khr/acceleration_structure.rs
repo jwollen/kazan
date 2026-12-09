@@ -39,18 +39,14 @@ pub(super) mod defs {
             f.debug_struct("WriteDescriptorSetAccelerationStructureKHR")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "acceleration_structure_count",
-                    &self.acceleration_structure_count,
-                )
+                .field("acceleration_structure_count", &self.acceleration_structure_count)
                 .field("p_acceleration_structures", &self.p_acceleration_structures)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for WriteDescriptorSetAccelerationStructureKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::WRITE_DESCRIPTOR_SET_ACCELERATION_STRUCTURE_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::WRITE_DESCRIPTOR_SET_ACCELERATION_STRUCTURE_KHR;
     }
 
     unsafe impl Extends<WriteDescriptorSet<'_>> for WriteDescriptorSetAccelerationStructureKHR<'_> {}
@@ -69,10 +65,7 @@ pub(super) mod defs {
 
     impl<'a> WriteDescriptorSetAccelerationStructureKHR<'a> {
         #[inline]
-        pub fn acceleration_structures(
-            mut self,
-            acceleration_structures: &'a [AccelerationStructureKHR],
-        ) -> Self {
+        pub fn acceleration_structures(mut self, acceleration_structures: &'a [AccelerationStructureKHR]) -> Self {
             self.acceleration_structure_count = acceleration_structures.len().try_into().unwrap();
             self.p_acceleration_structures = acceleration_structures.as_ptr() as _;
             self
@@ -122,14 +115,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceAccelerationStructureFeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_ACCELERATION_STRUCTURE_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_ACCELERATION_STRUCTURE_FEATURES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceAccelerationStructureFeaturesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceAccelerationStructureFeaturesKHR<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceAccelerationStructureFeaturesKHR<'_> {}
 
     impl Default for PhysicalDeviceAccelerationStructureFeaturesKHR<'_> {
@@ -155,30 +144,19 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn acceleration_structure_capture_replay(
-            mut self,
-            acceleration_structure_capture_replay: bool,
-        ) -> Self {
-            self.acceleration_structure_capture_replay =
-                acceleration_structure_capture_replay.into();
+        pub fn acceleration_structure_capture_replay(mut self, acceleration_structure_capture_replay: bool) -> Self {
+            self.acceleration_structure_capture_replay = acceleration_structure_capture_replay.into();
             self
         }
 
         #[inline]
-        pub fn acceleration_structure_indirect_build(
-            mut self,
-            acceleration_structure_indirect_build: bool,
-        ) -> Self {
-            self.acceleration_structure_indirect_build =
-                acceleration_structure_indirect_build.into();
+        pub fn acceleration_structure_indirect_build(mut self, acceleration_structure_indirect_build: bool) -> Self {
+            self.acceleration_structure_indirect_build = acceleration_structure_indirect_build.into();
             self
         }
 
         #[inline]
-        pub fn acceleration_structure_host_commands(
-            mut self,
-            acceleration_structure_host_commands: bool,
-        ) -> Self {
+        pub fn acceleration_structure_host_commands(mut self, acceleration_structure_host_commands: bool) -> Self {
             self.acceleration_structure_host_commands = acceleration_structure_host_commands.into();
             self
         }
@@ -246,14 +224,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceAccelerationStructurePropertiesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_ACCELERATION_STRUCTURE_PROPERTIES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_ACCELERATION_STRUCTURE_PROPERTIES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceAccelerationStructurePropertiesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceAccelerationStructurePropertiesKHR<'_> {}
 
     impl Default for PhysicalDeviceAccelerationStructurePropertiesKHR<'_> {
         fn default() -> Self {
@@ -264,8 +238,7 @@ pub(super) mod defs {
                 max_instance_count: Default::default(),
                 max_primitive_count: Default::default(),
                 max_per_stage_descriptor_acceleration_structures: Default::default(),
-                max_per_stage_descriptor_update_after_bind_acceleration_structures:
-                    Default::default(),
+                max_per_stage_descriptor_update_after_bind_acceleration_structures: Default::default(),
                 max_descriptor_set_acceleration_structures: Default::default(),
                 max_descriptor_set_update_after_bind_acceleration_structures: Default::default(),
                 min_acceleration_structure_scratch_offset_alignment: Default::default(),
@@ -298,8 +271,7 @@ pub(super) mod defs {
             mut self,
             max_per_stage_descriptor_acceleration_structures: u32,
         ) -> Self {
-            self.max_per_stage_descriptor_acceleration_structures =
-                max_per_stage_descriptor_acceleration_structures;
+            self.max_per_stage_descriptor_acceleration_structures = max_per_stage_descriptor_acceleration_structures;
             self
         }
 
@@ -318,8 +290,7 @@ pub(super) mod defs {
             mut self,
             max_descriptor_set_acceleration_structures: u32,
         ) -> Self {
-            self.max_descriptor_set_acceleration_structures =
-                max_descriptor_set_acceleration_structures;
+            self.max_descriptor_set_acceleration_structures = max_descriptor_set_acceleration_structures;
             self
         }
 
@@ -379,8 +350,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for AccelerationStructureGeometryTrianglesDataKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::ACCELERATION_STRUCTURE_GEOMETRY_TRIANGLES_DATA_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::ACCELERATION_STRUCTURE_GEOMETRY_TRIANGLES_DATA_KHR;
     }
 
     impl Default for AccelerationStructureGeometryTrianglesDataKHR<'_> {
@@ -469,8 +439,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for AccelerationStructureGeometryAabbsDataKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::ACCELERATION_STRUCTURE_GEOMETRY_AABBS_DATA_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::ACCELERATION_STRUCTURE_GEOMETRY_AABBS_DATA_KHR;
     }
 
     impl Default for AccelerationStructureGeometryAabbsDataKHR<'_> {
@@ -524,8 +493,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for AccelerationStructureGeometryInstancesDataKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::ACCELERATION_STRUCTURE_GEOMETRY_INSTANCES_DATA_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::ACCELERATION_STRUCTURE_GEOMETRY_INSTANCES_DATA_KHR;
     }
 
     impl Default for AccelerationStructureGeometryInstancesDataKHR<'_> {
@@ -645,14 +613,8 @@ pub(super) mod defs {
                 .field("ty", &self.ty)
                 .field("flags", &self.flags)
                 .field("mode", &self.mode)
-                .field(
-                    "src_acceleration_structure",
-                    &self.src_acceleration_structure,
-                )
-                .field(
-                    "dst_acceleration_structure",
-                    &self.dst_acceleration_structure,
-                )
+                .field("src_acceleration_structure", &self.src_acceleration_structure)
+                .field("dst_acceleration_structure", &self.dst_acceleration_structure)
                 .field("geometry_count", &self.geometry_count)
                 .field("p_geometries", &self.p_geometries)
                 .field("pp_geometries", &self.pp_geometries)
@@ -662,8 +624,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for AccelerationStructureBuildGeometryInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::ACCELERATION_STRUCTURE_BUILD_GEOMETRY_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::ACCELERATION_STRUCTURE_BUILD_GEOMETRY_INFO_KHR;
     }
 
     impl Default for AccelerationStructureBuildGeometryInfoKHR<'_> {
@@ -705,19 +666,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn src_acceleration_structure(
-            mut self,
-            src_acceleration_structure: AccelerationStructureKHR,
-        ) -> Self {
+        pub fn src_acceleration_structure(mut self, src_acceleration_structure: AccelerationStructureKHR) -> Self {
             self.src_acceleration_structure = src_acceleration_structure;
             self
         }
 
         #[inline]
-        pub fn dst_acceleration_structure(
-            mut self,
-            dst_acceleration_structure: AccelerationStructureKHR,
-        ) -> Self {
+        pub fn dst_acceleration_structure(mut self, dst_acceleration_structure: AccelerationStructureKHR) -> Self {
             self.dst_acceleration_structure = dst_acceleration_structure;
             self
         }
@@ -1001,10 +956,7 @@ pub(super) mod defs {
             mut self,
             instance_shader_binding_table_record_offset: u32,
         ) -> Self {
-            set_bitfield::<0, 24>(
-                &mut self._bitfield_1,
-                instance_shader_binding_table_record_offset,
-            );
+            set_bitfield::<0, 24>(&mut self._bitfield_1, instance_shader_binding_table_record_offset);
             self
         }
 
@@ -1015,10 +967,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn acceleration_structure_reference(
-            mut self,
-            acceleration_structure_reference: u64,
-        ) -> Self {
+        pub fn acceleration_structure_reference(mut self, acceleration_structure_reference: u64) -> Self {
             self.acceleration_structure_reference = acceleration_structure_reference;
             self
         }
@@ -1047,8 +996,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for AccelerationStructureDeviceAddressInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::ACCELERATION_STRUCTURE_DEVICE_ADDRESS_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::ACCELERATION_STRUCTURE_DEVICE_ADDRESS_INFO_KHR;
     }
 
     impl Default for AccelerationStructureDeviceAddressInfoKHR<'_> {
@@ -1064,10 +1012,7 @@ pub(super) mod defs {
 
     impl<'a> AccelerationStructureDeviceAddressInfoKHR<'a> {
         #[inline]
-        pub fn acceleration_structure(
-            mut self,
-            acceleration_structure: AccelerationStructureKHR,
-        ) -> Self {
+        pub fn acceleration_structure(mut self, acceleration_structure: AccelerationStructureKHR) -> Self {
             self.acceleration_structure = acceleration_structure;
             self
         }
@@ -1096,8 +1041,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for AccelerationStructureVersionInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::ACCELERATION_STRUCTURE_VERSION_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::ACCELERATION_STRUCTURE_VERSION_INFO_KHR;
     }
 
     impl Default for AccelerationStructureVersionInfoKHR<'_> {
@@ -1203,8 +1147,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for CopyAccelerationStructureToMemoryInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::COPY_ACCELERATION_STRUCTURE_TO_MEMORY_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::COPY_ACCELERATION_STRUCTURE_TO_MEMORY_INFO_KHR;
     }
 
     impl Default for CopyAccelerationStructureToMemoryInfoKHR<'_> {
@@ -1267,8 +1210,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for CopyMemoryToAccelerationStructureInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::COPY_MEMORY_TO_ACCELERATION_STRUCTURE_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::COPY_MEMORY_TO_ACCELERATION_STRUCTURE_INFO_KHR;
     }
 
     impl Default for CopyMemoryToAccelerationStructureInfoKHR<'_> {
@@ -1323,10 +1265,7 @@ pub(super) mod defs {
             f.debug_struct("AccelerationStructureBuildSizesInfoKHR")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "acceleration_structure_size",
-                    &self.acceleration_structure_size,
-                )
+                .field("acceleration_structure_size", &self.acceleration_structure_size)
                 .field("update_scratch_size", &self.update_scratch_size)
                 .field("build_scratch_size", &self.build_scratch_size)
                 .finish()
@@ -1334,8 +1273,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for AccelerationStructureBuildSizesInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::ACCELERATION_STRUCTURE_BUILD_SIZES_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::ACCELERATION_STRUCTURE_BUILD_SIZES_INFO_KHR;
     }
 
     impl Default for AccelerationStructureBuildSizesInfoKHR<'_> {
@@ -1353,10 +1291,7 @@ pub(super) mod defs {
 
     impl<'a> AccelerationStructureBuildSizesInfoKHR<'a> {
         #[inline]
-        pub fn acceleration_structure_size(
-            mut self,
-            acceleration_structure_size: DeviceSize,
-        ) -> Self {
+        pub fn acceleration_structure_size(mut self, acceleration_structure_size: DeviceSize) -> Self {
             self.acceleration_structure_size = acceleration_structure_size;
             self
         }
@@ -1431,8 +1366,7 @@ pub(super) mod defs {
     #[cfg(feature = "debug")]
     impl fmt::Debug for AccelerationStructureGeometryDataKHR<'_> {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-            f.debug_struct("AccelerationStructureGeometryDataKHR")
-                .finish()
+            f.debug_struct("AccelerationStructureGeometryDataKHR").finish()
         }
     }
 
@@ -1606,9 +1540,7 @@ pub(super) mod defs {
                 Self::AABBS_KHR => Some("AABBS_KHR"),
                 Self::INSTANCES_KHR => Some("INSTANCES_KHR"),
                 #[cfg(feature = "provisional")]
-                Self::DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX => {
-                    Some("DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX")
-                }
+                Self::DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX => Some("DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX"),
                 Self::MICROMAP_KHR => Some("MICROMAP_KHR"),
                 Self::SPHERES_NV => Some("SPHERES_NV"),
                 Self::LINEAR_SWEPT_SPHERES_NV => Some("LINEAR_SWEPT_SPHERES_NV"),
@@ -1721,17 +1653,14 @@ pub(super) mod defs {
         pub const NO_DUPLICATE_ANY_HIT_INVOCATION_KHR: Self = Self(1 << 1);
         // VK_NV_ray_tracing
         pub const OPAQUE_NV: Self = Self::OPAQUE_KHR;
-        pub const NO_DUPLICATE_ANY_HIT_INVOCATION_NV: Self =
-            Self::NO_DUPLICATE_ANY_HIT_INVOCATION_KHR;
+        pub const NO_DUPLICATE_ANY_HIT_INVOCATION_NV: Self = Self::NO_DUPLICATE_ANY_HIT_INVOCATION_KHR;
     }
 
     impl fmt::Debug for GeometryFlagBitsKHR {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             let name = match *self {
                 Self::OPAQUE_KHR => Some("OPAQUE_KHR"),
-                Self::NO_DUPLICATE_ANY_HIT_INVOCATION_KHR => {
-                    Some("NO_DUPLICATE_ANY_HIT_INVOCATION_KHR")
-                }
+                Self::NO_DUPLICATE_ANY_HIT_INVOCATION_KHR => Some("NO_DUPLICATE_ANY_HIT_INVOCATION_KHR"),
                 _ => None,
             };
             if let Some(name) = name {
@@ -1759,10 +1688,7 @@ pub(super) mod defs {
                     GeometryInstanceFlagBitsKHR::TRIANGLE_FLIP_FACING_KHR.0,
                     "TRIANGLE_FLIP_FACING_KHR",
                 ),
-                (
-                    GeometryInstanceFlagBitsKHR::FORCE_OPAQUE_KHR.0,
-                    "FORCE_OPAQUE_KHR",
-                ),
+                (GeometryInstanceFlagBitsKHR::FORCE_OPAQUE_KHR.0, "FORCE_OPAQUE_KHR"),
                 (
                     GeometryInstanceFlagBitsKHR::FORCE_NO_OPAQUE_KHR.0,
                     "FORCE_NO_OPAQUE_KHR",
@@ -1792,8 +1718,7 @@ pub(super) mod defs {
         pub const FORCE_NO_OPAQUE_KHR: Self = Self(1 << 3);
         pub const TRIANGLE_FRONT_COUNTERCLOCKWISE_KHR: Self = Self::TRIANGLE_FLIP_FACING_KHR;
         // VK_EXT_opacity_micromap
-        pub const FORCE_OPACITY_MICROMAP_2_STATE_EXT: Self =
-            Self::FORCE_OPACITY_MICROMAP_2_STATE_KHR;
+        pub const FORCE_OPACITY_MICROMAP_2_STATE_EXT: Self = Self::FORCE_OPACITY_MICROMAP_2_STATE_KHR;
         pub const DISABLE_OPACITY_MICROMAPS_EXT: Self = Self::DISABLE_OPACITY_MICROMAPS_KHR;
 
         // VK_KHR_opacity_micromap
@@ -1813,9 +1738,7 @@ pub(super) mod defs {
                 Self::TRIANGLE_FLIP_FACING_KHR => Some("TRIANGLE_FLIP_FACING_KHR"),
                 Self::FORCE_OPAQUE_KHR => Some("FORCE_OPAQUE_KHR"),
                 Self::FORCE_NO_OPAQUE_KHR => Some("FORCE_NO_OPAQUE_KHR"),
-                Self::FORCE_OPACITY_MICROMAP_2_STATE_KHR => {
-                    Some("FORCE_OPACITY_MICROMAP_2_STATE_KHR")
-                }
+                Self::FORCE_OPACITY_MICROMAP_2_STATE_KHR => Some("FORCE_OPACITY_MICROMAP_2_STATE_KHR"),
                 Self::DISABLE_OPACITY_MICROMAPS_KHR => Some("DISABLE_OPACITY_MICROMAPS_KHR"),
                 _ => None,
             };
@@ -1889,10 +1812,7 @@ pub(super) mod defs {
                     BuildAccelerationStructureFlagBitsKHR::ALLOW_DISPLACEMENT_MICROMAP_UPDATE_NV.0,
                     "ALLOW_DISPLACEMENT_MICROMAP_UPDATE_NV",
                 ),
-                (
-                    BuildAccelerationStructureFlagBitsKHR::MOTION_NV.0,
-                    "MOTION_NV",
-                ),
+                (BuildAccelerationStructureFlagBitsKHR::MOTION_NV.0, "MOTION_NV"),
             ];
             debug_flags(f, KNOWN, self.0)
         }
@@ -1912,8 +1832,7 @@ pub(super) mod defs {
         // VK_EXT_opacity_micromap
         pub const ALLOW_OPACITY_MICROMAP_DATA_UPDATE_EXT: Self = Self(1 << 8);
         pub const ALLOW_OPACITY_MICROMAP_UPDATE_EXT: Self = Self::ALLOW_OPACITY_MICROMAP_UPDATE_KHR;
-        pub const ALLOW_DISABLE_OPACITY_MICROMAPS_EXT: Self =
-            Self::ALLOW_DISABLE_OPACITY_MICROMAPS_KHR;
+        pub const ALLOW_DISABLE_OPACITY_MICROMAPS_EXT: Self = Self::ALLOW_DISABLE_OPACITY_MICROMAPS_KHR;
 
         // VK_KHR_opacity_micromap
         pub const ALLOW_OPACITY_MICROMAP_UPDATE_KHR: Self = Self(1 << 6);
@@ -1949,24 +1868,14 @@ pub(super) mod defs {
                 Self::PREFER_FAST_TRACE_KHR => Some("PREFER_FAST_TRACE_KHR"),
                 Self::PREFER_FAST_BUILD_KHR => Some("PREFER_FAST_BUILD_KHR"),
                 Self::LOW_MEMORY_KHR => Some("LOW_MEMORY_KHR"),
-                Self::ALLOW_OPACITY_MICROMAP_DATA_UPDATE_EXT => {
-                    Some("ALLOW_OPACITY_MICROMAP_DATA_UPDATE_EXT")
-                }
-                Self::ALLOW_OPACITY_MICROMAP_UPDATE_KHR => {
-                    Some("ALLOW_OPACITY_MICROMAP_UPDATE_KHR")
-                }
-                Self::ALLOW_DISABLE_OPACITY_MICROMAPS_KHR => {
-                    Some("ALLOW_DISABLE_OPACITY_MICROMAPS_KHR")
-                }
+                Self::ALLOW_OPACITY_MICROMAP_DATA_UPDATE_EXT => Some("ALLOW_OPACITY_MICROMAP_DATA_UPDATE_EXT"),
+                Self::ALLOW_OPACITY_MICROMAP_UPDATE_KHR => Some("ALLOW_OPACITY_MICROMAP_UPDATE_KHR"),
+                Self::ALLOW_DISABLE_OPACITY_MICROMAPS_KHR => Some("ALLOW_DISABLE_OPACITY_MICROMAPS_KHR"),
                 Self::MICROMAP_LOSSY_KHR => Some("MICROMAP_LOSSY_KHR"),
                 Self::ALLOW_DATA_ACCESS_KHR => Some("ALLOW_DATA_ACCESS_KHR"),
-                Self::ALLOW_CLUSTER_OPACITY_MICROMAPS_NV => {
-                    Some("ALLOW_CLUSTER_OPACITY_MICROMAPS_NV")
-                }
+                Self::ALLOW_CLUSTER_OPACITY_MICROMAPS_NV => Some("ALLOW_CLUSTER_OPACITY_MICROMAPS_NV"),
                 #[cfg(feature = "provisional")]
-                Self::ALLOW_DISPLACEMENT_MICROMAP_UPDATE_NV => {
-                    Some("ALLOW_DISPLACEMENT_MICROMAP_UPDATE_NV")
-                }
+                Self::ALLOW_DISPLACEMENT_MICROMAP_UPDATE_NV => Some("ALLOW_DISPLACEMENT_MICROMAP_UPDATE_NV"),
                 Self::MOTION_NV => Some("MOTION_NV"),
                 _ => None,
             };
@@ -1999,10 +1908,7 @@ pub(super) mod defs {
                     AccelerationStructureCreateFlagBitsKHR::DESCRIPTOR_BUFFER_CAPTURE_REPLAY_EXT.0,
                     "DESCRIPTOR_BUFFER_CAPTURE_REPLAY_EXT",
                 ),
-                (
-                    AccelerationStructureCreateFlagBitsKHR::MOTION_NV.0,
-                    "MOTION_NV",
-                ),
+                (AccelerationStructureCreateFlagBitsKHR::MOTION_NV.0, "MOTION_NV"),
             ];
             debug_flags(f, KNOWN, self.0)
         }
@@ -2025,12 +1931,8 @@ pub(super) mod defs {
     impl fmt::Debug for AccelerationStructureCreateFlagBitsKHR {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             let name = match *self {
-                Self::DEVICE_ADDRESS_CAPTURE_REPLAY_KHR => {
-                    Some("DEVICE_ADDRESS_CAPTURE_REPLAY_KHR")
-                }
-                Self::DESCRIPTOR_BUFFER_CAPTURE_REPLAY_EXT => {
-                    Some("DESCRIPTOR_BUFFER_CAPTURE_REPLAY_EXT")
-                }
+                Self::DEVICE_ADDRESS_CAPTURE_REPLAY_KHR => Some("DEVICE_ADDRESS_CAPTURE_REPLAY_KHR"),
+                Self::DESCRIPTOR_BUFFER_CAPTURE_REPLAY_EXT => Some("DESCRIPTOR_BUFFER_CAPTURE_REPLAY_EXT"),
                 Self::MOTION_NV => Some("MOTION_NV"),
                 _ => None,
             };
@@ -2049,10 +1951,8 @@ pub(super) mod defs {
         p_allocator: *const AllocationCallbacks<'_>,
     );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdCopyAccelerationStructureKHR.html>
-    pub type PFN_vkCmdCopyAccelerationStructureKHR = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_info: *const CopyAccelerationStructureInfoKHR<'_>,
-    );
+    pub type PFN_vkCmdCopyAccelerationStructureKHR =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_info: *const CopyAccelerationStructureInfoKHR<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCopyAccelerationStructureKHR.html>
     pub type PFN_vkCopyAccelerationStructureKHR = unsafe extern "system" fn(
         device: Device,
@@ -2069,8 +1969,7 @@ pub(super) mod defs {
         device: Device,
         deferred_operation: DeferredOperationKHR,
         p_info: *const CopyAccelerationStructureToMemoryInfoKHR<'_>,
-    )
-        -> vk::Result;
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdCopyMemoryToAccelerationStructureKHR.html>
     pub type PFN_vkCmdCopyMemoryToAccelerationStructureKHR = unsafe extern "system" fn(
         command_buffer: CommandBuffer,
@@ -2081,8 +1980,7 @@ pub(super) mod defs {
         device: Device,
         deferred_operation: DeferredOperationKHR,
         p_info: *const CopyMemoryToAccelerationStructureInfoKHR<'_>,
-    )
-        -> vk::Result;
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdWriteAccelerationStructuresPropertiesKHR.html>
     pub type PFN_vkCmdWriteAccelerationStructuresPropertiesKHR = unsafe extern "system" fn(
         command_buffer: CommandBuffer,
@@ -2093,16 +1991,15 @@ pub(super) mod defs {
         first_query: u32,
     );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkWriteAccelerationStructuresPropertiesKHR.html>
-    pub type PFN_vkWriteAccelerationStructuresPropertiesKHR =
-        unsafe extern "system" fn(
-            device: Device,
-            acceleration_structure_count: u32,
-            p_acceleration_structures: *const AccelerationStructureKHR,
-            query_type: QueryType,
-            data_size: usize,
-            p_data: *mut c_void,
-            stride: usize,
-        ) -> vk::Result;
+    pub type PFN_vkWriteAccelerationStructuresPropertiesKHR = unsafe extern "system" fn(
+        device: Device,
+        acceleration_structure_count: u32,
+        p_acceleration_structures: *const AccelerationStructureKHR,
+        query_type: QueryType,
+        data_size: usize,
+        p_data: *mut c_void,
+        stride: usize,
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetDeviceAccelerationStructureCompatibilityKHR.html>
     pub type PFN_vkGetDeviceAccelerationStructureCompatibilityKHR = unsafe extern "system" fn(
         device: Device,
@@ -2141,11 +2038,10 @@ pub(super) mod defs {
         pp_build_range_infos: *const *const AccelerationStructureBuildRangeInfoKHR,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetAccelerationStructureDeviceAddressKHR.html>
-    pub type PFN_vkGetAccelerationStructureDeviceAddressKHR =
-        unsafe extern "system" fn(
-            device: Device,
-            p_info: *const AccelerationStructureDeviceAddressInfoKHR<'_>,
-        ) -> DeviceAddress;
+    pub type PFN_vkGetAccelerationStructureDeviceAddressKHR = unsafe extern "system" fn(
+        device: Device,
+        p_info: *const AccelerationStructureDeviceAddressInfoKHR<'_>,
+    ) -> DeviceAddress;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetAccelerationStructureBuildSizesKHR.html>
     pub type PFN_vkGetAccelerationStructureBuildSizesKHR = unsafe extern "system" fn(
         device: Device,
@@ -2162,36 +2058,26 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkAccelerationStructureKHR = AccelerationStructureKHR;
-    pub type VkWriteDescriptorSetAccelerationStructureKHR =
-        WriteDescriptorSetAccelerationStructureKHR<'static>;
-    pub type VkPhysicalDeviceAccelerationStructureFeaturesKHR =
-        PhysicalDeviceAccelerationStructureFeaturesKHR<'static>;
+    pub type VkWriteDescriptorSetAccelerationStructureKHR = WriteDescriptorSetAccelerationStructureKHR<'static>;
+    pub type VkPhysicalDeviceAccelerationStructureFeaturesKHR = PhysicalDeviceAccelerationStructureFeaturesKHR<'static>;
     pub type VkPhysicalDeviceAccelerationStructurePropertiesKHR =
         PhysicalDeviceAccelerationStructurePropertiesKHR<'static>;
-    pub type VkAccelerationStructureGeometryTrianglesDataKHR =
-        AccelerationStructureGeometryTrianglesDataKHR<'static>;
-    pub type VkAccelerationStructureGeometryAabbsDataKHR =
-        AccelerationStructureGeometryAabbsDataKHR<'static>;
-    pub type VkAccelerationStructureGeometryInstancesDataKHR =
-        AccelerationStructureGeometryInstancesDataKHR<'static>;
+    pub type VkAccelerationStructureGeometryTrianglesDataKHR = AccelerationStructureGeometryTrianglesDataKHR<'static>;
+    pub type VkAccelerationStructureGeometryAabbsDataKHR = AccelerationStructureGeometryAabbsDataKHR<'static>;
+    pub type VkAccelerationStructureGeometryInstancesDataKHR = AccelerationStructureGeometryInstancesDataKHR<'static>;
     pub type VkAccelerationStructureGeometryKHR = AccelerationStructureGeometryKHR<'static>;
-    pub type VkAccelerationStructureBuildGeometryInfoKHR =
-        AccelerationStructureBuildGeometryInfoKHR<'static>;
+    pub type VkAccelerationStructureBuildGeometryInfoKHR = AccelerationStructureBuildGeometryInfoKHR<'static>;
     pub type VkAccelerationStructureBuildRangeInfoKHR = AccelerationStructureBuildRangeInfoKHR;
     pub type VkAccelerationStructureCreateInfoKHR = AccelerationStructureCreateInfoKHR<'static>;
     pub type VkAabbPositionsKHR = AabbPositionsKHR;
     pub type VkTransformMatrixKHR = TransformMatrixKHR;
     pub type VkAccelerationStructureInstanceKHR = AccelerationStructureInstanceKHR;
-    pub type VkAccelerationStructureDeviceAddressInfoKHR =
-        AccelerationStructureDeviceAddressInfoKHR<'static>;
+    pub type VkAccelerationStructureDeviceAddressInfoKHR = AccelerationStructureDeviceAddressInfoKHR<'static>;
     pub type VkAccelerationStructureVersionInfoKHR = AccelerationStructureVersionInfoKHR<'static>;
     pub type VkCopyAccelerationStructureInfoKHR = CopyAccelerationStructureInfoKHR<'static>;
-    pub type VkCopyAccelerationStructureToMemoryInfoKHR =
-        CopyAccelerationStructureToMemoryInfoKHR<'static>;
-    pub type VkCopyMemoryToAccelerationStructureInfoKHR =
-        CopyMemoryToAccelerationStructureInfoKHR<'static>;
-    pub type VkAccelerationStructureBuildSizesInfoKHR =
-        AccelerationStructureBuildSizesInfoKHR<'static>;
+    pub type VkCopyAccelerationStructureToMemoryInfoKHR = CopyAccelerationStructureToMemoryInfoKHR<'static>;
+    pub type VkCopyMemoryToAccelerationStructureInfoKHR = CopyMemoryToAccelerationStructureInfoKHR<'static>;
+    pub type VkAccelerationStructureBuildSizesInfoKHR = AccelerationStructureBuildSizesInfoKHR<'static>;
     pub type VkDeviceOrHostAddressKHR = DeviceOrHostAddressKHR<'static>;
     pub type VkDeviceOrHostAddressConstKHR = DeviceOrHostAddressConstKHR<'static>;
     pub type VkAccelerationStructureGeometryDataKHR = AccelerationStructureGeometryDataKHR<'static>;
@@ -2211,33 +2097,25 @@ pub(super) mod ffi {
     pub type VkAccelerationStructureCreateFlagBitsKHR = AccelerationStructureCreateFlagBitsKHR;
     impl WriteDescriptorSetAccelerationStructureKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkWriteDescriptorSetAccelerationStructureKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkWriteDescriptorSetAccelerationStructureKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceAccelerationStructureFeaturesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceAccelerationStructureFeaturesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceAccelerationStructureFeaturesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceAccelerationStructurePropertiesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceAccelerationStructurePropertiesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceAccelerationStructurePropertiesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl AccelerationStructureGeometryTrianglesDataKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkAccelerationStructureGeometryTrianglesDataKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkAccelerationStructureGeometryTrianglesDataKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -2249,9 +2127,7 @@ pub(super) mod ffi {
     }
     impl AccelerationStructureGeometryInstancesDataKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkAccelerationStructureGeometryInstancesDataKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkAccelerationStructureGeometryInstancesDataKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -2344,8 +2220,7 @@ pub struct DeviceFn {
     cmd_copy_memory_to_acceleration_structure: PFN_vkCmdCopyMemoryToAccelerationStructureKHR,
     get_acceleration_structure_device_address: PFN_vkGetAccelerationStructureDeviceAddressKHR,
     cmd_write_acceleration_structures_properties: PFN_vkCmdWriteAccelerationStructuresPropertiesKHR,
-    get_device_acceleration_structure_compatibility:
-        PFN_vkGetDeviceAccelerationStructureCompatibilityKHR,
+    get_device_acceleration_structure_compatibility: PFN_vkGetDeviceAccelerationStructureCompatibilityKHR,
     get_acceleration_structure_build_sizes: PFN_vkGetAccelerationStructureBuildSizesKHR,
 }
 
@@ -2365,8 +2240,7 @@ impl LoadDeviceFn for DeviceFn {
                     load(c"vkCmdBuildAccelerationStructuresKHR").ok_or(MissingEntryPointError)?,
                 ),
                 cmd_build_acceleration_structures_indirect: transmute(
-                    load(c"vkCmdBuildAccelerationStructuresIndirectKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkCmdBuildAccelerationStructuresIndirectKHR").ok_or(MissingEntryPointError)?,
                 ),
                 build_acceleration_structures: transmute(
                     load(c"vkBuildAccelerationStructuresKHR").ok_or(MissingEntryPointError)?,
@@ -2375,43 +2249,34 @@ impl LoadDeviceFn for DeviceFn {
                     load(c"vkCopyAccelerationStructureKHR").ok_or(MissingEntryPointError)?,
                 ),
                 copy_acceleration_structure_to_memory: transmute(
-                    load(c"vkCopyAccelerationStructureToMemoryKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkCopyAccelerationStructureToMemoryKHR").ok_or(MissingEntryPointError)?,
                 ),
                 copy_memory_to_acceleration_structure: transmute(
-                    load(c"vkCopyMemoryToAccelerationStructureKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkCopyMemoryToAccelerationStructureKHR").ok_or(MissingEntryPointError)?,
                 ),
                 write_acceleration_structures_properties: transmute(
-                    load(c"vkWriteAccelerationStructuresPropertiesKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkWriteAccelerationStructuresPropertiesKHR").ok_or(MissingEntryPointError)?,
                 ),
                 cmd_copy_acceleration_structure: transmute(
                     load(c"vkCmdCopyAccelerationStructureKHR").ok_or(MissingEntryPointError)?,
                 ),
                 cmd_copy_acceleration_structure_to_memory: transmute(
-                    load(c"vkCmdCopyAccelerationStructureToMemoryKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkCmdCopyAccelerationStructureToMemoryKHR").ok_or(MissingEntryPointError)?,
                 ),
                 cmd_copy_memory_to_acceleration_structure: transmute(
-                    load(c"vkCmdCopyMemoryToAccelerationStructureKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkCmdCopyMemoryToAccelerationStructureKHR").ok_or(MissingEntryPointError)?,
                 ),
                 get_acceleration_structure_device_address: transmute(
-                    load(c"vkGetAccelerationStructureDeviceAddressKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetAccelerationStructureDeviceAddressKHR").ok_or(MissingEntryPointError)?,
                 ),
                 cmd_write_acceleration_structures_properties: transmute(
-                    load(c"vkCmdWriteAccelerationStructuresPropertiesKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkCmdWriteAccelerationStructuresPropertiesKHR").ok_or(MissingEntryPointError)?,
                 ),
                 get_device_acceleration_structure_compatibility: transmute(
-                    load(c"vkGetDeviceAccelerationStructureCompatibilityKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetDeviceAccelerationStructureCompatibilityKHR").ok_or(MissingEntryPointError)?,
                 ),
                 get_acceleration_structure_build_sizes: transmute(
-                    load(c"vkGetAccelerationStructureBuildSizesKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetAccelerationStructureBuildSizesKHR").ok_or(MissingEntryPointError)?,
                 ),
             })
         }
@@ -2451,13 +2316,7 @@ impl DeviceFn {
         acceleration_structure: AccelerationStructureKHR,
         allocator: Option<&AllocationCallbacks<'_>>,
     ) {
-        unsafe {
-            (self.destroy_acceleration_structure)(
-                device,
-                acceleration_structure,
-                allocator.to_raw_ptr(),
-            )
-        }
+        unsafe { (self.destroy_acceleration_structure)(device, acceleration_structure, allocator.to_raw_ptr()) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdBuildAccelerationStructuresKHR.html>
@@ -2557,8 +2416,7 @@ impl DeviceFn {
         info: &CopyAccelerationStructureToMemoryInfoKHR<'_>,
     ) -> crate::Result<()> {
         unsafe {
-            let result =
-                (self.copy_acceleration_structure_to_memory)(device, deferred_operation, info);
+            let result = (self.copy_acceleration_structure_to_memory)(device, deferred_operation, info);
 
             match result {
                 VkResult::SUCCESS => Ok(()),
@@ -2576,8 +2434,7 @@ impl DeviceFn {
         info: &CopyMemoryToAccelerationStructureInfoKHR<'_>,
     ) -> crate::Result<()> {
         unsafe {
-            let result =
-                (self.copy_memory_to_acceleration_structure)(device, deferred_operation, info);
+            let result = (self.copy_memory_to_acceleration_structure)(device, deferred_operation, info);
 
             match result {
                 VkResult::SUCCESS => Ok(()),
@@ -2685,11 +2542,7 @@ impl DeviceFn {
     ) -> AccelerationStructureCompatibilityKHR {
         unsafe {
             let mut compatibility = core::mem::MaybeUninit::uninit();
-            (self.get_device_acceleration_structure_compatibility)(
-                device,
-                version_info,
-                compatibility.as_mut_ptr(),
-            );
+            (self.get_device_acceleration_structure_compatibility)(device, version_info, compatibility.as_mut_ptr());
             compatibility.assume_init()
         }
     }

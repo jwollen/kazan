@@ -32,23 +32,16 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceRayTracingPositionFetchFeaturesKHR")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "ray_tracing_position_fetch",
-                    &self.ray_tracing_position_fetch,
-                )
+                .field("ray_tracing_position_fetch", &self.ray_tracing_position_fetch)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceRayTracingPositionFetchFeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_RAY_TRACING_POSITION_FETCH_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_RAY_TRACING_POSITION_FETCH_FEATURES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceRayTracingPositionFetchFeaturesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceRayTracingPositionFetchFeaturesKHR<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceRayTracingPositionFetchFeaturesKHR<'_> {}
 
     impl Default for PhysicalDeviceRayTracingPositionFetchFeaturesKHR<'_> {
@@ -80,9 +73,7 @@ pub(super) mod ffi {
         PhysicalDeviceRayTracingPositionFetchFeaturesKHR<'static>;
     impl PhysicalDeviceRayTracingPositionFetchFeaturesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceRayTracingPositionFetchFeaturesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceRayTracingPositionFetchFeaturesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }

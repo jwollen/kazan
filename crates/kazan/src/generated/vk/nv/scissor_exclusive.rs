@@ -38,8 +38,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceExclusiveScissorFeaturesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_EXCLUSIVE_SCISSOR_FEATURES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_EXCLUSIVE_SCISSOR_FEATURES_NV;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceExclusiveScissorFeaturesNV<'_> {}
@@ -89,14 +88,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PipelineViewportExclusiveScissorStateCreateInfoNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PIPELINE_VIEWPORT_EXCLUSIVE_SCISSOR_STATE_CREATE_INFO_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PIPELINE_VIEWPORT_EXCLUSIVE_SCISSOR_STATE_CREATE_INFO_NV;
     }
 
-    unsafe impl Extends<PipelineViewportStateCreateInfo<'_>>
-        for PipelineViewportExclusiveScissorStateCreateInfoNV<'_>
-    {
-    }
+    unsafe impl Extends<PipelineViewportStateCreateInfo<'_>> for PipelineViewportExclusiveScissorStateCreateInfoNV<'_> {}
 
     impl Default for PipelineViewportExclusiveScissorStateCreateInfoNV<'_> {
         fn default() -> Self {
@@ -140,8 +135,7 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceExclusiveScissorFeaturesNV =
-        PhysicalDeviceExclusiveScissorFeaturesNV<'static>;
+    pub type VkPhysicalDeviceExclusiveScissorFeaturesNV = PhysicalDeviceExclusiveScissorFeaturesNV<'static>;
     pub type VkPipelineViewportExclusiveScissorStateCreateInfoNV =
         PipelineViewportExclusiveScissorStateCreateInfoNV<'static>;
     impl PhysicalDeviceExclusiveScissorFeaturesNV<'_> {
@@ -152,9 +146,7 @@ pub(super) mod ffi {
     }
     impl PipelineViewportExclusiveScissorStateCreateInfoNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPipelineViewportExclusiveScissorStateCreateInfoNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPipelineViewportExclusiveScissorStateCreateInfoNV {
             unsafe { core::mem::transmute(self) }
         }
     }

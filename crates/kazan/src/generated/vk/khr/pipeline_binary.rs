@@ -20,8 +20,7 @@ pub(super) mod defs {
     handle_nondispatchable!(
         PipelineBinaryKHR,
         PIPELINE_BINARY_KHR,
-        doc =
-            "<https://registry.khronos.org/vulkan/specs/latest/man/html/VkPipelineBinaryKHR.html>"
+        doc = "<https://registry.khronos.org/vulkan/specs/latest/man/html/VkPipelineBinaryKHR.html>"
     );
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPipelineBinaryCreateInfoKHR.html>
@@ -69,10 +68,7 @@ pub(super) mod defs {
 
     impl<'a> PipelineBinaryCreateInfoKHR<'a> {
         #[inline]
-        pub fn keys_and_data_info(
-            mut self,
-            keys_and_data_info: &'a PipelineBinaryKeysAndDataKHR<'a>,
-        ) -> Self {
+        pub fn keys_and_data_info(mut self, keys_and_data_info: &'a PipelineBinaryKeysAndDataKHR<'a>) -> Self {
             self.p_keys_and_data_info = keys_and_data_info;
             self
         }
@@ -84,10 +80,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn pipeline_create_info(
-            mut self,
-            pipeline_create_info: &'a PipelineCreateInfoKHR<'a>,
-        ) -> Self {
+        pub fn pipeline_create_info(mut self, pipeline_create_info: &'a PipelineCreateInfoKHR<'a>) -> Self {
             self.p_pipeline_create_info = pipeline_create_info;
             self
         }
@@ -354,8 +347,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for ReleaseCapturedPipelineDataInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::RELEASE_CAPTURED_PIPELINE_DATA_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::RELEASE_CAPTURED_PIPELINE_DATA_INFO_KHR;
     }
 
     impl Default for ReleaseCapturedPipelineDataInfoKHR<'_> {
@@ -481,8 +473,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDevicePipelineBinaryFeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_PIPELINE_BINARY_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_PIPELINE_BINARY_FEATURES_KHR;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDevicePipelineBinaryFeaturesKHR<'_> {}
@@ -530,8 +521,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DevicePipelineBinaryInternalCacheControlKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DEVICE_PIPELINE_BINARY_INTERNAL_CACHE_CONTROL_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::DEVICE_PIPELINE_BINARY_INTERNAL_CACHE_CONTROL_KHR;
     }
 
     unsafe impl Extends<DeviceCreateInfo<'_>> for DevicePipelineBinaryInternalCacheControlKHR<'_> {}
@@ -576,10 +566,7 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDevicePipelineBinaryPropertiesKHR")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "pipeline_binary_internal_cache",
-                    &self.pipeline_binary_internal_cache,
-                )
+                .field("pipeline_binary_internal_cache", &self.pipeline_binary_internal_cache)
                 .field(
                     "pipeline_binary_internal_cache_control",
                     &self.pipeline_binary_internal_cache_control,
@@ -592,23 +579,16 @@ pub(super) mod defs {
                     "pipeline_binary_precompiled_internal_cache",
                     &self.pipeline_binary_precompiled_internal_cache,
                 )
-                .field(
-                    "pipeline_binary_compressed_data",
-                    &self.pipeline_binary_compressed_data,
-                )
+                .field("pipeline_binary_compressed_data", &self.pipeline_binary_compressed_data)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDevicePipelineBinaryPropertiesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_PIPELINE_BINARY_PROPERTIES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_PIPELINE_BINARY_PROPERTIES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDevicePipelineBinaryPropertiesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDevicePipelineBinaryPropertiesKHR<'_> {}
 
     impl Default for PhysicalDevicePipelineBinaryPropertiesKHR<'_> {
         fn default() -> Self {
@@ -627,31 +607,20 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDevicePipelineBinaryPropertiesKHR<'a> {
         #[inline]
-        pub fn pipeline_binary_internal_cache(
-            mut self,
-            pipeline_binary_internal_cache: bool,
-        ) -> Self {
+        pub fn pipeline_binary_internal_cache(mut self, pipeline_binary_internal_cache: bool) -> Self {
             self.pipeline_binary_internal_cache = pipeline_binary_internal_cache.into();
             self
         }
 
         #[inline]
-        pub fn pipeline_binary_internal_cache_control(
-            mut self,
-            pipeline_binary_internal_cache_control: bool,
-        ) -> Self {
-            self.pipeline_binary_internal_cache_control =
-                pipeline_binary_internal_cache_control.into();
+        pub fn pipeline_binary_internal_cache_control(mut self, pipeline_binary_internal_cache_control: bool) -> Self {
+            self.pipeline_binary_internal_cache_control = pipeline_binary_internal_cache_control.into();
             self
         }
 
         #[inline]
-        pub fn pipeline_binary_prefers_internal_cache(
-            mut self,
-            pipeline_binary_prefers_internal_cache: bool,
-        ) -> Self {
-            self.pipeline_binary_prefers_internal_cache =
-                pipeline_binary_prefers_internal_cache.into();
+        pub fn pipeline_binary_prefers_internal_cache(mut self, pipeline_binary_prefers_internal_cache: bool) -> Self {
+            self.pipeline_binary_prefers_internal_cache = pipeline_binary_prefers_internal_cache.into();
             self
         }
 
@@ -660,16 +629,12 @@ pub(super) mod defs {
             mut self,
             pipeline_binary_precompiled_internal_cache: bool,
         ) -> Self {
-            self.pipeline_binary_precompiled_internal_cache =
-                pipeline_binary_precompiled_internal_cache.into();
+            self.pipeline_binary_precompiled_internal_cache = pipeline_binary_precompiled_internal_cache.into();
             self
         }
 
         #[inline]
-        pub fn pipeline_binary_compressed_data(
-            mut self,
-            pipeline_binary_compressed_data: bool,
-        ) -> Self {
+        pub fn pipeline_binary_compressed_data(mut self, pipeline_binary_compressed_data: bool) -> Self {
             self.pipeline_binary_compressed_data = pipeline_binary_compressed_data.into();
             self
         }
@@ -725,12 +690,9 @@ pub(super) mod ffi {
     pub type VkReleaseCapturedPipelineDataInfoKHR = ReleaseCapturedPipelineDataInfoKHR<'static>;
     pub type VkPipelineBinaryDataInfoKHR = PipelineBinaryDataInfoKHR<'static>;
     pub type VkPipelineCreateInfoKHR = PipelineCreateInfoKHR<'static>;
-    pub type VkPhysicalDevicePipelineBinaryFeaturesKHR =
-        PhysicalDevicePipelineBinaryFeaturesKHR<'static>;
-    pub type VkDevicePipelineBinaryInternalCacheControlKHR =
-        DevicePipelineBinaryInternalCacheControlKHR<'static>;
-    pub type VkPhysicalDevicePipelineBinaryPropertiesKHR =
-        PhysicalDevicePipelineBinaryPropertiesKHR<'static>;
+    pub type VkPhysicalDevicePipelineBinaryFeaturesKHR = PhysicalDevicePipelineBinaryFeaturesKHR<'static>;
+    pub type VkDevicePipelineBinaryInternalCacheControlKHR = DevicePipelineBinaryInternalCacheControlKHR<'static>;
+    pub type VkPhysicalDevicePipelineBinaryPropertiesKHR = PhysicalDevicePipelineBinaryPropertiesKHR<'static>;
     impl PipelineBinaryCreateInfoKHR<'_> {
         #[inline]
         pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPipelineBinaryCreateInfoKHR {
@@ -793,9 +755,7 @@ pub(super) mod ffi {
     }
     impl DevicePipelineBinaryInternalCacheControlKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkDevicePipelineBinaryInternalCacheControlKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkDevicePipelineBinaryInternalCacheControlKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -824,15 +784,9 @@ impl LoadDeviceFn for DeviceFn {
                 create_pipeline_binaries: transmute(
                     load(c"vkCreatePipelineBinariesKHR").ok_or(MissingEntryPointError)?,
                 ),
-                destroy_pipeline_binary: transmute(
-                    load(c"vkDestroyPipelineBinaryKHR").ok_or(MissingEntryPointError)?,
-                ),
-                get_pipeline_key: transmute(
-                    load(c"vkGetPipelineKeyKHR").ok_or(MissingEntryPointError)?,
-                ),
-                get_pipeline_binary_data: transmute(
-                    load(c"vkGetPipelineBinaryDataKHR").ok_or(MissingEntryPointError)?,
-                ),
+                destroy_pipeline_binary: transmute(load(c"vkDestroyPipelineBinaryKHR").ok_or(MissingEntryPointError)?),
+                get_pipeline_key: transmute(load(c"vkGetPipelineKeyKHR").ok_or(MissingEntryPointError)?),
+                get_pipeline_binary_data: transmute(load(c"vkGetPipelineBinaryDataKHR").ok_or(MissingEntryPointError)?),
                 release_captured_pipeline_data: transmute(
                     load(c"vkReleaseCapturedPipelineDataKHR").ok_or(MissingEntryPointError)?,
                 ),
@@ -852,12 +806,7 @@ impl DeviceFn {
         binaries: &mut PipelineBinaryHandlesInfoKHR<'_>,
     ) -> crate::Result<()> {
         unsafe {
-            let result = (self.create_pipeline_binaries)(
-                device,
-                create_info,
-                allocator.to_raw_ptr(),
-                binaries,
-            );
+            let result = (self.create_pipeline_binaries)(device, create_info, allocator.to_raw_ptr(), binaries);
 
             match result {
                 VkResult::SUCCESS => Ok(()),
@@ -886,8 +835,7 @@ impl DeviceFn {
         pipeline_key: &mut PipelineBinaryKeyKHR<'_>,
     ) -> crate::Result<()> {
         unsafe {
-            let result =
-                (self.get_pipeline_key)(device, pipeline_create_info.to_raw_ptr(), pipeline_key);
+            let result = (self.get_pipeline_key)(device, pipeline_create_info.to_raw_ptr(), pipeline_key);
 
             match result {
                 VkResult::SUCCESS => Ok(()),
@@ -946,8 +894,7 @@ impl DeviceFn {
         allocator: Option<&AllocationCallbacks<'_>>,
     ) -> crate::Result<()> {
         unsafe {
-            let result =
-                (self.release_captured_pipeline_data)(device, info, allocator.to_raw_ptr());
+            let result = (self.release_captured_pipeline_data)(device, info, allocator.to_raw_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(()),

@@ -44,8 +44,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for ExternalComputeQueueDeviceCreateInfoNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::EXTERNAL_COMPUTE_QUEUE_DEVICE_CREATE_INFO_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::EXTERNAL_COMPUTE_QUEUE_DEVICE_CREATE_INFO_NV;
     }
 
     unsafe impl Extends<DeviceCreateInfo<'_>> for ExternalComputeQueueDeviceCreateInfoNV<'_> {}
@@ -184,14 +183,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceExternalComputeQueuePropertiesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_EXTERNAL_COMPUTE_QUEUE_PROPERTIES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_EXTERNAL_COMPUTE_QUEUE_PROPERTIES_NV;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceExternalComputeQueuePropertiesNV<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceExternalComputeQueuePropertiesNV<'_> {}
 
     impl Default for PhysicalDeviceExternalComputeQueuePropertiesNV<'_> {
         fn default() -> Self {
@@ -246,12 +241,10 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkExternalComputeQueueNV = ExternalComputeQueueNV;
-    pub type VkExternalComputeQueueDeviceCreateInfoNV =
-        ExternalComputeQueueDeviceCreateInfoNV<'static>;
+    pub type VkExternalComputeQueueDeviceCreateInfoNV = ExternalComputeQueueDeviceCreateInfoNV<'static>;
     pub type VkExternalComputeQueueCreateInfoNV = ExternalComputeQueueCreateInfoNV<'static>;
     pub type VkExternalComputeQueueDataParamsNV = ExternalComputeQueueDataParamsNV<'static>;
-    pub type VkPhysicalDeviceExternalComputeQueuePropertiesNV =
-        PhysicalDeviceExternalComputeQueuePropertiesNV<'static>;
+    pub type VkPhysicalDeviceExternalComputeQueuePropertiesNV = PhysicalDeviceExternalComputeQueuePropertiesNV<'static>;
     impl ExternalComputeQueueDeviceCreateInfoNV<'_> {
         #[inline]
         pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkExternalComputeQueueDeviceCreateInfoNV {
@@ -272,9 +265,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceExternalComputeQueuePropertiesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceExternalComputeQueuePropertiesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceExternalComputeQueuePropertiesNV {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -339,9 +330,7 @@ impl DeviceFn {
         external_queue: ExternalComputeQueueNV,
         allocator: Option<&AllocationCallbacks<'_>>,
     ) {
-        unsafe {
-            (self.destroy_external_compute_queue)(device, external_queue, allocator.to_raw_ptr())
-        }
+        unsafe { (self.destroy_external_compute_queue)(device, external_queue, allocator.to_raw_ptr()) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetExternalComputeQueueDataNV.html>

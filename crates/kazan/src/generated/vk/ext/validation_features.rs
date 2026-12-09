@@ -39,18 +39,12 @@ pub(super) mod defs {
                     "enabled_validation_feature_count",
                     &self.enabled_validation_feature_count,
                 )
-                .field(
-                    "p_enabled_validation_features",
-                    &self.p_enabled_validation_features,
-                )
+                .field("p_enabled_validation_features", &self.p_enabled_validation_features)
                 .field(
                     "disabled_validation_feature_count",
                     &self.disabled_validation_feature_count,
                 )
-                .field(
-                    "p_disabled_validation_features",
-                    &self.p_disabled_validation_features,
-                )
+                .field("p_disabled_validation_features", &self.p_disabled_validation_features)
                 .finish()
         }
     }
@@ -87,8 +81,7 @@ pub(super) mod defs {
             mut self,
             enabled_validation_features: &'a [ValidationFeatureEnableEXT],
         ) -> Self {
-            self.enabled_validation_feature_count =
-                enabled_validation_features.len().try_into().unwrap();
+            self.enabled_validation_feature_count = enabled_validation_features.len().try_into().unwrap();
             self.p_enabled_validation_features = enabled_validation_features.as_ptr() as _;
             self
         }
@@ -98,8 +91,7 @@ pub(super) mod defs {
             mut self,
             disabled_validation_features: &'a [ValidationFeatureDisableEXT],
         ) -> Self {
-            self.disabled_validation_feature_count =
-                disabled_validation_features.len().try_into().unwrap();
+            self.disabled_validation_feature_count = disabled_validation_features.len().try_into().unwrap();
             self.p_disabled_validation_features = disabled_validation_features.as_ptr() as _;
             self
         }
@@ -131,9 +123,7 @@ pub(super) mod defs {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             let name = match *self {
                 Self::GPU_ASSISTED_EXT => Some("GPU_ASSISTED_EXT"),
-                Self::GPU_ASSISTED_RESERVE_BINDING_SLOT_EXT => {
-                    Some("GPU_ASSISTED_RESERVE_BINDING_SLOT_EXT")
-                }
+                Self::GPU_ASSISTED_RESERVE_BINDING_SLOT_EXT => Some("GPU_ASSISTED_RESERVE_BINDING_SLOT_EXT"),
                 Self::BEST_PRACTICES_EXT => Some("BEST_PRACTICES_EXT"),
                 Self::DEBUG_PRINTF_EXT => Some("DEBUG_PRINTF_EXT"),
                 Self::SYNCHRONIZATION_VALIDATION_EXT => Some("SYNCHRONIZATION_VALIDATION_EXT"),

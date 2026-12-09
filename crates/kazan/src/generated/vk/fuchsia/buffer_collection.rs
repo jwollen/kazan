@@ -46,8 +46,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for ImportMemoryBufferCollectionFUCHSIA<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::IMPORT_MEMORY_BUFFER_COLLECTION_FUCHSIA;
+        const STRUCTURE_TYPE: StructureType = StructureType::IMPORT_MEMORY_BUFFER_COLLECTION_FUCHSIA;
     }
 
     unsafe impl Extends<MemoryAllocateInfo<'_>> for ImportMemoryBufferCollectionFUCHSIA<'_> {}
@@ -103,8 +102,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for BufferCollectionImageCreateInfoFUCHSIA<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::BUFFER_COLLECTION_IMAGE_CREATE_INFO_FUCHSIA;
+        const STRUCTURE_TYPE: StructureType = StructureType::BUFFER_COLLECTION_IMAGE_CREATE_INFO_FUCHSIA;
     }
 
     unsafe impl Extends<ImageCreateInfo<'_>> for BufferCollectionImageCreateInfoFUCHSIA<'_> {}
@@ -160,8 +158,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for BufferCollectionBufferCreateInfoFUCHSIA<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::BUFFER_COLLECTION_BUFFER_CREATE_INFO_FUCHSIA;
+        const STRUCTURE_TYPE: StructureType = StructureType::BUFFER_COLLECTION_BUFFER_CREATE_INFO_FUCHSIA;
     }
 
     unsafe impl Extends<BufferCreateInfo<'_>> for BufferCollectionBufferCreateInfoFUCHSIA<'_> {}
@@ -339,10 +336,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn sysmem_color_space_index(
-            mut self,
-            sysmem_color_space_index: SysmemColorSpaceFUCHSIA<'a>,
-        ) -> Self {
+        pub fn sysmem_color_space_index(mut self, sysmem_color_space_index: SysmemColorSpaceFUCHSIA<'a>) -> Self {
             self.sysmem_color_space_index = sysmem_color_space_index;
             self
         }
@@ -357,10 +351,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn suggested_ycbcr_model(
-            mut self,
-            suggested_ycbcr_model: SamplerYcbcrModelConversion,
-        ) -> Self {
+        pub fn suggested_ycbcr_model(mut self, suggested_ycbcr_model: SamplerYcbcrModelConversion) -> Self {
             self.suggested_ycbcr_model = suggested_ycbcr_model;
             self
         }
@@ -372,19 +363,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn suggested_x_chroma_offset(
-            mut self,
-            suggested_x_chroma_offset: ChromaLocation,
-        ) -> Self {
+        pub fn suggested_x_chroma_offset(mut self, suggested_x_chroma_offset: ChromaLocation) -> Self {
             self.suggested_x_chroma_offset = suggested_x_chroma_offset;
             self
         }
 
         #[inline]
-        pub fn suggested_y_chroma_offset(
-            mut self,
-            suggested_y_chroma_offset: ChromaLocation,
-        ) -> Self {
+        pub fn suggested_y_chroma_offset(mut self, suggested_y_chroma_offset: ChromaLocation) -> Self {
             self.suggested_y_chroma_offset = suggested_y_chroma_offset;
             self
         }
@@ -411,10 +396,7 @@ pub(super) mod defs {
                 .field("p_next", &self.p_next)
                 .field("create_info", &self.create_info)
                 .field("required_format_features", &self.required_format_features)
-                .field(
-                    "buffer_collection_constraints",
-                    &self.buffer_collection_constraints,
-                )
+                .field("buffer_collection_constraints", &self.buffer_collection_constraints)
                 .finish()
         }
     }
@@ -444,10 +426,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn required_format_features(
-            mut self,
-            required_format_features: FormatFeatureFlags,
-        ) -> Self {
+        pub fn required_format_features(mut self, required_format_features: FormatFeatureFlags) -> Self {
             self.required_format_features = required_format_features;
             self
         }
@@ -567,10 +546,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn required_format_features(
-            mut self,
-            required_format_features: FormatFeatureFlags,
-        ) -> Self {
+        pub fn required_format_features(mut self, required_format_features: FormatFeatureFlags) -> Self {
             self.required_format_features = required_format_features;
             self
         }
@@ -617,10 +593,7 @@ pub(super) mod defs {
                 .field("p_next", &self.p_next)
                 .field("format_constraints_count", &self.format_constraints_count)
                 .field("p_format_constraints", &self.p_format_constraints)
-                .field(
-                    "buffer_collection_constraints",
-                    &self.buffer_collection_constraints,
-                )
+                .field("buffer_collection_constraints", &self.buffer_collection_constraints)
                 .field("flags", &self.flags)
                 .finish()
         }
@@ -646,10 +619,7 @@ pub(super) mod defs {
 
     impl<'a> ImageConstraintsInfoFUCHSIA<'a> {
         #[inline]
-        pub fn format_constraints(
-            mut self,
-            format_constraints: &'a [ImageFormatConstraintsInfoFUCHSIA<'_>],
-        ) -> Self {
+        pub fn format_constraints(mut self, format_constraints: &'a [ImageFormatConstraintsInfoFUCHSIA<'_>]) -> Self {
             self.format_constraints_count = format_constraints.len().try_into().unwrap();
             self.p_format_constraints = format_constraints.as_ptr() as _;
             self
@@ -694,10 +664,7 @@ pub(super) mod defs {
                 .field("p_next", &self.p_next)
                 .field("min_buffer_count", &self.min_buffer_count)
                 .field("max_buffer_count", &self.max_buffer_count)
-                .field(
-                    "min_buffer_count_for_camping",
-                    &self.min_buffer_count_for_camping,
-                )
+                .field("min_buffer_count_for_camping", &self.min_buffer_count_for_camping)
                 .field(
                     "min_buffer_count_for_dedicated_slack",
                     &self.min_buffer_count_for_dedicated_slack,
@@ -711,8 +678,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for BufferCollectionConstraintsInfoFUCHSIA<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::BUFFER_COLLECTION_CONSTRAINTS_INFO_FUCHSIA;
+        const STRUCTURE_TYPE: StructureType = StructureType::BUFFER_COLLECTION_CONSTRAINTS_INFO_FUCHSIA;
     }
 
     impl Default for BufferCollectionConstraintsInfoFUCHSIA<'_> {
@@ -750,19 +716,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn min_buffer_count_for_dedicated_slack(
-            mut self,
-            min_buffer_count_for_dedicated_slack: u32,
-        ) -> Self {
+        pub fn min_buffer_count_for_dedicated_slack(mut self, min_buffer_count_for_dedicated_slack: u32) -> Self {
             self.min_buffer_count_for_dedicated_slack = min_buffer_count_for_dedicated_slack;
             self
         }
 
         #[inline]
-        pub fn min_buffer_count_for_shared_slack(
-            mut self,
-            min_buffer_count_for_shared_slack: u32,
-        ) -> Self {
+        pub fn min_buffer_count_for_shared_slack(mut self, min_buffer_count_for_shared_slack: u32) -> Self {
             self.min_buffer_count_for_shared_slack = min_buffer_count_for_shared_slack;
             self
         }
@@ -857,19 +817,17 @@ pub(super) mod defs {
         p_collection: *mut BufferCollectionFUCHSIA,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkSetBufferCollectionBufferConstraintsFUCHSIA.html>
-    pub type PFN_vkSetBufferCollectionBufferConstraintsFUCHSIA =
-        unsafe extern "system" fn(
-            device: Device,
-            collection: BufferCollectionFUCHSIA,
-            p_buffer_constraints_info: *const BufferConstraintsInfoFUCHSIA<'_>,
-        ) -> vk::Result;
+    pub type PFN_vkSetBufferCollectionBufferConstraintsFUCHSIA = unsafe extern "system" fn(
+        device: Device,
+        collection: BufferCollectionFUCHSIA,
+        p_buffer_constraints_info: *const BufferConstraintsInfoFUCHSIA<'_>,
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkSetBufferCollectionImageConstraintsFUCHSIA.html>
-    pub type PFN_vkSetBufferCollectionImageConstraintsFUCHSIA =
-        unsafe extern "system" fn(
-            device: Device,
-            collection: BufferCollectionFUCHSIA,
-            p_image_constraints_info: *const ImageConstraintsInfoFUCHSIA<'_>,
-        ) -> vk::Result;
+    pub type PFN_vkSetBufferCollectionImageConstraintsFUCHSIA = unsafe extern "system" fn(
+        device: Device,
+        collection: BufferCollectionFUCHSIA,
+        p_image_constraints_info: *const ImageConstraintsInfoFUCHSIA<'_>,
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkDestroyBufferCollectionFUCHSIA.html>
     pub type PFN_vkDestroyBufferCollectionFUCHSIA = unsafe extern "system" fn(
         device: Device,
@@ -881,8 +839,7 @@ pub(super) mod defs {
         device: Device,
         collection: BufferCollectionFUCHSIA,
         p_properties: *mut BufferCollectionPropertiesFUCHSIA<'_>,
-    )
-        -> vk::Result;
+    ) -> vk::Result;
 }
 
 #[cfg(feature = "ffi")]
@@ -892,18 +849,15 @@ pub(super) mod ffi {
 
     pub type VkBufferCollectionFUCHSIA = BufferCollectionFUCHSIA;
     pub type VkImportMemoryBufferCollectionFUCHSIA = ImportMemoryBufferCollectionFUCHSIA<'static>;
-    pub type VkBufferCollectionImageCreateInfoFUCHSIA =
-        BufferCollectionImageCreateInfoFUCHSIA<'static>;
-    pub type VkBufferCollectionBufferCreateInfoFUCHSIA =
-        BufferCollectionBufferCreateInfoFUCHSIA<'static>;
+    pub type VkBufferCollectionImageCreateInfoFUCHSIA = BufferCollectionImageCreateInfoFUCHSIA<'static>;
+    pub type VkBufferCollectionBufferCreateInfoFUCHSIA = BufferCollectionBufferCreateInfoFUCHSIA<'static>;
     pub type VkBufferCollectionCreateInfoFUCHSIA = BufferCollectionCreateInfoFUCHSIA<'static>;
     pub type VkBufferCollectionPropertiesFUCHSIA = BufferCollectionPropertiesFUCHSIA<'static>;
     pub type VkBufferConstraintsInfoFUCHSIA = BufferConstraintsInfoFUCHSIA<'static>;
     pub type VkSysmemColorSpaceFUCHSIA = SysmemColorSpaceFUCHSIA<'static>;
     pub type VkImageFormatConstraintsInfoFUCHSIA = ImageFormatConstraintsInfoFUCHSIA<'static>;
     pub type VkImageConstraintsInfoFUCHSIA = ImageConstraintsInfoFUCHSIA<'static>;
-    pub type VkBufferCollectionConstraintsInfoFUCHSIA =
-        BufferCollectionConstraintsInfoFUCHSIA<'static>;
+    pub type VkBufferCollectionConstraintsInfoFUCHSIA = BufferCollectionConstraintsInfoFUCHSIA<'static>;
     pub type VkImageFormatConstraintsFlagsFUCHSIA = ImageFormatConstraintsFlagsFUCHSIA;
     pub type VkImageConstraintsInfoFlagsFUCHSIA = ImageConstraintsInfoFlagsFUCHSIA;
     pub type VkImageConstraintsInfoFlagBitsFUCHSIA = ImageConstraintsInfoFlagBitsFUCHSIA;
@@ -987,19 +941,16 @@ impl LoadDeviceFn for DeviceFn {
                     load(c"vkCreateBufferCollectionFUCHSIA").ok_or(MissingEntryPointError)?,
                 ),
                 set_buffer_collection_image_constraints: transmute(
-                    load(c"vkSetBufferCollectionImageConstraintsFUCHSIA")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkSetBufferCollectionImageConstraintsFUCHSIA").ok_or(MissingEntryPointError)?,
                 ),
                 set_buffer_collection_buffer_constraints: transmute(
-                    load(c"vkSetBufferCollectionBufferConstraintsFUCHSIA")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkSetBufferCollectionBufferConstraintsFUCHSIA").ok_or(MissingEntryPointError)?,
                 ),
                 destroy_buffer_collection: transmute(
                     load(c"vkDestroyBufferCollectionFUCHSIA").ok_or(MissingEntryPointError)?,
                 ),
                 get_buffer_collection_properties: transmute(
-                    load(c"vkGetBufferCollectionPropertiesFUCHSIA")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetBufferCollectionPropertiesFUCHSIA").ok_or(MissingEntryPointError)?,
                 ),
             })
         }
@@ -1017,12 +968,8 @@ impl DeviceFn {
     ) -> crate::Result<BufferCollectionFUCHSIA> {
         unsafe {
             let mut collection = core::mem::MaybeUninit::uninit();
-            let result = (self.create_buffer_collection)(
-                device,
-                create_info,
-                allocator.to_raw_ptr(),
-                collection.as_mut_ptr(),
-            );
+            let result =
+                (self.create_buffer_collection)(device, create_info, allocator.to_raw_ptr(), collection.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(collection.assume_init()),
@@ -1040,11 +987,7 @@ impl DeviceFn {
         image_constraints_info: &ImageConstraintsInfoFUCHSIA<'_>,
     ) -> crate::Result<()> {
         unsafe {
-            let result = (self.set_buffer_collection_image_constraints)(
-                device,
-                collection,
-                image_constraints_info,
-            );
+            let result = (self.set_buffer_collection_image_constraints)(device, collection, image_constraints_info);
 
             match result {
                 VkResult::SUCCESS => Ok(()),
@@ -1062,11 +1005,7 @@ impl DeviceFn {
         buffer_constraints_info: &BufferConstraintsInfoFUCHSIA<'_>,
     ) -> crate::Result<()> {
         unsafe {
-            let result = (self.set_buffer_collection_buffer_constraints)(
-                device,
-                collection,
-                buffer_constraints_info,
-            );
+            let result = (self.set_buffer_collection_buffer_constraints)(device, collection, buffer_constraints_info);
 
             match result {
                 VkResult::SUCCESS => Ok(()),

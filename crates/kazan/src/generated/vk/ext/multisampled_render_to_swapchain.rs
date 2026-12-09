@@ -38,8 +38,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for SwapchainFlagsSurfaceCapabilitiesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::SWAPCHAIN_FLAGS_SURFACE_CAPABILITIES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::SWAPCHAIN_FLAGS_SURFACE_CAPABILITIES_EXT;
     }
 
     unsafe impl Extends<SurfaceCapabilities2KHR<'_>> for SwapchainFlagsSurfaceCapabilitiesEXT<'_> {}
@@ -57,10 +56,7 @@ pub(super) mod defs {
 
     impl<'a> SwapchainFlagsSurfaceCapabilitiesEXT<'a> {
         #[inline]
-        pub fn swapchain_supported_flags(
-            mut self,
-            swapchain_supported_flags: SwapchainCreateFlagsKHR,
-        ) -> Self {
+        pub fn swapchain_supported_flags(mut self, swapchain_supported_flags: SwapchainCreateFlagsKHR) -> Self {
             self.swapchain_supported_flags = swapchain_supported_flags;
             self
         }
@@ -96,14 +92,8 @@ pub(super) mod defs {
             StructureType::PHYSICAL_DEVICE_MULTISAMPLED_RENDER_TO_SWAPCHAIN_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceMultisampledRenderToSwapchainFeaturesEXT<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceMultisampledRenderToSwapchainFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceMultisampledRenderToSwapchainFeaturesEXT<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceMultisampledRenderToSwapchainFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceMultisampledRenderToSwapchainFeaturesEXT<'_> {
         fn default() -> Self {
@@ -118,10 +108,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceMultisampledRenderToSwapchainFeaturesEXT<'a> {
         #[inline]
-        pub fn multisampled_render_to_swapchain(
-            mut self,
-            multisampled_render_to_swapchain: bool,
-        ) -> Self {
+        pub fn multisampled_render_to_swapchain(mut self, multisampled_render_to_swapchain: bool) -> Self {
             self.multisampled_render_to_swapchain = multisampled_render_to_swapchain.into();
             self
         }
@@ -144,9 +131,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceMultisampledRenderToSwapchainFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceMultisampledRenderToSwapchainFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceMultisampledRenderToSwapchainFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

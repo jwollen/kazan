@@ -40,10 +40,7 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceConservativeRasterizationPropertiesEXT")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "primitive_overestimation_size",
-                    &self.primitive_overestimation_size,
-                )
+                .field("primitive_overestimation_size", &self.primitive_overestimation_size)
                 .field(
                     "max_extra_primitive_overestimation_size",
                     &self.max_extra_primitive_overestimation_size,
@@ -57,14 +54,8 @@ pub(super) mod defs {
                     "conservative_point_and_line_rasterization",
                     &self.conservative_point_and_line_rasterization,
                 )
-                .field(
-                    "degenerate_triangles_rasterized",
-                    &self.degenerate_triangles_rasterized,
-                )
-                .field(
-                    "degenerate_lines_rasterized",
-                    &self.degenerate_lines_rasterized,
-                )
+                .field("degenerate_triangles_rasterized", &self.degenerate_triangles_rasterized)
+                .field("degenerate_lines_rasterized", &self.degenerate_lines_rasterized)
                 .field(
                     "fully_covered_fragment_shader_input_variable",
                     &self.fully_covered_fragment_shader_input_variable,
@@ -78,14 +69,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceConservativeRasterizationPropertiesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_CONSERVATIVE_RASTERIZATION_PROPERTIES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_CONSERVATIVE_RASTERIZATION_PROPERTIES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceConservativeRasterizationPropertiesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceConservativeRasterizationPropertiesEXT<'_> {}
 
     impl Default for PhysicalDeviceConservativeRasterizationPropertiesEXT<'_> {
         fn default() -> Self {
@@ -114,10 +101,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn max_extra_primitive_overestimation_size(
-            mut self,
-            max_extra_primitive_overestimation_size: f32,
-        ) -> Self {
+        pub fn max_extra_primitive_overestimation_size(mut self, max_extra_primitive_overestimation_size: f32) -> Self {
             self.max_extra_primitive_overestimation_size = max_extra_primitive_overestimation_size;
             self
         }
@@ -127,8 +111,7 @@ pub(super) mod defs {
             mut self,
             extra_primitive_overestimation_size_granularity: f32,
         ) -> Self {
-            self.extra_primitive_overestimation_size_granularity =
-                extra_primitive_overestimation_size_granularity;
+            self.extra_primitive_overestimation_size_granularity = extra_primitive_overestimation_size_granularity;
             self
         }
 
@@ -143,16 +126,12 @@ pub(super) mod defs {
             mut self,
             conservative_point_and_line_rasterization: bool,
         ) -> Self {
-            self.conservative_point_and_line_rasterization =
-                conservative_point_and_line_rasterization.into();
+            self.conservative_point_and_line_rasterization = conservative_point_and_line_rasterization.into();
             self
         }
 
         #[inline]
-        pub fn degenerate_triangles_rasterized(
-            mut self,
-            degenerate_triangles_rasterized: bool,
-        ) -> Self {
+        pub fn degenerate_triangles_rasterized(mut self, degenerate_triangles_rasterized: bool) -> Self {
             self.degenerate_triangles_rasterized = degenerate_triangles_rasterized.into();
             self
         }
@@ -168,8 +147,7 @@ pub(super) mod defs {
             mut self,
             fully_covered_fragment_shader_input_variable: bool,
         ) -> Self {
-            self.fully_covered_fragment_shader_input_variable =
-                fully_covered_fragment_shader_input_variable.into();
+            self.fully_covered_fragment_shader_input_variable = fully_covered_fragment_shader_input_variable.into();
             self
         }
 
@@ -178,8 +156,7 @@ pub(super) mod defs {
             mut self,
             conservative_rasterization_post_depth_coverage: bool,
         ) -> Self {
-            self.conservative_rasterization_post_depth_coverage =
-                conservative_rasterization_post_depth_coverage.into();
+            self.conservative_rasterization_post_depth_coverage = conservative_rasterization_post_depth_coverage.into();
             self
         }
     }
@@ -204,10 +181,7 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("flags", &self.flags)
-                .field(
-                    "conservative_rasterization_mode",
-                    &self.conservative_rasterization_mode,
-                )
+                .field("conservative_rasterization_mode", &self.conservative_rasterization_mode)
                 .field(
                     "extra_primitive_overestimation_size",
                     &self.extra_primitive_overestimation_size,
@@ -217,8 +191,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PipelineRasterizationConservativeStateCreateInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PIPELINE_RASTERIZATION_CONSERVATIVE_STATE_CREATE_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PIPELINE_RASTERIZATION_CONSERVATIVE_STATE_CREATE_INFO_EXT;
     }
 
     unsafe impl Extends<PipelineRasterizationStateCreateInfo<'_>>
@@ -241,10 +214,7 @@ pub(super) mod defs {
 
     impl<'a> PipelineRasterizationConservativeStateCreateInfoEXT<'a> {
         #[inline]
-        pub fn flags(
-            mut self,
-            flags: PipelineRasterizationConservativeStateCreateFlagsEXT,
-        ) -> Self {
+        pub fn flags(mut self, flags: PipelineRasterizationConservativeStateCreateFlagsEXT) -> Self {
             self.flags = flags;
             self
         }
@@ -259,10 +229,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn extra_primitive_overestimation_size(
-            mut self,
-            extra_primitive_overestimation_size: f32,
-        ) -> Self {
+        pub fn extra_primitive_overestimation_size(mut self, extra_primitive_overestimation_size: f32) -> Self {
             self.extra_primitive_overestimation_size = extra_primitive_overestimation_size;
             self
         }
@@ -331,17 +298,13 @@ pub(super) mod ffi {
         PipelineRasterizationConservativeStateCreateFlagsEXT;
     impl PhysicalDeviceConservativeRasterizationPropertiesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceConservativeRasterizationPropertiesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceConservativeRasterizationPropertiesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PipelineRasterizationConservativeStateCreateInfoEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPipelineRasterizationConservativeStateCreateInfoEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPipelineRasterizationConservativeStateCreateInfoEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

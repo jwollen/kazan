@@ -43,13 +43,7 @@ pub fn generate(analysis: &analysis::Analysis, root: &Path) -> Result<()> {
     let modules: Vec<_> = Module::from_registry(registry).collect();
 
     for (module_index, module) in modules.iter().enumerate() {
-        generate_module(
-            analysis,
-            &output_dir,
-            &mut vendor_modules,
-            module_index,
-            module,
-        )?;
+        generate_module(analysis, &output_dir, &mut vendor_modules, module_index, module)?;
     }
 
     fs::create_dir_all(&output_dir)?;
@@ -161,15 +155,12 @@ fn generate_module(
     let provisional = matches!(module, Module::Extension(ext) if ext.provisional);
     let has_defs = !items.is_empty();
     let has_ffi = has_defs && items.has_ffi_types();
-    vendor_modules
-        .entry(vendor.clone())
-        .or_default()
-        .push(ModuleEntry {
-            name: module_name.clone(),
-            provisional,
-            has_defs,
-            has_ffi,
-        });
+    vendor_modules.entry(vendor.clone()).or_default().push(ModuleEntry {
+        name: module_name.clone(),
+        provisional,
+        has_defs,
+        has_ffi,
+    });
 
     let vendor_path = match vendor {
         Some(ref vendor) => output_dir.join(vendor),
@@ -202,11 +193,7 @@ fn generate_module(
     )?;
 
     if let Module::Extension(extension) = module {
-        writeln!(
-            file,
-            "pub const EXTENSION_NAME: &CStr = c\"{0}\";\n",
-            extension.name
-        )?;
+        writeln!(file, "pub const EXTENSION_NAME: &CStr = c\"{0}\";\n", extension.name)?;
     }
 
     if let Module::Version(version) = module {
@@ -248,11 +235,7 @@ fn generate_module(
 
         emit::enumeration::generate_bitmasks(&mut file, analysis, &items.bitmask_types)?;
 
-        emit::func_pointer::generate_func_pointer_typedefs(
-            &mut file,
-            analysis,
-            &items.funcpointers,
-        )?;
+        emit::func_pointer::generate_func_pointer_typedefs(&mut file, analysis, &items.funcpointers)?;
         emit::func_pointer::generate_command_func_pointers(&mut file, analysis, &items.commands)?;
 
         writeln!(file, "}}\n")?;

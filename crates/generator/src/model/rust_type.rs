@@ -176,10 +176,7 @@ impl RustType {
                 mutable,
                 inner,
             } => {
-                let lt = lifetime
-                    .as_ref()
-                    .map(|lt| format!("'{lt} "))
-                    .unwrap_or_default();
+                let lt = lifetime.as_ref().map(|lt| format!("'{lt} ")).unwrap_or_default();
                 let mutability = if *mutable { "mut " } else { "" };
                 let inner = inner.to_tokens();
                 format!("&{lt}{mutability}{inner}")
@@ -197,10 +194,7 @@ impl RustType {
                 mutable,
                 element,
             } => {
-                let lt = lifetime
-                    .as_ref()
-                    .map(|lt| format!("'{lt} "))
-                    .unwrap_or_default();
+                let lt = lifetime.as_ref().map(|lt| format!("'{lt} ")).unwrap_or_default();
                 let mutability = if *mutable { "mut " } else { "" };
                 let element = element.to_tokens();
                 format!("&{lt}{mutability}[{element}]")
@@ -222,10 +216,7 @@ impl RustType {
                 }
             }
             RustType::SliceOrLen { lifetime, element } => {
-                let lt = lifetime
-                    .as_ref()
-                    .map(|lt| format!("'{lt}, "))
-                    .unwrap_or_default();
+                let lt = lifetime.as_ref().map(|lt| format!("'{lt}, ")).unwrap_or_default();
                 let element = element.to_tokens();
                 format!("SliceOrLen<{lt}{element}>")
             }
@@ -273,19 +264,13 @@ impl RustType {
         match self {
             RustType::Primitive(_) | RustType::Unit => false,
             RustType::Named { lifetime, .. } => lifetime.is_some(),
-            RustType::Ref {
-                lifetime, inner, ..
-            } => lifetime.is_some() || inner.has_lifetime(),
+            RustType::Ref { lifetime, inner, .. } => lifetime.is_some() || inner.has_lifetime(),
             RustType::RawPtr { inner, .. } => inner.has_lifetime(),
-            RustType::Slice {
-                lifetime, element, ..
-            } => lifetime.is_some() || element.has_lifetime(),
+            RustType::Slice { lifetime, element, .. } => lifetime.is_some() || element.has_lifetime(),
             RustType::Array { element, .. } => element.has_lifetime(),
             RustType::Option(inner) => inner.has_lifetime(),
             RustType::Tuple(elements) => elements.iter().any(|e| e.has_lifetime()),
-            RustType::SliceOrLen {
-                lifetime, element, ..
-            } => lifetime.is_some() || element.has_lifetime(),
+            RustType::SliceOrLen { lifetime, element, .. } => lifetime.is_some() || element.has_lifetime(),
             RustType::ImplEnumerateInto(inner) => inner.has_lifetime(),
         }
     }
@@ -296,18 +281,12 @@ impl RustType {
         let name = name.into();
         match RustPrimitiveType::parse(&name) {
             Some(p) => RustType::Primitive(p),
-            None => RustType::Named {
-                name,
-                lifetime: None,
-            },
+            None => RustType::Named { name, lifetime: None },
         }
     }
 
     /// Create a named type with a lifetime.
-    pub fn named_with_lifetime(
-        name: impl Into<Cow<'static, str>>,
-        lifetime: impl Into<Cow<'static, str>>,
-    ) -> Self {
+    pub fn named_with_lifetime(name: impl Into<Cow<'static, str>>, lifetime: impl Into<Cow<'static, str>>) -> Self {
         RustType::Named {
             name: name.into(),
             lifetime: Some(lifetime.into()),
@@ -351,10 +330,7 @@ mod tests {
 
     #[test]
     fn named_with_lifetime() {
-        assert_eq!(
-            RustType::named_with_lifetime("Foo", "a").to_tokens(),
-            "Foo<'a>"
-        );
+        assert_eq!(RustType::named_with_lifetime("Foo", "a").to_tokens(), "Foo<'a>");
     }
 
     #[test]
@@ -443,9 +419,7 @@ mod tests {
 
     #[test]
     fn nested_option_ref_slice() {
-        let ty = RustType::named("Foo")
-            .into_slice(Some("a".into()), false)
-            .optional();
+        let ty = RustType::named("Foo").into_slice(Some("a".into()), false).optional();
         assert_eq!(ty.to_tokens(), "Option<&'a [Foo]>");
     }
 

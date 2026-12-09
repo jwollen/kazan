@@ -38,8 +38,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DedicatedAllocationImageCreateInfoNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DEDICATED_ALLOCATION_IMAGE_CREATE_INFO_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::DEDICATED_ALLOCATION_IMAGE_CREATE_INFO_NV;
     }
 
     unsafe impl Extends<ImageCreateInfo<'_>> for DedicatedAllocationImageCreateInfoNV<'_> {}
@@ -86,8 +85,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DedicatedAllocationBufferCreateInfoNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DEDICATED_ALLOCATION_BUFFER_CREATE_INFO_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::DEDICATED_ALLOCATION_BUFFER_CREATE_INFO_NV;
     }
 
     unsafe impl Extends<BufferCreateInfo<'_>> for DedicatedAllocationBufferCreateInfoNV<'_> {}
@@ -136,8 +134,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DedicatedAllocationMemoryAllocateInfoNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DEDICATED_ALLOCATION_MEMORY_ALLOCATE_INFO_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::DEDICATED_ALLOCATION_MEMORY_ALLOCATE_INFO_NV;
     }
 
     unsafe impl Extends<MemoryAllocateInfo<'_>> for DedicatedAllocationMemoryAllocateInfoNV<'_> {}
@@ -175,10 +172,8 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkDedicatedAllocationImageCreateInfoNV = DedicatedAllocationImageCreateInfoNV<'static>;
-    pub type VkDedicatedAllocationBufferCreateInfoNV =
-        DedicatedAllocationBufferCreateInfoNV<'static>;
-    pub type VkDedicatedAllocationMemoryAllocateInfoNV =
-        DedicatedAllocationMemoryAllocateInfoNV<'static>;
+    pub type VkDedicatedAllocationBufferCreateInfoNV = DedicatedAllocationBufferCreateInfoNV<'static>;
+    pub type VkDedicatedAllocationMemoryAllocateInfoNV = DedicatedAllocationMemoryAllocateInfoNV<'static>;
     impl DedicatedAllocationImageCreateInfoNV<'_> {
         #[inline]
         pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkDedicatedAllocationImageCreateInfoNV {

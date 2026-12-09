@@ -74,8 +74,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceCustomResolveFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_CUSTOM_RESOLVE_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_CUSTOM_RESOLVE_FEATURES_EXT;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceCustomResolveFeaturesEXT<'_> {}
@@ -123,10 +122,7 @@ pub(super) mod defs {
                 .field("p_next", &self.p_next)
                 .field("custom_resolve", &self.custom_resolve)
                 .field("color_attachment_count", &self.color_attachment_count)
-                .field(
-                    "p_color_attachment_formats",
-                    &self.p_color_attachment_formats,
-                )
+                .field("p_color_attachment_formats", &self.p_color_attachment_formats)
                 .field("depth_attachment_format", &self.depth_attachment_format)
                 .field("stencil_attachment_format", &self.stencil_attachment_format)
                 .finish()
@@ -196,8 +192,7 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkBeginCustomResolveInfoEXT = BeginCustomResolveInfoEXT<'static>;
-    pub type VkPhysicalDeviceCustomResolveFeaturesEXT =
-        PhysicalDeviceCustomResolveFeaturesEXT<'static>;
+    pub type VkPhysicalDeviceCustomResolveFeaturesEXT = PhysicalDeviceCustomResolveFeaturesEXT<'static>;
     pub type VkCustomResolveCreateInfoEXT = CustomResolveCreateInfoEXT<'static>;
     impl BeginCustomResolveInfoEXT<'_> {
         #[inline]
@@ -243,11 +238,6 @@ impl DeviceFn {
         command_buffer: CommandBuffer,
         begin_custom_resolve_info: Option<&BeginCustomResolveInfoEXT<'_>>,
     ) {
-        unsafe {
-            (self.cmd_begin_custom_resolve.unwrap())(
-                command_buffer,
-                begin_custom_resolve_info.to_raw_ptr(),
-            )
-        }
+        unsafe { (self.cmd_begin_custom_resolve.unwrap())(command_buffer, begin_custom_resolve_info.to_raw_ptr()) }
     }
 }

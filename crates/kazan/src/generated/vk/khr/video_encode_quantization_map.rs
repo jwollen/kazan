@@ -32,17 +32,13 @@ pub(super) mod defs {
             f.debug_struct("VideoEncodeQuantizationMapCapabilitiesKHR")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "max_quantization_map_extent",
-                    &self.max_quantization_map_extent,
-                )
+                .field("max_quantization_map_extent", &self.max_quantization_map_extent)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoEncodeQuantizationMapCapabilitiesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_ENCODE_QUANTIZATION_MAP_CAPABILITIES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_ENCODE_QUANTIZATION_MAP_CAPABILITIES_KHR;
     }
 
     unsafe impl Extends<VideoCapabilitiesKHR<'_>> for VideoEncodeQuantizationMapCapabilitiesKHR<'_> {}
@@ -60,10 +56,7 @@ pub(super) mod defs {
 
     impl<'a> VideoEncodeQuantizationMapCapabilitiesKHR<'a> {
         #[inline]
-        pub fn max_quantization_map_extent(
-            mut self,
-            max_quantization_map_extent: Extent2D,
-        ) -> Self {
+        pub fn max_quantization_map_extent(mut self, max_quantization_map_extent: Extent2D) -> Self {
             self.max_quantization_map_extent = max_quantization_map_extent;
             self
         }
@@ -94,14 +87,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoEncodeH264QuantizationMapCapabilitiesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_ENCODE_H264_QUANTIZATION_MAP_CAPABILITIES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_ENCODE_H264_QUANTIZATION_MAP_CAPABILITIES_KHR;
     }
 
-    unsafe impl Extends<VideoCapabilitiesKHR<'_>>
-        for VideoEncodeH264QuantizationMapCapabilitiesKHR<'_>
-    {
-    }
+    unsafe impl Extends<VideoCapabilitiesKHR<'_>> for VideoEncodeH264QuantizationMapCapabilitiesKHR<'_> {}
 
     impl Default for VideoEncodeH264QuantizationMapCapabilitiesKHR<'_> {
         fn default() -> Self {
@@ -154,14 +143,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoEncodeH265QuantizationMapCapabilitiesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_ENCODE_H265_QUANTIZATION_MAP_CAPABILITIES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_ENCODE_H265_QUANTIZATION_MAP_CAPABILITIES_KHR;
     }
 
-    unsafe impl Extends<VideoCapabilitiesKHR<'_>>
-        for VideoEncodeH265QuantizationMapCapabilitiesKHR<'_>
-    {
-    }
+    unsafe impl Extends<VideoCapabilitiesKHR<'_>> for VideoEncodeH265QuantizationMapCapabilitiesKHR<'_> {}
 
     impl Default for VideoEncodeH265QuantizationMapCapabilitiesKHR<'_> {
         fn default() -> Self {
@@ -214,8 +199,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoEncodeAV1QuantizationMapCapabilitiesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_ENCODE_AV1_QUANTIZATION_MAP_CAPABILITIES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_ENCODE_AV1_QUANTIZATION_MAP_CAPABILITIES_KHR;
     }
 
     unsafe impl Extends<VideoCapabilitiesKHR<'_>> for VideoEncodeAV1QuantizationMapCapabilitiesKHR<'_> {}
@@ -263,17 +247,13 @@ pub(super) mod defs {
             f.debug_struct("VideoFormatQuantizationMapPropertiesKHR")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "quantization_map_texel_size",
-                    &self.quantization_map_texel_size,
-                )
+                .field("quantization_map_texel_size", &self.quantization_map_texel_size)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoFormatQuantizationMapPropertiesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_FORMAT_QUANTIZATION_MAP_PROPERTIES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_FORMAT_QUANTIZATION_MAP_PROPERTIES_KHR;
     }
 
     unsafe impl Extends<VideoFormatPropertiesKHR<'_>> for VideoFormatQuantizationMapPropertiesKHR<'_> {}
@@ -291,10 +271,7 @@ pub(super) mod defs {
 
     impl<'a> VideoFormatQuantizationMapPropertiesKHR<'a> {
         #[inline]
-        pub fn quantization_map_texel_size(
-            mut self,
-            quantization_map_texel_size: Extent2D,
-        ) -> Self {
+        pub fn quantization_map_texel_size(mut self, quantization_map_texel_size: Extent2D) -> Self {
             self.quantization_map_texel_size = quantization_map_texel_size;
             self
         }
@@ -323,14 +300,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoFormatH265QuantizationMapPropertiesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_FORMAT_H265_QUANTIZATION_MAP_PROPERTIES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_FORMAT_H265_QUANTIZATION_MAP_PROPERTIES_KHR;
     }
 
-    unsafe impl Extends<VideoFormatPropertiesKHR<'_>>
-        for VideoFormatH265QuantizationMapPropertiesKHR<'_>
-    {
-    }
+    unsafe impl Extends<VideoFormatPropertiesKHR<'_>> for VideoFormatH265QuantizationMapPropertiesKHR<'_> {}
 
     impl Default for VideoFormatH265QuantizationMapPropertiesKHR<'_> {
         fn default() -> Self {
@@ -345,10 +318,7 @@ pub(super) mod defs {
 
     impl<'a> VideoFormatH265QuantizationMapPropertiesKHR<'a> {
         #[inline]
-        pub fn compatible_ctb_sizes(
-            mut self,
-            compatible_ctb_sizes: VideoEncodeH265CtbSizeFlagsKHR,
-        ) -> Self {
+        pub fn compatible_ctb_sizes(mut self, compatible_ctb_sizes: VideoEncodeH265CtbSizeFlagsKHR) -> Self {
             self.compatible_ctb_sizes = compatible_ctb_sizes;
             self
         }
@@ -371,23 +341,16 @@ pub(super) mod defs {
             f.debug_struct("VideoFormatAV1QuantizationMapPropertiesKHR")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "compatible_superblock_sizes",
-                    &self.compatible_superblock_sizes,
-                )
+                .field("compatible_superblock_sizes", &self.compatible_superblock_sizes)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoFormatAV1QuantizationMapPropertiesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_FORMAT_AV1_QUANTIZATION_MAP_PROPERTIES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_FORMAT_AV1_QUANTIZATION_MAP_PROPERTIES_KHR;
     }
 
-    unsafe impl Extends<VideoFormatPropertiesKHR<'_>>
-        for VideoFormatAV1QuantizationMapPropertiesKHR<'_>
-    {
-    }
+    unsafe impl Extends<VideoFormatPropertiesKHR<'_>> for VideoFormatAV1QuantizationMapPropertiesKHR<'_> {}
 
     impl Default for VideoFormatAV1QuantizationMapPropertiesKHR<'_> {
         fn default() -> Self {
@@ -484,17 +447,12 @@ pub(super) mod defs {
             f.debug_struct("VideoEncodeQuantizationMapSessionParametersCreateInfoKHR")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "quantization_map_texel_size",
-                    &self.quantization_map_texel_size,
-                )
+                .field("quantization_map_texel_size", &self.quantization_map_texel_size)
                 .finish()
         }
     }
 
-    unsafe impl<'a> TaggedStructure<'a>
-        for VideoEncodeQuantizationMapSessionParametersCreateInfoKHR<'a>
-    {
+    unsafe impl<'a> TaggedStructure<'a> for VideoEncodeQuantizationMapSessionParametersCreateInfoKHR<'a> {
         const STRUCTURE_TYPE: StructureType =
             StructureType::VIDEO_ENCODE_QUANTIZATION_MAP_SESSION_PARAMETERS_CREATE_INFO_KHR;
     }
@@ -517,10 +475,7 @@ pub(super) mod defs {
 
     impl<'a> VideoEncodeQuantizationMapSessionParametersCreateInfoKHR<'a> {
         #[inline]
-        pub fn quantization_map_texel_size(
-            mut self,
-            quantization_map_texel_size: Extent2D,
-        ) -> Self {
+        pub fn quantization_map_texel_size(mut self, quantization_map_texel_size: Extent2D) -> Self {
             self.quantization_map_texel_size = quantization_map_texel_size;
             self
         }
@@ -543,27 +498,17 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceVideoEncodeQuantizationMapFeaturesKHR")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "video_encode_quantization_map",
-                    &self.video_encode_quantization_map,
-                )
+                .field("video_encode_quantization_map", &self.video_encode_quantization_map)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceVideoEncodeQuantizationMapFeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_VIDEO_ENCODE_QUANTIZATION_MAP_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_VIDEO_ENCODE_QUANTIZATION_MAP_FEATURES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceVideoEncodeQuantizationMapFeaturesKHR<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceVideoEncodeQuantizationMapFeaturesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceVideoEncodeQuantizationMapFeaturesKHR<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceVideoEncodeQuantizationMapFeaturesKHR<'_> {}
 
     impl Default for PhysicalDeviceVideoEncodeQuantizationMapFeaturesKHR<'_> {
         fn default() -> Self {
@@ -578,10 +523,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceVideoEncodeQuantizationMapFeaturesKHR<'a> {
         #[inline]
-        pub fn video_encode_quantization_map(
-            mut self,
-            video_encode_quantization_map: bool,
-        ) -> Self {
+        pub fn video_encode_quantization_map(mut self, video_encode_quantization_map: bool) -> Self {
             self.video_encode_quantization_map = video_encode_quantization_map.into();
             self
         }
@@ -593,20 +535,13 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkVideoEncodeQuantizationMapCapabilitiesKHR =
-        VideoEncodeQuantizationMapCapabilitiesKHR<'static>;
-    pub type VkVideoEncodeH264QuantizationMapCapabilitiesKHR =
-        VideoEncodeH264QuantizationMapCapabilitiesKHR<'static>;
-    pub type VkVideoEncodeH265QuantizationMapCapabilitiesKHR =
-        VideoEncodeH265QuantizationMapCapabilitiesKHR<'static>;
-    pub type VkVideoEncodeAV1QuantizationMapCapabilitiesKHR =
-        VideoEncodeAV1QuantizationMapCapabilitiesKHR<'static>;
-    pub type VkVideoFormatQuantizationMapPropertiesKHR =
-        VideoFormatQuantizationMapPropertiesKHR<'static>;
-    pub type VkVideoFormatH265QuantizationMapPropertiesKHR =
-        VideoFormatH265QuantizationMapPropertiesKHR<'static>;
-    pub type VkVideoFormatAV1QuantizationMapPropertiesKHR =
-        VideoFormatAV1QuantizationMapPropertiesKHR<'static>;
+    pub type VkVideoEncodeQuantizationMapCapabilitiesKHR = VideoEncodeQuantizationMapCapabilitiesKHR<'static>;
+    pub type VkVideoEncodeH264QuantizationMapCapabilitiesKHR = VideoEncodeH264QuantizationMapCapabilitiesKHR<'static>;
+    pub type VkVideoEncodeH265QuantizationMapCapabilitiesKHR = VideoEncodeH265QuantizationMapCapabilitiesKHR<'static>;
+    pub type VkVideoEncodeAV1QuantizationMapCapabilitiesKHR = VideoEncodeAV1QuantizationMapCapabilitiesKHR<'static>;
+    pub type VkVideoFormatQuantizationMapPropertiesKHR = VideoFormatQuantizationMapPropertiesKHR<'static>;
+    pub type VkVideoFormatH265QuantizationMapPropertiesKHR = VideoFormatH265QuantizationMapPropertiesKHR<'static>;
+    pub type VkVideoFormatAV1QuantizationMapPropertiesKHR = VideoFormatAV1QuantizationMapPropertiesKHR<'static>;
     pub type VkVideoEncodeQuantizationMapInfoKHR = VideoEncodeQuantizationMapInfoKHR<'static>;
     pub type VkVideoEncodeQuantizationMapSessionParametersCreateInfoKHR =
         VideoEncodeQuantizationMapSessionParametersCreateInfoKHR<'static>;
@@ -620,25 +555,19 @@ pub(super) mod ffi {
     }
     impl VideoEncodeH264QuantizationMapCapabilitiesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkVideoEncodeH264QuantizationMapCapabilitiesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkVideoEncodeH264QuantizationMapCapabilitiesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl VideoEncodeH265QuantizationMapCapabilitiesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkVideoEncodeH265QuantizationMapCapabilitiesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkVideoEncodeH265QuantizationMapCapabilitiesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl VideoEncodeAV1QuantizationMapCapabilitiesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkVideoEncodeAV1QuantizationMapCapabilitiesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkVideoEncodeAV1QuantizationMapCapabilitiesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -650,17 +579,13 @@ pub(super) mod ffi {
     }
     impl VideoFormatH265QuantizationMapPropertiesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkVideoFormatH265QuantizationMapPropertiesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkVideoFormatH265QuantizationMapPropertiesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl VideoFormatAV1QuantizationMapPropertiesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkVideoFormatAV1QuantizationMapPropertiesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkVideoFormatAV1QuantizationMapPropertiesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -672,17 +597,13 @@ pub(super) mod ffi {
     }
     impl VideoEncodeQuantizationMapSessionParametersCreateInfoKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkVideoEncodeQuantizationMapSessionParametersCreateInfoKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkVideoEncodeQuantizationMapSessionParametersCreateInfoKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceVideoEncodeQuantizationMapFeaturesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceVideoEncodeQuantizationMapFeaturesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceVideoEncodeQuantizationMapFeaturesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }

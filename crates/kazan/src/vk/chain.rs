@@ -47,10 +47,7 @@ pub unsafe trait TaggedStructure<'a>: Sized {
     ///
     /// The last struct in this chain (i.e. the one where `p_next` is `NULL`) must be writable
     /// memory, as its `p_next` field will be updated with the value of `self.p_next`.
-    unsafe fn extend<'b: 'a, T: Extends<Self> + TaggedStructure<'b>>(
-        mut self,
-        next: &'a mut T,
-    ) -> Self {
+    unsafe fn extend<'b: 'a, T: Extends<Self> + TaggedStructure<'b>>(mut self, next: &'a mut T) -> Self {
         // `next` here can contain a pointer chain. This means that we must correctly attach he head
         // to the root and the tail to the rest of the chain For example:
         //
@@ -206,26 +203,19 @@ mod tests {
     fn test_ptr_chains() {
         let mut variable_pointers = vk::PhysicalDeviceVariablePointerFeatures::default();
         let mut corner = vk::PhysicalDeviceCornerSampledImageFeaturesNV::default();
-        let chain = vec![
-            <*mut _>::cast(&mut variable_pointers),
-            <*mut _>::cast(&mut corner),
-        ];
+        let chain = vec![<*mut _>::cast(&mut variable_pointers), <*mut _>::cast(&mut corner)];
         let mut device_create_info = vk::DeviceCreateInfo::default()
             .push(&mut corner)
             .push(&mut variable_pointers);
-        let chain2: Vec<*mut vk::BaseOutStructure<'_>> = unsafe {
-            super::ptr_chain_iter(&mut device_create_info)
-                .skip(1)
-                .collect()
-        };
+        let chain2: Vec<*mut vk::BaseOutStructure<'_>> =
+            unsafe { super::ptr_chain_iter(&mut device_create_info).skip(1).collect() };
         assert_eq!(chain, chain2);
     }
 
     #[test]
     #[should_panic]
     fn disallow_nested_ptr_chains() {
-        let mut generated_commands =
-            vk::PhysicalDeviceDeviceGeneratedCommandsFeaturesEXT::default();
+        let mut generated_commands = vk::PhysicalDeviceDeviceGeneratedCommandsFeaturesEXT::default();
         let mut private_data = vk::PhysicalDevicePrivateDataFeatures {
             p_next: <*mut _>::cast(&mut generated_commands),
             ..Default::default()
@@ -235,8 +225,7 @@ mod tests {
 
     #[test]
     fn test_nested_ptr_chains() {
-        let mut generated_commands =
-            vk::PhysicalDeviceDeviceGeneratedCommandsFeaturesEXT::default();
+        let mut generated_commands = vk::PhysicalDeviceDeviceGeneratedCommandsFeaturesEXT::default();
         let mut private_data = vk::PhysicalDevicePrivateDataFeatures {
             p_next: <*mut _>::cast(&mut generated_commands),
             ..Default::default()
@@ -254,11 +243,8 @@ mod tests {
             .push(&mut variable_pointers);
         // Insert private_data->generated_commands into the chain, such that generate_commands->variable_pointers->corner:
         device_create_info = unsafe { device_create_info.extend(&mut private_data) };
-        let chain2: Vec<*mut vk::BaseOutStructure<'_>> = unsafe {
-            super::ptr_chain_iter(&mut device_create_info)
-                .skip(1)
-                .collect()
-        };
+        let chain2: Vec<*mut vk::BaseOutStructure<'_>> =
+            unsafe { super::ptr_chain_iter(&mut device_create_info).skip(1).collect() };
         assert_eq!(chain, chain2);
     }
 
@@ -272,8 +258,7 @@ mod tests {
         // properties read from Vulkan can now be accessed by the caller.
 
         let mut layers = vec![];
-        let mut api =
-            vk::PhysicalDeviceLayeredApiPropertiesListKHR::default().layered_apis(&mut layers);
+        let mut api = vk::PhysicalDeviceLayeredApiPropertiesListKHR::default().layered_apis(&mut layers);
         let _pdev_props = vk::PhysicalDeviceProperties2::default().push(&mut api);
 
         // Access to either variable is allowed because `pdev_props` is no longer used
@@ -286,8 +271,7 @@ mod tests {
         assert_eq!(
             format!(
                 "{:?}",
-                vk::AccessFlagBits::INDIRECT_COMMAND_READ
-                    | vk::AccessFlagBits::VERTEX_ATTRIBUTE_READ
+                vk::AccessFlagBits::INDIRECT_COMMAND_READ | vk::AccessFlagBits::VERTEX_ATTRIBUTE_READ
             ),
             "INDIRECT_COMMAND_READ | VERTEX_ATTRIBUTE_READ"
         );

@@ -100,14 +100,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DataGraphPipelineBuiltinModelCreateInfoQCOM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DATA_GRAPH_PIPELINE_BUILTIN_MODEL_CREATE_INFO_QCOM;
+        const STRUCTURE_TYPE: StructureType = StructureType::DATA_GRAPH_PIPELINE_BUILTIN_MODEL_CREATE_INFO_QCOM;
     }
 
-    unsafe impl Extends<DataGraphPipelineCreateInfoARM<'_>>
-        for DataGraphPipelineBuiltinModelCreateInfoQCOM<'_>
-    {
-    }
+    unsafe impl Extends<DataGraphPipelineCreateInfoARM<'_>> for DataGraphPipelineBuiltinModelCreateInfoQCOM<'_> {}
 
     impl Default for DataGraphPipelineBuiltinModelCreateInfoQCOM<'_> {
         fn default() -> Self {
@@ -122,10 +118,7 @@ pub(super) mod defs {
 
     impl<'a> DataGraphPipelineBuiltinModelCreateInfoQCOM<'a> {
         #[inline]
-        pub fn operation(
-            mut self,
-            operation: &'a PhysicalDeviceDataGraphOperationSupportARM,
-        ) -> Self {
+        pub fn operation(mut self, operation: &'a PhysicalDeviceDataGraphOperationSupportARM) -> Self {
             self.p_operation = operation;
             self
         }
@@ -154,8 +147,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceDataGraphModelFeaturesQCOM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_DATA_GRAPH_MODEL_FEATURES_QCOM;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_DATA_GRAPH_MODEL_FEATURES_QCOM;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceDataGraphModelFeaturesQCOM<'_> {}
@@ -219,16 +211,12 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkPipelineCacheHeaderVersionDataGraphQCOM = PipelineCacheHeaderVersionDataGraphQCOM;
-    pub type VkDataGraphPipelineBuiltinModelCreateInfoQCOM =
-        DataGraphPipelineBuiltinModelCreateInfoQCOM<'static>;
-    pub type VkPhysicalDeviceDataGraphModelFeaturesQCOM =
-        PhysicalDeviceDataGraphModelFeaturesQCOM<'static>;
+    pub type VkDataGraphPipelineBuiltinModelCreateInfoQCOM = DataGraphPipelineBuiltinModelCreateInfoQCOM<'static>;
+    pub type VkPhysicalDeviceDataGraphModelFeaturesQCOM = PhysicalDeviceDataGraphModelFeaturesQCOM<'static>;
     pub type VkDataGraphModelCacheTypeQCOM = DataGraphModelCacheTypeQCOM;
     impl DataGraphPipelineBuiltinModelCreateInfoQCOM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkDataGraphPipelineBuiltinModelCreateInfoQCOM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkDataGraphPipelineBuiltinModelCreateInfoQCOM {
             unsafe { core::mem::transmute(self) }
         }
     }

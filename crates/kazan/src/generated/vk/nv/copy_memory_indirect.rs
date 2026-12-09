@@ -20,8 +20,7 @@ pub(super) mod defs {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkCopyMemoryToImageIndirectCommandNV.html>
     pub type CopyMemoryToImageIndirectCommandNV = CopyMemoryToImageIndirectCommandKHR;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceCopyMemoryIndirectPropertiesNV.html>
-    pub type PhysicalDeviceCopyMemoryIndirectPropertiesNV<'a> =
-        PhysicalDeviceCopyMemoryIndirectPropertiesKHR<'a>;
+    pub type PhysicalDeviceCopyMemoryIndirectPropertiesNV<'a> = PhysicalDeviceCopyMemoryIndirectPropertiesKHR<'a>;
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceCopyMemoryIndirectFeaturesNV.html>
     #[repr(C)]
@@ -46,14 +45,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceCopyMemoryIndirectFeaturesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_COPY_MEMORY_INDIRECT_FEATURES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_COPY_MEMORY_INDIRECT_FEATURES_NV;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceCopyMemoryIndirectFeaturesNV<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceCopyMemoryIndirectFeaturesNV<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceCopyMemoryIndirectFeaturesNV<'_> {}
 
     impl Default for PhysicalDeviceCopyMemoryIndirectFeaturesNV<'_> {
@@ -99,17 +94,13 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceCopyMemoryIndirectFeaturesNV =
-        PhysicalDeviceCopyMemoryIndirectFeaturesNV<'static>;
+    pub type VkPhysicalDeviceCopyMemoryIndirectFeaturesNV = PhysicalDeviceCopyMemoryIndirectFeaturesNV<'static>;
     pub type VkCopyMemoryIndirectCommandNV = CopyMemoryIndirectCommandNV;
     pub type VkCopyMemoryToImageIndirectCommandNV = CopyMemoryToImageIndirectCommandNV;
-    pub type VkPhysicalDeviceCopyMemoryIndirectPropertiesNV =
-        PhysicalDeviceCopyMemoryIndirectPropertiesNV<'static>;
+    pub type VkPhysicalDeviceCopyMemoryIndirectPropertiesNV = PhysicalDeviceCopyMemoryIndirectPropertiesNV<'static>;
     impl PhysicalDeviceCopyMemoryIndirectFeaturesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceCopyMemoryIndirectFeaturesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceCopyMemoryIndirectFeaturesNV {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -126,9 +117,7 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                cmd_copy_memory_indirect: transmute(
-                    load(c"vkCmdCopyMemoryIndirectNV").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_copy_memory_indirect: transmute(load(c"vkCmdCopyMemoryIndirectNV").ok_or(MissingEntryPointError)?),
                 cmd_copy_memory_to_image_indirect: transmute(
                     load(c"vkCmdCopyMemoryToImageIndirectNV").ok_or(MissingEntryPointError)?,
                 ),
@@ -147,9 +136,7 @@ impl DeviceFn {
         copy_count: u32,
         stride: u32,
     ) {
-        unsafe {
-            (self.cmd_copy_memory_indirect)(command_buffer, copy_buffer_address, copy_count, stride)
-        }
+        unsafe { (self.cmd_copy_memory_indirect)(command_buffer, copy_buffer_address, copy_count, stride) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdCopyMemoryToImageIndirectNV.html>

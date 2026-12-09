@@ -200,9 +200,7 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                get_shader_info: transmute(
-                    load(c"vkGetShaderInfoAMD").ok_or(MissingEntryPointError)?,
-                ),
+                get_shader_info: transmute(load(c"vkGetShaderInfoAMD").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -221,14 +219,7 @@ impl DeviceFn {
     ) -> crate::Result<()> {
         unsafe {
             let call = |info_size, info| {
-                let result = (self.get_shader_info)(
-                    device,
-                    pipeline,
-                    shader_stage,
-                    info_type,
-                    info_size,
-                    info as _,
-                );
+                let result = (self.get_shader_info)(device, pipeline, shader_stage, info_type, info_size, info as _);
 
                 match result {
                     VkResult::SUCCESS => Ok(()),

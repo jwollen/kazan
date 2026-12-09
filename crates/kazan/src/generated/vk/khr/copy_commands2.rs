@@ -78,24 +78,16 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                cmd_copy_buffer2: transmute(
-                    load(c"vkCmdCopyBuffer2KHR").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_copy_image2: transmute(
-                    load(c"vkCmdCopyImage2KHR").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_copy_buffer2: transmute(load(c"vkCmdCopyBuffer2KHR").ok_or(MissingEntryPointError)?),
+                cmd_copy_image2: transmute(load(c"vkCmdCopyImage2KHR").ok_or(MissingEntryPointError)?),
                 cmd_copy_buffer_to_image2: transmute(
                     load(c"vkCmdCopyBufferToImage2KHR").ok_or(MissingEntryPointError)?,
                 ),
                 cmd_copy_image_to_buffer2: transmute(
                     load(c"vkCmdCopyImageToBuffer2KHR").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_blit_image2: transmute(
-                    load(c"vkCmdBlitImage2KHR").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_resolve_image2: transmute(
-                    load(c"vkCmdResolveImage2KHR").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_blit_image2: transmute(load(c"vkCmdBlitImage2KHR").ok_or(MissingEntryPointError)?),
+                cmd_resolve_image2: transmute(load(c"vkCmdResolveImage2KHR").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -104,21 +96,13 @@ impl LoadDeviceFn for DeviceFn {
 impl DeviceFn {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdCopyBuffer2KHR.html>
     #[inline]
-    pub unsafe fn cmd_copy_buffer2(
-        &self,
-        command_buffer: CommandBuffer,
-        copy_buffer_info: &CopyBufferInfo2<'_>,
-    ) {
+    pub unsafe fn cmd_copy_buffer2(&self, command_buffer: CommandBuffer, copy_buffer_info: &CopyBufferInfo2<'_>) {
         unsafe { (self.cmd_copy_buffer2)(command_buffer, copy_buffer_info) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdCopyImage2KHR.html>
     #[inline]
-    pub unsafe fn cmd_copy_image2(
-        &self,
-        command_buffer: CommandBuffer,
-        copy_image_info: &CopyImageInfo2<'_>,
-    ) {
+    pub unsafe fn cmd_copy_image2(&self, command_buffer: CommandBuffer, copy_image_info: &CopyImageInfo2<'_>) {
         unsafe { (self.cmd_copy_image2)(command_buffer, copy_image_info) }
     }
 
@@ -144,21 +128,13 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdBlitImage2KHR.html>
     #[inline]
-    pub unsafe fn cmd_blit_image2(
-        &self,
-        command_buffer: CommandBuffer,
-        blit_image_info: &BlitImageInfo2<'_>,
-    ) {
+    pub unsafe fn cmd_blit_image2(&self, command_buffer: CommandBuffer, blit_image_info: &BlitImageInfo2<'_>) {
         unsafe { (self.cmd_blit_image2)(command_buffer, blit_image_info) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdResolveImage2KHR.html>
     #[inline]
-    pub unsafe fn cmd_resolve_image2(
-        &self,
-        command_buffer: CommandBuffer,
-        resolve_image_info: &ResolveImageInfo2<'_>,
-    ) {
+    pub unsafe fn cmd_resolve_image2(&self, command_buffer: CommandBuffer, resolve_image_info: &ResolveImageInfo2<'_>) {
         unsafe { (self.cmd_resolve_image2)(command_buffer, resolve_image_info) }
     }
 }

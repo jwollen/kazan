@@ -20,10 +20,7 @@ use crate::{
     write_doc_link, xml,
 };
 
-pub fn generate_api_constants(
-    file: &mut impl Write,
-    api_constants: &[xml::Constant],
-) -> Result<()> {
+pub fn generate_api_constants(file: &mut impl Write, api_constants: &[xml::Constant]) -> Result<()> {
     for constant in api_constants {
         let m = crate::model::build_api_constant(constant);
         emit_api_constant(file, &m)?;
@@ -41,11 +38,7 @@ pub fn generate_basetypes(file: &mut impl Write, basetypes: &[&xml::BaseType]) -
     Ok(())
 }
 
-pub fn generate_type_aliases(
-    file: &mut impl Write,
-    analysis: &Analysis,
-    type_aliases: &[&xml::Alias],
-) -> Result<()> {
+pub fn generate_type_aliases(file: &mut impl Write, analysis: &Analysis, type_aliases: &[&xml::Alias]) -> Result<()> {
     for alias in type_aliases {
         let m = crate::model::build_type_alias(analysis, alias);
         emit_type_alias(file, &m)?;

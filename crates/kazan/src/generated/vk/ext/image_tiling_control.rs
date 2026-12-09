@@ -38,14 +38,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceImageTilingControlFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_IMAGE_TILING_CONTROL_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_IMAGE_TILING_CONTROL_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceImageTilingControlFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceImageTilingControlFeaturesEXT<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceImageTilingControlFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceImageTilingControlFeaturesEXT<'_> {
@@ -156,15 +152,12 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceImageTilingControlFeaturesEXT =
-        PhysicalDeviceImageTilingControlFeaturesEXT<'static>;
+    pub type VkPhysicalDeviceImageTilingControlFeaturesEXT = PhysicalDeviceImageTilingControlFeaturesEXT<'static>;
     pub type VkImageTilingControlCreateInfoEXT = ImageTilingControlCreateInfoEXT<'static>;
     pub type VkImageTilingControlEXT = ImageTilingControlEXT;
     impl PhysicalDeviceImageTilingControlFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceImageTilingControlFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceImageTilingControlFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

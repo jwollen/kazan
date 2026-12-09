@@ -38,8 +38,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDevicePresentWaitFeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_PRESENT_WAIT_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_PRESENT_WAIT_FEATURES_KHR;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDevicePresentWaitFeaturesKHR<'_> {}
@@ -65,12 +64,8 @@ pub(super) mod defs {
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkWaitForPresentKHR.html>
-    pub type PFN_vkWaitForPresentKHR = unsafe extern "system" fn(
-        device: Device,
-        swapchain: SwapchainKHR,
-        present_id: u64,
-        timeout: u64,
-    ) -> vk::Result;
+    pub type PFN_vkWaitForPresentKHR =
+        unsafe extern "system" fn(device: Device, swapchain: SwapchainKHR, present_id: u64, timeout: u64) -> vk::Result;
 }
 
 #[cfg(feature = "ffi")]
@@ -97,9 +92,7 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                wait_for_present: transmute(
-                    load(c"vkWaitForPresentKHR").ok_or(MissingEntryPointError)?,
-                ),
+                wait_for_present: transmute(load(c"vkWaitForPresentKHR").ok_or(MissingEntryPointError)?),
             })
         }
     }

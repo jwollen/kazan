@@ -38,9 +38,7 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                trim_command_pool: transmute(
-                    load(c"vkTrimCommandPoolKHR").ok_or(MissingEntryPointError)?,
-                ),
+                trim_command_pool: transmute(load(c"vkTrimCommandPoolKHR").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -49,12 +47,7 @@ impl LoadDeviceFn for DeviceFn {
 impl DeviceFn {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkTrimCommandPoolKHR.html>
     #[inline]
-    pub unsafe fn trim_command_pool(
-        &self,
-        device: Device,
-        command_pool: CommandPool,
-        flags: CommandPoolTrimFlags,
-    ) {
+    pub unsafe fn trim_command_pool(&self, device: Device, command_pool: CommandPool, flags: CommandPoolTrimFlags) {
         unsafe { (self.trim_command_pool)(device, command_pool, flags) }
     }
 }

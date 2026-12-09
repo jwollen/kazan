@@ -38,10 +38,7 @@ pub(super) mod defs {
                     "fragment_shader_sample_interlock",
                     &self.fragment_shader_sample_interlock,
                 )
-                .field(
-                    "fragment_shader_pixel_interlock",
-                    &self.fragment_shader_pixel_interlock,
-                )
+                .field("fragment_shader_pixel_interlock", &self.fragment_shader_pixel_interlock)
                 .field(
                     "fragment_shader_shading_rate_interlock",
                     &self.fragment_shader_shading_rate_interlock,
@@ -51,14 +48,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceFragmentShaderInterlockFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_FRAGMENT_SHADER_INTERLOCK_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_FRAGMENT_SHADER_INTERLOCK_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceFragmentShaderInterlockFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceFragmentShaderInterlockFeaturesEXT<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceFragmentShaderInterlockFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceFragmentShaderInterlockFeaturesEXT<'_> {
@@ -76,30 +69,20 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceFragmentShaderInterlockFeaturesEXT<'a> {
         #[inline]
-        pub fn fragment_shader_sample_interlock(
-            mut self,
-            fragment_shader_sample_interlock: bool,
-        ) -> Self {
+        pub fn fragment_shader_sample_interlock(mut self, fragment_shader_sample_interlock: bool) -> Self {
             self.fragment_shader_sample_interlock = fragment_shader_sample_interlock.into();
             self
         }
 
         #[inline]
-        pub fn fragment_shader_pixel_interlock(
-            mut self,
-            fragment_shader_pixel_interlock: bool,
-        ) -> Self {
+        pub fn fragment_shader_pixel_interlock(mut self, fragment_shader_pixel_interlock: bool) -> Self {
             self.fragment_shader_pixel_interlock = fragment_shader_pixel_interlock.into();
             self
         }
 
         #[inline]
-        pub fn fragment_shader_shading_rate_interlock(
-            mut self,
-            fragment_shader_shading_rate_interlock: bool,
-        ) -> Self {
-            self.fragment_shader_shading_rate_interlock =
-                fragment_shader_shading_rate_interlock.into();
+        pub fn fragment_shader_shading_rate_interlock(mut self, fragment_shader_shading_rate_interlock: bool) -> Self {
+            self.fragment_shader_shading_rate_interlock = fragment_shader_shading_rate_interlock.into();
             self
         }
     }
@@ -114,9 +97,7 @@ pub(super) mod ffi {
         PhysicalDeviceFragmentShaderInterlockFeaturesEXT<'static>;
     impl PhysicalDeviceFragmentShaderInterlockFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceFragmentShaderInterlockFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceFragmentShaderInterlockFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

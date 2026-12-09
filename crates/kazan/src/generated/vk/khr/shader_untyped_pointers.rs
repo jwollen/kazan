@@ -38,14 +38,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderUntypedPointersFeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_UNTYPED_POINTERS_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_UNTYPED_POINTERS_FEATURES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceShaderUntypedPointersFeaturesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceShaderUntypedPointersFeaturesKHR<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceShaderUntypedPointersFeaturesKHR<'_> {}
 
     impl Default for PhysicalDeviceShaderUntypedPointersFeaturesKHR<'_> {
@@ -73,13 +69,10 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceShaderUntypedPointersFeaturesKHR =
-        PhysicalDeviceShaderUntypedPointersFeaturesKHR<'static>;
+    pub type VkPhysicalDeviceShaderUntypedPointersFeaturesKHR = PhysicalDeviceShaderUntypedPointersFeaturesKHR<'static>;
     impl PhysicalDeviceShaderUntypedPointersFeaturesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceShaderUntypedPointersFeaturesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceShaderUntypedPointersFeaturesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }

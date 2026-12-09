@@ -40,21 +40,13 @@ pub(super) mod defs {
         }
     }
 
-    unsafe impl<'a> TaggedStructure<'a>
-        for PhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT<'a>
-    {
+    unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT<'a> {
         const STRUCTURE_TYPE: StructureType =
             StructureType::PHYSICAL_DEVICE_VERTEX_ADDRESS_BINDING_UNRESTRICTED_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT<'_> {
         fn default() -> Self {
@@ -69,10 +61,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT<'a> {
         #[inline]
-        pub fn vertex_address_binding_unrestricted(
-            mut self,
-            vertex_address_binding_unrestricted: bool,
-        ) -> Self {
+        pub fn vertex_address_binding_unrestricted(mut self, vertex_address_binding_unrestricted: bool) -> Self {
             self.vertex_address_binding_unrestricted = vertex_address_binding_unrestricted.into();
             self
         }
@@ -88,9 +77,7 @@ pub(super) mod ffi {
         PhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT<'static>;
     impl PhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

@@ -44,9 +44,7 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                cmd_write_buffer_marker: transmute(
-                    load(c"vkCmdWriteBufferMarkerAMD").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_write_buffer_marker: transmute(load(c"vkCmdWriteBufferMarkerAMD").ok_or(MissingEntryPointError)?),
                 cmd_write_buffer_marker2: transmute(load(c"vkCmdWriteBufferMarker2AMD")),
             })
         }
@@ -64,15 +62,7 @@ impl DeviceFn {
         dst_offset: DeviceSize,
         marker: u32,
     ) {
-        unsafe {
-            (self.cmd_write_buffer_marker)(
-                command_buffer,
-                pipeline_stage,
-                dst_buffer,
-                dst_offset,
-                marker,
-            )
-        }
+        unsafe { (self.cmd_write_buffer_marker)(command_buffer, pipeline_stage, dst_buffer, dst_offset, marker) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdWriteBufferMarker2AMD.html>
@@ -85,14 +75,6 @@ impl DeviceFn {
         dst_offset: DeviceSize,
         marker: u32,
     ) {
-        unsafe {
-            (self.cmd_write_buffer_marker2.unwrap())(
-                command_buffer,
-                stage,
-                dst_buffer,
-                dst_offset,
-                marker,
-            )
-        }
+        unsafe { (self.cmd_write_buffer_marker2.unwrap())(command_buffer, stage, dst_buffer, dst_offset, marker) }
     }
 }

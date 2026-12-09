@@ -111,19 +111,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn driver_name(
-            mut self,
-            driver_name: &CStr,
-        ) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
+        pub fn driver_name(mut self, driver_name: &CStr) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
             self.driver_name.write_c_str(driver_name)?;
             Ok(self)
         }
 
         #[inline]
-        pub fn driver_info(
-            mut self,
-            driver_info: &CStr,
-        ) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
+        pub fn driver_info(mut self, driver_info: &CStr) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
             self.driver_info.write_c_str(driver_info)?;
             Ok(self)
         }
@@ -152,27 +146,17 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceShaderSubgroupExtendedTypesFeatures")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "shader_subgroup_extended_types",
-                    &self.shader_subgroup_extended_types,
-                )
+                .field("shader_subgroup_extended_types", &self.shader_subgroup_extended_types)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderSubgroupExtendedTypesFeatures<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_SUBGROUP_EXTENDED_TYPES_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_SUBGROUP_EXTENDED_TYPES_FEATURES;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceShaderSubgroupExtendedTypesFeatures<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceShaderSubgroupExtendedTypesFeatures<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceShaderSubgroupExtendedTypesFeatures<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceShaderSubgroupExtendedTypesFeatures<'_> {}
 
     impl Default for PhysicalDeviceShaderSubgroupExtendedTypesFeatures<'_> {
         fn default() -> Self {
@@ -187,10 +171,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceShaderSubgroupExtendedTypesFeatures<'a> {
         #[inline]
-        pub fn shader_subgroup_extended_types(
-            mut self,
-            shader_subgroup_extended_types: bool,
-        ) -> Self {
+        pub fn shader_subgroup_extended_types(mut self, shader_subgroup_extended_types: bool) -> Self {
             self.shader_subgroup_extended_types = shader_subgroup_extended_types.into();
             self
         }
@@ -227,14 +208,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceSamplerFilterMinmaxProperties<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SAMPLER_FILTER_MINMAX_PROPERTIES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SAMPLER_FILTER_MINMAX_PROPERTIES;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceSamplerFilterMinmaxProperties<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceSamplerFilterMinmaxProperties<'_> {}
 
     impl Default for PhysicalDeviceSamplerFilterMinmaxProperties<'_> {
         fn default() -> Self {
@@ -250,22 +227,14 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceSamplerFilterMinmaxProperties<'a> {
         #[inline]
-        pub fn filter_minmax_single_component_formats(
-            mut self,
-            filter_minmax_single_component_formats: bool,
-        ) -> Self {
-            self.filter_minmax_single_component_formats =
-                filter_minmax_single_component_formats.into();
+        pub fn filter_minmax_single_component_formats(mut self, filter_minmax_single_component_formats: bool) -> Self {
+            self.filter_minmax_single_component_formats = filter_minmax_single_component_formats.into();
             self
         }
 
         #[inline]
-        pub fn filter_minmax_image_component_mapping(
-            mut self,
-            filter_minmax_image_component_mapping: bool,
-        ) -> Self {
-            self.filter_minmax_image_component_mapping =
-                filter_minmax_image_component_mapping.into();
+        pub fn filter_minmax_image_component_mapping(mut self, filter_minmax_image_component_mapping: bool) -> Self {
+            self.filter_minmax_image_component_mapping = filter_minmax_image_component_mapping.into();
             self
         }
     }
@@ -395,8 +364,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderFloat16Int8Features<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_FLOAT16_INT8_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_FLOAT16_INT8_FEATURES;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceShaderFloat16Int8Features<'_> {}
@@ -461,14 +429,8 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceFloatControlsProperties")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "denorm_behavior_independence",
-                    &self.denorm_behavior_independence,
-                )
-                .field(
-                    "rounding_mode_independence",
-                    &self.rounding_mode_independence,
-                )
+                .field("denorm_behavior_independence", &self.denorm_behavior_independence)
+                .field("rounding_mode_independence", &self.rounding_mode_independence)
                 .field(
                     "shader_signed_zero_inf_nan_preserve_float16",
                     &self.shader_signed_zero_inf_nan_preserve_float16,
@@ -481,18 +443,9 @@ pub(super) mod defs {
                     "shader_signed_zero_inf_nan_preserve_float64",
                     &self.shader_signed_zero_inf_nan_preserve_float64,
                 )
-                .field(
-                    "shader_denorm_preserve_float16",
-                    &self.shader_denorm_preserve_float16,
-                )
-                .field(
-                    "shader_denorm_preserve_float32",
-                    &self.shader_denorm_preserve_float32,
-                )
-                .field(
-                    "shader_denorm_preserve_float64",
-                    &self.shader_denorm_preserve_float64,
-                )
+                .field("shader_denorm_preserve_float16", &self.shader_denorm_preserve_float16)
+                .field("shader_denorm_preserve_float32", &self.shader_denorm_preserve_float32)
+                .field("shader_denorm_preserve_float64", &self.shader_denorm_preserve_float64)
                 .field(
                     "shader_denorm_flush_to_zero_float16",
                     &self.shader_denorm_flush_to_zero_float16,
@@ -534,8 +487,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceFloatControlsProperties<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_FLOAT_CONTROLS_PROPERTIES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_FLOAT_CONTROLS_PROPERTIES;
     }
 
     unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceFloatControlsProperties<'_> {}
@@ -591,8 +543,7 @@ pub(super) mod defs {
             mut self,
             shader_signed_zero_inf_nan_preserve_float16: bool,
         ) -> Self {
-            self.shader_signed_zero_inf_nan_preserve_float16 =
-                shader_signed_zero_inf_nan_preserve_float16.into();
+            self.shader_signed_zero_inf_nan_preserve_float16 = shader_signed_zero_inf_nan_preserve_float16.into();
             self
         }
 
@@ -601,8 +552,7 @@ pub(super) mod defs {
             mut self,
             shader_signed_zero_inf_nan_preserve_float32: bool,
         ) -> Self {
-            self.shader_signed_zero_inf_nan_preserve_float32 =
-                shader_signed_zero_inf_nan_preserve_float32.into();
+            self.shader_signed_zero_inf_nan_preserve_float32 = shader_signed_zero_inf_nan_preserve_float32.into();
             self
         }
 
@@ -611,115 +561,78 @@ pub(super) mod defs {
             mut self,
             shader_signed_zero_inf_nan_preserve_float64: bool,
         ) -> Self {
-            self.shader_signed_zero_inf_nan_preserve_float64 =
-                shader_signed_zero_inf_nan_preserve_float64.into();
+            self.shader_signed_zero_inf_nan_preserve_float64 = shader_signed_zero_inf_nan_preserve_float64.into();
             self
         }
 
         #[inline]
-        pub fn shader_denorm_preserve_float16(
-            mut self,
-            shader_denorm_preserve_float16: bool,
-        ) -> Self {
+        pub fn shader_denorm_preserve_float16(mut self, shader_denorm_preserve_float16: bool) -> Self {
             self.shader_denorm_preserve_float16 = shader_denorm_preserve_float16.into();
             self
         }
 
         #[inline]
-        pub fn shader_denorm_preserve_float32(
-            mut self,
-            shader_denorm_preserve_float32: bool,
-        ) -> Self {
+        pub fn shader_denorm_preserve_float32(mut self, shader_denorm_preserve_float32: bool) -> Self {
             self.shader_denorm_preserve_float32 = shader_denorm_preserve_float32.into();
             self
         }
 
         #[inline]
-        pub fn shader_denorm_preserve_float64(
-            mut self,
-            shader_denorm_preserve_float64: bool,
-        ) -> Self {
+        pub fn shader_denorm_preserve_float64(mut self, shader_denorm_preserve_float64: bool) -> Self {
             self.shader_denorm_preserve_float64 = shader_denorm_preserve_float64.into();
             self
         }
 
         #[inline]
-        pub fn shader_denorm_flush_to_zero_float16(
-            mut self,
-            shader_denorm_flush_to_zero_float16: bool,
-        ) -> Self {
+        pub fn shader_denorm_flush_to_zero_float16(mut self, shader_denorm_flush_to_zero_float16: bool) -> Self {
             self.shader_denorm_flush_to_zero_float16 = shader_denorm_flush_to_zero_float16.into();
             self
         }
 
         #[inline]
-        pub fn shader_denorm_flush_to_zero_float32(
-            mut self,
-            shader_denorm_flush_to_zero_float32: bool,
-        ) -> Self {
+        pub fn shader_denorm_flush_to_zero_float32(mut self, shader_denorm_flush_to_zero_float32: bool) -> Self {
             self.shader_denorm_flush_to_zero_float32 = shader_denorm_flush_to_zero_float32.into();
             self
         }
 
         #[inline]
-        pub fn shader_denorm_flush_to_zero_float64(
-            mut self,
-            shader_denorm_flush_to_zero_float64: bool,
-        ) -> Self {
+        pub fn shader_denorm_flush_to_zero_float64(mut self, shader_denorm_flush_to_zero_float64: bool) -> Self {
             self.shader_denorm_flush_to_zero_float64 = shader_denorm_flush_to_zero_float64.into();
             self
         }
 
         #[inline]
-        pub fn shader_rounding_mode_rte_float16(
-            mut self,
-            shader_rounding_mode_rte_float16: bool,
-        ) -> Self {
+        pub fn shader_rounding_mode_rte_float16(mut self, shader_rounding_mode_rte_float16: bool) -> Self {
             self.shader_rounding_mode_rte_float16 = shader_rounding_mode_rte_float16.into();
             self
         }
 
         #[inline]
-        pub fn shader_rounding_mode_rte_float32(
-            mut self,
-            shader_rounding_mode_rte_float32: bool,
-        ) -> Self {
+        pub fn shader_rounding_mode_rte_float32(mut self, shader_rounding_mode_rte_float32: bool) -> Self {
             self.shader_rounding_mode_rte_float32 = shader_rounding_mode_rte_float32.into();
             self
         }
 
         #[inline]
-        pub fn shader_rounding_mode_rte_float64(
-            mut self,
-            shader_rounding_mode_rte_float64: bool,
-        ) -> Self {
+        pub fn shader_rounding_mode_rte_float64(mut self, shader_rounding_mode_rte_float64: bool) -> Self {
             self.shader_rounding_mode_rte_float64 = shader_rounding_mode_rte_float64.into();
             self
         }
 
         #[inline]
-        pub fn shader_rounding_mode_rtz_float16(
-            mut self,
-            shader_rounding_mode_rtz_float16: bool,
-        ) -> Self {
+        pub fn shader_rounding_mode_rtz_float16(mut self, shader_rounding_mode_rtz_float16: bool) -> Self {
             self.shader_rounding_mode_rtz_float16 = shader_rounding_mode_rtz_float16.into();
             self
         }
 
         #[inline]
-        pub fn shader_rounding_mode_rtz_float32(
-            mut self,
-            shader_rounding_mode_rtz_float32: bool,
-        ) -> Self {
+        pub fn shader_rounding_mode_rtz_float32(mut self, shader_rounding_mode_rtz_float32: bool) -> Self {
             self.shader_rounding_mode_rtz_float32 = shader_rounding_mode_rtz_float32.into();
             self
         }
 
         #[inline]
-        pub fn shader_rounding_mode_rtz_float64(
-            mut self,
-            shader_rounding_mode_rtz_float64: bool,
-        ) -> Self {
+        pub fn shader_rounding_mode_rtz_float64(mut self, shader_rounding_mode_rtz_float64: bool) -> Self {
             self.shader_rounding_mode_rtz_float64 = shader_rounding_mode_rtz_float64.into();
             self
         }
@@ -748,8 +661,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceHostQueryResetFeatures<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_HOST_QUERY_RESET_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_HOST_QUERY_RESET_FEATURES;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceHostQueryResetFeatures<'_> {}
@@ -892,8 +804,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceDescriptorIndexingFeatures<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_FEATURES;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceDescriptorIndexingFeatures<'_> {}
@@ -935,8 +846,7 @@ pub(super) mod defs {
             mut self,
             shader_input_attachment_array_dynamic_indexing: bool,
         ) -> Self {
-            self.shader_input_attachment_array_dynamic_indexing =
-                shader_input_attachment_array_dynamic_indexing.into();
+            self.shader_input_attachment_array_dynamic_indexing = shader_input_attachment_array_dynamic_indexing.into();
             self
         }
 
@@ -1095,16 +1005,12 @@ pub(super) mod defs {
             mut self,
             descriptor_binding_update_unused_while_pending: bool,
         ) -> Self {
-            self.descriptor_binding_update_unused_while_pending =
-                descriptor_binding_update_unused_while_pending.into();
+            self.descriptor_binding_update_unused_while_pending = descriptor_binding_update_unused_while_pending.into();
             self
         }
 
         #[inline]
-        pub fn descriptor_binding_partially_bound(
-            mut self,
-            descriptor_binding_partially_bound: bool,
-        ) -> Self {
+        pub fn descriptor_binding_partially_bound(mut self, descriptor_binding_partially_bound: bool) -> Self {
             self.descriptor_binding_partially_bound = descriptor_binding_partially_bound.into();
             self
         }
@@ -1114,8 +1020,7 @@ pub(super) mod defs {
             mut self,
             descriptor_binding_variable_descriptor_count: bool,
         ) -> Self {
-            self.descriptor_binding_variable_descriptor_count =
-                descriptor_binding_variable_descriptor_count.into();
+            self.descriptor_binding_variable_descriptor_count = descriptor_binding_variable_descriptor_count.into();
             self
         }
 
@@ -1193,10 +1098,7 @@ pub(super) mod defs {
                     "robust_buffer_access_update_after_bind",
                     &self.robust_buffer_access_update_after_bind,
                 )
-                .field(
-                    "quad_divergent_implicit_lod",
-                    &self.quad_divergent_implicit_lod,
-                )
+                .field("quad_divergent_implicit_lod", &self.quad_divergent_implicit_lod)
                 .field(
                     "max_per_stage_descriptor_update_after_bind_samplers",
                     &self.max_per_stage_descriptor_update_after_bind_samplers,
@@ -1262,14 +1164,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceDescriptorIndexingProperties<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_PROPERTIES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_PROPERTIES;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceDescriptorIndexingProperties<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceDescriptorIndexingProperties<'_> {}
 
     impl Default for PhysicalDeviceDescriptorIndexingProperties<'_> {
         fn default() -> Self {
@@ -1310,8 +1208,7 @@ pub(super) mod defs {
             mut self,
             max_update_after_bind_descriptors_in_all_pools: u32,
         ) -> Self {
-            self.max_update_after_bind_descriptors_in_all_pools =
-                max_update_after_bind_descriptors_in_all_pools;
+            self.max_update_after_bind_descriptors_in_all_pools = max_update_after_bind_descriptors_in_all_pools;
             self
         }
 
@@ -1366,12 +1263,8 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn robust_buffer_access_update_after_bind(
-            mut self,
-            robust_buffer_access_update_after_bind: bool,
-        ) -> Self {
-            self.robust_buffer_access_update_after_bind =
-                robust_buffer_access_update_after_bind.into();
+        pub fn robust_buffer_access_update_after_bind(mut self, robust_buffer_access_update_after_bind: bool) -> Self {
+            self.robust_buffer_access_update_after_bind = robust_buffer_access_update_after_bind.into();
             self
         }
 
@@ -1446,8 +1339,7 @@ pub(super) mod defs {
             mut self,
             max_per_stage_update_after_bind_resources: u32,
         ) -> Self {
-            self.max_per_stage_update_after_bind_resources =
-                max_per_stage_update_after_bind_resources;
+            self.max_per_stage_update_after_bind_resources = max_per_stage_update_after_bind_resources;
             self
         }
 
@@ -1456,8 +1348,7 @@ pub(super) mod defs {
             mut self,
             max_descriptor_set_update_after_bind_samplers: u32,
         ) -> Self {
-            self.max_descriptor_set_update_after_bind_samplers =
-                max_descriptor_set_update_after_bind_samplers;
+            self.max_descriptor_set_update_after_bind_samplers = max_descriptor_set_update_after_bind_samplers;
             self
         }
 
@@ -1557,14 +1448,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DescriptorSetLayoutBindingFlagsCreateInfo<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DESCRIPTOR_SET_LAYOUT_BINDING_FLAGS_CREATE_INFO;
+        const STRUCTURE_TYPE: StructureType = StructureType::DESCRIPTOR_SET_LAYOUT_BINDING_FLAGS_CREATE_INFO;
     }
 
-    unsafe impl Extends<DescriptorSetLayoutCreateInfo<'_>>
-        for DescriptorSetLayoutBindingFlagsCreateInfo<'_>
-    {
-    }
+    unsafe impl Extends<DescriptorSetLayoutCreateInfo<'_>> for DescriptorSetLayoutBindingFlagsCreateInfo<'_> {}
 
     impl Default for DescriptorSetLayoutBindingFlagsCreateInfo<'_> {
         fn default() -> Self {
@@ -1612,14 +1499,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DescriptorSetVariableDescriptorCountAllocateInfo<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_ALLOCATE_INFO;
+        const STRUCTURE_TYPE: StructureType = StructureType::DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_ALLOCATE_INFO;
     }
 
-    unsafe impl Extends<DescriptorSetAllocateInfo<'_>>
-        for DescriptorSetVariableDescriptorCountAllocateInfo<'_>
-    {
-    }
+    unsafe impl Extends<DescriptorSetAllocateInfo<'_>> for DescriptorSetVariableDescriptorCountAllocateInfo<'_> {}
 
     impl Default for DescriptorSetVariableDescriptorCountAllocateInfo<'_> {
         fn default() -> Self {
@@ -1659,23 +1542,16 @@ pub(super) mod defs {
             f.debug_struct("DescriptorSetVariableDescriptorCountLayoutSupport")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "max_variable_descriptor_count",
-                    &self.max_variable_descriptor_count,
-                )
+                .field("max_variable_descriptor_count", &self.max_variable_descriptor_count)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DescriptorSetVariableDescriptorCountLayoutSupport<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_LAYOUT_SUPPORT;
+        const STRUCTURE_TYPE: StructureType = StructureType::DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_LAYOUT_SUPPORT;
     }
 
-    unsafe impl Extends<DescriptorSetLayoutSupport<'_>>
-        for DescriptorSetVariableDescriptorCountLayoutSupport<'_>
-    {
-    }
+    unsafe impl Extends<DescriptorSetLayoutSupport<'_>> for DescriptorSetVariableDescriptorCountLayoutSupport<'_> {}
 
     impl Default for DescriptorSetVariableDescriptorCountLayoutSupport<'_> {
         fn default() -> Self {
@@ -1911,10 +1787,7 @@ pub(super) mod defs {
                 .field("color_attachment_count", &self.color_attachment_count)
                 .field("p_color_attachments", &self.p_color_attachments)
                 .field("p_resolve_attachments", &self.p_resolve_attachments)
-                .field(
-                    "p_depth_stencil_attachment",
-                    &self.p_depth_stencil_attachment,
-                )
+                .field("p_depth_stencil_attachment", &self.p_depth_stencil_attachment)
                 .field("preserve_attachment_count", &self.preserve_attachment_count)
                 .field("p_preserve_attachments", &self.p_preserve_attachments)
                 .finish()
@@ -1966,10 +1839,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn input_attachments(
-            mut self,
-            input_attachments: &'a [AttachmentReference2<'_>],
-        ) -> Self {
+        pub fn input_attachments(mut self, input_attachments: &'a [AttachmentReference2<'_>]) -> Self {
             self.input_attachment_count = input_attachments.len().try_into().unwrap();
             self.p_input_attachments = input_attachments.as_ptr() as _;
             self
@@ -1986,16 +1856,12 @@ pub(super) mod defs {
                 assert_eq!(s.len(), self.color_attachment_count as usize);
             }
             self.p_color_attachments = color_attachments.as_ptr() as _;
-            self.p_resolve_attachments =
-                resolve_attachments.map_or(ptr::null(), |s| s.as_ptr() as _);
+            self.p_resolve_attachments = resolve_attachments.map_or(ptr::null(), |s| s.as_ptr() as _);
             self
         }
 
         #[inline]
-        pub fn depth_stencil_attachment(
-            mut self,
-            depth_stencil_attachment: &'a AttachmentReference2<'a>,
-        ) -> Self {
+        pub fn depth_stencil_attachment(mut self, depth_stencil_attachment: &'a AttachmentReference2<'a>) -> Self {
             self.p_depth_stencil_attachment = depth_stencil_attachment;
             self
         }
@@ -2148,10 +2014,7 @@ pub(super) mod defs {
                 .field("p_subpasses", &self.p_subpasses)
                 .field("dependency_count", &self.dependency_count)
                 .field("p_dependencies", &self.p_dependencies)
-                .field(
-                    "correlated_view_mask_count",
-                    &self.correlated_view_mask_count,
-                )
+                .field("correlated_view_mask_count", &self.correlated_view_mask_count)
                 .field("p_correlated_view_masks", &self.p_correlated_view_masks)
                 .finish()
         }
@@ -2320,8 +2183,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceTimelineSemaphoreFeatures<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_FEATURES;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceTimelineSemaphoreFeatures<'_> {}
@@ -2372,14 +2234,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceTimelineSemaphoreProperties<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_PROPERTIES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_PROPERTIES;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceTimelineSemaphoreProperties<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceTimelineSemaphoreProperties<'_> {}
 
     impl Default for PhysicalDeviceTimelineSemaphoreProperties<'_> {
         fn default() -> Self {
@@ -2394,10 +2252,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceTimelineSemaphoreProperties<'a> {
         #[inline]
-        pub fn max_timeline_semaphore_value_difference(
-            mut self,
-            max_timeline_semaphore_value_difference: u64,
-        ) -> Self {
+        pub fn max_timeline_semaphore_value_difference(mut self, max_timeline_semaphore_value_difference: u64) -> Self {
             self.max_timeline_semaphore_value_difference = max_timeline_semaphore_value_difference;
             self
         }
@@ -2480,15 +2335,9 @@ pub(super) mod defs {
             f.debug_struct("TimelineSemaphoreSubmitInfo")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "wait_semaphore_value_count",
-                    &self.wait_semaphore_value_count,
-                )
+                .field("wait_semaphore_value_count", &self.wait_semaphore_value_count)
                 .field("p_wait_semaphore_values", &self.p_wait_semaphore_values)
-                .field(
-                    "signal_semaphore_value_count",
-                    &self.signal_semaphore_value_count,
-                )
+                .field("signal_semaphore_value_count", &self.signal_semaphore_value_count)
                 .field("p_signal_semaphore_values", &self.p_signal_semaphore_values)
                 .finish()
         }
@@ -2667,10 +2516,7 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDevice8BitStorageFeatures")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "storage_buffer8_bit_access",
-                    &self.storage_buffer8_bit_access,
-                )
+                .field("storage_buffer8_bit_access", &self.storage_buffer8_bit_access)
                 .field(
                     "uniform_and_storage_buffer8_bit_access",
                     &self.uniform_and_storage_buffer8_bit_access,
@@ -2708,12 +2554,8 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn uniform_and_storage_buffer8_bit_access(
-            mut self,
-            uniform_and_storage_buffer8_bit_access: bool,
-        ) -> Self {
-            self.uniform_and_storage_buffer8_bit_access =
-                uniform_and_storage_buffer8_bit_access.into();
+        pub fn uniform_and_storage_buffer8_bit_access(mut self, uniform_and_storage_buffer8_bit_access: bool) -> Self {
+            self.uniform_and_storage_buffer8_bit_access = uniform_and_storage_buffer8_bit_access.into();
             self
         }
 
@@ -2757,8 +2599,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceVulkanMemoryModelFeatures<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_VULKAN_MEMORY_MODEL_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_VULKAN_MEMORY_MODEL_FEATURES;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceVulkanMemoryModelFeatures<'_> {}
@@ -2785,10 +2626,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn vulkan_memory_model_device_scope(
-            mut self,
-            vulkan_memory_model_device_scope: bool,
-        ) -> Self {
+        pub fn vulkan_memory_model_device_scope(mut self, vulkan_memory_model_device_scope: bool) -> Self {
             self.vulkan_memory_model_device_scope = vulkan_memory_model_device_scope.into();
             self
         }
@@ -2822,21 +2660,14 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceShaderAtomicInt64Features")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "shader_buffer_int64_atomics",
-                    &self.shader_buffer_int64_atomics,
-                )
-                .field(
-                    "shader_shared_int64_atomics",
-                    &self.shader_shared_int64_atomics,
-                )
+                .field("shader_buffer_int64_atomics", &self.shader_buffer_int64_atomics)
+                .field("shader_shared_int64_atomics", &self.shader_shared_int64_atomics)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderAtomicInt64Features<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_ATOMIC_INT64_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_ATOMIC_INT64_FEATURES;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceShaderAtomicInt64Features<'_> {}
@@ -2888,14 +2719,8 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceDepthStencilResolveProperties")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "supported_depth_resolve_modes",
-                    &self.supported_depth_resolve_modes,
-                )
-                .field(
-                    "supported_stencil_resolve_modes",
-                    &self.supported_stencil_resolve_modes,
-                )
+                .field("supported_depth_resolve_modes", &self.supported_depth_resolve_modes)
+                .field("supported_stencil_resolve_modes", &self.supported_stencil_resolve_modes)
                 .field("independent_resolve_none", &self.independent_resolve_none)
                 .field("independent_resolve", &self.independent_resolve)
                 .finish()
@@ -2903,14 +2728,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceDepthStencilResolveProperties<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_DEPTH_STENCIL_RESOLVE_PROPERTIES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_DEPTH_STENCIL_RESOLVE_PROPERTIES;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceDepthStencilResolveProperties<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceDepthStencilResolveProperties<'_> {}
 
     impl Default for PhysicalDeviceDepthStencilResolveProperties<'_> {
         fn default() -> Self {
@@ -2928,19 +2749,13 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceDepthStencilResolveProperties<'a> {
         #[inline]
-        pub fn supported_depth_resolve_modes(
-            mut self,
-            supported_depth_resolve_modes: ResolveModeFlags,
-        ) -> Self {
+        pub fn supported_depth_resolve_modes(mut self, supported_depth_resolve_modes: ResolveModeFlags) -> Self {
             self.supported_depth_resolve_modes = supported_depth_resolve_modes;
             self
         }
 
         #[inline]
-        pub fn supported_stencil_resolve_modes(
-            mut self,
-            supported_stencil_resolve_modes: ResolveModeFlags,
-        ) -> Self {
+        pub fn supported_stencil_resolve_modes(mut self, supported_stencil_resolve_modes: ResolveModeFlags) -> Self {
             self.supported_stencil_resolve_modes = supported_stencil_resolve_modes;
             self
         }
@@ -2988,8 +2803,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for SubpassDescriptionDepthStencilResolve<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::SUBPASS_DESCRIPTION_DEPTH_STENCIL_RESOLVE;
+        const STRUCTURE_TYPE: StructureType = StructureType::SUBPASS_DESCRIPTION_DEPTH_STENCIL_RESOLVE;
     }
 
     unsafe impl Extends<SubpassDescription2<'_>> for SubpassDescriptionDepthStencilResolve<'_> {}
@@ -3101,8 +2915,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceScalarBlockLayoutFeatures<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SCALAR_BLOCK_LAYOUT_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SCALAR_BLOCK_LAYOUT_FEATURES;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceScalarBlockLayoutFeatures<'_> {}
@@ -3144,27 +2957,17 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceUniformBufferStandardLayoutFeatures")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "uniform_buffer_standard_layout",
-                    &self.uniform_buffer_standard_layout,
-                )
+                .field("uniform_buffer_standard_layout", &self.uniform_buffer_standard_layout)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceUniformBufferStandardLayoutFeatures<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_UNIFORM_BUFFER_STANDARD_LAYOUT_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_UNIFORM_BUFFER_STANDARD_LAYOUT_FEATURES;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceUniformBufferStandardLayoutFeatures<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceUniformBufferStandardLayoutFeatures<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceUniformBufferStandardLayoutFeatures<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceUniformBufferStandardLayoutFeatures<'_> {}
 
     impl Default for PhysicalDeviceUniformBufferStandardLayoutFeatures<'_> {
         fn default() -> Self {
@@ -3179,10 +2982,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceUniformBufferStandardLayoutFeatures<'a> {
         #[inline]
-        pub fn uniform_buffer_standard_layout(
-            mut self,
-            uniform_buffer_standard_layout: bool,
-        ) -> Self {
+        pub fn uniform_buffer_standard_layout(mut self, uniform_buffer_standard_layout: bool) -> Self {
             self.uniform_buffer_standard_layout = uniform_buffer_standard_layout.into();
             self
         }
@@ -3221,8 +3021,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceBufferDeviceAddressFeatures<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceBufferDeviceAddressFeatures<'_> {}
@@ -3249,19 +3048,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn buffer_device_address_capture_replay(
-            mut self,
-            buffer_device_address_capture_replay: bool,
-        ) -> Self {
+        pub fn buffer_device_address_capture_replay(mut self, buffer_device_address_capture_replay: bool) -> Self {
             self.buffer_device_address_capture_replay = buffer_device_address_capture_replay.into();
             self
         }
 
         #[inline]
-        pub fn buffer_device_address_multi_device(
-            mut self,
-            buffer_device_address_multi_device: bool,
-        ) -> Self {
+        pub fn buffer_device_address_multi_device(mut self, buffer_device_address_multi_device: bool) -> Self {
             self.buffer_device_address_multi_device = buffer_device_address_multi_device.into();
             self
         }
@@ -3335,8 +3128,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for BufferOpaqueCaptureAddressCreateInfo<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::BUFFER_OPAQUE_CAPTURE_ADDRESS_CREATE_INFO;
+        const STRUCTURE_TYPE: StructureType = StructureType::BUFFER_OPAQUE_CAPTURE_ADDRESS_CREATE_INFO;
     }
 
     unsafe impl Extends<BufferCreateInfo<'_>> for BufferOpaqueCaptureAddressCreateInfo<'_> {}
@@ -3383,14 +3175,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceImagelessFramebufferFeatures<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_IMAGELESS_FRAMEBUFFER_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_IMAGELESS_FRAMEBUFFER_FEATURES;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceImagelessFramebufferFeatures<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceImagelessFramebufferFeatures<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceImagelessFramebufferFeatures<'_> {}
 
     impl Default for PhysicalDeviceImagelessFramebufferFeatures<'_> {
@@ -3430,10 +3218,7 @@ pub(super) mod defs {
             f.debug_struct("FramebufferAttachmentsCreateInfo")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "attachment_image_info_count",
-                    &self.attachment_image_info_count,
-                )
+                .field("attachment_image_info_count", &self.attachment_image_info_count)
                 .field("p_attachment_image_infos", &self.p_attachment_image_infos)
                 .finish()
         }
@@ -3631,27 +3416,17 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceSeparateDepthStencilLayoutsFeatures")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "separate_depth_stencil_layouts",
-                    &self.separate_depth_stencil_layouts,
-                )
+                .field("separate_depth_stencil_layouts", &self.separate_depth_stencil_layouts)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceSeparateDepthStencilLayoutsFeatures<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SEPARATE_DEPTH_STENCIL_LAYOUTS_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SEPARATE_DEPTH_STENCIL_LAYOUTS_FEATURES;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceSeparateDepthStencilLayoutsFeatures<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceSeparateDepthStencilLayoutsFeatures<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceSeparateDepthStencilLayoutsFeatures<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceSeparateDepthStencilLayoutsFeatures<'_> {}
 
     impl Default for PhysicalDeviceSeparateDepthStencilLayoutsFeatures<'_> {
         fn default() -> Self {
@@ -3666,10 +3441,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceSeparateDepthStencilLayoutsFeatures<'a> {
         #[inline]
-        pub fn separate_depth_stencil_layouts(
-            mut self,
-            separate_depth_stencil_layouts: bool,
-        ) -> Self {
+        pub fn separate_depth_stencil_layouts(mut self, separate_depth_stencil_layouts: bool) -> Self {
             self.separate_depth_stencil_layouts = separate_depth_stencil_layouts.into();
             self
         }
@@ -3801,8 +3573,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for MemoryOpaqueCaptureAddressAllocateInfo<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::MEMORY_OPAQUE_CAPTURE_ADDRESS_ALLOCATE_INFO;
+        const STRUCTURE_TYPE: StructureType = StructureType::MEMORY_OPAQUE_CAPTURE_ADDRESS_ALLOCATE_INFO;
     }
 
     unsafe impl Extends<MemoryAllocateInfo<'_>> for MemoryOpaqueCaptureAddressAllocateInfo<'_> {}
@@ -3849,8 +3620,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DeviceMemoryOpaqueCaptureAddressInfo<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DEVICE_MEMORY_OPAQUE_CAPTURE_ADDRESS_INFO;
+        const STRUCTURE_TYPE: StructureType = StructureType::DEVICE_MEMORY_OPAQUE_CAPTURE_ADDRESS_INFO;
     }
 
     impl Default for DeviceMemoryOpaqueCaptureAddressInfo<'_> {
@@ -3900,10 +3670,7 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceVulkan11Features")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "storage_buffer16_bit_access",
-                    &self.storage_buffer16_bit_access,
-                )
+                .field("storage_buffer16_bit_access", &self.storage_buffer16_bit_access)
                 .field(
                     "uniform_and_storage_buffer16_bit_access",
                     &self.uniform_and_storage_buffer16_bit_access,
@@ -3912,10 +3679,7 @@ pub(super) mod defs {
                 .field("storage_input_output16", &self.storage_input_output16)
                 .field("multiview", &self.multiview)
                 .field("multiview_geometry_shader", &self.multiview_geometry_shader)
-                .field(
-                    "multiview_tessellation_shader",
-                    &self.multiview_tessellation_shader,
-                )
+                .field("multiview_tessellation_shader", &self.multiview_tessellation_shader)
                 .field(
                     "variable_pointers_storage_buffer",
                     &self.variable_pointers_storage_buffer,
@@ -3969,8 +3733,7 @@ pub(super) mod defs {
             mut self,
             uniform_and_storage_buffer16_bit_access: bool,
         ) -> Self {
-            self.uniform_and_storage_buffer16_bit_access =
-                uniform_and_storage_buffer16_bit_access.into();
+            self.uniform_and_storage_buffer16_bit_access = uniform_and_storage_buffer16_bit_access.into();
             self
         }
 
@@ -3999,19 +3762,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn multiview_tessellation_shader(
-            mut self,
-            multiview_tessellation_shader: bool,
-        ) -> Self {
+        pub fn multiview_tessellation_shader(mut self, multiview_tessellation_shader: bool) -> Self {
             self.multiview_tessellation_shader = multiview_tessellation_shader.into();
             self
         }
 
         #[inline]
-        pub fn variable_pointers_storage_buffer(
-            mut self,
-            variable_pointers_storage_buffer: bool,
-        ) -> Self {
+        pub fn variable_pointers_storage_buffer(mut self, variable_pointers_storage_buffer: bool) -> Self {
             self.variable_pointers_storage_buffer = variable_pointers_storage_buffer.into();
             self
         }
@@ -4079,26 +3836,17 @@ pub(super) mod defs {
                 .field("device_luid_valid", &self.device_luid_valid)
                 .field("subgroup_size", &self.subgroup_size)
                 .field("subgroup_supported_stages", &self.subgroup_supported_stages)
-                .field(
-                    "subgroup_supported_operations",
-                    &self.subgroup_supported_operations,
-                )
+                .field("subgroup_supported_operations", &self.subgroup_supported_operations)
                 .field(
                     "subgroup_quad_operations_in_all_stages",
                     &self.subgroup_quad_operations_in_all_stages,
                 )
                 .field("point_clipping_behavior", &self.point_clipping_behavior)
                 .field("max_multiview_view_count", &self.max_multiview_view_count)
-                .field(
-                    "max_multiview_instance_index",
-                    &self.max_multiview_instance_index,
-                )
+                .field("max_multiview_instance_index", &self.max_multiview_instance_index)
                 .field("protected_no_fault", &self.protected_no_fault)
                 .field("max_per_set_descriptors", &self.max_per_set_descriptors)
-                .field(
-                    "max_memory_allocation_size",
-                    &self.max_memory_allocation_size,
-                )
+                .field("max_memory_allocation_size", &self.max_memory_allocation_size)
                 .finish()
         }
     }
@@ -4172,38 +3920,25 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn subgroup_supported_stages(
-            mut self,
-            subgroup_supported_stages: ShaderStageFlags,
-        ) -> Self {
+        pub fn subgroup_supported_stages(mut self, subgroup_supported_stages: ShaderStageFlags) -> Self {
             self.subgroup_supported_stages = subgroup_supported_stages;
             self
         }
 
         #[inline]
-        pub fn subgroup_supported_operations(
-            mut self,
-            subgroup_supported_operations: SubgroupFeatureFlags,
-        ) -> Self {
+        pub fn subgroup_supported_operations(mut self, subgroup_supported_operations: SubgroupFeatureFlags) -> Self {
             self.subgroup_supported_operations = subgroup_supported_operations;
             self
         }
 
         #[inline]
-        pub fn subgroup_quad_operations_in_all_stages(
-            mut self,
-            subgroup_quad_operations_in_all_stages: bool,
-        ) -> Self {
-            self.subgroup_quad_operations_in_all_stages =
-                subgroup_quad_operations_in_all_stages.into();
+        pub fn subgroup_quad_operations_in_all_stages(mut self, subgroup_quad_operations_in_all_stages: bool) -> Self {
+            self.subgroup_quad_operations_in_all_stages = subgroup_quad_operations_in_all_stages.into();
             self
         }
 
         #[inline]
-        pub fn point_clipping_behavior(
-            mut self,
-            point_clipping_behavior: PointClippingBehavior,
-        ) -> Self {
+        pub fn point_clipping_behavior(mut self, point_clipping_behavior: PointClippingBehavior) -> Self {
             self.point_clipping_behavior = point_clipping_behavior;
             self
         }
@@ -4233,10 +3968,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn max_memory_allocation_size(
-            mut self,
-            max_memory_allocation_size: DeviceSize,
-        ) -> Self {
+        pub fn max_memory_allocation_size(mut self, max_memory_allocation_size: DeviceSize) -> Self {
             self.max_memory_allocation_size = max_memory_allocation_size;
             self
         }
@@ -4305,28 +4037,16 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceVulkan12Features")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "sampler_mirror_clamp_to_edge",
-                    &self.sampler_mirror_clamp_to_edge,
-                )
+                .field("sampler_mirror_clamp_to_edge", &self.sampler_mirror_clamp_to_edge)
                 .field("draw_indirect_count", &self.draw_indirect_count)
-                .field(
-                    "storage_buffer8_bit_access",
-                    &self.storage_buffer8_bit_access,
-                )
+                .field("storage_buffer8_bit_access", &self.storage_buffer8_bit_access)
                 .field(
                     "uniform_and_storage_buffer8_bit_access",
                     &self.uniform_and_storage_buffer8_bit_access,
                 )
                 .field("storage_push_constant8", &self.storage_push_constant8)
-                .field(
-                    "shader_buffer_int64_atomics",
-                    &self.shader_buffer_int64_atomics,
-                )
-                .field(
-                    "shader_shared_int64_atomics",
-                    &self.shader_shared_int64_atomics,
-                )
+                .field("shader_buffer_int64_atomics", &self.shader_buffer_int64_atomics)
+                .field("shader_shared_int64_atomics", &self.shader_shared_int64_atomics)
                 .field("shader_float16", &self.shader_float16)
                 .field("shader_int8", &self.shader_int8)
                 .field("descriptor_indexing", &self.descriptor_indexing)
@@ -4410,18 +4130,9 @@ pub(super) mod defs {
                 .field("sampler_filter_minmax", &self.sampler_filter_minmax)
                 .field("scalar_block_layout", &self.scalar_block_layout)
                 .field("imageless_framebuffer", &self.imageless_framebuffer)
-                .field(
-                    "uniform_buffer_standard_layout",
-                    &self.uniform_buffer_standard_layout,
-                )
-                .field(
-                    "shader_subgroup_extended_types",
-                    &self.shader_subgroup_extended_types,
-                )
-                .field(
-                    "separate_depth_stencil_layouts",
-                    &self.separate_depth_stencil_layouts,
-                )
+                .field("uniform_buffer_standard_layout", &self.uniform_buffer_standard_layout)
+                .field("shader_subgroup_extended_types", &self.shader_subgroup_extended_types)
+                .field("separate_depth_stencil_layouts", &self.separate_depth_stencil_layouts)
                 .field("host_query_reset", &self.host_query_reset)
                 .field("timeline_semaphore", &self.timeline_semaphore)
                 .field("buffer_device_address", &self.buffer_device_address)
@@ -4442,15 +4153,9 @@ pub(super) mod defs {
                     "vulkan_memory_model_availability_visibility_chains",
                     &self.vulkan_memory_model_availability_visibility_chains,
                 )
-                .field(
-                    "shader_output_viewport_index",
-                    &self.shader_output_viewport_index,
-                )
+                .field("shader_output_viewport_index", &self.shader_output_viewport_index)
                 .field("shader_output_layer", &self.shader_output_layer)
-                .field(
-                    "subgroup_broadcast_dynamic_id",
-                    &self.subgroup_broadcast_dynamic_id,
-                )
+                .field("subgroup_broadcast_dynamic_id", &self.subgroup_broadcast_dynamic_id)
                 .finish()
         }
     }
@@ -4539,12 +4244,8 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn uniform_and_storage_buffer8_bit_access(
-            mut self,
-            uniform_and_storage_buffer8_bit_access: bool,
-        ) -> Self {
-            self.uniform_and_storage_buffer8_bit_access =
-                uniform_and_storage_buffer8_bit_access.into();
+        pub fn uniform_and_storage_buffer8_bit_access(mut self, uniform_and_storage_buffer8_bit_access: bool) -> Self {
+            self.uniform_and_storage_buffer8_bit_access = uniform_and_storage_buffer8_bit_access.into();
             self
         }
 
@@ -4589,8 +4290,7 @@ pub(super) mod defs {
             mut self,
             shader_input_attachment_array_dynamic_indexing: bool,
         ) -> Self {
-            self.shader_input_attachment_array_dynamic_indexing =
-                shader_input_attachment_array_dynamic_indexing.into();
+            self.shader_input_attachment_array_dynamic_indexing = shader_input_attachment_array_dynamic_indexing.into();
             self
         }
 
@@ -4749,16 +4449,12 @@ pub(super) mod defs {
             mut self,
             descriptor_binding_update_unused_while_pending: bool,
         ) -> Self {
-            self.descriptor_binding_update_unused_while_pending =
-                descriptor_binding_update_unused_while_pending.into();
+            self.descriptor_binding_update_unused_while_pending = descriptor_binding_update_unused_while_pending.into();
             self
         }
 
         #[inline]
-        pub fn descriptor_binding_partially_bound(
-            mut self,
-            descriptor_binding_partially_bound: bool,
-        ) -> Self {
+        pub fn descriptor_binding_partially_bound(mut self, descriptor_binding_partially_bound: bool) -> Self {
             self.descriptor_binding_partially_bound = descriptor_binding_partially_bound.into();
             self
         }
@@ -4768,8 +4464,7 @@ pub(super) mod defs {
             mut self,
             descriptor_binding_variable_descriptor_count: bool,
         ) -> Self {
-            self.descriptor_binding_variable_descriptor_count =
-                descriptor_binding_variable_descriptor_count.into();
+            self.descriptor_binding_variable_descriptor_count = descriptor_binding_variable_descriptor_count.into();
             self
         }
 
@@ -4798,28 +4493,19 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn uniform_buffer_standard_layout(
-            mut self,
-            uniform_buffer_standard_layout: bool,
-        ) -> Self {
+        pub fn uniform_buffer_standard_layout(mut self, uniform_buffer_standard_layout: bool) -> Self {
             self.uniform_buffer_standard_layout = uniform_buffer_standard_layout.into();
             self
         }
 
         #[inline]
-        pub fn shader_subgroup_extended_types(
-            mut self,
-            shader_subgroup_extended_types: bool,
-        ) -> Self {
+        pub fn shader_subgroup_extended_types(mut self, shader_subgroup_extended_types: bool) -> Self {
             self.shader_subgroup_extended_types = shader_subgroup_extended_types.into();
             self
         }
 
         #[inline]
-        pub fn separate_depth_stencil_layouts(
-            mut self,
-            separate_depth_stencil_layouts: bool,
-        ) -> Self {
+        pub fn separate_depth_stencil_layouts(mut self, separate_depth_stencil_layouts: bool) -> Self {
             self.separate_depth_stencil_layouts = separate_depth_stencil_layouts.into();
             self
         }
@@ -4843,19 +4529,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn buffer_device_address_capture_replay(
-            mut self,
-            buffer_device_address_capture_replay: bool,
-        ) -> Self {
+        pub fn buffer_device_address_capture_replay(mut self, buffer_device_address_capture_replay: bool) -> Self {
             self.buffer_device_address_capture_replay = buffer_device_address_capture_replay.into();
             self
         }
 
         #[inline]
-        pub fn buffer_device_address_multi_device(
-            mut self,
-            buffer_device_address_multi_device: bool,
-        ) -> Self {
+        pub fn buffer_device_address_multi_device(mut self, buffer_device_address_multi_device: bool) -> Self {
             self.buffer_device_address_multi_device = buffer_device_address_multi_device.into();
             self
         }
@@ -4867,10 +4547,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn vulkan_memory_model_device_scope(
-            mut self,
-            vulkan_memory_model_device_scope: bool,
-        ) -> Self {
+        pub fn vulkan_memory_model_device_scope(mut self, vulkan_memory_model_device_scope: bool) -> Self {
             self.vulkan_memory_model_device_scope = vulkan_memory_model_device_scope.into();
             self
         }
@@ -4898,10 +4575,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn subgroup_broadcast_dynamic_id(
-            mut self,
-            subgroup_broadcast_dynamic_id: bool,
-        ) -> Self {
+        pub fn subgroup_broadcast_dynamic_id(mut self, subgroup_broadcast_dynamic_id: bool) -> Self {
             self.subgroup_broadcast_dynamic_id = subgroup_broadcast_dynamic_id.into();
             self
         }
@@ -4979,14 +4653,8 @@ pub(super) mod defs {
                 .field("driver_name", &self.driver_name)
                 .field("driver_info", &self.driver_info)
                 .field("conformance_version", &self.conformance_version)
-                .field(
-                    "denorm_behavior_independence",
-                    &self.denorm_behavior_independence,
-                )
-                .field(
-                    "rounding_mode_independence",
-                    &self.rounding_mode_independence,
-                )
+                .field("denorm_behavior_independence", &self.denorm_behavior_independence)
+                .field("rounding_mode_independence", &self.rounding_mode_independence)
                 .field(
                     "shader_signed_zero_inf_nan_preserve_float16",
                     &self.shader_signed_zero_inf_nan_preserve_float16,
@@ -4999,18 +4667,9 @@ pub(super) mod defs {
                     "shader_signed_zero_inf_nan_preserve_float64",
                     &self.shader_signed_zero_inf_nan_preserve_float64,
                 )
-                .field(
-                    "shader_denorm_preserve_float16",
-                    &self.shader_denorm_preserve_float16,
-                )
-                .field(
-                    "shader_denorm_preserve_float32",
-                    &self.shader_denorm_preserve_float32,
-                )
-                .field(
-                    "shader_denorm_preserve_float64",
-                    &self.shader_denorm_preserve_float64,
-                )
+                .field("shader_denorm_preserve_float16", &self.shader_denorm_preserve_float16)
+                .field("shader_denorm_preserve_float32", &self.shader_denorm_preserve_float32)
+                .field("shader_denorm_preserve_float64", &self.shader_denorm_preserve_float64)
                 .field(
                     "shader_denorm_flush_to_zero_float16",
                     &self.shader_denorm_flush_to_zero_float16,
@@ -5075,10 +4734,7 @@ pub(super) mod defs {
                     "robust_buffer_access_update_after_bind",
                     &self.robust_buffer_access_update_after_bind,
                 )
-                .field(
-                    "quad_divergent_implicit_lod",
-                    &self.quad_divergent_implicit_lod,
-                )
+                .field("quad_divergent_implicit_lod", &self.quad_divergent_implicit_lod)
                 .field(
                     "max_per_stage_descriptor_update_after_bind_samplers",
                     &self.max_per_stage_descriptor_update_after_bind_samplers,
@@ -5139,14 +4795,8 @@ pub(super) mod defs {
                     "max_descriptor_set_update_after_bind_input_attachments",
                     &self.max_descriptor_set_update_after_bind_input_attachments,
                 )
-                .field(
-                    "supported_depth_resolve_modes",
-                    &self.supported_depth_resolve_modes,
-                )
-                .field(
-                    "supported_stencil_resolve_modes",
-                    &self.supported_stencil_resolve_modes,
-                )
+                .field("supported_depth_resolve_modes", &self.supported_depth_resolve_modes)
+                .field("supported_stencil_resolve_modes", &self.supported_stencil_resolve_modes)
                 .field("independent_resolve_none", &self.independent_resolve_none)
                 .field("independent_resolve", &self.independent_resolve)
                 .field(
@@ -5245,19 +4895,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn driver_name(
-            mut self,
-            driver_name: &CStr,
-        ) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
+        pub fn driver_name(mut self, driver_name: &CStr) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
             self.driver_name.write_c_str(driver_name)?;
             Ok(self)
         }
 
         #[inline]
-        pub fn driver_info(
-            mut self,
-            driver_info: &CStr,
-        ) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
+        pub fn driver_info(mut self, driver_info: &CStr) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
             self.driver_info.write_c_str(driver_info)?;
             Ok(self)
         }
@@ -5291,8 +4935,7 @@ pub(super) mod defs {
             mut self,
             shader_signed_zero_inf_nan_preserve_float16: bool,
         ) -> Self {
-            self.shader_signed_zero_inf_nan_preserve_float16 =
-                shader_signed_zero_inf_nan_preserve_float16.into();
+            self.shader_signed_zero_inf_nan_preserve_float16 = shader_signed_zero_inf_nan_preserve_float16.into();
             self
         }
 
@@ -5301,8 +4944,7 @@ pub(super) mod defs {
             mut self,
             shader_signed_zero_inf_nan_preserve_float32: bool,
         ) -> Self {
-            self.shader_signed_zero_inf_nan_preserve_float32 =
-                shader_signed_zero_inf_nan_preserve_float32.into();
+            self.shader_signed_zero_inf_nan_preserve_float32 = shader_signed_zero_inf_nan_preserve_float32.into();
             self
         }
 
@@ -5311,115 +4953,78 @@ pub(super) mod defs {
             mut self,
             shader_signed_zero_inf_nan_preserve_float64: bool,
         ) -> Self {
-            self.shader_signed_zero_inf_nan_preserve_float64 =
-                shader_signed_zero_inf_nan_preserve_float64.into();
+            self.shader_signed_zero_inf_nan_preserve_float64 = shader_signed_zero_inf_nan_preserve_float64.into();
             self
         }
 
         #[inline]
-        pub fn shader_denorm_preserve_float16(
-            mut self,
-            shader_denorm_preserve_float16: bool,
-        ) -> Self {
+        pub fn shader_denorm_preserve_float16(mut self, shader_denorm_preserve_float16: bool) -> Self {
             self.shader_denorm_preserve_float16 = shader_denorm_preserve_float16.into();
             self
         }
 
         #[inline]
-        pub fn shader_denorm_preserve_float32(
-            mut self,
-            shader_denorm_preserve_float32: bool,
-        ) -> Self {
+        pub fn shader_denorm_preserve_float32(mut self, shader_denorm_preserve_float32: bool) -> Self {
             self.shader_denorm_preserve_float32 = shader_denorm_preserve_float32.into();
             self
         }
 
         #[inline]
-        pub fn shader_denorm_preserve_float64(
-            mut self,
-            shader_denorm_preserve_float64: bool,
-        ) -> Self {
+        pub fn shader_denorm_preserve_float64(mut self, shader_denorm_preserve_float64: bool) -> Self {
             self.shader_denorm_preserve_float64 = shader_denorm_preserve_float64.into();
             self
         }
 
         #[inline]
-        pub fn shader_denorm_flush_to_zero_float16(
-            mut self,
-            shader_denorm_flush_to_zero_float16: bool,
-        ) -> Self {
+        pub fn shader_denorm_flush_to_zero_float16(mut self, shader_denorm_flush_to_zero_float16: bool) -> Self {
             self.shader_denorm_flush_to_zero_float16 = shader_denorm_flush_to_zero_float16.into();
             self
         }
 
         #[inline]
-        pub fn shader_denorm_flush_to_zero_float32(
-            mut self,
-            shader_denorm_flush_to_zero_float32: bool,
-        ) -> Self {
+        pub fn shader_denorm_flush_to_zero_float32(mut self, shader_denorm_flush_to_zero_float32: bool) -> Self {
             self.shader_denorm_flush_to_zero_float32 = shader_denorm_flush_to_zero_float32.into();
             self
         }
 
         #[inline]
-        pub fn shader_denorm_flush_to_zero_float64(
-            mut self,
-            shader_denorm_flush_to_zero_float64: bool,
-        ) -> Self {
+        pub fn shader_denorm_flush_to_zero_float64(mut self, shader_denorm_flush_to_zero_float64: bool) -> Self {
             self.shader_denorm_flush_to_zero_float64 = shader_denorm_flush_to_zero_float64.into();
             self
         }
 
         #[inline]
-        pub fn shader_rounding_mode_rte_float16(
-            mut self,
-            shader_rounding_mode_rte_float16: bool,
-        ) -> Self {
+        pub fn shader_rounding_mode_rte_float16(mut self, shader_rounding_mode_rte_float16: bool) -> Self {
             self.shader_rounding_mode_rte_float16 = shader_rounding_mode_rte_float16.into();
             self
         }
 
         #[inline]
-        pub fn shader_rounding_mode_rte_float32(
-            mut self,
-            shader_rounding_mode_rte_float32: bool,
-        ) -> Self {
+        pub fn shader_rounding_mode_rte_float32(mut self, shader_rounding_mode_rte_float32: bool) -> Self {
             self.shader_rounding_mode_rte_float32 = shader_rounding_mode_rte_float32.into();
             self
         }
 
         #[inline]
-        pub fn shader_rounding_mode_rte_float64(
-            mut self,
-            shader_rounding_mode_rte_float64: bool,
-        ) -> Self {
+        pub fn shader_rounding_mode_rte_float64(mut self, shader_rounding_mode_rte_float64: bool) -> Self {
             self.shader_rounding_mode_rte_float64 = shader_rounding_mode_rte_float64.into();
             self
         }
 
         #[inline]
-        pub fn shader_rounding_mode_rtz_float16(
-            mut self,
-            shader_rounding_mode_rtz_float16: bool,
-        ) -> Self {
+        pub fn shader_rounding_mode_rtz_float16(mut self, shader_rounding_mode_rtz_float16: bool) -> Self {
             self.shader_rounding_mode_rtz_float16 = shader_rounding_mode_rtz_float16.into();
             self
         }
 
         #[inline]
-        pub fn shader_rounding_mode_rtz_float32(
-            mut self,
-            shader_rounding_mode_rtz_float32: bool,
-        ) -> Self {
+        pub fn shader_rounding_mode_rtz_float32(mut self, shader_rounding_mode_rtz_float32: bool) -> Self {
             self.shader_rounding_mode_rtz_float32 = shader_rounding_mode_rtz_float32.into();
             self
         }
 
         #[inline]
-        pub fn shader_rounding_mode_rtz_float64(
-            mut self,
-            shader_rounding_mode_rtz_float64: bool,
-        ) -> Self {
+        pub fn shader_rounding_mode_rtz_float64(mut self, shader_rounding_mode_rtz_float64: bool) -> Self {
             self.shader_rounding_mode_rtz_float64 = shader_rounding_mode_rtz_float64.into();
             self
         }
@@ -5429,8 +5034,7 @@ pub(super) mod defs {
             mut self,
             max_update_after_bind_descriptors_in_all_pools: u32,
         ) -> Self {
-            self.max_update_after_bind_descriptors_in_all_pools =
-                max_update_after_bind_descriptors_in_all_pools;
+            self.max_update_after_bind_descriptors_in_all_pools = max_update_after_bind_descriptors_in_all_pools;
             self
         }
 
@@ -5485,12 +5089,8 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn robust_buffer_access_update_after_bind(
-            mut self,
-            robust_buffer_access_update_after_bind: bool,
-        ) -> Self {
-            self.robust_buffer_access_update_after_bind =
-                robust_buffer_access_update_after_bind.into();
+        pub fn robust_buffer_access_update_after_bind(mut self, robust_buffer_access_update_after_bind: bool) -> Self {
+            self.robust_buffer_access_update_after_bind = robust_buffer_access_update_after_bind.into();
             self
         }
 
@@ -5565,8 +5165,7 @@ pub(super) mod defs {
             mut self,
             max_per_stage_update_after_bind_resources: u32,
         ) -> Self {
-            self.max_per_stage_update_after_bind_resources =
-                max_per_stage_update_after_bind_resources;
+            self.max_per_stage_update_after_bind_resources = max_per_stage_update_after_bind_resources;
             self
         }
 
@@ -5575,8 +5174,7 @@ pub(super) mod defs {
             mut self,
             max_descriptor_set_update_after_bind_samplers: u32,
         ) -> Self {
-            self.max_descriptor_set_update_after_bind_samplers =
-                max_descriptor_set_update_after_bind_samplers;
+            self.max_descriptor_set_update_after_bind_samplers = max_descriptor_set_update_after_bind_samplers;
             self
         }
 
@@ -5651,19 +5249,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn supported_depth_resolve_modes(
-            mut self,
-            supported_depth_resolve_modes: ResolveModeFlags,
-        ) -> Self {
+        pub fn supported_depth_resolve_modes(mut self, supported_depth_resolve_modes: ResolveModeFlags) -> Self {
             self.supported_depth_resolve_modes = supported_depth_resolve_modes;
             self
         }
 
         #[inline]
-        pub fn supported_stencil_resolve_modes(
-            mut self,
-            supported_stencil_resolve_modes: ResolveModeFlags,
-        ) -> Self {
+        pub fn supported_stencil_resolve_modes(mut self, supported_stencil_resolve_modes: ResolveModeFlags) -> Self {
             self.supported_stencil_resolve_modes = supported_stencil_resolve_modes;
             self
         }
@@ -5681,30 +5273,19 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn filter_minmax_single_component_formats(
-            mut self,
-            filter_minmax_single_component_formats: bool,
-        ) -> Self {
-            self.filter_minmax_single_component_formats =
-                filter_minmax_single_component_formats.into();
+        pub fn filter_minmax_single_component_formats(mut self, filter_minmax_single_component_formats: bool) -> Self {
+            self.filter_minmax_single_component_formats = filter_minmax_single_component_formats.into();
             self
         }
 
         #[inline]
-        pub fn filter_minmax_image_component_mapping(
-            mut self,
-            filter_minmax_image_component_mapping: bool,
-        ) -> Self {
-            self.filter_minmax_image_component_mapping =
-                filter_minmax_image_component_mapping.into();
+        pub fn filter_minmax_image_component_mapping(mut self, filter_minmax_image_component_mapping: bool) -> Self {
+            self.filter_minmax_image_component_mapping = filter_minmax_image_component_mapping.into();
             self
         }
 
         #[inline]
-        pub fn max_timeline_semaphore_value_difference(
-            mut self,
-            max_timeline_semaphore_value_difference: u64,
-        ) -> Self {
+        pub fn max_timeline_semaphore_value_difference(mut self, max_timeline_semaphore_value_difference: u64) -> Self {
             self.max_timeline_semaphore_value_difference = max_timeline_semaphore_value_difference;
             self
         }
@@ -6039,18 +5620,12 @@ pub(super) mod defs {
     impl fmt::Debug for DescriptorBindingFlags {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
-                (
-                    DescriptorBindingFlagBits::UPDATE_AFTER_BIND.0,
-                    "UPDATE_AFTER_BIND",
-                ),
+                (DescriptorBindingFlagBits::UPDATE_AFTER_BIND.0, "UPDATE_AFTER_BIND"),
                 (
                     DescriptorBindingFlagBits::UPDATE_UNUSED_WHILE_PENDING.0,
                     "UPDATE_UNUSED_WHILE_PENDING",
                 ),
-                (
-                    DescriptorBindingFlagBits::PARTIALLY_BOUND.0,
-                    "PARTIALLY_BOUND",
-                ),
+                (DescriptorBindingFlagBits::PARTIALLY_BOUND.0, "PARTIALLY_BOUND"),
                 (
                     DescriptorBindingFlagBits::VARIABLE_DESCRIPTOR_COUNT.0,
                     "VARIABLE_DESCRIPTOR_COUNT",
@@ -6151,9 +5726,7 @@ pub(super) mod defs {
                 Self::AVERAGE => Some("AVERAGE"),
                 Self::MIN => Some("MIN"),
                 Self::MAX => Some("MAX"),
-                Self::EXTERNAL_FORMAT_DOWNSAMPLE_ANDROID => {
-                    Some("EXTERNAL_FORMAT_DOWNSAMPLE_ANDROID")
-                }
+                Self::EXTERNAL_FORMAT_DOWNSAMPLE_ANDROID => Some("EXTERNAL_FORMAT_DOWNSAMPLE_ANDROID"),
                 Self::CUSTOM_EXT => Some("CUSTOM_EXT"),
                 _ => None,
             };
@@ -6166,12 +5739,8 @@ pub(super) mod defs {
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkResetQueryPool.html>
-    pub type PFN_vkResetQueryPool = unsafe extern "system" fn(
-        device: Device,
-        query_pool: QueryPool,
-        first_query: u32,
-        query_count: u32,
-    );
+    pub type PFN_vkResetQueryPool =
+        unsafe extern "system" fn(device: Device, query_pool: QueryPool, first_query: u32, query_count: u32);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCreateRenderPass2.html>
     pub type PFN_vkCreateRenderPass2 = unsafe extern "system" fn(
         device: Device,
@@ -6192,16 +5761,11 @@ pub(super) mod defs {
         p_subpass_end_info: *const SubpassEndInfo<'_>,
     );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdEndRenderPass2.html>
-    pub type PFN_vkCmdEndRenderPass2 = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_subpass_end_info: *const SubpassEndInfo<'_>,
-    );
+    pub type PFN_vkCmdEndRenderPass2 =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_subpass_end_info: *const SubpassEndInfo<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetSemaphoreCounterValue.html>
-    pub type PFN_vkGetSemaphoreCounterValue = unsafe extern "system" fn(
-        device: Device,
-        semaphore: Semaphore,
-        p_value: *mut u64,
-    ) -> vk::Result;
+    pub type PFN_vkGetSemaphoreCounterValue =
+        unsafe extern "system" fn(device: Device, semaphore: Semaphore, p_value: *mut u64) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkWaitSemaphores.html>
     pub type PFN_vkWaitSemaphores = unsafe extern "system" fn(
         device: Device,
@@ -6209,10 +5773,8 @@ pub(super) mod defs {
         timeout: u64,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkSignalSemaphore.html>
-    pub type PFN_vkSignalSemaphore = unsafe extern "system" fn(
-        device: Device,
-        p_signal_info: *const SemaphoreSignalInfo<'_>,
-    ) -> vk::Result;
+    pub type PFN_vkSignalSemaphore =
+        unsafe extern "system" fn(device: Device, p_signal_info: *const SemaphoreSignalInfo<'_>) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdDrawIndirectCount.html>
     pub type PFN_vkCmdDrawIndirectCount = unsafe extern "system" fn(
         command_buffer: CommandBuffer,
@@ -6234,20 +5796,14 @@ pub(super) mod defs {
         stride: u32,
     );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetBufferOpaqueCaptureAddress.html>
-    pub type PFN_vkGetBufferOpaqueCaptureAddress = unsafe extern "system" fn(
-        device: Device,
-        p_info: *const BufferDeviceAddressInfo<'_>,
-    ) -> u64;
+    pub type PFN_vkGetBufferOpaqueCaptureAddress =
+        unsafe extern "system" fn(device: Device, p_info: *const BufferDeviceAddressInfo<'_>) -> u64;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetBufferDeviceAddress.html>
-    pub type PFN_vkGetBufferDeviceAddress = unsafe extern "system" fn(
-        device: Device,
-        p_info: *const BufferDeviceAddressInfo<'_>,
-    ) -> DeviceAddress;
+    pub type PFN_vkGetBufferDeviceAddress =
+        unsafe extern "system" fn(device: Device, p_info: *const BufferDeviceAddressInfo<'_>) -> DeviceAddress;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetDeviceMemoryOpaqueCaptureAddress.html>
-    pub type PFN_vkGetDeviceMemoryOpaqueCaptureAddress = unsafe extern "system" fn(
-        device: Device,
-        p_info: *const DeviceMemoryOpaqueCaptureAddressInfo<'_>,
-    ) -> u64;
+    pub type PFN_vkGetDeviceMemoryOpaqueCaptureAddress =
+        unsafe extern "system" fn(device: Device, p_info: *const DeviceMemoryOpaqueCaptureAddressInfo<'_>) -> u64;
 }
 
 #[cfg(feature = "ffi")]
@@ -6259,21 +5815,15 @@ pub(super) mod ffi {
     pub type VkPhysicalDeviceDriverProperties = PhysicalDeviceDriverProperties<'static>;
     pub type VkPhysicalDeviceShaderSubgroupExtendedTypesFeatures =
         PhysicalDeviceShaderSubgroupExtendedTypesFeatures<'static>;
-    pub type VkPhysicalDeviceSamplerFilterMinmaxProperties =
-        PhysicalDeviceSamplerFilterMinmaxProperties<'static>;
+    pub type VkPhysicalDeviceSamplerFilterMinmaxProperties = PhysicalDeviceSamplerFilterMinmaxProperties<'static>;
     pub type VkSamplerReductionModeCreateInfo = SamplerReductionModeCreateInfo<'static>;
     pub type VkImageFormatListCreateInfo = ImageFormatListCreateInfo<'static>;
-    pub type VkPhysicalDeviceShaderFloat16Int8Features =
-        PhysicalDeviceShaderFloat16Int8Features<'static>;
-    pub type VkPhysicalDeviceFloatControlsProperties =
-        PhysicalDeviceFloatControlsProperties<'static>;
+    pub type VkPhysicalDeviceShaderFloat16Int8Features = PhysicalDeviceShaderFloat16Int8Features<'static>;
+    pub type VkPhysicalDeviceFloatControlsProperties = PhysicalDeviceFloatControlsProperties<'static>;
     pub type VkPhysicalDeviceHostQueryResetFeatures = PhysicalDeviceHostQueryResetFeatures<'static>;
-    pub type VkPhysicalDeviceDescriptorIndexingFeatures =
-        PhysicalDeviceDescriptorIndexingFeatures<'static>;
-    pub type VkPhysicalDeviceDescriptorIndexingProperties =
-        PhysicalDeviceDescriptorIndexingProperties<'static>;
-    pub type VkDescriptorSetLayoutBindingFlagsCreateInfo =
-        DescriptorSetLayoutBindingFlagsCreateInfo<'static>;
+    pub type VkPhysicalDeviceDescriptorIndexingFeatures = PhysicalDeviceDescriptorIndexingFeatures<'static>;
+    pub type VkPhysicalDeviceDescriptorIndexingProperties = PhysicalDeviceDescriptorIndexingProperties<'static>;
+    pub type VkDescriptorSetLayoutBindingFlagsCreateInfo = DescriptorSetLayoutBindingFlagsCreateInfo<'static>;
     pub type VkDescriptorSetVariableDescriptorCountAllocateInfo =
         DescriptorSetVariableDescriptorCountAllocateInfo<'static>;
     pub type VkDescriptorSetVariableDescriptorCountLayoutSupport =
@@ -6285,34 +5835,25 @@ pub(super) mod ffi {
     pub type VkRenderPassCreateInfo2 = RenderPassCreateInfo2<'static>;
     pub type VkSubpassBeginInfo = SubpassBeginInfo<'static>;
     pub type VkSubpassEndInfo = SubpassEndInfo<'static>;
-    pub type VkPhysicalDeviceTimelineSemaphoreFeatures =
-        PhysicalDeviceTimelineSemaphoreFeatures<'static>;
-    pub type VkPhysicalDeviceTimelineSemaphoreProperties =
-        PhysicalDeviceTimelineSemaphoreProperties<'static>;
+    pub type VkPhysicalDeviceTimelineSemaphoreFeatures = PhysicalDeviceTimelineSemaphoreFeatures<'static>;
+    pub type VkPhysicalDeviceTimelineSemaphoreProperties = PhysicalDeviceTimelineSemaphoreProperties<'static>;
     pub type VkSemaphoreTypeCreateInfo = SemaphoreTypeCreateInfo<'static>;
     pub type VkTimelineSemaphoreSubmitInfo = TimelineSemaphoreSubmitInfo<'static>;
     pub type VkSemaphoreWaitInfo = SemaphoreWaitInfo<'static>;
     pub type VkSemaphoreSignalInfo = SemaphoreSignalInfo<'static>;
     pub type VkPhysicalDevice8BitStorageFeatures = PhysicalDevice8BitStorageFeatures<'static>;
-    pub type VkPhysicalDeviceVulkanMemoryModelFeatures =
-        PhysicalDeviceVulkanMemoryModelFeatures<'static>;
-    pub type VkPhysicalDeviceShaderAtomicInt64Features =
-        PhysicalDeviceShaderAtomicInt64Features<'static>;
-    pub type VkPhysicalDeviceDepthStencilResolveProperties =
-        PhysicalDeviceDepthStencilResolveProperties<'static>;
-    pub type VkSubpassDescriptionDepthStencilResolve =
-        SubpassDescriptionDepthStencilResolve<'static>;
+    pub type VkPhysicalDeviceVulkanMemoryModelFeatures = PhysicalDeviceVulkanMemoryModelFeatures<'static>;
+    pub type VkPhysicalDeviceShaderAtomicInt64Features = PhysicalDeviceShaderAtomicInt64Features<'static>;
+    pub type VkPhysicalDeviceDepthStencilResolveProperties = PhysicalDeviceDepthStencilResolveProperties<'static>;
+    pub type VkSubpassDescriptionDepthStencilResolve = SubpassDescriptionDepthStencilResolve<'static>;
     pub type VkImageStencilUsageCreateInfo = ImageStencilUsageCreateInfo<'static>;
-    pub type VkPhysicalDeviceScalarBlockLayoutFeatures =
-        PhysicalDeviceScalarBlockLayoutFeatures<'static>;
+    pub type VkPhysicalDeviceScalarBlockLayoutFeatures = PhysicalDeviceScalarBlockLayoutFeatures<'static>;
     pub type VkPhysicalDeviceUniformBufferStandardLayoutFeatures =
         PhysicalDeviceUniformBufferStandardLayoutFeatures<'static>;
-    pub type VkPhysicalDeviceBufferDeviceAddressFeatures =
-        PhysicalDeviceBufferDeviceAddressFeatures<'static>;
+    pub type VkPhysicalDeviceBufferDeviceAddressFeatures = PhysicalDeviceBufferDeviceAddressFeatures<'static>;
     pub type VkBufferDeviceAddressInfo = BufferDeviceAddressInfo<'static>;
     pub type VkBufferOpaqueCaptureAddressCreateInfo = BufferOpaqueCaptureAddressCreateInfo<'static>;
-    pub type VkPhysicalDeviceImagelessFramebufferFeatures =
-        PhysicalDeviceImagelessFramebufferFeatures<'static>;
+    pub type VkPhysicalDeviceImagelessFramebufferFeatures = PhysicalDeviceImagelessFramebufferFeatures<'static>;
     pub type VkFramebufferAttachmentsCreateInfo = FramebufferAttachmentsCreateInfo<'static>;
     pub type VkFramebufferAttachmentImageInfo = FramebufferAttachmentImageInfo<'static>;
     pub type VkRenderPassAttachmentBeginInfo = RenderPassAttachmentBeginInfo<'static>;
@@ -6320,8 +5861,7 @@ pub(super) mod ffi {
         PhysicalDeviceSeparateDepthStencilLayoutsFeatures<'static>;
     pub type VkAttachmentReferenceStencilLayout = AttachmentReferenceStencilLayout<'static>;
     pub type VkAttachmentDescriptionStencilLayout = AttachmentDescriptionStencilLayout<'static>;
-    pub type VkMemoryOpaqueCaptureAddressAllocateInfo =
-        MemoryOpaqueCaptureAddressAllocateInfo<'static>;
+    pub type VkMemoryOpaqueCaptureAddressAllocateInfo = MemoryOpaqueCaptureAddressAllocateInfo<'static>;
     pub type VkDeviceMemoryOpaqueCaptureAddressInfo = DeviceMemoryOpaqueCaptureAddressInfo<'static>;
     pub type VkPhysicalDeviceVulkan11Features = PhysicalDeviceVulkan11Features<'static>;
     pub type VkPhysicalDeviceVulkan11Properties = PhysicalDeviceVulkan11Properties<'static>;
@@ -6345,17 +5885,13 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceShaderSubgroupExtendedTypesFeatures<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceShaderSubgroupExtendedTypesFeatures {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceShaderSubgroupExtendedTypesFeatures {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceSamplerFilterMinmaxProperties<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceSamplerFilterMinmaxProperties {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceSamplerFilterMinmaxProperties {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -6397,9 +5933,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceDescriptorIndexingProperties<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceDescriptorIndexingProperties {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceDescriptorIndexingProperties {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -6411,17 +5945,13 @@ pub(super) mod ffi {
     }
     impl DescriptorSetVariableDescriptorCountAllocateInfo<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkDescriptorSetVariableDescriptorCountAllocateInfo {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkDescriptorSetVariableDescriptorCountAllocateInfo {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl DescriptorSetVariableDescriptorCountLayoutSupport<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkDescriptorSetVariableDescriptorCountLayoutSupport {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkDescriptorSetVariableDescriptorCountLayoutSupport {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -6523,9 +6053,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceDepthStencilResolveProperties<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceDepthStencilResolveProperties {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceDepthStencilResolveProperties {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -6549,9 +6077,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceUniformBufferStandardLayoutFeatures<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceUniformBufferStandardLayoutFeatures {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceUniformBufferStandardLayoutFeatures {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -6575,9 +6101,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceImagelessFramebufferFeatures<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceImagelessFramebufferFeatures {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceImagelessFramebufferFeatures {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -6601,9 +6125,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceSeparateDepthStencilLayoutsFeatures<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceSeparateDepthStencilLayoutsFeatures {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceSeparateDepthStencilLayoutsFeatures {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -6679,45 +6201,27 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                reset_query_pool: transmute(
-                    load(c"vkResetQueryPool").ok_or(MissingEntryPointError)?,
-                ),
+                reset_query_pool: transmute(load(c"vkResetQueryPool").ok_or(MissingEntryPointError)?),
                 get_semaphore_counter_value: transmute(
                     load(c"vkGetSemaphoreCounterValue").ok_or(MissingEntryPointError)?,
                 ),
-                wait_semaphores: transmute(
-                    load(c"vkWaitSemaphores").ok_or(MissingEntryPointError)?,
-                ),
-                signal_semaphore: transmute(
-                    load(c"vkSignalSemaphore").ok_or(MissingEntryPointError)?,
-                ),
-                get_buffer_device_address: transmute(
-                    load(c"vkGetBufferDeviceAddress").ok_or(MissingEntryPointError)?,
-                ),
+                wait_semaphores: transmute(load(c"vkWaitSemaphores").ok_or(MissingEntryPointError)?),
+                signal_semaphore: transmute(load(c"vkSignalSemaphore").ok_or(MissingEntryPointError)?),
+                get_buffer_device_address: transmute(load(c"vkGetBufferDeviceAddress").ok_or(MissingEntryPointError)?),
                 get_buffer_opaque_capture_address: transmute(
                     load(c"vkGetBufferOpaqueCaptureAddress").ok_or(MissingEntryPointError)?,
                 ),
                 get_device_memory_opaque_capture_address: transmute(
                     load(c"vkGetDeviceMemoryOpaqueCaptureAddress").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_draw_indirect_count: transmute(
-                    load(c"vkCmdDrawIndirectCount").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_draw_indirect_count: transmute(load(c"vkCmdDrawIndirectCount").ok_or(MissingEntryPointError)?),
                 cmd_draw_indexed_indirect_count: transmute(
                     load(c"vkCmdDrawIndexedIndirectCount").ok_or(MissingEntryPointError)?,
                 ),
-                create_render_pass2: transmute(
-                    load(c"vkCreateRenderPass2").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_begin_render_pass2: transmute(
-                    load(c"vkCmdBeginRenderPass2").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_next_subpass2: transmute(
-                    load(c"vkCmdNextSubpass2").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_end_render_pass2: transmute(
-                    load(c"vkCmdEndRenderPass2").ok_or(MissingEntryPointError)?,
-                ),
+                create_render_pass2: transmute(load(c"vkCreateRenderPass2").ok_or(MissingEntryPointError)?),
+                cmd_begin_render_pass2: transmute(load(c"vkCmdBeginRenderPass2").ok_or(MissingEntryPointError)?),
+                cmd_next_subpass2: transmute(load(c"vkCmdNextSubpass2").ok_or(MissingEntryPointError)?),
+                cmd_end_render_pass2: transmute(load(c"vkCmdEndRenderPass2").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -6726,23 +6230,13 @@ impl LoadDeviceFn for DeviceFn {
 impl DeviceFn {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkResetQueryPool.html>
     #[inline]
-    pub unsafe fn reset_query_pool(
-        &self,
-        device: Device,
-        query_pool: QueryPool,
-        first_query: u32,
-        query_count: u32,
-    ) {
+    pub unsafe fn reset_query_pool(&self, device: Device, query_pool: QueryPool, first_query: u32, query_count: u32) {
         unsafe { (self.reset_query_pool)(device, query_pool, first_query, query_count) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetSemaphoreCounterValue.html>
     #[inline]
-    pub unsafe fn get_semaphore_counter_value(
-        &self,
-        device: Device,
-        semaphore: Semaphore,
-    ) -> crate::Result<u64> {
+    pub unsafe fn get_semaphore_counter_value(&self, device: Device, semaphore: Semaphore) -> crate::Result<u64> {
         unsafe {
             let mut value = core::mem::MaybeUninit::uninit();
             let result = (self.get_semaphore_counter_value)(device, semaphore, value.as_mut_ptr());
@@ -6774,11 +6268,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkSignalSemaphore.html>
     #[inline]
-    pub unsafe fn signal_semaphore(
-        &self,
-        device: Device,
-        signal_info: &SemaphoreSignalInfo<'_>,
-    ) -> crate::Result<()> {
+    pub unsafe fn signal_semaphore(&self, device: Device, signal_info: &SemaphoreSignalInfo<'_>) -> crate::Result<()> {
         unsafe {
             let result = (self.signal_semaphore)(device, signal_info);
 
@@ -6801,11 +6291,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetBufferOpaqueCaptureAddress.html>
     #[inline]
-    pub unsafe fn get_buffer_opaque_capture_address(
-        &self,
-        device: Device,
-        info: &BufferDeviceAddressInfo<'_>,
-    ) -> u64 {
+    pub unsafe fn get_buffer_opaque_capture_address(&self, device: Device, info: &BufferDeviceAddressInfo<'_>) -> u64 {
         unsafe { (self.get_buffer_opaque_capture_address)(device, info) }
     }
 
@@ -6879,12 +6365,8 @@ impl DeviceFn {
     ) -> crate::Result<RenderPass> {
         unsafe {
             let mut render_pass = core::mem::MaybeUninit::uninit();
-            let result = (self.create_render_pass2)(
-                device,
-                create_info,
-                allocator.to_raw_ptr(),
-                render_pass.as_mut_ptr(),
-            );
+            let result =
+                (self.create_render_pass2)(device, create_info, allocator.to_raw_ptr(), render_pass.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(render_pass.assume_init()),
@@ -6901,9 +6383,7 @@ impl DeviceFn {
         render_pass_begin: &RenderPassBeginInfo<'_>,
         subpass_begin_info: &SubpassBeginInfo<'_>,
     ) {
-        unsafe {
-            (self.cmd_begin_render_pass2)(command_buffer, render_pass_begin, subpass_begin_info)
-        }
+        unsafe { (self.cmd_begin_render_pass2)(command_buffer, render_pass_begin, subpass_begin_info) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdNextSubpass2.html>
@@ -6919,11 +6399,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdEndRenderPass2.html>
     #[inline]
-    pub unsafe fn cmd_end_render_pass2(
-        &self,
-        command_buffer: CommandBuffer,
-        subpass_end_info: &SubpassEndInfo<'_>,
-    ) {
+    pub unsafe fn cmd_end_render_pass2(&self, command_buffer: CommandBuffer, subpass_end_info: &SubpassEndInfo<'_>) {
         unsafe { (self.cmd_end_render_pass2)(command_buffer, subpass_end_info) }
     }
 }

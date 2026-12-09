@@ -69,14 +69,8 @@ pub(super) mod defs {
                 )
                 .field("min_qp", &self.min_qp)
                 .field("max_qp", &self.max_qp)
-                .field(
-                    "prefers_gop_remaining_frames",
-                    &self.prefers_gop_remaining_frames,
-                )
-                .field(
-                    "requires_gop_remaining_frames",
-                    &self.requires_gop_remaining_frames,
-                )
+                .field("prefers_gop_remaining_frames", &self.prefers_gop_remaining_frames)
+                .field("requires_gop_remaining_frames", &self.requires_gop_remaining_frames)
                 .field("std_syntax_flags", &self.std_syntax_flags)
                 .finish()
         }
@@ -155,19 +149,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn max_p_picture_l0_reference_count(
-            mut self,
-            max_p_picture_l0_reference_count: u32,
-        ) -> Self {
+        pub fn max_p_picture_l0_reference_count(mut self, max_p_picture_l0_reference_count: u32) -> Self {
             self.max_p_picture_l0_reference_count = max_p_picture_l0_reference_count;
             self
         }
 
         #[inline]
-        pub fn max_b_picture_l0_reference_count(
-            mut self,
-            max_b_picture_l0_reference_count: u32,
-        ) -> Self {
+        pub fn max_b_picture_l0_reference_count(mut self, max_b_picture_l0_reference_count: u32) -> Self {
             self.max_b_picture_l0_reference_count = max_b_picture_l0_reference_count;
             self
         }
@@ -189,8 +177,7 @@ pub(super) mod defs {
             mut self,
             expect_dyadic_temporal_sub_layer_pattern: bool,
         ) -> Self {
-            self.expect_dyadic_temporal_sub_layer_pattern =
-                expect_dyadic_temporal_sub_layer_pattern.into();
+            self.expect_dyadic_temporal_sub_layer_pattern = expect_dyadic_temporal_sub_layer_pattern.into();
             self
         }
 
@@ -213,10 +200,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn requires_gop_remaining_frames(
-            mut self,
-            requires_gop_remaining_frames: bool,
-        ) -> Self {
+        pub fn requires_gop_remaining_frames(mut self, requires_gop_remaining_frames: bool) -> Self {
             self.requires_gop_remaining_frames = requires_gop_remaining_frames.into();
             self
         }
@@ -252,10 +236,7 @@ pub(super) mod defs {
             f.debug_struct("VideoEncodeH265QualityLevelPropertiesKHR")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "preferred_rate_control_flags",
-                    &self.preferred_rate_control_flags,
-                )
+                .field("preferred_rate_control_flags", &self.preferred_rate_control_flags)
                 .field("preferred_gop_frame_count", &self.preferred_gop_frame_count)
                 .field("preferred_idr_period", &self.preferred_idr_period)
                 .field(
@@ -277,14 +258,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoEncodeH265QualityLevelPropertiesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_ENCODE_H265_QUALITY_LEVEL_PROPERTIES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_ENCODE_H265_QUALITY_LEVEL_PROPERTIES_KHR;
     }
 
-    unsafe impl Extends<VideoEncodeQualityLevelPropertiesKHR<'_>>
-        for VideoEncodeH265QualityLevelPropertiesKHR<'_>
-    {
-    }
+    unsafe impl Extends<VideoEncodeQualityLevelPropertiesKHR<'_>> for VideoEncodeH265QualityLevelPropertiesKHR<'_> {}
 
     impl Default for VideoEncodeH265QualityLevelPropertiesKHR<'_> {
         fn default() -> Self {
@@ -327,10 +304,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn preferred_consecutive_b_frame_count(
-            mut self,
-            preferred_consecutive_b_frame_count: u32,
-        ) -> Self {
+        pub fn preferred_consecutive_b_frame_count(mut self, preferred_consecutive_b_frame_count: u32) -> Self {
             self.preferred_consecutive_b_frame_count = preferred_consecutive_b_frame_count;
             self
         }
@@ -342,28 +316,19 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn preferred_constant_qp(
-            mut self,
-            preferred_constant_qp: VideoEncodeH265QpKHR,
-        ) -> Self {
+        pub fn preferred_constant_qp(mut self, preferred_constant_qp: VideoEncodeH265QpKHR) -> Self {
             self.preferred_constant_qp = preferred_constant_qp;
             self
         }
 
         #[inline]
-        pub fn preferred_max_l0_reference_count(
-            mut self,
-            preferred_max_l0_reference_count: u32,
-        ) -> Self {
+        pub fn preferred_max_l0_reference_count(mut self, preferred_max_l0_reference_count: u32) -> Self {
             self.preferred_max_l0_reference_count = preferred_max_l0_reference_count;
             self
         }
 
         #[inline]
-        pub fn preferred_max_l1_reference_count(
-            mut self,
-            preferred_max_l1_reference_count: u32,
-        ) -> Self {
+        pub fn preferred_max_l1_reference_count(mut self, preferred_max_l1_reference_count: u32) -> Self {
             self.preferred_max_l1_reference_count = preferred_max_l1_reference_count;
             self
         }
@@ -394,8 +359,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoEncodeH265SessionCreateInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_ENCODE_H265_SESSION_CREATE_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_ENCODE_H265_SESSION_CREATE_INFO_KHR;
     }
 
     unsafe impl Extends<VideoSessionCreateInfoKHR<'_>> for VideoEncodeH265SessionCreateInfoKHR<'_> {}
@@ -459,14 +423,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoEncodeH265SessionParametersAddInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_ENCODE_H265_SESSION_PARAMETERS_ADD_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_ENCODE_H265_SESSION_PARAMETERS_ADD_INFO_KHR;
     }
 
-    unsafe impl Extends<VideoSessionParametersUpdateInfoKHR<'_>>
-        for VideoEncodeH265SessionParametersAddInfoKHR<'_>
-    {
-    }
+    unsafe impl Extends<VideoSessionParametersUpdateInfoKHR<'_>> for VideoEncodeH265SessionParametersAddInfoKHR<'_> {}
 
     impl Default for VideoEncodeH265SessionParametersAddInfoKHR<'_> {
         fn default() -> Self {
@@ -536,14 +496,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoEncodeH265SessionParametersCreateInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_ENCODE_H265_SESSION_PARAMETERS_CREATE_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_ENCODE_H265_SESSION_PARAMETERS_CREATE_INFO_KHR;
     }
 
-    unsafe impl Extends<VideoSessionParametersCreateInfoKHR<'_>>
-        for VideoEncodeH265SessionParametersCreateInfoKHR<'_>
-    {
-    }
+    unsafe impl Extends<VideoSessionParametersCreateInfoKHR<'_>> for VideoEncodeH265SessionParametersCreateInfoKHR<'_> {}
 
     impl Default for VideoEncodeH265SessionParametersCreateInfoKHR<'_> {
         fn default() -> Self {
@@ -621,14 +577,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoEncodeH265SessionParametersGetInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_ENCODE_H265_SESSION_PARAMETERS_GET_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_ENCODE_H265_SESSION_PARAMETERS_GET_INFO_KHR;
     }
 
-    unsafe impl Extends<VideoEncodeSessionParametersGetInfoKHR<'_>>
-        for VideoEncodeH265SessionParametersGetInfoKHR<'_>
-    {
-    }
+    unsafe impl Extends<VideoEncodeSessionParametersGetInfoKHR<'_>> for VideoEncodeH265SessionParametersGetInfoKHR<'_> {}
 
     impl Default for VideoEncodeH265SessionParametersGetInfoKHR<'_> {
         fn default() -> Self {
@@ -711,8 +663,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoEncodeH265SessionParametersFeedbackInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_ENCODE_H265_SESSION_PARAMETERS_FEEDBACK_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_ENCODE_H265_SESSION_PARAMETERS_FEEDBACK_INFO_KHR;
     }
 
     unsafe impl Extends<VideoEncodeSessionParametersFeedbackInfoKHR<'_>>
@@ -772,14 +723,8 @@ pub(super) mod defs {
             f.debug_struct("VideoEncodeH265PictureInfoKHR")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "nalu_slice_segment_entry_count",
-                    &self.nalu_slice_segment_entry_count,
-                )
-                .field(
-                    "p_nalu_slice_segment_entries",
-                    &self.p_nalu_slice_segment_entries,
-                )
+                .field("nalu_slice_segment_entry_count", &self.nalu_slice_segment_entry_count)
+                .field("p_nalu_slice_segment_entries", &self.p_nalu_slice_segment_entries)
                 .field("p_std_picture_info", &self.p_std_picture_info)
                 .finish()
         }
@@ -810,17 +755,13 @@ pub(super) mod defs {
             mut self,
             nalu_slice_segment_entries: &'a [VideoEncodeH265NaluSliceSegmentInfoKHR<'_>],
         ) -> Self {
-            self.nalu_slice_segment_entry_count =
-                nalu_slice_segment_entries.len().try_into().unwrap();
+            self.nalu_slice_segment_entry_count = nalu_slice_segment_entries.len().try_into().unwrap();
             self.p_nalu_slice_segment_entries = nalu_slice_segment_entries.as_ptr() as _;
             self
         }
 
         #[inline]
-        pub fn std_picture_info(
-            mut self,
-            std_picture_info: &'a StdVideoEncodeH265PictureInfo<'a>,
-        ) -> Self {
+        pub fn std_picture_info(mut self, std_picture_info: &'a StdVideoEncodeH265PictureInfo<'a>) -> Self {
             self.p_std_picture_info = std_picture_info;
             self
         }
@@ -845,17 +786,13 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("constant_qp", &self.constant_qp)
-                .field(
-                    "p_std_slice_segment_header",
-                    &self.p_std_slice_segment_header,
-                )
+                .field("p_std_slice_segment_header", &self.p_std_slice_segment_header)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoEncodeH265NaluSliceSegmentInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_ENCODE_H265_NALU_SLICE_SEGMENT_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_ENCODE_H265_NALU_SLICE_SEGMENT_INFO_KHR;
     }
 
     impl Default for VideoEncodeH265NaluSliceSegmentInfoKHR<'_> {
@@ -918,8 +855,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoEncodeH265RateControlInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_ENCODE_H265_RATE_CONTROL_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_ENCODE_H265_RATE_CONTROL_INFO_KHR;
     }
 
     unsafe impl Extends<VideoCodingControlInfoKHR<'_>> for VideoEncodeH265RateControlInfoKHR<'_> {}
@@ -1063,8 +999,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoEncodeH265GopRemainingFrameInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_ENCODE_H265_GOP_REMAINING_FRAME_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_ENCODE_H265_GOP_REMAINING_FRAME_INFO_KHR;
     }
 
     unsafe impl Extends<VideoBeginCodingInfoKHR<'_>> for VideoEncodeH265GopRemainingFrameInfoKHR<'_> {}
@@ -1142,14 +1077,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoEncodeH265RateControlLayerInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_ENCODE_H265_RATE_CONTROL_LAYER_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_ENCODE_H265_RATE_CONTROL_LAYER_INFO_KHR;
     }
 
-    unsafe impl Extends<VideoEncodeRateControlLayerInfoKHR<'_>>
-        for VideoEncodeH265RateControlLayerInfoKHR<'_>
-    {
-    }
+    unsafe impl Extends<VideoEncodeRateControlLayerInfoKHR<'_>> for VideoEncodeH265RateControlLayerInfoKHR<'_> {}
 
     impl Default for VideoEncodeH265RateControlLayerInfoKHR<'_> {
         fn default() -> Self {
@@ -1294,10 +1225,7 @@ pub(super) mod defs {
 
     impl<'a> VideoEncodeH265DpbSlotInfoKHR<'a> {
         #[inline]
-        pub fn std_reference_info(
-            mut self,
-            std_reference_info: &'a StdVideoEncodeH265ReferenceInfo,
-        ) -> Self {
+        pub fn std_reference_info(mut self, std_reference_info: &'a StdVideoEncodeH265ReferenceInfo) -> Self {
             self.p_std_reference_info = std_reference_info;
             self
         }
@@ -1396,23 +1324,15 @@ pub(super) mod defs {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             let name = match *self {
                 Self::HRD_COMPLIANCE_KHR => Some("HRD_COMPLIANCE_KHR"),
-                Self::PREDICTION_WEIGHT_TABLE_GENERATED_KHR => {
-                    Some("PREDICTION_WEIGHT_TABLE_GENERATED_KHR")
-                }
+                Self::PREDICTION_WEIGHT_TABLE_GENERATED_KHR => Some("PREDICTION_WEIGHT_TABLE_GENERATED_KHR"),
                 Self::ROW_UNALIGNED_SLICE_SEGMENT_KHR => Some("ROW_UNALIGNED_SLICE_SEGMENT_KHR"),
                 Self::DIFFERENT_SLICE_SEGMENT_TYPE_KHR => Some("DIFFERENT_SLICE_SEGMENT_TYPE_KHR"),
                 Self::B_FRAME_IN_L0_LIST_KHR => Some("B_FRAME_IN_L0_LIST_KHR"),
                 Self::B_FRAME_IN_L1_LIST_KHR => Some("B_FRAME_IN_L1_LIST_KHR"),
                 Self::PER_PICTURE_TYPE_MIN_MAX_QP_KHR => Some("PER_PICTURE_TYPE_MIN_MAX_QP_KHR"),
-                Self::PER_SLICE_SEGMENT_CONSTANT_QP_KHR => {
-                    Some("PER_SLICE_SEGMENT_CONSTANT_QP_KHR")
-                }
-                Self::MULTIPLE_TILES_PER_SLICE_SEGMENT_KHR => {
-                    Some("MULTIPLE_TILES_PER_SLICE_SEGMENT_KHR")
-                }
-                Self::MULTIPLE_SLICE_SEGMENTS_PER_TILE_KHR => {
-                    Some("MULTIPLE_SLICE_SEGMENTS_PER_TILE_KHR")
-                }
+                Self::PER_SLICE_SEGMENT_CONSTANT_QP_KHR => Some("PER_SLICE_SEGMENT_CONSTANT_QP_KHR"),
+                Self::MULTIPLE_TILES_PER_SLICE_SEGMENT_KHR => Some("MULTIPLE_TILES_PER_SLICE_SEGMENT_KHR"),
+                Self::MULTIPLE_SLICE_SEGMENTS_PER_TILE_KHR => Some("MULTIPLE_SLICE_SEGMENTS_PER_TILE_KHR"),
                 Self::B_PICTURE_INTRA_REFRESH_KHR => Some("B_PICTURE_INTRA_REFRESH_KHR"),
                 Self::CU_QP_DIFF_WRAPAROUND_KHR => Some("CU_QP_DIFF_WRAPAROUND_KHR"),
                 _ => None,
@@ -1429,11 +1349,7 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct VideoEncodeH265StdFlagsKHR(Flags);
-    vk_bitflags_wrapped!(
-        VideoEncodeH265StdFlagsKHR,
-        Flags,
-        VideoEncodeH265StdFlagBitsKHR
-    );
+    vk_bitflags_wrapped!(VideoEncodeH265StdFlagsKHR, Flags, VideoEncodeH265StdFlagBitsKHR);
 
     impl fmt::Debug for VideoEncodeH265StdFlagsKHR {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -1487,8 +1403,7 @@ pub(super) mod defs {
                     "TRANSFORM_SKIP_ENABLED_FLAG_UNSET_KHR",
                 ),
                 (
-                    VideoEncodeH265StdFlagBitsKHR::PPS_SLICE_CHROMA_QP_OFFSETS_PRESENT_FLAG_SET_KHR
-                        .0,
+                    VideoEncodeH265StdFlagBitsKHR::PPS_SLICE_CHROMA_QP_OFFSETS_PRESENT_FLAG_SET_KHR.0,
                     "PPS_SLICE_CHROMA_QP_OFFSETS_PRESENT_FLAG_SET_KHR",
                 ),
                 (
@@ -1504,8 +1419,7 @@ pub(super) mod defs {
                     "ENTROPY_CODING_SYNC_ENABLED_FLAG_SET_KHR",
                 ),
                 (
-                    VideoEncodeH265StdFlagBitsKHR::DEBLOCKING_FILTER_OVERRIDE_ENABLED_FLAG_SET_KHR
-                        .0,
+                    VideoEncodeH265StdFlagBitsKHR::DEBLOCKING_FILTER_OVERRIDE_ENABLED_FLAG_SET_KHR.0,
                     "DEBLOCKING_FILTER_OVERRIDE_ENABLED_FLAG_SET_KHR",
                 ),
                 (
@@ -1561,55 +1475,33 @@ pub(super) mod defs {
     impl fmt::Debug for VideoEncodeH265StdFlagBitsKHR {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             let name = match *self {
-                Self::SEPARATE_COLOR_PLANE_FLAG_SET_KHR => {
-                    Some("SEPARATE_COLOR_PLANE_FLAG_SET_KHR")
-                }
+                Self::SEPARATE_COLOR_PLANE_FLAG_SET_KHR => Some("SEPARATE_COLOR_PLANE_FLAG_SET_KHR"),
                 Self::SAMPLE_ADAPTIVE_OFFSET_ENABLED_FLAG_SET_KHR => {
                     Some("SAMPLE_ADAPTIVE_OFFSET_ENABLED_FLAG_SET_KHR")
                 }
-                Self::SCALING_LIST_DATA_PRESENT_FLAG_SET_KHR => {
-                    Some("SCALING_LIST_DATA_PRESENT_FLAG_SET_KHR")
-                }
+                Self::SCALING_LIST_DATA_PRESENT_FLAG_SET_KHR => Some("SCALING_LIST_DATA_PRESENT_FLAG_SET_KHR"),
                 Self::PCM_ENABLED_FLAG_SET_KHR => Some("PCM_ENABLED_FLAG_SET_KHR"),
-                Self::SPS_TEMPORAL_MVP_ENABLED_FLAG_SET_KHR => {
-                    Some("SPS_TEMPORAL_MVP_ENABLED_FLAG_SET_KHR")
-                }
+                Self::SPS_TEMPORAL_MVP_ENABLED_FLAG_SET_KHR => Some("SPS_TEMPORAL_MVP_ENABLED_FLAG_SET_KHR"),
                 Self::INIT_QP_MINUS26_KHR => Some("INIT_QP_MINUS26_KHR"),
                 Self::WEIGHTED_PRED_FLAG_SET_KHR => Some("WEIGHTED_PRED_FLAG_SET_KHR"),
                 Self::WEIGHTED_BIPRED_FLAG_SET_KHR => Some("WEIGHTED_BIPRED_FLAG_SET_KHR"),
-                Self::LOG2_PARALLEL_MERGE_LEVEL_MINUS2_KHR => {
-                    Some("LOG2_PARALLEL_MERGE_LEVEL_MINUS2_KHR")
-                }
-                Self::SIGN_DATA_HIDING_ENABLED_FLAG_SET_KHR => {
-                    Some("SIGN_DATA_HIDING_ENABLED_FLAG_SET_KHR")
-                }
-                Self::TRANSFORM_SKIP_ENABLED_FLAG_SET_KHR => {
-                    Some("TRANSFORM_SKIP_ENABLED_FLAG_SET_KHR")
-                }
-                Self::TRANSFORM_SKIP_ENABLED_FLAG_UNSET_KHR => {
-                    Some("TRANSFORM_SKIP_ENABLED_FLAG_UNSET_KHR")
-                }
+                Self::LOG2_PARALLEL_MERGE_LEVEL_MINUS2_KHR => Some("LOG2_PARALLEL_MERGE_LEVEL_MINUS2_KHR"),
+                Self::SIGN_DATA_HIDING_ENABLED_FLAG_SET_KHR => Some("SIGN_DATA_HIDING_ENABLED_FLAG_SET_KHR"),
+                Self::TRANSFORM_SKIP_ENABLED_FLAG_SET_KHR => Some("TRANSFORM_SKIP_ENABLED_FLAG_SET_KHR"),
+                Self::TRANSFORM_SKIP_ENABLED_FLAG_UNSET_KHR => Some("TRANSFORM_SKIP_ENABLED_FLAG_UNSET_KHR"),
                 Self::PPS_SLICE_CHROMA_QP_OFFSETS_PRESENT_FLAG_SET_KHR => {
                     Some("PPS_SLICE_CHROMA_QP_OFFSETS_PRESENT_FLAG_SET_KHR")
                 }
-                Self::TRANSQUANT_BYPASS_ENABLED_FLAG_SET_KHR => {
-                    Some("TRANSQUANT_BYPASS_ENABLED_FLAG_SET_KHR")
-                }
-                Self::CONSTRAINED_INTRA_PRED_FLAG_SET_KHR => {
-                    Some("CONSTRAINED_INTRA_PRED_FLAG_SET_KHR")
-                }
-                Self::ENTROPY_CODING_SYNC_ENABLED_FLAG_SET_KHR => {
-                    Some("ENTROPY_CODING_SYNC_ENABLED_FLAG_SET_KHR")
-                }
+                Self::TRANSQUANT_BYPASS_ENABLED_FLAG_SET_KHR => Some("TRANSQUANT_BYPASS_ENABLED_FLAG_SET_KHR"),
+                Self::CONSTRAINED_INTRA_PRED_FLAG_SET_KHR => Some("CONSTRAINED_INTRA_PRED_FLAG_SET_KHR"),
+                Self::ENTROPY_CODING_SYNC_ENABLED_FLAG_SET_KHR => Some("ENTROPY_CODING_SYNC_ENABLED_FLAG_SET_KHR"),
                 Self::DEBLOCKING_FILTER_OVERRIDE_ENABLED_FLAG_SET_KHR => {
                     Some("DEBLOCKING_FILTER_OVERRIDE_ENABLED_FLAG_SET_KHR")
                 }
                 Self::DEPENDENT_SLICE_SEGMENTS_ENABLED_FLAG_SET_KHR => {
                     Some("DEPENDENT_SLICE_SEGMENTS_ENABLED_FLAG_SET_KHR")
                 }
-                Self::DEPENDENT_SLICE_SEGMENT_FLAG_SET_KHR => {
-                    Some("DEPENDENT_SLICE_SEGMENT_FLAG_SET_KHR")
-                }
+                Self::DEPENDENT_SLICE_SEGMENT_FLAG_SET_KHR => Some("DEPENDENT_SLICE_SEGMENT_FLAG_SET_KHR"),
                 Self::SLICE_QP_DELTA_KHR => Some("SLICE_QP_DELTA_KHR"),
                 Self::DIFFERENT_SLICE_QP_DELTA_KHR => Some("DIFFERENT_SLICE_QP_DELTA_KHR"),
                 _ => None,
@@ -1680,9 +1572,7 @@ pub(super) mod defs {
                 Self::REGULAR_GOP_KHR => Some("REGULAR_GOP_KHR"),
                 Self::REFERENCE_PATTERN_FLAT_KHR => Some("REFERENCE_PATTERN_FLAT_KHR"),
                 Self::REFERENCE_PATTERN_DYADIC_KHR => Some("REFERENCE_PATTERN_DYADIC_KHR"),
-                Self::TEMPORAL_SUB_LAYER_PATTERN_DYADIC_KHR => {
-                    Some("TEMPORAL_SUB_LAYER_PATTERN_DYADIC_KHR")
-                }
+                Self::TEMPORAL_SUB_LAYER_PATTERN_DYADIC_KHR => Some("TEMPORAL_SUB_LAYER_PATTERN_DYADIC_KHR"),
                 _ => None,
             };
             if let Some(name) = name {
@@ -1697,11 +1587,7 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct VideoEncodeH265CtbSizeFlagsKHR(Flags);
-    vk_bitflags_wrapped!(
-        VideoEncodeH265CtbSizeFlagsKHR,
-        Flags,
-        VideoEncodeH265CtbSizeFlagBitsKHR
-    );
+    vk_bitflags_wrapped!(VideoEncodeH265CtbSizeFlagsKHR, Flags, VideoEncodeH265CtbSizeFlagBitsKHR);
 
     impl fmt::Debug for VideoEncodeH265CtbSizeFlagsKHR {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -1754,22 +1640,10 @@ pub(super) mod defs {
     impl fmt::Debug for VideoEncodeH265TransformBlockSizeFlagsKHR {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
-                (
-                    VideoEncodeH265TransformBlockSizeFlagBitsKHR::_4_KHR.0,
-                    "_4_KHR",
-                ),
-                (
-                    VideoEncodeH265TransformBlockSizeFlagBitsKHR::_8_KHR.0,
-                    "_8_KHR",
-                ),
-                (
-                    VideoEncodeH265TransformBlockSizeFlagBitsKHR::_16_KHR.0,
-                    "_16_KHR",
-                ),
-                (
-                    VideoEncodeH265TransformBlockSizeFlagBitsKHR::_32_KHR.0,
-                    "_32_KHR",
-                ),
+                (VideoEncodeH265TransformBlockSizeFlagBitsKHR::_4_KHR.0, "_4_KHR"),
+                (VideoEncodeH265TransformBlockSizeFlagBitsKHR::_8_KHR.0, "_8_KHR"),
+                (VideoEncodeH265TransformBlockSizeFlagBitsKHR::_16_KHR.0, "_16_KHR"),
+                (VideoEncodeH265TransformBlockSizeFlagBitsKHR::_32_KHR.0, "_32_KHR"),
             ];
             debug_flags(f, KNOWN, self.0)
         }
@@ -1811,27 +1685,20 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkVideoEncodeH265CapabilitiesKHR = VideoEncodeH265CapabilitiesKHR<'static>;
-    pub type VkVideoEncodeH265QualityLevelPropertiesKHR =
-        VideoEncodeH265QualityLevelPropertiesKHR<'static>;
+    pub type VkVideoEncodeH265QualityLevelPropertiesKHR = VideoEncodeH265QualityLevelPropertiesKHR<'static>;
     pub type VkVideoEncodeH265SessionCreateInfoKHR = VideoEncodeH265SessionCreateInfoKHR<'static>;
-    pub type VkVideoEncodeH265SessionParametersAddInfoKHR =
-        VideoEncodeH265SessionParametersAddInfoKHR<'static>;
-    pub type VkVideoEncodeH265SessionParametersCreateInfoKHR =
-        VideoEncodeH265SessionParametersCreateInfoKHR<'static>;
-    pub type VkVideoEncodeH265SessionParametersGetInfoKHR =
-        VideoEncodeH265SessionParametersGetInfoKHR<'static>;
+    pub type VkVideoEncodeH265SessionParametersAddInfoKHR = VideoEncodeH265SessionParametersAddInfoKHR<'static>;
+    pub type VkVideoEncodeH265SessionParametersCreateInfoKHR = VideoEncodeH265SessionParametersCreateInfoKHR<'static>;
+    pub type VkVideoEncodeH265SessionParametersGetInfoKHR = VideoEncodeH265SessionParametersGetInfoKHR<'static>;
     pub type VkVideoEncodeH265SessionParametersFeedbackInfoKHR =
         VideoEncodeH265SessionParametersFeedbackInfoKHR<'static>;
     pub type VkVideoEncodeH265PictureInfoKHR = VideoEncodeH265PictureInfoKHR<'static>;
-    pub type VkVideoEncodeH265NaluSliceSegmentInfoKHR =
-        VideoEncodeH265NaluSliceSegmentInfoKHR<'static>;
+    pub type VkVideoEncodeH265NaluSliceSegmentInfoKHR = VideoEncodeH265NaluSliceSegmentInfoKHR<'static>;
     pub type VkVideoEncodeH265RateControlInfoKHR = VideoEncodeH265RateControlInfoKHR<'static>;
     pub type VkVideoEncodeH265QpKHR = VideoEncodeH265QpKHR;
     pub type VkVideoEncodeH265FrameSizeKHR = VideoEncodeH265FrameSizeKHR;
-    pub type VkVideoEncodeH265GopRemainingFrameInfoKHR =
-        VideoEncodeH265GopRemainingFrameInfoKHR<'static>;
-    pub type VkVideoEncodeH265RateControlLayerInfoKHR =
-        VideoEncodeH265RateControlLayerInfoKHR<'static>;
+    pub type VkVideoEncodeH265GopRemainingFrameInfoKHR = VideoEncodeH265GopRemainingFrameInfoKHR<'static>;
+    pub type VkVideoEncodeH265RateControlLayerInfoKHR = VideoEncodeH265RateControlLayerInfoKHR<'static>;
     pub type VkVideoEncodeH265ProfileInfoKHR = VideoEncodeH265ProfileInfoKHR<'static>;
     pub type VkVideoEncodeH265DpbSlotInfoKHR = VideoEncodeH265DpbSlotInfoKHR<'static>;
     pub type VkVideoEncodeH265CapabilityFlagsKHR = VideoEncodeH265CapabilityFlagsKHR;
@@ -1842,10 +1709,8 @@ pub(super) mod ffi {
     pub type VkVideoEncodeH265RateControlFlagBitsKHR = VideoEncodeH265RateControlFlagBitsKHR;
     pub type VkVideoEncodeH265CtbSizeFlagsKHR = VideoEncodeH265CtbSizeFlagsKHR;
     pub type VkVideoEncodeH265CtbSizeFlagBitsKHR = VideoEncodeH265CtbSizeFlagBitsKHR;
-    pub type VkVideoEncodeH265TransformBlockSizeFlagsKHR =
-        VideoEncodeH265TransformBlockSizeFlagsKHR;
-    pub type VkVideoEncodeH265TransformBlockSizeFlagBitsKHR =
-        VideoEncodeH265TransformBlockSizeFlagBitsKHR;
+    pub type VkVideoEncodeH265TransformBlockSizeFlagsKHR = VideoEncodeH265TransformBlockSizeFlagsKHR;
+    pub type VkVideoEncodeH265TransformBlockSizeFlagBitsKHR = VideoEncodeH265TransformBlockSizeFlagBitsKHR;
     impl VideoEncodeH265CapabilitiesKHR<'_> {
         #[inline]
         pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkVideoEncodeH265CapabilitiesKHR {
@@ -1866,33 +1731,25 @@ pub(super) mod ffi {
     }
     impl VideoEncodeH265SessionParametersAddInfoKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkVideoEncodeH265SessionParametersAddInfoKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkVideoEncodeH265SessionParametersAddInfoKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl VideoEncodeH265SessionParametersCreateInfoKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkVideoEncodeH265SessionParametersCreateInfoKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkVideoEncodeH265SessionParametersCreateInfoKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl VideoEncodeH265SessionParametersGetInfoKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkVideoEncodeH265SessionParametersGetInfoKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkVideoEncodeH265SessionParametersGetInfoKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl VideoEncodeH265SessionParametersFeedbackInfoKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkVideoEncodeH265SessionParametersFeedbackInfoKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkVideoEncodeH265SessionParametersFeedbackInfoKHR {
             unsafe { core::mem::transmute(self) }
         }
     }

@@ -102,8 +102,7 @@ pub(super) mod defs {
         physical_device: PhysicalDevice,
         queue_family_index: u32,
         device: *mut ubm_device,
-    )
-        -> Bool32;
+    ) -> Bool32;
 }
 
 #[cfg(feature = "ffi")]
@@ -132,12 +131,9 @@ impl LoadInstanceFn for InstanceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                create_ubm_surface: transmute(
-                    load(c"vkCreateUbmSurfaceSEC").ok_or(MissingEntryPointError)?,
-                ),
+                create_ubm_surface: transmute(load(c"vkCreateUbmSurfaceSEC").ok_or(MissingEntryPointError)?),
                 get_physical_device_ubm_presentation_support: transmute(
-                    load(c"vkGetPhysicalDeviceUbmPresentationSupportSEC")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceUbmPresentationSupportSEC").ok_or(MissingEntryPointError)?,
                 ),
             })
         }
@@ -155,12 +151,7 @@ impl InstanceFn {
     ) -> crate::Result<SurfaceKHR> {
         unsafe {
             let mut surface = core::mem::MaybeUninit::uninit();
-            let result = (self.create_ubm_surface)(
-                instance,
-                create_info,
-                allocator.to_raw_ptr(),
-                surface.as_mut_ptr(),
-            );
+            let result = (self.create_ubm_surface)(instance, create_info, allocator.to_raw_ptr(), surface.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(surface.assume_init()),
@@ -177,12 +168,6 @@ impl InstanceFn {
         queue_family_index: u32,
         device: *mut ubm_device,
     ) -> bool {
-        unsafe {
-            (self.get_physical_device_ubm_presentation_support)(
-                physical_device,
-                queue_family_index,
-                device,
-            ) != 0
-        }
+        unsafe { (self.get_physical_device_ubm_presentation_support)(physical_device, queue_family_index, device) != 0 }
     }
 }

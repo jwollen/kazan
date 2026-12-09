@@ -39,14 +39,10 @@ impl<const N: usize> ArrayCStr<N> {
     ///
     /// Returns an error if the string (with NUL) does not fit in `N` bytes.
     #[inline]
-    pub fn write_c_str(
-        &mut self,
-        s: &CStr,
-    ) -> core::result::Result<(), CStrTooLargeForStaticArray> {
+    pub fn write_c_str(&mut self, s: &CStr) -> core::result::Result<(), CStrTooLargeForStaticArray> {
         let bytes = s.to_bytes_with_nul();
         // SAFETY: c_char and u8 are both one byte.
-        let src =
-            unsafe { core::slice::from_raw_parts(bytes.as_ptr().cast::<c_char>(), bytes.len()) };
+        let src = unsafe { core::slice::from_raw_parts(bytes.as_ptr().cast::<c_char>(), bytes.len()) };
         self.0
             .get_mut(..src.len())
             .ok_or(CStrTooLargeForStaticArray {

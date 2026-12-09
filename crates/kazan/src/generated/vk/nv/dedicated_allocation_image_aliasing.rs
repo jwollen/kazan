@@ -40,21 +40,13 @@ pub(super) mod defs {
         }
     }
 
-    unsafe impl<'a> TaggedStructure<'a>
-        for PhysicalDeviceDedicatedAllocationImageAliasingFeaturesNV<'a>
-    {
+    unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceDedicatedAllocationImageAliasingFeaturesNV<'a> {
         const STRUCTURE_TYPE: StructureType =
             StructureType::PHYSICAL_DEVICE_DEDICATED_ALLOCATION_IMAGE_ALIASING_FEATURES_NV;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceDedicatedAllocationImageAliasingFeaturesNV<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceDedicatedAllocationImageAliasingFeaturesNV<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceDedicatedAllocationImageAliasingFeaturesNV<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceDedicatedAllocationImageAliasingFeaturesNV<'_> {}
 
     impl Default for PhysicalDeviceDedicatedAllocationImageAliasingFeaturesNV<'_> {
         fn default() -> Self {
@@ -69,10 +61,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceDedicatedAllocationImageAliasingFeaturesNV<'a> {
         #[inline]
-        pub fn dedicated_allocation_image_aliasing(
-            mut self,
-            dedicated_allocation_image_aliasing: bool,
-        ) -> Self {
+        pub fn dedicated_allocation_image_aliasing(mut self, dedicated_allocation_image_aliasing: bool) -> Self {
             self.dedicated_allocation_image_aliasing = dedicated_allocation_image_aliasing.into();
             self
         }
@@ -88,9 +77,7 @@ pub(super) mod ffi {
         PhysicalDeviceDedicatedAllocationImageAliasingFeaturesNV<'static>;
     impl PhysicalDeviceDedicatedAllocationImageAliasingFeaturesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceDedicatedAllocationImageAliasingFeaturesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceDedicatedAllocationImageAliasingFeaturesNV {
             unsafe { core::mem::transmute(self) }
         }
     }

@@ -38,8 +38,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceYcbcrDegammaFeaturesQCOM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_YCBCR_DEGAMMA_FEATURES_QCOM;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_YCBCR_DEGAMMA_FEATURES_QCOM;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceYcbcrDegammaFeaturesQCOM<'_> {}
@@ -89,14 +88,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for SamplerYcbcrConversionYcbcrDegammaCreateInfoQCOM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::SAMPLER_YCBCR_CONVERSION_YCBCR_DEGAMMA_CREATE_INFO_QCOM;
+        const STRUCTURE_TYPE: StructureType = StructureType::SAMPLER_YCBCR_CONVERSION_YCBCR_DEGAMMA_CREATE_INFO_QCOM;
     }
 
-    unsafe impl Extends<SamplerYcbcrConversionCreateInfo<'_>>
-        for SamplerYcbcrConversionYcbcrDegammaCreateInfoQCOM<'_>
-    {
-    }
+    unsafe impl Extends<SamplerYcbcrConversionCreateInfo<'_>> for SamplerYcbcrConversionYcbcrDegammaCreateInfoQCOM<'_> {}
 
     impl Default for SamplerYcbcrConversionYcbcrDegammaCreateInfoQCOM<'_> {
         fn default() -> Self {
@@ -130,8 +125,7 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceYcbcrDegammaFeaturesQCOM =
-        PhysicalDeviceYcbcrDegammaFeaturesQCOM<'static>;
+    pub type VkPhysicalDeviceYcbcrDegammaFeaturesQCOM = PhysicalDeviceYcbcrDegammaFeaturesQCOM<'static>;
     pub type VkSamplerYcbcrConversionYcbcrDegammaCreateInfoQCOM =
         SamplerYcbcrConversionYcbcrDegammaCreateInfoQCOM<'static>;
     impl PhysicalDeviceYcbcrDegammaFeaturesQCOM<'_> {
@@ -142,9 +136,7 @@ pub(super) mod ffi {
     }
     impl SamplerYcbcrConversionYcbcrDegammaCreateInfoQCOM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkSamplerYcbcrConversionYcbcrDegammaCreateInfoQCOM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkSamplerYcbcrConversionYcbcrDegammaCreateInfoQCOM {
             unsafe { core::mem::transmute(self) }
         }
     }

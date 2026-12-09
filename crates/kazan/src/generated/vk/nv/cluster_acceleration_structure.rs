@@ -32,27 +32,17 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceClusterAccelerationStructureFeaturesNV")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "cluster_acceleration_structure",
-                    &self.cluster_acceleration_structure,
-                )
+                .field("cluster_acceleration_structure", &self.cluster_acceleration_structure)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceClusterAccelerationStructureFeaturesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_CLUSTER_ACCELERATION_STRUCTURE_FEATURES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_CLUSTER_ACCELERATION_STRUCTURE_FEATURES_NV;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceClusterAccelerationStructureFeaturesNV<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceClusterAccelerationStructureFeaturesNV<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceClusterAccelerationStructureFeaturesNV<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceClusterAccelerationStructureFeaturesNV<'_> {}
 
     impl Default for PhysicalDeviceClusterAccelerationStructureFeaturesNV<'_> {
         fn default() -> Self {
@@ -67,10 +57,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceClusterAccelerationStructureFeaturesNV<'a> {
         #[inline]
-        pub fn cluster_acceleration_structure(
-            mut self,
-            cluster_acceleration_structure: bool,
-        ) -> Self {
+        pub fn cluster_acceleration_structure(mut self, cluster_acceleration_structure: bool) -> Self {
             self.cluster_acceleration_structure = cluster_acceleration_structure.into();
             self
         }
@@ -102,15 +89,9 @@ pub(super) mod defs {
                 .field("p_next", &self.p_next)
                 .field("max_vertices_per_cluster", &self.max_vertices_per_cluster)
                 .field("max_triangles_per_cluster", &self.max_triangles_per_cluster)
-                .field(
-                    "cluster_scratch_byte_alignment",
-                    &self.cluster_scratch_byte_alignment,
-                )
+                .field("cluster_scratch_byte_alignment", &self.cluster_scratch_byte_alignment)
                 .field("cluster_byte_alignment", &self.cluster_byte_alignment)
-                .field(
-                    "cluster_template_byte_alignment",
-                    &self.cluster_template_byte_alignment,
-                )
+                .field("cluster_template_byte_alignment", &self.cluster_template_byte_alignment)
                 .field(
                     "cluster_bottom_level_byte_alignment",
                     &self.cluster_bottom_level_byte_alignment,
@@ -119,10 +100,7 @@ pub(super) mod defs {
                     "cluster_template_bounds_byte_alignment",
                     &self.cluster_template_bounds_byte_alignment,
                 )
-                .field(
-                    "max_cluster_geometry_index",
-                    &self.max_cluster_geometry_index,
-                )
+                .field("max_cluster_geometry_index", &self.max_cluster_geometry_index)
                 .finish()
         }
     }
@@ -132,10 +110,7 @@ pub(super) mod defs {
             StructureType::PHYSICAL_DEVICE_CLUSTER_ACCELERATION_STRUCTURE_PROPERTIES_NV;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceClusterAccelerationStructurePropertiesNV<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceClusterAccelerationStructurePropertiesNV<'_> {}
 
     impl Default for PhysicalDeviceClusterAccelerationStructurePropertiesNV<'_> {
         fn default() -> Self {
@@ -169,10 +144,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn cluster_scratch_byte_alignment(
-            mut self,
-            cluster_scratch_byte_alignment: u32,
-        ) -> Self {
+        pub fn cluster_scratch_byte_alignment(mut self, cluster_scratch_byte_alignment: u32) -> Self {
             self.cluster_scratch_byte_alignment = cluster_scratch_byte_alignment;
             self
         }
@@ -184,28 +156,19 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn cluster_template_byte_alignment(
-            mut self,
-            cluster_template_byte_alignment: u32,
-        ) -> Self {
+        pub fn cluster_template_byte_alignment(mut self, cluster_template_byte_alignment: u32) -> Self {
             self.cluster_template_byte_alignment = cluster_template_byte_alignment;
             self
         }
 
         #[inline]
-        pub fn cluster_bottom_level_byte_alignment(
-            mut self,
-            cluster_bottom_level_byte_alignment: u32,
-        ) -> Self {
+        pub fn cluster_bottom_level_byte_alignment(mut self, cluster_bottom_level_byte_alignment: u32) -> Self {
             self.cluster_bottom_level_byte_alignment = cluster_bottom_level_byte_alignment;
             self
         }
 
         #[inline]
-        pub fn cluster_template_bounds_byte_alignment(
-            mut self,
-            cluster_template_bounds_byte_alignment: u32,
-        ) -> Self {
+        pub fn cluster_template_bounds_byte_alignment(mut self, cluster_template_bounds_byte_alignment: u32) -> Self {
             self.cluster_template_bounds_byte_alignment = cluster_template_bounds_byte_alignment;
             self
         }
@@ -266,9 +229,7 @@ pub(super) mod defs {
         }
     }
 
-    unsafe impl<'a> TaggedStructure<'a>
-        for RayTracingPipelineClusterAccelerationStructureCreateInfoNV<'a>
-    {
+    unsafe impl<'a> TaggedStructure<'a> for RayTracingPipelineClusterAccelerationStructureCreateInfoNV<'a> {
         const STRUCTURE_TYPE: StructureType =
             StructureType::RAY_TRACING_PIPELINE_CLUSTER_ACCELERATION_STRUCTURE_CREATE_INFO_NV;
     }
@@ -291,10 +252,7 @@ pub(super) mod defs {
 
     impl<'a> RayTracingPipelineClusterAccelerationStructureCreateInfoNV<'a> {
         #[inline]
-        pub fn allow_cluster_acceleration_structure(
-            mut self,
-            allow_cluster_acceleration_structure: bool,
-        ) -> Self {
+        pub fn allow_cluster_acceleration_structure(mut self, allow_cluster_acceleration_structure: bool) -> Self {
             self.allow_cluster_acceleration_structure = allow_cluster_acceleration_structure.into();
             self
         }
@@ -334,10 +292,7 @@ pub(super) mod defs {
 
     impl ClusterAccelerationStructureMoveObjectsInfoNV {
         #[inline]
-        pub fn src_acceleration_structure(
-            mut self,
-            src_acceleration_structure: DeviceAddress,
-        ) -> Self {
+        pub fn src_acceleration_structure(mut self, src_acceleration_structure: DeviceAddress) -> Self {
             self.src_acceleration_structure = src_acceleration_structure;
             self
         }
@@ -400,8 +355,7 @@ pub(super) mod defs {
         pub cluster_id: u32,
         pub cluster_flags: ClusterAccelerationStructureClusterFlagsNV,
         pub _bitfield_0: u32,
-        pub base_geometry_index_and_geometry_flags:
-            ClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV,
+        pub base_geometry_index_and_geometry_flags: ClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV,
         pub index_buffer_stride: u16,
         pub vertex_buffer_stride: u16,
         pub geometry_index_and_flags_buffer_stride: u16,
@@ -421,10 +375,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn cluster_flags(
-            mut self,
-            cluster_flags: ClusterAccelerationStructureClusterFlagsNV,
-        ) -> Self {
+        pub fn cluster_flags(mut self, cluster_flags: ClusterAccelerationStructureClusterFlagsNV) -> Self {
             self.cluster_flags = cluster_flags;
             self
         }
@@ -481,19 +432,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn geometry_index_and_flags_buffer_stride(
-            mut self,
-            geometry_index_and_flags_buffer_stride: u16,
-        ) -> Self {
+        pub fn geometry_index_and_flags_buffer_stride(mut self, geometry_index_and_flags_buffer_stride: u16) -> Self {
             self.geometry_index_and_flags_buffer_stride = geometry_index_and_flags_buffer_stride;
             self
         }
 
         #[inline]
-        pub fn opacity_micromap_index_buffer_stride(
-            mut self,
-            opacity_micromap_index_buffer_stride: u16,
-        ) -> Self {
+        pub fn opacity_micromap_index_buffer_stride(mut self, opacity_micromap_index_buffer_stride: u16) -> Self {
             self.opacity_micromap_index_buffer_stride = opacity_micromap_index_buffer_stride;
             self
         }
@@ -511,10 +456,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn geometry_index_and_flags_buffer(
-            mut self,
-            geometry_index_and_flags_buffer: DeviceAddress,
-        ) -> Self {
+        pub fn geometry_index_and_flags_buffer(mut self, geometry_index_and_flags_buffer: DeviceAddress) -> Self {
             self.geometry_index_and_flags_buffer = geometry_index_and_flags_buffer;
             self
         }
@@ -526,10 +468,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn opacity_micromap_index_buffer(
-            mut self,
-            opacity_micromap_index_buffer: DeviceAddress,
-        ) -> Self {
+        pub fn opacity_micromap_index_buffer(mut self, opacity_micromap_index_buffer: DeviceAddress) -> Self {
             self.opacity_micromap_index_buffer = opacity_micromap_index_buffer;
             self
         }
@@ -544,8 +483,7 @@ pub(super) mod defs {
         pub cluster_id: u32,
         pub cluster_flags: ClusterAccelerationStructureClusterFlagsNV,
         pub _bitfield_0: u32,
-        pub base_geometry_index_and_geometry_flags:
-            ClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV,
+        pub base_geometry_index_and_geometry_flags: ClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV,
         pub index_buffer_stride: u16,
         pub vertex_buffer_stride: u16,
         pub geometry_index_and_flags_buffer_stride: u16,
@@ -566,10 +504,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn cluster_flags(
-            mut self,
-            cluster_flags: ClusterAccelerationStructureClusterFlagsNV,
-        ) -> Self {
+        pub fn cluster_flags(mut self, cluster_flags: ClusterAccelerationStructureClusterFlagsNV) -> Self {
             self.cluster_flags = cluster_flags;
             self
         }
@@ -626,19 +561,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn geometry_index_and_flags_buffer_stride(
-            mut self,
-            geometry_index_and_flags_buffer_stride: u16,
-        ) -> Self {
+        pub fn geometry_index_and_flags_buffer_stride(mut self, geometry_index_and_flags_buffer_stride: u16) -> Self {
             self.geometry_index_and_flags_buffer_stride = geometry_index_and_flags_buffer_stride;
             self
         }
 
         #[inline]
-        pub fn opacity_micromap_index_buffer_stride(
-            mut self,
-            opacity_micromap_index_buffer_stride: u16,
-        ) -> Self {
+        pub fn opacity_micromap_index_buffer_stride(mut self, opacity_micromap_index_buffer_stride: u16) -> Self {
             self.opacity_micromap_index_buffer_stride = opacity_micromap_index_buffer_stride;
             self
         }
@@ -656,10 +585,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn geometry_index_and_flags_buffer(
-            mut self,
-            geometry_index_and_flags_buffer: DeviceAddress,
-        ) -> Self {
+        pub fn geometry_index_and_flags_buffer(mut self, geometry_index_and_flags_buffer: DeviceAddress) -> Self {
             self.geometry_index_and_flags_buffer = geometry_index_and_flags_buffer;
             self
         }
@@ -671,19 +597,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn opacity_micromap_index_buffer(
-            mut self,
-            opacity_micromap_index_buffer: DeviceAddress,
-        ) -> Self {
+        pub fn opacity_micromap_index_buffer(mut self, opacity_micromap_index_buffer: DeviceAddress) -> Self {
             self.opacity_micromap_index_buffer = opacity_micromap_index_buffer;
             self
         }
 
         #[inline]
-        pub fn instantiation_bounding_box_limit(
-            mut self,
-            instantiation_bounding_box_limit: DeviceAddress,
-        ) -> Self {
+        pub fn instantiation_bounding_box_limit(mut self, instantiation_bounding_box_limit: DeviceAddress) -> Self {
             self.instantiation_bounding_box_limit = instantiation_bounding_box_limit;
             self
         }
@@ -783,8 +703,7 @@ pub(super) mod defs {
             mut self,
             max_cluster_count_per_acceleration_structure: u32,
         ) -> Self {
-            self.max_cluster_count_per_acceleration_structure =
-                max_cluster_count_per_acceleration_structure;
+            self.max_cluster_count_per_acceleration_structure = max_cluster_count_per_acceleration_structure;
             self
         }
     }
@@ -819,24 +738,17 @@ pub(super) mod defs {
                     "max_cluster_unique_geometry_count",
                     &self.max_cluster_unique_geometry_count,
                 )
-                .field(
-                    "max_cluster_triangle_count",
-                    &self.max_cluster_triangle_count,
-                )
+                .field("max_cluster_triangle_count", &self.max_cluster_triangle_count)
                 .field("max_cluster_vertex_count", &self.max_cluster_vertex_count)
                 .field("max_total_triangle_count", &self.max_total_triangle_count)
                 .field("max_total_vertex_count", &self.max_total_vertex_count)
-                .field(
-                    "min_position_truncate_bit_count",
-                    &self.min_position_truncate_bit_count,
-                )
+                .field("min_position_truncate_bit_count", &self.min_position_truncate_bit_count)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for ClusterAccelerationStructureTriangleClusterInputNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::CLUSTER_ACCELERATION_STRUCTURE_TRIANGLE_CLUSTER_INPUT_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::CLUSTER_ACCELERATION_STRUCTURE_TRIANGLE_CLUSTER_INPUT_NV;
     }
 
     impl Default for ClusterAccelerationStructureTriangleClusterInputNV<'_> {
@@ -871,10 +783,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn max_cluster_unique_geometry_count(
-            mut self,
-            max_cluster_unique_geometry_count: u32,
-        ) -> Self {
+        pub fn max_cluster_unique_geometry_count(mut self, max_cluster_unique_geometry_count: u32) -> Self {
             self.max_cluster_unique_geometry_count = max_cluster_unique_geometry_count;
             self
         }
@@ -904,10 +813,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn min_position_truncate_bit_count(
-            mut self,
-            min_position_truncate_bit_count: u32,
-        ) -> Self {
+        pub fn min_position_truncate_bit_count(mut self, min_position_truncate_bit_count: u32) -> Self {
             self.min_position_truncate_bit_count = min_position_truncate_bit_count;
             self
         }
@@ -940,8 +846,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for ClusterAccelerationStructureMoveObjectsInputNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::CLUSTER_ACCELERATION_STRUCTURE_MOVE_OBJECTS_INPUT_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::CLUSTER_ACCELERATION_STRUCTURE_MOVE_OBJECTS_INPUT_NV;
     }
 
     impl Default for ClusterAccelerationStructureMoveObjectsInputNV<'_> {
@@ -1011,8 +916,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for ClusterAccelerationStructureInputInfoNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::CLUSTER_ACCELERATION_STRUCTURE_INPUT_INFO_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::CLUSTER_ACCELERATION_STRUCTURE_INPUT_INFO_NV;
     }
 
     impl Default for ClusterAccelerationStructureInputInfoNV<'_> {
@@ -1032,10 +936,7 @@ pub(super) mod defs {
 
     impl<'a> ClusterAccelerationStructureInputInfoNV<'a> {
         #[inline]
-        pub fn max_acceleration_structure_count(
-            mut self,
-            max_acceleration_structure_count: u32,
-        ) -> Self {
+        pub fn max_acceleration_structure_count(mut self, max_acceleration_structure_count: u32) -> Self {
             self.max_acceleration_structure_count = max_acceleration_structure_count;
             self
         }
@@ -1102,8 +1003,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for ClusterAccelerationStructureCommandsInfoNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::CLUSTER_ACCELERATION_STRUCTURE_COMMANDS_INFO_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::CLUSTER_ACCELERATION_STRUCTURE_COMMANDS_INFO_NV;
     }
 
     impl Default for ClusterAccelerationStructureCommandsInfoNV<'_> {
@@ -1144,10 +1044,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn dst_addresses_array(
-            mut self,
-            dst_addresses_array: StridedDeviceAddressRegionKHR,
-        ) -> Self {
+        pub fn dst_addresses_array(mut self, dst_addresses_array: StridedDeviceAddressRegionKHR) -> Self {
             self.dst_addresses_array = dst_addresses_array;
             self
         }
@@ -1184,8 +1081,7 @@ pub(super) mod defs {
     #[repr(C)]
     #[derive(Copy, Clone)]
     pub union ClusterAccelerationStructureOpInputNV<'a> {
-        pub p_clusters_bottom_level:
-            *mut ClusterAccelerationStructureClustersBottomLevelInputNV<'a>,
+        pub p_clusters_bottom_level: *mut ClusterAccelerationStructureClustersBottomLevelInputNV<'a>,
         pub p_triangle_clusters: *mut ClusterAccelerationStructureTriangleClusterInputNV<'a>,
         pub p_move_objects: *mut ClusterAccelerationStructureMoveObjectsInputNV<'a>,
         pub _marker: PhantomData<&'a ()>,
@@ -1194,8 +1090,7 @@ pub(super) mod defs {
     #[cfg(feature = "debug")]
     impl fmt::Debug for ClusterAccelerationStructureOpInputNV<'_> {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-            f.debug_struct("ClusterAccelerationStructureOpInputNV")
-                .finish()
+            f.debug_struct("ClusterAccelerationStructureOpInputNV").finish()
         }
     }
 
@@ -1270,9 +1165,7 @@ pub(super) mod defs {
                 Self::MOVE_OBJECTS_NV => Some("MOVE_OBJECTS_NV"),
                 Self::BUILD_CLUSTERS_BOTTOM_LEVEL_NV => Some("BUILD_CLUSTERS_BOTTOM_LEVEL_NV"),
                 Self::BUILD_TRIANGLE_CLUSTER_NV => Some("BUILD_TRIANGLE_CLUSTER_NV"),
-                Self::BUILD_TRIANGLE_CLUSTER_TEMPLATE_NV => {
-                    Some("BUILD_TRIANGLE_CLUSTER_TEMPLATE_NV")
-                }
+                Self::BUILD_TRIANGLE_CLUSTER_TEMPLATE_NV => Some("BUILD_TRIANGLE_CLUSTER_TEMPLATE_NV"),
                 Self::INSTANTIATE_TRIANGLE_CLUSTER_NV => Some("INSTANTIATE_TRIANGLE_CLUSTER_NV"),
                 Self::GET_CLUSTER_TEMPLATE_INDICES_NV => Some("GET_CLUSTER_TEMPLATE_INDICES_NV"),
                 _ => None,
@@ -1334,8 +1227,14 @@ pub(super) mod defs {
     impl fmt::Debug for ClusterAccelerationStructureGeometryFlagsNV {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
-                (ClusterAccelerationStructureGeometryFlagBitsNV::CULL_DISABLE_NV.0, "CULL_DISABLE_NV"),
-                (ClusterAccelerationStructureGeometryFlagBitsNV::NO_DUPLICATE_ANYHIT_INVOCATION_NV.0, "NO_DUPLICATE_ANYHIT_INVOCATION_NV"),
+                (
+                    ClusterAccelerationStructureGeometryFlagBitsNV::CULL_DISABLE_NV.0,
+                    "CULL_DISABLE_NV",
+                ),
+                (
+                    ClusterAccelerationStructureGeometryFlagBitsNV::NO_DUPLICATE_ANYHIT_INVOCATION_NV.0,
+                    "NO_DUPLICATE_ANYHIT_INVOCATION_NV",
+                ),
                 (ClusterAccelerationStructureGeometryFlagBitsNV::OPAQUE_NV.0, "OPAQUE_NV"),
             ];
             debug_flags(f, KNOWN, self.0)
@@ -1357,9 +1256,7 @@ pub(super) mod defs {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             let name = match *self {
                 Self::CULL_DISABLE_NV => Some("CULL_DISABLE_NV"),
-                Self::NO_DUPLICATE_ANYHIT_INVOCATION_NV => {
-                    Some("NO_DUPLICATE_ANYHIT_INVOCATION_NV")
-                }
+                Self::NO_DUPLICATE_ANYHIT_INVOCATION_NV => Some("NO_DUPLICATE_ANYHIT_INVOCATION_NV"),
                 Self::OPAQUE_NV => Some("OPAQUE_NV"),
                 _ => None,
             };
@@ -1403,9 +1300,7 @@ pub(super) mod defs {
     impl fmt::Debug for ClusterAccelerationStructureClusterFlagBitsNV {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             let name = match *self {
-                Self::ALLOW_DISABLE_OPACITY_MICROMAPS_NV => {
-                    Some("ALLOW_DISABLE_OPACITY_MICROMAPS_NV")
-                }
+                Self::ALLOW_DISABLE_OPACITY_MICROMAPS_NV => Some("ALLOW_DISABLE_OPACITY_MICROMAPS_NV"),
                 _ => None,
             };
             if let Some(name) = name {
@@ -1433,12 +1328,30 @@ pub(super) mod defs {
     impl fmt::Debug for ClusterAccelerationStructureAddressResolutionFlagsNV {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
-                (ClusterAccelerationStructureAddressResolutionFlagBitsNV::INDIRECTED_DST_IMPLICIT_DATA_NV.0, "INDIRECTED_DST_IMPLICIT_DATA_NV"),
-                (ClusterAccelerationStructureAddressResolutionFlagBitsNV::INDIRECTED_SCRATCH_DATA_NV.0, "INDIRECTED_SCRATCH_DATA_NV"),
-                (ClusterAccelerationStructureAddressResolutionFlagBitsNV::INDIRECTED_DST_ADDRESS_ARRAY_NV.0, "INDIRECTED_DST_ADDRESS_ARRAY_NV"),
-                (ClusterAccelerationStructureAddressResolutionFlagBitsNV::INDIRECTED_DST_SIZES_ARRAY_NV.0, "INDIRECTED_DST_SIZES_ARRAY_NV"),
-                (ClusterAccelerationStructureAddressResolutionFlagBitsNV::INDIRECTED_SRC_INFOS_ARRAY_NV.0, "INDIRECTED_SRC_INFOS_ARRAY_NV"),
-                (ClusterAccelerationStructureAddressResolutionFlagBitsNV::INDIRECTED_SRC_INFOS_COUNT_NV.0, "INDIRECTED_SRC_INFOS_COUNT_NV"),
+                (
+                    ClusterAccelerationStructureAddressResolutionFlagBitsNV::INDIRECTED_DST_IMPLICIT_DATA_NV.0,
+                    "INDIRECTED_DST_IMPLICIT_DATA_NV",
+                ),
+                (
+                    ClusterAccelerationStructureAddressResolutionFlagBitsNV::INDIRECTED_SCRATCH_DATA_NV.0,
+                    "INDIRECTED_SCRATCH_DATA_NV",
+                ),
+                (
+                    ClusterAccelerationStructureAddressResolutionFlagBitsNV::INDIRECTED_DST_ADDRESS_ARRAY_NV.0,
+                    "INDIRECTED_DST_ADDRESS_ARRAY_NV",
+                ),
+                (
+                    ClusterAccelerationStructureAddressResolutionFlagBitsNV::INDIRECTED_DST_SIZES_ARRAY_NV.0,
+                    "INDIRECTED_DST_SIZES_ARRAY_NV",
+                ),
+                (
+                    ClusterAccelerationStructureAddressResolutionFlagBitsNV::INDIRECTED_SRC_INFOS_ARRAY_NV.0,
+                    "INDIRECTED_SRC_INFOS_ARRAY_NV",
+                ),
+                (
+                    ClusterAccelerationStructureAddressResolutionFlagBitsNV::INDIRECTED_SRC_INFOS_COUNT_NV.0,
+                    "INDIRECTED_SRC_INFOS_COUNT_NV",
+                ),
             ];
             debug_flags(f, KNOWN, self.0)
         }
@@ -1561,8 +1474,7 @@ pub(super) mod ffi {
         RayTracingPipelineClusterAccelerationStructureCreateInfoNV<'static>;
     pub type VkClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV =
         ClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV;
-    pub type VkClusterAccelerationStructureMoveObjectsInfoNV =
-        ClusterAccelerationStructureMoveObjectsInfoNV;
+    pub type VkClusterAccelerationStructureMoveObjectsInfoNV = ClusterAccelerationStructureMoveObjectsInfoNV;
     pub type VkClusterAccelerationStructureBuildClustersBottomLevelInfoNV =
         ClusterAccelerationStructureBuildClustersBottomLevelInfoNV;
     pub type VkClusterAccelerationStructureGetTemplateIndicesInfoNV =
@@ -1577,78 +1489,56 @@ pub(super) mod ffi {
         ClusterAccelerationStructureClustersBottomLevelInputNV<'static>;
     pub type VkClusterAccelerationStructureTriangleClusterInputNV =
         ClusterAccelerationStructureTriangleClusterInputNV<'static>;
-    pub type VkClusterAccelerationStructureMoveObjectsInputNV =
-        ClusterAccelerationStructureMoveObjectsInputNV<'static>;
-    pub type VkClusterAccelerationStructureInputInfoNV =
-        ClusterAccelerationStructureInputInfoNV<'static>;
-    pub type VkClusterAccelerationStructureCommandsInfoNV =
-        ClusterAccelerationStructureCommandsInfoNV<'static>;
-    pub type VkClusterAccelerationStructureOpInputNV =
-        ClusterAccelerationStructureOpInputNV<'static>;
+    pub type VkClusterAccelerationStructureMoveObjectsInputNV = ClusterAccelerationStructureMoveObjectsInputNV<'static>;
+    pub type VkClusterAccelerationStructureInputInfoNV = ClusterAccelerationStructureInputInfoNV<'static>;
+    pub type VkClusterAccelerationStructureCommandsInfoNV = ClusterAccelerationStructureCommandsInfoNV<'static>;
+    pub type VkClusterAccelerationStructureOpInputNV = ClusterAccelerationStructureOpInputNV<'static>;
     pub type VkClusterAccelerationStructureTypeNV = ClusterAccelerationStructureTypeNV;
     pub type VkClusterAccelerationStructureOpTypeNV = ClusterAccelerationStructureOpTypeNV;
     pub type VkClusterAccelerationStructureOpModeNV = ClusterAccelerationStructureOpModeNV;
-    pub type VkClusterAccelerationStructureGeometryFlagsNV =
-        ClusterAccelerationStructureGeometryFlagsNV;
-    pub type VkClusterAccelerationStructureGeometryFlagBitsNV =
-        ClusterAccelerationStructureGeometryFlagBitsNV;
-    pub type VkClusterAccelerationStructureClusterFlagsNV =
-        ClusterAccelerationStructureClusterFlagsNV;
-    pub type VkClusterAccelerationStructureClusterFlagBitsNV =
-        ClusterAccelerationStructureClusterFlagBitsNV;
+    pub type VkClusterAccelerationStructureGeometryFlagsNV = ClusterAccelerationStructureGeometryFlagsNV;
+    pub type VkClusterAccelerationStructureGeometryFlagBitsNV = ClusterAccelerationStructureGeometryFlagBitsNV;
+    pub type VkClusterAccelerationStructureClusterFlagsNV = ClusterAccelerationStructureClusterFlagsNV;
+    pub type VkClusterAccelerationStructureClusterFlagBitsNV = ClusterAccelerationStructureClusterFlagBitsNV;
     pub type VkClusterAccelerationStructureAddressResolutionFlagsNV =
         ClusterAccelerationStructureAddressResolutionFlagsNV;
     pub type VkClusterAccelerationStructureAddressResolutionFlagBitsNV =
         ClusterAccelerationStructureAddressResolutionFlagBitsNV;
-    pub type VkClusterAccelerationStructureIndexFormatFlagsNV =
-        ClusterAccelerationStructureIndexFormatFlagsNV;
-    pub type VkClusterAccelerationStructureIndexFormatFlagBitsNV =
-        ClusterAccelerationStructureIndexFormatFlagBitsNV;
+    pub type VkClusterAccelerationStructureIndexFormatFlagsNV = ClusterAccelerationStructureIndexFormatFlagsNV;
+    pub type VkClusterAccelerationStructureIndexFormatFlagBitsNV = ClusterAccelerationStructureIndexFormatFlagBitsNV;
     impl PhysicalDeviceClusterAccelerationStructureFeaturesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceClusterAccelerationStructureFeaturesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceClusterAccelerationStructureFeaturesNV {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceClusterAccelerationStructurePropertiesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceClusterAccelerationStructurePropertiesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceClusterAccelerationStructurePropertiesNV {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl RayTracingPipelineClusterAccelerationStructureCreateInfoNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkRayTracingPipelineClusterAccelerationStructureCreateInfoNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkRayTracingPipelineClusterAccelerationStructureCreateInfoNV {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl ClusterAccelerationStructureClustersBottomLevelInputNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkClusterAccelerationStructureClustersBottomLevelInputNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkClusterAccelerationStructureClustersBottomLevelInputNV {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl ClusterAccelerationStructureTriangleClusterInputNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkClusterAccelerationStructureTriangleClusterInputNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkClusterAccelerationStructureTriangleClusterInputNV {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl ClusterAccelerationStructureMoveObjectsInputNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkClusterAccelerationStructureMoveObjectsInputNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkClusterAccelerationStructureMoveObjectsInputNV {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -1660,9 +1550,7 @@ pub(super) mod ffi {
     }
     impl ClusterAccelerationStructureCommandsInfoNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkClusterAccelerationStructureCommandsInfoNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkClusterAccelerationStructureCommandsInfoNV {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -1675,10 +1563,8 @@ pub(super) mod ffi {
 }
 
 pub struct DeviceFn {
-    get_cluster_acceleration_structure_build_sizes:
-        PFN_vkGetClusterAccelerationStructureBuildSizesNV,
-    cmd_build_cluster_acceleration_structure_indirect:
-        PFN_vkCmdBuildClusterAccelerationStructureIndirectNV,
+    get_cluster_acceleration_structure_build_sizes: PFN_vkGetClusterAccelerationStructureBuildSizesNV,
+    cmd_build_cluster_acceleration_structure_indirect: PFN_vkCmdBuildClusterAccelerationStructureIndirectNV,
 }
 
 impl LoadDeviceFn for DeviceFn {
@@ -1688,12 +1574,10 @@ impl LoadDeviceFn for DeviceFn {
         unsafe {
             Ok(Self {
                 get_cluster_acceleration_structure_build_sizes: transmute(
-                    load(c"vkGetClusterAccelerationStructureBuildSizesNV")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetClusterAccelerationStructureBuildSizesNV").ok_or(MissingEntryPointError)?,
                 ),
                 cmd_build_cluster_acceleration_structure_indirect: transmute(
-                    load(c"vkCmdBuildClusterAccelerationStructureIndirectNV")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkCmdBuildClusterAccelerationStructureIndirectNV").ok_or(MissingEntryPointError)?,
                 ),
             })
         }
@@ -1719,8 +1603,6 @@ impl DeviceFn {
         command_buffer: CommandBuffer,
         command_infos: &ClusterAccelerationStructureCommandsInfoNV<'_>,
     ) {
-        unsafe {
-            (self.cmd_build_cluster_acceleration_structure_indirect)(command_buffer, command_infos)
-        }
+        unsafe { (self.cmd_build_cluster_acceleration_structure_indirect)(command_buffer, command_infos) }
     }
 }

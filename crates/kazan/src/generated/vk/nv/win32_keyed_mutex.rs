@@ -41,10 +41,7 @@ pub(super) mod defs {
                 .field("acquire_count", &self.acquire_count)
                 .field("p_acquire_syncs", &self.p_acquire_syncs)
                 .field("p_acquire_keys", &self.p_acquire_keys)
-                .field(
-                    "p_acquire_timeout_milliseconds",
-                    &self.p_acquire_timeout_milliseconds,
-                )
+                .field("p_acquire_timeout_milliseconds", &self.p_acquire_timeout_milliseconds)
                 .field("release_count", &self.release_count)
                 .field("p_release_syncs", &self.p_release_syncs)
                 .field("p_release_keys", &self.p_release_keys)
@@ -53,8 +50,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for Win32KeyedMutexAcquireReleaseInfoNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO_NV;
     }
 
     unsafe impl Extends<SubmitInfo<'_>> for Win32KeyedMutexAcquireReleaseInfoNV<'_> {}
@@ -87,10 +83,7 @@ pub(super) mod defs {
         ) -> Self {
             self.acquire_count = acquire_syncs.len().try_into().unwrap();
             assert_eq!(acquire_keys.len(), self.acquire_count as usize);
-            assert_eq!(
-                acquire_timeout_milliseconds.len(),
-                self.acquire_count as usize
-            );
+            assert_eq!(acquire_timeout_milliseconds.len(), self.acquire_count as usize);
             self.p_acquire_syncs = acquire_syncs.as_ptr() as _;
             self.p_acquire_keys = acquire_keys.as_ptr() as _;
             self.p_acquire_timeout_milliseconds = acquire_timeout_milliseconds.as_ptr() as _;
@@ -98,11 +91,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn releases(
-            mut self,
-            release_syncs: &'a [DeviceMemory],
-            release_keys: &'a [u64],
-        ) -> Self {
+        pub fn releases(mut self, release_syncs: &'a [DeviceMemory], release_keys: &'a [u64]) -> Self {
             self.release_count = release_syncs.len().try_into().unwrap();
             assert_eq!(release_keys.len(), self.release_count as usize);
             self.p_release_syncs = release_syncs.as_ptr() as _;

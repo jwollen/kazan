@@ -32,27 +32,17 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceCooperativeMatrixLayoutsFeaturesARM")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "cooperative_matrix_arm_layouts",
-                    &self.cooperative_matrix_arm_layouts,
-                )
+                .field("cooperative_matrix_arm_layouts", &self.cooperative_matrix_arm_layouts)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceCooperativeMatrixLayoutsFeaturesARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_LAYOUTS_FEATURES_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_LAYOUTS_FEATURES_ARM;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceCooperativeMatrixLayoutsFeaturesARM<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceCooperativeMatrixLayoutsFeaturesARM<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceCooperativeMatrixLayoutsFeaturesARM<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceCooperativeMatrixLayoutsFeaturesARM<'_> {}
 
     impl Default for PhysicalDeviceCooperativeMatrixLayoutsFeaturesARM<'_> {
         fn default() -> Self {
@@ -67,10 +57,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceCooperativeMatrixLayoutsFeaturesARM<'a> {
         #[inline]
-        pub fn cooperative_matrix_arm_layouts(
-            mut self,
-            cooperative_matrix_arm_layouts: bool,
-        ) -> Self {
+        pub fn cooperative_matrix_arm_layouts(mut self, cooperative_matrix_arm_layouts: bool) -> Self {
             self.cooperative_matrix_arm_layouts = cooperative_matrix_arm_layouts.into();
             self
         }
@@ -86,9 +73,7 @@ pub(super) mod ffi {
         PhysicalDeviceCooperativeMatrixLayoutsFeaturesARM<'static>;
     impl PhysicalDeviceCooperativeMatrixLayoutsFeaturesARM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceCooperativeMatrixLayoutsFeaturesARM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceCooperativeMatrixLayoutsFeaturesARM {
             unsafe { core::mem::transmute(self) }
         }
     }

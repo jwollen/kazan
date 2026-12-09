@@ -57,10 +57,7 @@ pub(super) mod defs {
 
     impl<'a> SurfaceFullScreenExclusiveInfoEXT<'a> {
         #[inline]
-        pub fn full_screen_exclusive(
-            mut self,
-            full_screen_exclusive: FullScreenExclusiveEXT,
-        ) -> Self {
+        pub fn full_screen_exclusive(mut self, full_screen_exclusive: FullScreenExclusiveEXT) -> Self {
             self.full_screen_exclusive = full_screen_exclusive;
             self
         }
@@ -89,14 +86,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for SurfaceFullScreenExclusiveWin32InfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::SURFACE_FULL_SCREEN_EXCLUSIVE_WIN32_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::SURFACE_FULL_SCREEN_EXCLUSIVE_WIN32_INFO_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceSurfaceInfo2KHR<'_>>
-        for SurfaceFullScreenExclusiveWin32InfoEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceSurfaceInfo2KHR<'_>> for SurfaceFullScreenExclusiveWin32InfoEXT<'_> {}
     unsafe impl Extends<SwapchainCreateInfoKHR<'_>> for SurfaceFullScreenExclusiveWin32InfoEXT<'_> {}
 
     impl Default for SurfaceFullScreenExclusiveWin32InfoEXT<'_> {
@@ -135,17 +128,13 @@ pub(super) mod defs {
             f.debug_struct("SurfaceCapabilitiesFullScreenExclusiveEXT")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "full_screen_exclusive_supported",
-                    &self.full_screen_exclusive_supported,
-                )
+                .field("full_screen_exclusive_supported", &self.full_screen_exclusive_supported)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for SurfaceCapabilitiesFullScreenExclusiveEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::SURFACE_CAPABILITIES_FULL_SCREEN_EXCLUSIVE_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::SURFACE_CAPABILITIES_FULL_SCREEN_EXCLUSIVE_EXT;
     }
 
     unsafe impl Extends<SurfaceCapabilities2KHR<'_>> for SurfaceCapabilitiesFullScreenExclusiveEXT<'_> {}
@@ -163,10 +152,7 @@ pub(super) mod defs {
 
     impl<'a> SurfaceCapabilitiesFullScreenExclusiveEXT<'a> {
         #[inline]
-        pub fn full_screen_exclusive_supported(
-            mut self,
-            full_screen_exclusive_supported: bool,
-        ) -> Self {
+        pub fn full_screen_exclusive_supported(mut self, full_screen_exclusive_supported: bool) -> Self {
             self.full_screen_exclusive_supported = full_screen_exclusive_supported.into();
             self
         }
@@ -211,20 +197,18 @@ pub(super) mod defs {
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceSurfacePresentModes2EXT.html>
-    pub type PFN_vkGetPhysicalDeviceSurfacePresentModes2EXT =
-        unsafe extern "system" fn(
-            physical_device: PhysicalDevice,
-            p_surface_info: *const PhysicalDeviceSurfaceInfo2KHR<'_>,
-            p_present_mode_count: *mut u32,
-            p_present_modes: *mut PresentModeKHR,
-        ) -> vk::Result;
+    pub type PFN_vkGetPhysicalDeviceSurfacePresentModes2EXT = unsafe extern "system" fn(
+        physical_device: PhysicalDevice,
+        p_surface_info: *const PhysicalDeviceSurfaceInfo2KHR<'_>,
+        p_present_mode_count: *mut u32,
+        p_present_modes: *mut PresentModeKHR,
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetDeviceGroupSurfacePresentModes2EXT.html>
     pub type PFN_vkGetDeviceGroupSurfacePresentModes2EXT = unsafe extern "system" fn(
         device: Device,
         p_surface_info: *const PhysicalDeviceSurfaceInfo2KHR<'_>,
         p_modes: *mut DeviceGroupPresentModeFlagsKHR,
-    )
-        -> vk::Result;
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkAcquireFullScreenExclusiveModeEXT.html>
     pub type PFN_vkAcquireFullScreenExclusiveModeEXT =
         unsafe extern "system" fn(device: Device, swapchain: SwapchainKHR) -> vk::Result;
@@ -239,10 +223,8 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkSurfaceFullScreenExclusiveInfoEXT = SurfaceFullScreenExclusiveInfoEXT<'static>;
-    pub type VkSurfaceFullScreenExclusiveWin32InfoEXT =
-        SurfaceFullScreenExclusiveWin32InfoEXT<'static>;
-    pub type VkSurfaceCapabilitiesFullScreenExclusiveEXT =
-        SurfaceCapabilitiesFullScreenExclusiveEXT<'static>;
+    pub type VkSurfaceFullScreenExclusiveWin32InfoEXT = SurfaceFullScreenExclusiveWin32InfoEXT<'static>;
+    pub type VkSurfaceCapabilitiesFullScreenExclusiveEXT = SurfaceCapabilitiesFullScreenExclusiveEXT<'static>;
     pub type VkFullScreenExclusiveEXT = FullScreenExclusiveEXT;
     impl SurfaceFullScreenExclusiveInfoEXT<'_> {
         #[inline]
@@ -275,8 +257,7 @@ impl LoadInstanceFn for InstanceFn {
         unsafe {
             Ok(Self {
                 get_physical_device_surface_present_modes2: transmute(
-                    load(c"vkGetPhysicalDeviceSurfacePresentModes2EXT")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceSurfacePresentModes2EXT").ok_or(MissingEntryPointError)?,
                 ),
             })
         }
@@ -337,9 +318,7 @@ impl LoadDeviceFn for DeviceFn {
                 release_full_screen_exclusive_mode: transmute(
                     load(c"vkReleaseFullScreenExclusiveModeEXT").ok_or(MissingEntryPointError)?,
                 ),
-                get_device_group_surface_present_modes2: transmute(load(
-                    c"vkGetDeviceGroupSurfacePresentModes2EXT",
-                )),
+                get_device_group_surface_present_modes2: transmute(load(c"vkGetDeviceGroupSurfacePresentModes2EXT")),
             })
         }
     }
@@ -389,11 +368,8 @@ impl DeviceFn {
     ) -> crate::Result<DeviceGroupPresentModeFlagsKHR> {
         unsafe {
             let mut modes = core::mem::MaybeUninit::uninit();
-            let result = (self.get_device_group_surface_present_modes2.unwrap())(
-                device,
-                surface_info,
-                modes.as_mut_ptr(),
-            );
+            let result =
+                (self.get_device_group_surface_present_modes2.unwrap())(device, surface_info, modes.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(modes.assume_init()),

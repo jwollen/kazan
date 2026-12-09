@@ -44,10 +44,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn render_and_frame_size_different(
-            mut self,
-            render_and_frame_size_different: bool,
-        ) -> Self {
+        pub fn render_and_frame_size_different(mut self, render_and_frame_size_different: bool) -> Self {
             set_bitfield_bool::<3>(&mut self._bitfield_0, render_and_frame_size_different);
             self
         }
@@ -77,10 +74,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn buffer_removal_time_present_flag(
-            mut self,
-            buffer_removal_time_present_flag: bool,
-        ) -> Self {
+        pub fn buffer_removal_time_present_flag(mut self, buffer_removal_time_present_flag: bool) -> Self {
             set_bitfield_bool::<8>(&mut self._bitfield_0, buffer_removal_time_present_flag);
             self
         }
@@ -346,10 +340,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn interpolation_filter(
-            mut self,
-            interpolation_filter: StdVideoAV1InterpolationFilter,
-        ) -> Self {
+        pub fn interpolation_filter(mut self, interpolation_filter: StdVideoAV1InterpolationFilter) -> Self {
             self.interpolation_filter = interpolation_filter;
             self
         }
@@ -373,10 +364,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn skip_mode_frame(
-            mut self,
-            skip_mode_frame: [u8; STD_VIDEO_AV1_SKIP_MODE_FRAMES as usize],
-        ) -> Self {
+        pub fn skip_mode_frame(mut self, skip_mode_frame: [u8; STD_VIDEO_AV1_SKIP_MODE_FRAMES as usize]) -> Self {
             self.skip_mode_frame = skip_mode_frame;
             self
         }
@@ -394,19 +382,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn order_hints(
-            mut self,
-            order_hints: [u8; STD_VIDEO_AV1_NUM_REF_FRAMES as usize],
-        ) -> Self {
+        pub fn order_hints(mut self, order_hints: [u8; STD_VIDEO_AV1_NUM_REF_FRAMES as usize]) -> Self {
             self.order_hints = order_hints;
             self
         }
 
         #[inline]
-        pub fn expected_frame_id(
-            mut self,
-            expected_frame_id: [u32; STD_VIDEO_AV1_NUM_REF_FRAMES as usize],
-        ) -> Self {
+        pub fn expected_frame_id(mut self, expected_frame_id: [u32; STD_VIDEO_AV1_NUM_REF_FRAMES as usize]) -> Self {
             self.expected_frame_id = expected_frame_id;
             self
         }
@@ -442,10 +424,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn loop_restoration(
-            mut self,
-            loop_restoration: &'a StdVideoAV1LoopRestoration,
-        ) -> Self {
+        pub fn loop_restoration(mut self, loop_restoration: &'a StdVideoAV1LoopRestoration) -> Self {
             self.p_loop_restoration = loop_restoration;
             self
         }
@@ -537,10 +516,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn saved_order_hints(
-            mut self,
-            saved_order_hints: [u8; STD_VIDEO_AV1_NUM_REF_FRAMES as usize],
-        ) -> Self {
+        pub fn saved_order_hints(mut self, saved_order_hints: [u8; STD_VIDEO_AV1_NUM_REF_FRAMES as usize]) -> Self {
             self.saved_order_hints = saved_order_hints;
             self
         }

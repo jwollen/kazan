@@ -604,8 +604,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceOpacityMicromapFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_OPACITY_MICROMAP_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_OPACITY_MICROMAP_FEATURES_EXT;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceOpacityMicromapFeaturesEXT<'_> {}
@@ -675,14 +674,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceOpacityMicromapPropertiesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_OPACITY_MICROMAP_PROPERTIES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_OPACITY_MICROMAP_PROPERTIES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceOpacityMicromapPropertiesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceOpacityMicromapPropertiesEXT<'_> {}
 
     impl Default for PhysicalDeviceOpacityMicromapPropertiesEXT<'_> {
         fn default() -> Self {
@@ -698,19 +693,13 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceOpacityMicromapPropertiesEXT<'a> {
         #[inline]
-        pub fn max_opacity2_state_subdivision_level(
-            mut self,
-            max_opacity2_state_subdivision_level: u32,
-        ) -> Self {
+        pub fn max_opacity2_state_subdivision_level(mut self, max_opacity2_state_subdivision_level: u32) -> Self {
             self.max_opacity2_state_subdivision_level = max_opacity2_state_subdivision_level;
             self
         }
 
         #[inline]
-        pub fn max_opacity4_state_subdivision_level(
-            mut self,
-            max_opacity4_state_subdivision_level: u32,
-        ) -> Self {
+        pub fn max_opacity4_state_subdivision_level(mut self, max_opacity4_state_subdivision_level: u32) -> Self {
             self.max_opacity4_state_subdivision_level = max_opacity4_state_subdivision_level;
             self
         }
@@ -753,8 +742,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for AccelerationStructureTrianglesOpacityMicromapEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::ACCELERATION_STRUCTURE_TRIANGLES_OPACITY_MICROMAP_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::ACCELERATION_STRUCTURE_TRIANGLES_OPACITY_MICROMAP_EXT;
     }
 
     unsafe impl Extends<AccelerationStructureGeometryTrianglesDataKHR<'_>>
@@ -962,10 +950,7 @@ pub(super) mod defs {
                     BuildMicromapFlagBitsEXT::PREFER_FAST_BUILD_EXT.0,
                     "PREFER_FAST_BUILD_EXT",
                 ),
-                (
-                    BuildMicromapFlagBitsEXT::ALLOW_COMPACTION_EXT.0,
-                    "ALLOW_COMPACTION_EXT",
-                ),
+                (BuildMicromapFlagBitsEXT::ALLOW_COMPACTION_EXT.0, "ALLOW_COMPACTION_EXT"),
             ];
             debug_flags(f, KNOWN, self.0)
         }
@@ -1026,9 +1011,7 @@ pub(super) mod defs {
     impl fmt::Debug for MicromapCreateFlagBitsEXT {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             let name = match *self {
-                Self::DEVICE_ADDRESS_CAPTURE_REPLAY_EXT => {
-                    Some("DEVICE_ADDRESS_CAPTURE_REPLAY_EXT")
-                }
+                Self::DEVICE_ADDRESS_CAPTURE_REPLAY_EXT => Some("DEVICE_ADDRESS_CAPTURE_REPLAY_EXT"),
                 _ => None,
             };
             if let Some(name) = name {
@@ -1060,16 +1043,11 @@ pub(super) mod defs {
         p_infos: *const MicromapBuildInfoEXT<'_>,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkDestroyMicromapEXT.html>
-    pub type PFN_vkDestroyMicromapEXT = unsafe extern "system" fn(
-        device: Device,
-        micromap: MicromapEXT,
-        p_allocator: *const AllocationCallbacks<'_>,
-    );
+    pub type PFN_vkDestroyMicromapEXT =
+        unsafe extern "system" fn(device: Device, micromap: MicromapEXT, p_allocator: *const AllocationCallbacks<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdCopyMicromapEXT.html>
-    pub type PFN_vkCmdCopyMicromapEXT = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_info: *const CopyMicromapInfoEXT<'_>,
-    );
+    pub type PFN_vkCmdCopyMicromapEXT =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_info: *const CopyMicromapInfoEXT<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCopyMicromapEXT.html>
     pub type PFN_vkCopyMicromapEXT = unsafe extern "system" fn(
         device: Device,
@@ -1077,10 +1055,8 @@ pub(super) mod defs {
         p_info: *const CopyMicromapInfoEXT<'_>,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdCopyMicromapToMemoryEXT.html>
-    pub type PFN_vkCmdCopyMicromapToMemoryEXT = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_info: *const CopyMicromapToMemoryInfoEXT<'_>,
-    );
+    pub type PFN_vkCmdCopyMicromapToMemoryEXT =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_info: *const CopyMicromapToMemoryInfoEXT<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCopyMicromapToMemoryEXT.html>
     pub type PFN_vkCopyMicromapToMemoryEXT = unsafe extern "system" fn(
         device: Device,
@@ -1088,10 +1064,8 @@ pub(super) mod defs {
         p_info: *const CopyMicromapToMemoryInfoEXT<'_>,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdCopyMemoryToMicromapEXT.html>
-    pub type PFN_vkCmdCopyMemoryToMicromapEXT = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_info: *const CopyMemoryToMicromapInfoEXT<'_>,
-    );
+    pub type PFN_vkCmdCopyMemoryToMicromapEXT =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_info: *const CopyMemoryToMicromapInfoEXT<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCopyMemoryToMicromapEXT.html>
     pub type PFN_vkCopyMemoryToMicromapEXT = unsafe extern "system" fn(
         device: Device,
@@ -1146,10 +1120,8 @@ pub(super) mod ffi {
     pub type VkCopyMemoryToMicromapInfoEXT = CopyMemoryToMicromapInfoEXT<'static>;
     pub type VkMicromapBuildSizesInfoEXT = MicromapBuildSizesInfoEXT<'static>;
     pub type VkMicromapUsageEXT = MicromapUsageEXT;
-    pub type VkPhysicalDeviceOpacityMicromapFeaturesEXT =
-        PhysicalDeviceOpacityMicromapFeaturesEXT<'static>;
-    pub type VkPhysicalDeviceOpacityMicromapPropertiesEXT =
-        PhysicalDeviceOpacityMicromapPropertiesEXT<'static>;
+    pub type VkPhysicalDeviceOpacityMicromapFeaturesEXT = PhysicalDeviceOpacityMicromapFeaturesEXT<'static>;
+    pub type VkPhysicalDeviceOpacityMicromapPropertiesEXT = PhysicalDeviceOpacityMicromapPropertiesEXT<'static>;
     pub type VkAccelerationStructureTrianglesOpacityMicromapEXT =
         AccelerationStructureTrianglesOpacityMicromapEXT<'static>;
     pub type VkMicromapTypeEXT = MicromapTypeEXT;
@@ -1212,17 +1184,13 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceOpacityMicromapPropertiesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceOpacityMicromapPropertiesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceOpacityMicromapPropertiesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl AccelerationStructureTrianglesOpacityMicromapEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkAccelerationStructureTrianglesOpacityMicromapEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkAccelerationStructureTrianglesOpacityMicromapEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -1251,31 +1219,17 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                create_micromap: transmute(
-                    load(c"vkCreateMicromapEXT").ok_or(MissingEntryPointError)?,
-                ),
-                destroy_micromap: transmute(
-                    load(c"vkDestroyMicromapEXT").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_build_micromaps: transmute(
-                    load(c"vkCmdBuildMicromapsEXT").ok_or(MissingEntryPointError)?,
-                ),
-                build_micromaps: transmute(
-                    load(c"vkBuildMicromapsEXT").ok_or(MissingEntryPointError)?,
-                ),
+                create_micromap: transmute(load(c"vkCreateMicromapEXT").ok_or(MissingEntryPointError)?),
+                destroy_micromap: transmute(load(c"vkDestroyMicromapEXT").ok_or(MissingEntryPointError)?),
+                cmd_build_micromaps: transmute(load(c"vkCmdBuildMicromapsEXT").ok_or(MissingEntryPointError)?),
+                build_micromaps: transmute(load(c"vkBuildMicromapsEXT").ok_or(MissingEntryPointError)?),
                 copy_micromap: transmute(load(c"vkCopyMicromapEXT").ok_or(MissingEntryPointError)?),
-                copy_micromap_to_memory: transmute(
-                    load(c"vkCopyMicromapToMemoryEXT").ok_or(MissingEntryPointError)?,
-                ),
-                copy_memory_to_micromap: transmute(
-                    load(c"vkCopyMemoryToMicromapEXT").ok_or(MissingEntryPointError)?,
-                ),
+                copy_micromap_to_memory: transmute(load(c"vkCopyMicromapToMemoryEXT").ok_or(MissingEntryPointError)?),
+                copy_memory_to_micromap: transmute(load(c"vkCopyMemoryToMicromapEXT").ok_or(MissingEntryPointError)?),
                 write_micromaps_properties: transmute(
                     load(c"vkWriteMicromapsPropertiesEXT").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_copy_micromap: transmute(
-                    load(c"vkCmdCopyMicromapEXT").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_copy_micromap: transmute(load(c"vkCmdCopyMicromapEXT").ok_or(MissingEntryPointError)?),
                 cmd_copy_micromap_to_memory: transmute(
                     load(c"vkCmdCopyMicromapToMemoryEXT").ok_or(MissingEntryPointError)?,
                 ),
@@ -1288,9 +1242,7 @@ impl LoadDeviceFn for DeviceFn {
                 get_device_micromap_compatibility: transmute(
                     load(c"vkGetDeviceMicromapCompatibilityEXT").ok_or(MissingEntryPointError)?,
                 ),
-                get_micromap_build_sizes: transmute(
-                    load(c"vkGetMicromapBuildSizesEXT").ok_or(MissingEntryPointError)?,
-                ),
+                get_micromap_build_sizes: transmute(load(c"vkGetMicromapBuildSizesEXT").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -1307,12 +1259,7 @@ impl DeviceFn {
     ) -> crate::Result<MicromapEXT> {
         unsafe {
             let mut micromap = core::mem::MaybeUninit::uninit();
-            let result = (self.create_micromap)(
-                device,
-                create_info,
-                allocator.to_raw_ptr(),
-                micromap.as_mut_ptr(),
-            );
+            let result = (self.create_micromap)(device, create_info, allocator.to_raw_ptr(), micromap.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(micromap.assume_init()),
@@ -1334,18 +1281,8 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdBuildMicromapsEXT.html>
     #[inline]
-    pub unsafe fn cmd_build_micromaps(
-        &self,
-        command_buffer: CommandBuffer,
-        infos: &[MicromapBuildInfoEXT<'_>],
-    ) {
-        unsafe {
-            (self.cmd_build_micromaps)(
-                command_buffer,
-                infos.len().try_into().unwrap(),
-                infos.as_ptr() as _,
-            )
-        }
+    pub unsafe fn cmd_build_micromaps(&self, command_buffer: CommandBuffer, infos: &[MicromapBuildInfoEXT<'_>]) {
+        unsafe { (self.cmd_build_micromaps)(command_buffer, infos.len().try_into().unwrap(), infos.as_ptr() as _) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkBuildMicromapsEXT.html>
@@ -1455,11 +1392,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdCopyMicromapEXT.html>
     #[inline]
-    pub unsafe fn cmd_copy_micromap(
-        &self,
-        command_buffer: CommandBuffer,
-        info: &CopyMicromapInfoEXT<'_>,
-    ) {
+    pub unsafe fn cmd_copy_micromap(&self, command_buffer: CommandBuffer, info: &CopyMicromapInfoEXT<'_>) {
         unsafe { (self.cmd_copy_micromap)(command_buffer, info) }
     }
 
@@ -1514,11 +1447,7 @@ impl DeviceFn {
     ) -> AccelerationStructureCompatibilityKHR {
         unsafe {
             let mut compatibility = core::mem::MaybeUninit::uninit();
-            (self.get_device_micromap_compatibility)(
-                device,
-                version_info,
-                compatibility.as_mut_ptr(),
-            );
+            (self.get_device_micromap_compatibility)(device, version_info, compatibility.as_mut_ptr());
             compatibility.assume_init()
         }
     }

@@ -32,27 +32,17 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceExtendedSparseAddressSpaceFeaturesNV")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "extended_sparse_address_space",
-                    &self.extended_sparse_address_space,
-                )
+                .field("extended_sparse_address_space", &self.extended_sparse_address_space)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceExtendedSparseAddressSpaceFeaturesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_FEATURES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_FEATURES_NV;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceExtendedSparseAddressSpaceFeaturesNV<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceExtendedSparseAddressSpaceFeaturesNV<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceExtendedSparseAddressSpaceFeaturesNV<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceExtendedSparseAddressSpaceFeaturesNV<'_> {}
 
     impl Default for PhysicalDeviceExtendedSparseAddressSpaceFeaturesNV<'_> {
         fn default() -> Self {
@@ -67,10 +57,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceExtendedSparseAddressSpaceFeaturesNV<'a> {
         #[inline]
-        pub fn extended_sparse_address_space(
-            mut self,
-            extended_sparse_address_space: bool,
-        ) -> Self {
+        pub fn extended_sparse_address_space(mut self, extended_sparse_address_space: bool) -> Self {
             self.extended_sparse_address_space = extended_sparse_address_space.into();
             self
         }
@@ -116,10 +103,7 @@ pub(super) mod defs {
             StructureType::PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_PROPERTIES_NV;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceExtendedSparseAddressSpacePropertiesNV<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceExtendedSparseAddressSpacePropertiesNV<'_> {}
 
     impl Default for PhysicalDeviceExtendedSparseAddressSpacePropertiesNV<'_> {
         fn default() -> Self {
@@ -136,19 +120,13 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceExtendedSparseAddressSpacePropertiesNV<'a> {
         #[inline]
-        pub fn extended_sparse_address_space_size(
-            mut self,
-            extended_sparse_address_space_size: DeviceSize,
-        ) -> Self {
+        pub fn extended_sparse_address_space_size(mut self, extended_sparse_address_space_size: DeviceSize) -> Self {
             self.extended_sparse_address_space_size = extended_sparse_address_space_size;
             self
         }
 
         #[inline]
-        pub fn extended_sparse_image_usage_flags(
-            mut self,
-            extended_sparse_image_usage_flags: ImageUsageFlags,
-        ) -> Self {
+        pub fn extended_sparse_image_usage_flags(mut self, extended_sparse_image_usage_flags: ImageUsageFlags) -> Self {
             self.extended_sparse_image_usage_flags = extended_sparse_image_usage_flags;
             self
         }
@@ -175,17 +153,13 @@ pub(super) mod ffi {
         PhysicalDeviceExtendedSparseAddressSpacePropertiesNV<'static>;
     impl PhysicalDeviceExtendedSparseAddressSpaceFeaturesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceExtendedSparseAddressSpaceFeaturesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceExtendedSparseAddressSpaceFeaturesNV {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceExtendedSparseAddressSpacePropertiesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV {
             unsafe { core::mem::transmute(self) }
         }
     }

@@ -84,14 +84,8 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("supported_present_scaling", &self.supported_present_scaling)
-                .field(
-                    "supported_present_gravity_x",
-                    &self.supported_present_gravity_x,
-                )
-                .field(
-                    "supported_present_gravity_y",
-                    &self.supported_present_gravity_y,
-                )
+                .field("supported_present_gravity_x", &self.supported_present_gravity_x)
+                .field("supported_present_gravity_y", &self.supported_present_gravity_y)
                 .field("min_scaled_image_extent", &self.min_scaled_image_extent)
                 .field("max_scaled_image_extent", &self.max_scaled_image_extent)
                 .finish()
@@ -99,8 +93,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for SurfacePresentScalingCapabilitiesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::SURFACE_PRESENT_SCALING_CAPABILITIES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::SURFACE_PRESENT_SCALING_CAPABILITIES_KHR;
     }
 
     unsafe impl Extends<SurfaceCapabilities2KHR<'_>> for SurfacePresentScalingCapabilitiesKHR<'_> {}
@@ -122,28 +115,19 @@ pub(super) mod defs {
 
     impl<'a> SurfacePresentScalingCapabilitiesKHR<'a> {
         #[inline]
-        pub fn supported_present_scaling(
-            mut self,
-            supported_present_scaling: PresentScalingFlagsKHR,
-        ) -> Self {
+        pub fn supported_present_scaling(mut self, supported_present_scaling: PresentScalingFlagsKHR) -> Self {
             self.supported_present_scaling = supported_present_scaling;
             self
         }
 
         #[inline]
-        pub fn supported_present_gravity_x(
-            mut self,
-            supported_present_gravity_x: PresentGravityFlagsKHR,
-        ) -> Self {
+        pub fn supported_present_gravity_x(mut self, supported_present_gravity_x: PresentGravityFlagsKHR) -> Self {
             self.supported_present_gravity_x = supported_present_gravity_x;
             self
         }
 
         #[inline]
-        pub fn supported_present_gravity_y(
-            mut self,
-            supported_present_gravity_y: PresentGravityFlagsKHR,
-        ) -> Self {
+        pub fn supported_present_gravity_y(mut self, supported_present_gravity_y: PresentGravityFlagsKHR) -> Self {
             self.supported_present_gravity_y = supported_present_gravity_y;
             self
         }
@@ -221,10 +205,7 @@ pub(super) mod defs {
     impl fmt::Debug for PresentScalingFlagsKHR {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
-                (
-                    PresentScalingFlagBitsKHR::ONE_TO_ONE_KHR.0,
-                    "ONE_TO_ONE_KHR",
-                ),
+                (PresentScalingFlagBitsKHR::ONE_TO_ONE_KHR.0, "ONE_TO_ONE_KHR"),
                 (
                     PresentScalingFlagBitsKHR::ASPECT_RATIO_STRETCH_KHR.0,
                     "ASPECT_RATIO_STRETCH_KHR",

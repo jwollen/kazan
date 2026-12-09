@@ -53,8 +53,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceDescriptorBufferFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_FEATURES_EXT;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceDescriptorBufferFeaturesEXT<'_> {}
@@ -82,29 +81,19 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn descriptor_buffer_capture_replay(
-            mut self,
-            descriptor_buffer_capture_replay: bool,
-        ) -> Self {
+        pub fn descriptor_buffer_capture_replay(mut self, descriptor_buffer_capture_replay: bool) -> Self {
             self.descriptor_buffer_capture_replay = descriptor_buffer_capture_replay.into();
             self
         }
 
         #[inline]
-        pub fn descriptor_buffer_image_layout_ignored(
-            mut self,
-            descriptor_buffer_image_layout_ignored: bool,
-        ) -> Self {
-            self.descriptor_buffer_image_layout_ignored =
-                descriptor_buffer_image_layout_ignored.into();
+        pub fn descriptor_buffer_image_layout_ignored(mut self, descriptor_buffer_image_layout_ignored: bool) -> Self {
+            self.descriptor_buffer_image_layout_ignored = descriptor_buffer_image_layout_ignored.into();
             self
         }
 
         #[inline]
-        pub fn descriptor_buffer_push_descriptors(
-            mut self,
-            descriptor_buffer_push_descriptors: bool,
-        ) -> Self {
+        pub fn descriptor_buffer_push_descriptors(mut self, descriptor_buffer_push_descriptors: bool) -> Self {
             self.descriptor_buffer_push_descriptors = descriptor_buffer_push_descriptors.into();
             self
         }
@@ -163,10 +152,7 @@ pub(super) mod defs {
                     "combined_image_sampler_descriptor_single_array",
                     &self.combined_image_sampler_descriptor_single_array,
                 )
-                .field(
-                    "bufferless_push_descriptors",
-                    &self.bufferless_push_descriptors,
-                )
+                .field("bufferless_push_descriptors", &self.bufferless_push_descriptors)
                 .field(
                     "allow_sampler_image_view_post_submit_creation",
                     &self.allow_sampler_image_view_post_submit_creation,
@@ -175,10 +161,7 @@ pub(super) mod defs {
                     "descriptor_buffer_offset_alignment",
                     &self.descriptor_buffer_offset_alignment,
                 )
-                .field(
-                    "max_descriptor_buffer_bindings",
-                    &self.max_descriptor_buffer_bindings,
-                )
+                .field("max_descriptor_buffer_bindings", &self.max_descriptor_buffer_bindings)
                 .field(
                     "max_resource_descriptor_buffer_bindings",
                     &self.max_resource_descriptor_buffer_bindings,
@@ -191,10 +174,7 @@ pub(super) mod defs {
                     "max_embedded_immutable_sampler_bindings",
                     &self.max_embedded_immutable_sampler_bindings,
                 )
-                .field(
-                    "max_embedded_immutable_samplers",
-                    &self.max_embedded_immutable_samplers,
-                )
+                .field("max_embedded_immutable_samplers", &self.max_embedded_immutable_samplers)
                 .field(
                     "buffer_capture_replay_descriptor_data_size",
                     &self.buffer_capture_replay_descriptor_data_size,
@@ -220,14 +200,8 @@ pub(super) mod defs {
                     "combined_image_sampler_descriptor_size",
                     &self.combined_image_sampler_descriptor_size,
                 )
-                .field(
-                    "sampled_image_descriptor_size",
-                    &self.sampled_image_descriptor_size,
-                )
-                .field(
-                    "storage_image_descriptor_size",
-                    &self.storage_image_descriptor_size,
-                )
+                .field("sampled_image_descriptor_size", &self.sampled_image_descriptor_size)
+                .field("storage_image_descriptor_size", &self.storage_image_descriptor_size)
                 .field(
                     "uniform_texel_buffer_descriptor_size",
                     &self.uniform_texel_buffer_descriptor_size,
@@ -244,18 +218,12 @@ pub(super) mod defs {
                     "robust_storage_texel_buffer_descriptor_size",
                     &self.robust_storage_texel_buffer_descriptor_size,
                 )
-                .field(
-                    "uniform_buffer_descriptor_size",
-                    &self.uniform_buffer_descriptor_size,
-                )
+                .field("uniform_buffer_descriptor_size", &self.uniform_buffer_descriptor_size)
                 .field(
                     "robust_uniform_buffer_descriptor_size",
                     &self.robust_uniform_buffer_descriptor_size,
                 )
-                .field(
-                    "storage_buffer_descriptor_size",
-                    &self.storage_buffer_descriptor_size,
-                )
+                .field("storage_buffer_descriptor_size", &self.storage_buffer_descriptor_size)
                 .field(
                     "robust_storage_buffer_descriptor_size",
                     &self.robust_storage_buffer_descriptor_size,
@@ -293,14 +261,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceDescriptorBufferPropertiesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_PROPERTIES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_PROPERTIES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceDescriptorBufferPropertiesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceDescriptorBufferPropertiesEXT<'_> {}
 
     impl Default for PhysicalDeviceDescriptorBufferPropertiesEXT<'_> {
         fn default() -> Self {
@@ -351,8 +315,7 @@ pub(super) mod defs {
             mut self,
             combined_image_sampler_descriptor_single_array: bool,
         ) -> Self {
-            self.combined_image_sampler_descriptor_single_array =
-                combined_image_sampler_descriptor_single_array.into();
+            self.combined_image_sampler_descriptor_single_array = combined_image_sampler_descriptor_single_array.into();
             self
         }
 
@@ -367,61 +330,42 @@ pub(super) mod defs {
             mut self,
             allow_sampler_image_view_post_submit_creation: bool,
         ) -> Self {
-            self.allow_sampler_image_view_post_submit_creation =
-                allow_sampler_image_view_post_submit_creation.into();
+            self.allow_sampler_image_view_post_submit_creation = allow_sampler_image_view_post_submit_creation.into();
             self
         }
 
         #[inline]
-        pub fn descriptor_buffer_offset_alignment(
-            mut self,
-            descriptor_buffer_offset_alignment: DeviceSize,
-        ) -> Self {
+        pub fn descriptor_buffer_offset_alignment(mut self, descriptor_buffer_offset_alignment: DeviceSize) -> Self {
             self.descriptor_buffer_offset_alignment = descriptor_buffer_offset_alignment;
             self
         }
 
         #[inline]
-        pub fn max_descriptor_buffer_bindings(
-            mut self,
-            max_descriptor_buffer_bindings: u32,
-        ) -> Self {
+        pub fn max_descriptor_buffer_bindings(mut self, max_descriptor_buffer_bindings: u32) -> Self {
             self.max_descriptor_buffer_bindings = max_descriptor_buffer_bindings;
             self
         }
 
         #[inline]
-        pub fn max_resource_descriptor_buffer_bindings(
-            mut self,
-            max_resource_descriptor_buffer_bindings: u32,
-        ) -> Self {
+        pub fn max_resource_descriptor_buffer_bindings(mut self, max_resource_descriptor_buffer_bindings: u32) -> Self {
             self.max_resource_descriptor_buffer_bindings = max_resource_descriptor_buffer_bindings;
             self
         }
 
         #[inline]
-        pub fn max_sampler_descriptor_buffer_bindings(
-            mut self,
-            max_sampler_descriptor_buffer_bindings: u32,
-        ) -> Self {
+        pub fn max_sampler_descriptor_buffer_bindings(mut self, max_sampler_descriptor_buffer_bindings: u32) -> Self {
             self.max_sampler_descriptor_buffer_bindings = max_sampler_descriptor_buffer_bindings;
             self
         }
 
         #[inline]
-        pub fn max_embedded_immutable_sampler_bindings(
-            mut self,
-            max_embedded_immutable_sampler_bindings: u32,
-        ) -> Self {
+        pub fn max_embedded_immutable_sampler_bindings(mut self, max_embedded_immutable_sampler_bindings: u32) -> Self {
             self.max_embedded_immutable_sampler_bindings = max_embedded_immutable_sampler_bindings;
             self
         }
 
         #[inline]
-        pub fn max_embedded_immutable_samplers(
-            mut self,
-            max_embedded_immutable_samplers: u32,
-        ) -> Self {
+        pub fn max_embedded_immutable_samplers(mut self, max_embedded_immutable_samplers: u32) -> Self {
             self.max_embedded_immutable_samplers = max_embedded_immutable_samplers;
             self
         }
@@ -431,8 +375,7 @@ pub(super) mod defs {
             mut self,
             buffer_capture_replay_descriptor_data_size: usize,
         ) -> Self {
-            self.buffer_capture_replay_descriptor_data_size =
-                buffer_capture_replay_descriptor_data_size;
+            self.buffer_capture_replay_descriptor_data_size = buffer_capture_replay_descriptor_data_size;
             self
         }
 
@@ -441,8 +384,7 @@ pub(super) mod defs {
             mut self,
             image_capture_replay_descriptor_data_size: usize,
         ) -> Self {
-            self.image_capture_replay_descriptor_data_size =
-                image_capture_replay_descriptor_data_size;
+            self.image_capture_replay_descriptor_data_size = image_capture_replay_descriptor_data_size;
             self
         }
 
@@ -451,8 +393,7 @@ pub(super) mod defs {
             mut self,
             image_view_capture_replay_descriptor_data_size: usize,
         ) -> Self {
-            self.image_view_capture_replay_descriptor_data_size =
-                image_view_capture_replay_descriptor_data_size;
+            self.image_view_capture_replay_descriptor_data_size = image_view_capture_replay_descriptor_data_size;
             self
         }
 
@@ -461,8 +402,7 @@ pub(super) mod defs {
             mut self,
             sampler_capture_replay_descriptor_data_size: usize,
         ) -> Self {
-            self.sampler_capture_replay_descriptor_data_size =
-                sampler_capture_replay_descriptor_data_size;
+            self.sampler_capture_replay_descriptor_data_size = sampler_capture_replay_descriptor_data_size;
             self
         }
 
@@ -483,37 +423,25 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn combined_image_sampler_descriptor_size(
-            mut self,
-            combined_image_sampler_descriptor_size: usize,
-        ) -> Self {
+        pub fn combined_image_sampler_descriptor_size(mut self, combined_image_sampler_descriptor_size: usize) -> Self {
             self.combined_image_sampler_descriptor_size = combined_image_sampler_descriptor_size;
             self
         }
 
         #[inline]
-        pub fn sampled_image_descriptor_size(
-            mut self,
-            sampled_image_descriptor_size: usize,
-        ) -> Self {
+        pub fn sampled_image_descriptor_size(mut self, sampled_image_descriptor_size: usize) -> Self {
             self.sampled_image_descriptor_size = sampled_image_descriptor_size;
             self
         }
 
         #[inline]
-        pub fn storage_image_descriptor_size(
-            mut self,
-            storage_image_descriptor_size: usize,
-        ) -> Self {
+        pub fn storage_image_descriptor_size(mut self, storage_image_descriptor_size: usize) -> Self {
             self.storage_image_descriptor_size = storage_image_descriptor_size;
             self
         }
 
         #[inline]
-        pub fn uniform_texel_buffer_descriptor_size(
-            mut self,
-            uniform_texel_buffer_descriptor_size: usize,
-        ) -> Self {
+        pub fn uniform_texel_buffer_descriptor_size(mut self, uniform_texel_buffer_descriptor_size: usize) -> Self {
             self.uniform_texel_buffer_descriptor_size = uniform_texel_buffer_descriptor_size;
             self
         }
@@ -523,16 +451,12 @@ pub(super) mod defs {
             mut self,
             robust_uniform_texel_buffer_descriptor_size: usize,
         ) -> Self {
-            self.robust_uniform_texel_buffer_descriptor_size =
-                robust_uniform_texel_buffer_descriptor_size;
+            self.robust_uniform_texel_buffer_descriptor_size = robust_uniform_texel_buffer_descriptor_size;
             self
         }
 
         #[inline]
-        pub fn storage_texel_buffer_descriptor_size(
-            mut self,
-            storage_texel_buffer_descriptor_size: usize,
-        ) -> Self {
+        pub fn storage_texel_buffer_descriptor_size(mut self, storage_texel_buffer_descriptor_size: usize) -> Self {
             self.storage_texel_buffer_descriptor_size = storage_texel_buffer_descriptor_size;
             self
         }
@@ -542,70 +466,48 @@ pub(super) mod defs {
             mut self,
             robust_storage_texel_buffer_descriptor_size: usize,
         ) -> Self {
-            self.robust_storage_texel_buffer_descriptor_size =
-                robust_storage_texel_buffer_descriptor_size;
+            self.robust_storage_texel_buffer_descriptor_size = robust_storage_texel_buffer_descriptor_size;
             self
         }
 
         #[inline]
-        pub fn uniform_buffer_descriptor_size(
-            mut self,
-            uniform_buffer_descriptor_size: usize,
-        ) -> Self {
+        pub fn uniform_buffer_descriptor_size(mut self, uniform_buffer_descriptor_size: usize) -> Self {
             self.uniform_buffer_descriptor_size = uniform_buffer_descriptor_size;
             self
         }
 
         #[inline]
-        pub fn robust_uniform_buffer_descriptor_size(
-            mut self,
-            robust_uniform_buffer_descriptor_size: usize,
-        ) -> Self {
+        pub fn robust_uniform_buffer_descriptor_size(mut self, robust_uniform_buffer_descriptor_size: usize) -> Self {
             self.robust_uniform_buffer_descriptor_size = robust_uniform_buffer_descriptor_size;
             self
         }
 
         #[inline]
-        pub fn storage_buffer_descriptor_size(
-            mut self,
-            storage_buffer_descriptor_size: usize,
-        ) -> Self {
+        pub fn storage_buffer_descriptor_size(mut self, storage_buffer_descriptor_size: usize) -> Self {
             self.storage_buffer_descriptor_size = storage_buffer_descriptor_size;
             self
         }
 
         #[inline]
-        pub fn robust_storage_buffer_descriptor_size(
-            mut self,
-            robust_storage_buffer_descriptor_size: usize,
-        ) -> Self {
+        pub fn robust_storage_buffer_descriptor_size(mut self, robust_storage_buffer_descriptor_size: usize) -> Self {
             self.robust_storage_buffer_descriptor_size = robust_storage_buffer_descriptor_size;
             self
         }
 
         #[inline]
-        pub fn input_attachment_descriptor_size(
-            mut self,
-            input_attachment_descriptor_size: usize,
-        ) -> Self {
+        pub fn input_attachment_descriptor_size(mut self, input_attachment_descriptor_size: usize) -> Self {
             self.input_attachment_descriptor_size = input_attachment_descriptor_size;
             self
         }
 
         #[inline]
-        pub fn acceleration_structure_descriptor_size(
-            mut self,
-            acceleration_structure_descriptor_size: usize,
-        ) -> Self {
+        pub fn acceleration_structure_descriptor_size(mut self, acceleration_structure_descriptor_size: usize) -> Self {
             self.acceleration_structure_descriptor_size = acceleration_structure_descriptor_size;
             self
         }
 
         #[inline]
-        pub fn max_sampler_descriptor_buffer_range(
-            mut self,
-            max_sampler_descriptor_buffer_range: DeviceSize,
-        ) -> Self {
+        pub fn max_sampler_descriptor_buffer_range(mut self, max_sampler_descriptor_buffer_range: DeviceSize) -> Self {
             self.max_sampler_descriptor_buffer_range = max_sampler_descriptor_buffer_range;
             self
         }
@@ -624,8 +526,7 @@ pub(super) mod defs {
             mut self,
             sampler_descriptor_buffer_address_space_size: DeviceSize,
         ) -> Self {
-            self.sampler_descriptor_buffer_address_space_size =
-                sampler_descriptor_buffer_address_space_size;
+            self.sampler_descriptor_buffer_address_space_size = sampler_descriptor_buffer_address_space_size;
             self
         }
 
@@ -634,8 +535,7 @@ pub(super) mod defs {
             mut self,
             resource_descriptor_buffer_address_space_size: DeviceSize,
         ) -> Self {
-            self.resource_descriptor_buffer_address_space_size =
-                resource_descriptor_buffer_address_space_size;
+            self.resource_descriptor_buffer_address_space_size = resource_descriptor_buffer_address_space_size;
             self
         }
 
@@ -679,10 +579,7 @@ pub(super) mod defs {
             StructureType::PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_DENSITY_MAP_PROPERTIES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceDescriptorBufferDensityMapPropertiesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceDescriptorBufferDensityMapPropertiesEXT<'_> {}
 
     impl Default for PhysicalDeviceDescriptorBufferDensityMapPropertiesEXT<'_> {
         fn default() -> Self {
@@ -851,10 +748,7 @@ pub(super) mod defs {
             StructureType::DESCRIPTOR_BUFFER_BINDING_PUSH_DESCRIPTOR_BUFFER_HANDLE_EXT;
     }
 
-    unsafe impl Extends<DescriptorBufferBindingInfoEXT<'_>>
-        for DescriptorBufferBindingPushDescriptorBufferHandleEXT<'_>
-    {
-    }
+    unsafe impl Extends<DescriptorBufferBindingInfoEXT<'_>> for DescriptorBufferBindingPushDescriptorBufferHandleEXT<'_> {}
 
     impl Default for DescriptorBufferBindingPushDescriptorBufferHandleEXT<'_> {
         fn default() -> Self {
@@ -952,8 +846,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for BufferCaptureDescriptorDataInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::BUFFER_CAPTURE_DESCRIPTOR_DATA_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::BUFFER_CAPTURE_DESCRIPTOR_DATA_INFO_EXT;
     }
 
     impl Default for BufferCaptureDescriptorDataInfoEXT<'_> {
@@ -1043,8 +936,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for ImageViewCaptureDescriptorDataInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::IMAGE_VIEW_CAPTURE_DESCRIPTOR_DATA_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::IMAGE_VIEW_CAPTURE_DESCRIPTOR_DATA_INFO_EXT;
     }
 
     impl Default for ImageViewCaptureDescriptorDataInfoEXT<'_> {
@@ -1089,8 +981,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for SamplerCaptureDescriptorDataInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::SAMPLER_CAPTURE_DESCRIPTOR_DATA_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::SAMPLER_CAPTURE_DESCRIPTOR_DATA_INFO_EXT;
     }
 
     impl Default for SamplerCaptureDescriptorDataInfoEXT<'_> {
@@ -1137,8 +1028,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for AccelerationStructureCaptureDescriptorDataInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::ACCELERATION_STRUCTURE_CAPTURE_DESCRIPTOR_DATA_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::ACCELERATION_STRUCTURE_CAPTURE_DESCRIPTOR_DATA_INFO_EXT;
     }
 
     impl Default for AccelerationStructureCaptureDescriptorDataInfoEXT<'_> {
@@ -1155,19 +1045,13 @@ pub(super) mod defs {
 
     impl<'a> AccelerationStructureCaptureDescriptorDataInfoEXT<'a> {
         #[inline]
-        pub fn acceleration_structure(
-            mut self,
-            acceleration_structure: AccelerationStructureKHR,
-        ) -> Self {
+        pub fn acceleration_structure(mut self, acceleration_structure: AccelerationStructureKHR) -> Self {
             self.acceleration_structure = acceleration_structure;
             self
         }
 
         #[inline]
-        pub fn acceleration_structure_nv(
-            mut self,
-            acceleration_structure_nv: AccelerationStructureNV,
-        ) -> Self {
+        pub fn acceleration_structure_nv(mut self, acceleration_structure_nv: AccelerationStructureNV) -> Self {
             self.acceleration_structure_nv = acceleration_structure_nv;
             self
         }
@@ -1190,37 +1074,24 @@ pub(super) mod defs {
             f.debug_struct("OpaqueCaptureDescriptorDataCreateInfoEXT")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "opaque_capture_descriptor_data",
-                    &self.opaque_capture_descriptor_data,
-                )
+                .field("opaque_capture_descriptor_data", &self.opaque_capture_descriptor_data)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for OpaqueCaptureDescriptorDataCreateInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::OPAQUE_CAPTURE_DESCRIPTOR_DATA_CREATE_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::OPAQUE_CAPTURE_DESCRIPTOR_DATA_CREATE_INFO_EXT;
     }
 
     unsafe impl Extends<BufferCreateInfo<'_>> for OpaqueCaptureDescriptorDataCreateInfoEXT<'_> {}
     unsafe impl Extends<ImageCreateInfo<'_>> for OpaqueCaptureDescriptorDataCreateInfoEXT<'_> {}
     unsafe impl Extends<ImageViewCreateInfo<'_>> for OpaqueCaptureDescriptorDataCreateInfoEXT<'_> {}
     unsafe impl Extends<SamplerCreateInfo<'_>> for OpaqueCaptureDescriptorDataCreateInfoEXT<'_> {}
-    unsafe impl Extends<AccelerationStructureCreateInfoKHR<'_>>
-        for OpaqueCaptureDescriptorDataCreateInfoEXT<'_>
-    {
-    }
-    unsafe impl Extends<AccelerationStructureCreateInfoNV<'_>>
-        for OpaqueCaptureDescriptorDataCreateInfoEXT<'_>
-    {
-    }
+    unsafe impl Extends<AccelerationStructureCreateInfoKHR<'_>> for OpaqueCaptureDescriptorDataCreateInfoEXT<'_> {}
+    unsafe impl Extends<AccelerationStructureCreateInfoNV<'_>> for OpaqueCaptureDescriptorDataCreateInfoEXT<'_> {}
     unsafe impl Extends<TensorCreateInfoARM<'_>> for OpaqueCaptureDescriptorDataCreateInfoEXT<'_> {}
     unsafe impl Extends<TensorViewCreateInfoARM<'_>> for OpaqueCaptureDescriptorDataCreateInfoEXT<'_> {}
-    unsafe impl Extends<AccelerationStructureCreateInfo2KHR<'_>>
-        for OpaqueCaptureDescriptorDataCreateInfoEXT<'_>
-    {
-    }
+    unsafe impl Extends<AccelerationStructureCreateInfo2KHR<'_>> for OpaqueCaptureDescriptorDataCreateInfoEXT<'_> {}
 
     impl Default for OpaqueCaptureDescriptorDataCreateInfoEXT<'_> {
         fn default() -> Self {
@@ -1235,10 +1106,7 @@ pub(super) mod defs {
 
     impl<'a> OpaqueCaptureDescriptorDataCreateInfoEXT<'a> {
         #[inline]
-        pub fn opaque_capture_descriptor_data(
-            mut self,
-            opaque_capture_descriptor_data: *const c_void,
-        ) -> Self {
+        pub fn opaque_capture_descriptor_data(mut self, opaque_capture_descriptor_data: *const c_void) -> Self {
             self.opaque_capture_descriptor_data = opaque_capture_descriptor_data;
             self
         }
@@ -1275,18 +1143,11 @@ pub(super) mod defs {
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetDescriptorSetLayoutSizeEXT.html>
-    pub type PFN_vkGetDescriptorSetLayoutSizeEXT = unsafe extern "system" fn(
-        device: Device,
-        layout: DescriptorSetLayout,
-        p_layout_size_in_bytes: *mut DeviceSize,
-    );
+    pub type PFN_vkGetDescriptorSetLayoutSizeEXT =
+        unsafe extern "system" fn(device: Device, layout: DescriptorSetLayout, p_layout_size_in_bytes: *mut DeviceSize);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetDescriptorSetLayoutBindingOffsetEXT.html>
-    pub type PFN_vkGetDescriptorSetLayoutBindingOffsetEXT = unsafe extern "system" fn(
-        device: Device,
-        layout: DescriptorSetLayout,
-        binding: u32,
-        p_offset: *mut DeviceSize,
-    );
+    pub type PFN_vkGetDescriptorSetLayoutBindingOffsetEXT =
+        unsafe extern "system" fn(device: Device, layout: DescriptorSetLayout, binding: u32, p_offset: *mut DeviceSize);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetDescriptorEXT.html>
     pub type PFN_vkGetDescriptorEXT = unsafe extern "system" fn(
         device: Device,
@@ -1318,40 +1179,36 @@ pub(super) mod defs {
         set: u32,
     );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetBufferOpaqueCaptureDescriptorDataEXT.html>
-    pub type PFN_vkGetBufferOpaqueCaptureDescriptorDataEXT =
-        unsafe extern "system" fn(
-            device: Device,
-            p_info: *const BufferCaptureDescriptorDataInfoEXT<'_>,
-            p_data: *mut c_void,
-        ) -> vk::Result;
+    pub type PFN_vkGetBufferOpaqueCaptureDescriptorDataEXT = unsafe extern "system" fn(
+        device: Device,
+        p_info: *const BufferCaptureDescriptorDataInfoEXT<'_>,
+        p_data: *mut c_void,
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetImageOpaqueCaptureDescriptorDataEXT.html>
     pub type PFN_vkGetImageOpaqueCaptureDescriptorDataEXT = unsafe extern "system" fn(
         device: Device,
         p_info: *const ImageCaptureDescriptorDataInfoEXT<'_>,
         p_data: *mut c_void,
+    ) -> vk::Result;
+    /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetImageViewOpaqueCaptureDescriptorDataEXT.html>
+    pub type PFN_vkGetImageViewOpaqueCaptureDescriptorDataEXT = unsafe extern "system" fn(
+        device: Device,
+        p_info: *const ImageViewCaptureDescriptorDataInfoEXT<'_>,
+        p_data: *mut c_void,
+    ) -> vk::Result;
+    /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetSamplerOpaqueCaptureDescriptorDataEXT.html>
+    pub type PFN_vkGetSamplerOpaqueCaptureDescriptorDataEXT = unsafe extern "system" fn(
+        device: Device,
+        p_info: *const SamplerCaptureDescriptorDataInfoEXT<'_>,
+        p_data: *mut c_void,
+    ) -> vk::Result;
+    /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetAccelerationStructureOpaqueCaptureDescriptorDataEXT.html>
+    pub type PFN_vkGetAccelerationStructureOpaqueCaptureDescriptorDataEXT = unsafe extern "system" fn(
+        device: Device,
+        p_info: *const AccelerationStructureCaptureDescriptorDataInfoEXT<'_>,
+        p_data: *mut c_void,
     )
         -> vk::Result;
-    /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetImageViewOpaqueCaptureDescriptorDataEXT.html>
-    pub type PFN_vkGetImageViewOpaqueCaptureDescriptorDataEXT =
-        unsafe extern "system" fn(
-            device: Device,
-            p_info: *const ImageViewCaptureDescriptorDataInfoEXT<'_>,
-            p_data: *mut c_void,
-        ) -> vk::Result;
-    /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetSamplerOpaqueCaptureDescriptorDataEXT.html>
-    pub type PFN_vkGetSamplerOpaqueCaptureDescriptorDataEXT =
-        unsafe extern "system" fn(
-            device: Device,
-            p_info: *const SamplerCaptureDescriptorDataInfoEXT<'_>,
-            p_data: *mut c_void,
-        ) -> vk::Result;
-    /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetAccelerationStructureOpaqueCaptureDescriptorDataEXT.html>
-    pub type PFN_vkGetAccelerationStructureOpaqueCaptureDescriptorDataEXT =
-        unsafe extern "system" fn(
-            device: Device,
-            p_info: *const AccelerationStructureCaptureDescriptorDataInfoEXT<'_>,
-            p_data: *mut c_void,
-        ) -> vk::Result;
 }
 
 #[cfg(feature = "ffi")]
@@ -1359,10 +1216,8 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceDescriptorBufferFeaturesEXT =
-        PhysicalDeviceDescriptorBufferFeaturesEXT<'static>;
-    pub type VkPhysicalDeviceDescriptorBufferPropertiesEXT =
-        PhysicalDeviceDescriptorBufferPropertiesEXT<'static>;
+    pub type VkPhysicalDeviceDescriptorBufferFeaturesEXT = PhysicalDeviceDescriptorBufferFeaturesEXT<'static>;
+    pub type VkPhysicalDeviceDescriptorBufferPropertiesEXT = PhysicalDeviceDescriptorBufferPropertiesEXT<'static>;
     pub type VkPhysicalDeviceDescriptorBufferDensityMapPropertiesEXT =
         PhysicalDeviceDescriptorBufferDensityMapPropertiesEXT<'static>;
     pub type VkDescriptorAddressInfoEXT = DescriptorAddressInfoEXT<'static>;
@@ -1372,13 +1227,11 @@ pub(super) mod ffi {
     pub type VkDescriptorGetInfoEXT = DescriptorGetInfoEXT<'static>;
     pub type VkBufferCaptureDescriptorDataInfoEXT = BufferCaptureDescriptorDataInfoEXT<'static>;
     pub type VkImageCaptureDescriptorDataInfoEXT = ImageCaptureDescriptorDataInfoEXT<'static>;
-    pub type VkImageViewCaptureDescriptorDataInfoEXT =
-        ImageViewCaptureDescriptorDataInfoEXT<'static>;
+    pub type VkImageViewCaptureDescriptorDataInfoEXT = ImageViewCaptureDescriptorDataInfoEXT<'static>;
     pub type VkSamplerCaptureDescriptorDataInfoEXT = SamplerCaptureDescriptorDataInfoEXT<'static>;
     pub type VkAccelerationStructureCaptureDescriptorDataInfoEXT =
         AccelerationStructureCaptureDescriptorDataInfoEXT<'static>;
-    pub type VkOpaqueCaptureDescriptorDataCreateInfoEXT =
-        OpaqueCaptureDescriptorDataCreateInfoEXT<'static>;
+    pub type VkOpaqueCaptureDescriptorDataCreateInfoEXT = OpaqueCaptureDescriptorDataCreateInfoEXT<'static>;
     pub type VkDescriptorDataEXT = DescriptorDataEXT<'static>;
     impl PhysicalDeviceDescriptorBufferFeaturesEXT<'_> {
         #[inline]
@@ -1388,17 +1241,13 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceDescriptorBufferPropertiesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceDescriptorBufferPropertiesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceDescriptorBufferPropertiesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceDescriptorBufferDensityMapPropertiesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceDescriptorBufferDensityMapPropertiesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceDescriptorBufferDensityMapPropertiesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -1416,9 +1265,7 @@ pub(super) mod ffi {
     }
     impl DescriptorBufferBindingPushDescriptorBufferHandleEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkDescriptorBufferBindingPushDescriptorBufferHandleEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkDescriptorBufferBindingPushDescriptorBufferHandleEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -1454,9 +1301,7 @@ pub(super) mod ffi {
     }
     impl AccelerationStructureCaptureDescriptorDataInfoEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkAccelerationStructureCaptureDescriptorDataInfoEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkAccelerationStructureCaptureDescriptorDataInfoEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -1499,12 +1344,9 @@ impl LoadDeviceFn for DeviceFn {
                     load(c"vkGetDescriptorSetLayoutSizeEXT").ok_or(MissingEntryPointError)?,
                 ),
                 get_descriptor_set_layout_binding_offset: transmute(
-                    load(c"vkGetDescriptorSetLayoutBindingOffsetEXT")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetDescriptorSetLayoutBindingOffsetEXT").ok_or(MissingEntryPointError)?,
                 ),
-                get_descriptor: transmute(
-                    load(c"vkGetDescriptorEXT").ok_or(MissingEntryPointError)?,
-                ),
+                get_descriptor: transmute(load(c"vkGetDescriptorEXT").ok_or(MissingEntryPointError)?),
                 cmd_bind_descriptor_buffers: transmute(
                     load(c"vkCmdBindDescriptorBuffersEXT").ok_or(MissingEntryPointError)?,
                 ),
@@ -1512,24 +1354,19 @@ impl LoadDeviceFn for DeviceFn {
                     load(c"vkCmdSetDescriptorBufferOffsetsEXT").ok_or(MissingEntryPointError)?,
                 ),
                 cmd_bind_descriptor_buffer_embedded_samplers: transmute(
-                    load(c"vkCmdBindDescriptorBufferEmbeddedSamplersEXT")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkCmdBindDescriptorBufferEmbeddedSamplersEXT").ok_or(MissingEntryPointError)?,
                 ),
                 get_buffer_opaque_capture_descriptor_data: transmute(
-                    load(c"vkGetBufferOpaqueCaptureDescriptorDataEXT")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetBufferOpaqueCaptureDescriptorDataEXT").ok_or(MissingEntryPointError)?,
                 ),
                 get_image_opaque_capture_descriptor_data: transmute(
-                    load(c"vkGetImageOpaqueCaptureDescriptorDataEXT")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetImageOpaqueCaptureDescriptorDataEXT").ok_or(MissingEntryPointError)?,
                 ),
                 get_image_view_opaque_capture_descriptor_data: transmute(
-                    load(c"vkGetImageViewOpaqueCaptureDescriptorDataEXT")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetImageViewOpaqueCaptureDescriptorDataEXT").ok_or(MissingEntryPointError)?,
                 ),
                 get_sampler_opaque_capture_descriptor_data: transmute(
-                    load(c"vkGetSamplerOpaqueCaptureDescriptorDataEXT")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetSamplerOpaqueCaptureDescriptorDataEXT").ok_or(MissingEntryPointError)?,
                 ),
                 get_acceleration_structure_opaque_capture_descriptor_data: transmute(load(
                     c"vkGetAccelerationStructureOpaqueCaptureDescriptorDataEXT",
@@ -1542,18 +1379,10 @@ impl LoadDeviceFn for DeviceFn {
 impl DeviceFn {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetDescriptorSetLayoutSizeEXT.html>
     #[inline]
-    pub unsafe fn get_descriptor_set_layout_size(
-        &self,
-        device: Device,
-        layout: DescriptorSetLayout,
-    ) -> DeviceSize {
+    pub unsafe fn get_descriptor_set_layout_size(&self, device: Device, layout: DescriptorSetLayout) -> DeviceSize {
         unsafe {
             let mut layout_size_in_bytes = core::mem::MaybeUninit::uninit();
-            (self.get_descriptor_set_layout_size)(
-                device,
-                layout,
-                layout_size_in_bytes.as_mut_ptr(),
-            );
+            (self.get_descriptor_set_layout_size)(device, layout, layout_size_in_bytes.as_mut_ptr());
             layout_size_in_bytes.assume_init()
         }
     }
@@ -1568,12 +1397,7 @@ impl DeviceFn {
     ) -> DeviceSize {
         unsafe {
             let mut offset = core::mem::MaybeUninit::uninit();
-            (self.get_descriptor_set_layout_binding_offset)(
-                device,
-                layout,
-                binding,
-                offset.as_mut_ptr(),
-            );
+            (self.get_descriptor_set_layout_binding_offset)(device, layout, binding, offset.as_mut_ptr());
             offset.assume_init()
         }
     }
@@ -1646,14 +1470,7 @@ impl DeviceFn {
         layout: PipelineLayout,
         set: u32,
     ) {
-        unsafe {
-            (self.cmd_bind_descriptor_buffer_embedded_samplers)(
-                command_buffer,
-                pipeline_bind_point,
-                layout,
-                set,
-            )
-        }
+        unsafe { (self.cmd_bind_descriptor_buffer_embedded_samplers)(command_buffer, pipeline_bind_point, layout, set) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetBufferOpaqueCaptureDescriptorDataEXT.html>
@@ -1737,9 +1554,7 @@ impl DeviceFn {
         data: *mut c_void,
     ) -> crate::Result<()> {
         unsafe {
-            let result = (self
-                .get_acceleration_structure_opaque_capture_descriptor_data
-                .unwrap())(device, info, data);
+            let result = (self.get_acceleration_structure_opaque_capture_descriptor_data.unwrap())(device, info, data);
 
             match result {
                 VkResult::SUCCESS => Ok(()),

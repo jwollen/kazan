@@ -62,18 +62,10 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                create_render_pass2: transmute(
-                    load(c"vkCreateRenderPass2KHR").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_begin_render_pass2: transmute(
-                    load(c"vkCmdBeginRenderPass2KHR").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_next_subpass2: transmute(
-                    load(c"vkCmdNextSubpass2KHR").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_end_render_pass2: transmute(
-                    load(c"vkCmdEndRenderPass2KHR").ok_or(MissingEntryPointError)?,
-                ),
+                create_render_pass2: transmute(load(c"vkCreateRenderPass2KHR").ok_or(MissingEntryPointError)?),
+                cmd_begin_render_pass2: transmute(load(c"vkCmdBeginRenderPass2KHR").ok_or(MissingEntryPointError)?),
+                cmd_next_subpass2: transmute(load(c"vkCmdNextSubpass2KHR").ok_or(MissingEntryPointError)?),
+                cmd_end_render_pass2: transmute(load(c"vkCmdEndRenderPass2KHR").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -90,12 +82,8 @@ impl DeviceFn {
     ) -> crate::Result<RenderPass> {
         unsafe {
             let mut render_pass = core::mem::MaybeUninit::uninit();
-            let result = (self.create_render_pass2)(
-                device,
-                create_info,
-                allocator.to_raw_ptr(),
-                render_pass.as_mut_ptr(),
-            );
+            let result =
+                (self.create_render_pass2)(device, create_info, allocator.to_raw_ptr(), render_pass.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(render_pass.assume_init()),
@@ -112,9 +100,7 @@ impl DeviceFn {
         render_pass_begin: &RenderPassBeginInfo<'_>,
         subpass_begin_info: &SubpassBeginInfo<'_>,
     ) {
-        unsafe {
-            (self.cmd_begin_render_pass2)(command_buffer, render_pass_begin, subpass_begin_info)
-        }
+        unsafe { (self.cmd_begin_render_pass2)(command_buffer, render_pass_begin, subpass_begin_info) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdNextSubpass2KHR.html>
@@ -130,11 +116,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdEndRenderPass2KHR.html>
     #[inline]
-    pub unsafe fn cmd_end_render_pass2(
-        &self,
-        command_buffer: CommandBuffer,
-        subpass_end_info: &SubpassEndInfo<'_>,
-    ) {
+    pub unsafe fn cmd_end_render_pass2(&self, command_buffer: CommandBuffer, subpass_end_info: &SubpassEndInfo<'_>) {
         unsafe { (self.cmd_end_render_pass2)(command_buffer, subpass_end_info) }
     }
 }

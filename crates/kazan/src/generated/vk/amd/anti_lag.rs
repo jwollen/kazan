@@ -120,10 +120,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn presentation_info(
-            mut self,
-            presentation_info: &'a AntiLagPresentationInfoAMD<'a>,
-        ) -> Self {
+        pub fn presentation_info(mut self, presentation_info: &'a AntiLagPresentationInfoAMD<'a>) -> Self {
             self.p_presentation_info = presentation_info;
             self
         }
@@ -254,8 +251,7 @@ pub(super) mod defs {
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkAntiLagUpdateAMD.html>
-    pub type PFN_vkAntiLagUpdateAMD =
-        unsafe extern "system" fn(device: Device, p_data: *const AntiLagDataAMD<'_>);
+    pub type PFN_vkAntiLagUpdateAMD = unsafe extern "system" fn(device: Device, p_data: *const AntiLagDataAMD<'_>);
 }
 
 #[cfg(feature = "ffi")]
@@ -298,9 +294,7 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                anti_lag_update: transmute(
-                    load(c"vkAntiLagUpdateAMD").ok_or(MissingEntryPointError)?,
-                ),
+                anti_lag_update: transmute(load(c"vkAntiLagUpdateAMD").ok_or(MissingEntryPointError)?),
             })
         }
     }

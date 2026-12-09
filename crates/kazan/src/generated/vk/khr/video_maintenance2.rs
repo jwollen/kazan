@@ -38,14 +38,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceVideoMaintenance2FeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_VIDEO_MAINTENANCE_2_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_VIDEO_MAINTENANCE_2_FEATURES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceVideoMaintenance2FeaturesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceVideoMaintenance2FeaturesKHR<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceVideoMaintenance2FeaturesKHR<'_> {}
 
     impl Default for PhysicalDeviceVideoMaintenance2FeaturesKHR<'_> {
@@ -92,8 +88,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoDecodeH264InlineSessionParametersInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_DECODE_H264_INLINE_SESSION_PARAMETERS_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_DECODE_H264_INLINE_SESSION_PARAMETERS_INFO_KHR;
     }
 
     unsafe impl Extends<VideoDecodeInfoKHR<'_>> for VideoDecodeH264InlineSessionParametersInfoKHR<'_> {}
@@ -151,8 +146,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoDecodeH265InlineSessionParametersInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_DECODE_H265_INLINE_SESSION_PARAMETERS_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_DECODE_H265_INLINE_SESSION_PARAMETERS_INFO_KHR;
     }
 
     unsafe impl Extends<VideoDecodeInfoKHR<'_>> for VideoDecodeH265InlineSessionParametersInfoKHR<'_> {}
@@ -213,8 +207,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoDecodeAV1InlineSessionParametersInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_DECODE_AV1_INLINE_SESSION_PARAMETERS_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_DECODE_AV1_INLINE_SESSION_PARAMETERS_INFO_KHR;
     }
 
     unsafe impl Extends<VideoDecodeInfoKHR<'_>> for VideoDecodeAV1InlineSessionParametersInfoKHR<'_> {}
@@ -232,10 +225,7 @@ pub(super) mod defs {
 
     impl<'a> VideoDecodeAV1InlineSessionParametersInfoKHR<'a> {
         #[inline]
-        pub fn std_sequence_header(
-            mut self,
-            std_sequence_header: &'a StdVideoAV1SequenceHeader<'a>,
-        ) -> Self {
+        pub fn std_sequence_header(mut self, std_sequence_header: &'a StdVideoAV1SequenceHeader<'a>) -> Self {
             self.p_std_sequence_header = std_sequence_header;
             self
         }
@@ -247,43 +237,31 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceVideoMaintenance2FeaturesKHR =
-        PhysicalDeviceVideoMaintenance2FeaturesKHR<'static>;
-    pub type VkVideoDecodeH264InlineSessionParametersInfoKHR =
-        VideoDecodeH264InlineSessionParametersInfoKHR<'static>;
-    pub type VkVideoDecodeH265InlineSessionParametersInfoKHR =
-        VideoDecodeH265InlineSessionParametersInfoKHR<'static>;
-    pub type VkVideoDecodeAV1InlineSessionParametersInfoKHR =
-        VideoDecodeAV1InlineSessionParametersInfoKHR<'static>;
+    pub type VkPhysicalDeviceVideoMaintenance2FeaturesKHR = PhysicalDeviceVideoMaintenance2FeaturesKHR<'static>;
+    pub type VkVideoDecodeH264InlineSessionParametersInfoKHR = VideoDecodeH264InlineSessionParametersInfoKHR<'static>;
+    pub type VkVideoDecodeH265InlineSessionParametersInfoKHR = VideoDecodeH265InlineSessionParametersInfoKHR<'static>;
+    pub type VkVideoDecodeAV1InlineSessionParametersInfoKHR = VideoDecodeAV1InlineSessionParametersInfoKHR<'static>;
     impl PhysicalDeviceVideoMaintenance2FeaturesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceVideoMaintenance2FeaturesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceVideoMaintenance2FeaturesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl VideoDecodeH264InlineSessionParametersInfoKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkVideoDecodeH264InlineSessionParametersInfoKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkVideoDecodeH264InlineSessionParametersInfoKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl VideoDecodeH265InlineSessionParametersInfoKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkVideoDecodeH265InlineSessionParametersInfoKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkVideoDecodeH265InlineSessionParametersInfoKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl VideoDecodeAV1InlineSessionParametersInfoKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkVideoDecodeAV1InlineSessionParametersInfoKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkVideoDecodeAV1InlineSessionParametersInfoKHR {
             unsafe { core::mem::transmute(self) }
         }
     }

@@ -24,6 +24,5 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceIndexTypeUint8FeaturesKHR =
-        PhysicalDeviceIndexTypeUint8FeaturesKHR<'static>;
+    pub type VkPhysicalDeviceIndexTypeUint8FeaturesKHR = PhysicalDeviceIndexTypeUint8FeaturesKHR<'static>;
 }

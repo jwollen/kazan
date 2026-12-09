@@ -46,10 +46,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn short_term_ref_pic_set_sps_flag(
-            mut self,
-            short_term_ref_pic_set_sps_flag: bool,
-        ) -> Self {
+        pub fn short_term_ref_pic_set_sps_flag(mut self, short_term_ref_pic_set_sps_flag: bool) -> Self {
             set_bitfield_bool::<3>(&mut self._bitfield_0, short_term_ref_pic_set_sps_flag);
             self
         }
@@ -130,10 +127,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn num_bits_for_st_ref_pic_set_in_slice(
-            mut self,
-            num_bits_for_st_ref_pic_set_in_slice: u16,
-        ) -> Self {
+        pub fn num_bits_for_st_ref_pic_set_in_slice(mut self, num_bits_for_st_ref_pic_set_in_slice: u16) -> Self {
             self.num_bits_for_st_ref_pic_set_in_slice = num_bits_for_st_ref_pic_set_in_slice;
             self
         }
@@ -221,7 +215,6 @@ pub(super) mod ffi {
 
     pub type StdVideoDecodeH265PictureInfoFlags = super::defs::StdVideoDecodeH265PictureInfoFlags;
     pub type StdVideoDecodeH265PictureInfo = super::defs::StdVideoDecodeH265PictureInfo;
-    pub type StdVideoDecodeH265ReferenceInfoFlags =
-        super::defs::StdVideoDecodeH265ReferenceInfoFlags;
+    pub type StdVideoDecodeH265ReferenceInfoFlags = super::defs::StdVideoDecodeH265ReferenceInfoFlags;
     pub type StdVideoDecodeH265ReferenceInfo = super::defs::StdVideoDecodeH265ReferenceInfo;
 }

@@ -18,11 +18,9 @@ pub(super) mod defs {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkVertexInputBindingDivisorDescriptionEXT.html>
     pub type VertexInputBindingDivisorDescriptionEXT = VertexInputBindingDivisorDescription;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPipelineVertexInputDivisorStateCreateInfoEXT.html>
-    pub type PipelineVertexInputDivisorStateCreateInfoEXT<'a> =
-        PipelineVertexInputDivisorStateCreateInfo<'a>;
+    pub type PipelineVertexInputDivisorStateCreateInfoEXT<'a> = PipelineVertexInputDivisorStateCreateInfo<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceVertexAttributeDivisorFeaturesEXT.html>
-    pub type PhysicalDeviceVertexAttributeDivisorFeaturesEXT<'a> =
-        PhysicalDeviceVertexAttributeDivisorFeatures<'a>;
+    pub type PhysicalDeviceVertexAttributeDivisorFeaturesEXT<'a> = PhysicalDeviceVertexAttributeDivisorFeatures<'a>;
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceVertexAttributeDivisorPropertiesEXT.html>
     #[repr(C)]
@@ -47,14 +45,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceVertexAttributeDivisorPropertiesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_PROPERTIES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_PROPERTIES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceVertexAttributeDivisorPropertiesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceVertexAttributeDivisorPropertiesEXT<'_> {}
 
     impl Default for PhysicalDeviceVertexAttributeDivisorPropertiesEXT<'_> {
         fn default() -> Self {
@@ -84,15 +78,12 @@ pub(super) mod ffi {
     pub type VkPhysicalDeviceVertexAttributeDivisorPropertiesEXT =
         PhysicalDeviceVertexAttributeDivisorPropertiesEXT<'static>;
     pub type VkVertexInputBindingDivisorDescriptionEXT = VertexInputBindingDivisorDescriptionEXT;
-    pub type VkPipelineVertexInputDivisorStateCreateInfoEXT =
-        PipelineVertexInputDivisorStateCreateInfoEXT<'static>;
+    pub type VkPipelineVertexInputDivisorStateCreateInfoEXT = PipelineVertexInputDivisorStateCreateInfoEXT<'static>;
     pub type VkPhysicalDeviceVertexAttributeDivisorFeaturesEXT =
         PhysicalDeviceVertexAttributeDivisorFeaturesEXT<'static>;
     impl PhysicalDeviceVertexAttributeDivisorPropertiesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceVertexAttributeDivisorPropertiesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceVertexAttributeDivisorPropertiesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

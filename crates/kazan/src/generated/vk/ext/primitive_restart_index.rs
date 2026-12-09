@@ -38,14 +38,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDevicePrimitiveRestartIndexFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_PRIMITIVE_RESTART_INDEX_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_PRIMITIVE_RESTART_INDEX_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDevicePrimitiveRestartIndexFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDevicePrimitiveRestartIndexFeaturesEXT<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDevicePrimitiveRestartIndexFeaturesEXT<'_> {}
 
     impl Default for PhysicalDevicePrimitiveRestartIndexFeaturesEXT<'_> {
@@ -77,13 +73,10 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDevicePrimitiveRestartIndexFeaturesEXT =
-        PhysicalDevicePrimitiveRestartIndexFeaturesEXT<'static>;
+    pub type VkPhysicalDevicePrimitiveRestartIndexFeaturesEXT = PhysicalDevicePrimitiveRestartIndexFeaturesEXT<'static>;
     impl PhysicalDevicePrimitiveRestartIndexFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDevicePrimitiveRestartIndexFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDevicePrimitiveRestartIndexFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -110,11 +103,7 @@ impl LoadDeviceFn for DeviceFn {
 impl DeviceFn {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetPrimitiveRestartIndexEXT.html>
     #[inline]
-    pub unsafe fn cmd_set_primitive_restart_index(
-        &self,
-        command_buffer: CommandBuffer,
-        primitive_restart_index: u32,
-    ) {
+    pub unsafe fn cmd_set_primitive_restart_index(&self, command_buffer: CommandBuffer, primitive_restart_index: u32) {
         unsafe { (self.cmd_set_primitive_restart_index)(command_buffer, primitive_restart_index) }
     }
 }

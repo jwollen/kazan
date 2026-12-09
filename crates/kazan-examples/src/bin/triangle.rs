@@ -46,8 +46,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         let dependencies = [vk::SubpassDependency {
             src_subpass: vk::SUBPASS_EXTERNAL,
             src_stage_mask: vk::PipelineStageFlagBits::COLOR_ATTACHMENT_OUTPUT.into(),
-            dst_access_mask: vk::AccessFlagBits::COLOR_ATTACHMENT_READ
-                | vk::AccessFlagBits::COLOR_ATTACHMENT_WRITE,
+            dst_access_mask: vk::AccessFlagBits::COLOR_ATTACHMENT_READ | vk::AccessFlagBits::COLOR_ATTACHMENT_WRITE,
             dst_stage_mask: vk::PipelineStageFlagBits::COLOR_ATTACHMENT_OUTPUT.into(),
             ..Default::default()
         }];
@@ -95,9 +94,7 @@ fn main() -> Result<(), Box<dyn Error>> {
             .device_fn
             .create_buffer(base.device, &index_buffer_info, None)
             .unwrap();
-        let index_buffer_memory_req = base
-            .device_fn
-            .get_buffer_memory_requirements(base.device, index_buffer);
+        let index_buffer_memory_req = base.device_fn.get_buffer_memory_requirements(base.device, index_buffer);
         let index_buffer_memory_index = find_memorytype_index(
             &index_buffer_memory_req,
             &base.device_memory_properties,
@@ -124,11 +121,9 @@ fn main() -> Result<(), Box<dyn Error>> {
                 vk::MemoryMapFlags::empty(),
             )
             .unwrap();
-        let index_slice =
-            slice::from_raw_parts_mut(index_ptr.cast::<u32>(), index_buffer_data.len());
+        let index_slice = slice::from_raw_parts_mut(index_ptr.cast::<u32>(), index_buffer_data.len());
         index_slice.copy_from_slice(&index_buffer_data);
-        base.device_fn
-            .unmap_memory(base.device, index_buffer_memory);
+        base.device_fn.unmap_memory(base.device, index_buffer_memory);
         base.device_fn
             .bind_buffer_memory(base.device, index_buffer, index_buffer_memory, 0)
             .unwrap();
@@ -195,27 +190,18 @@ fn main() -> Result<(), Box<dyn Error>> {
 
         let vert_slice = slice::from_raw_parts_mut(vert_ptr.cast::<Vertex>(), vertices.len());
         vert_slice.copy_from_slice(&vertices);
+        base.device_fn.unmap_memory(base.device, vertex_input_buffer_memory);
         base.device_fn
-            .unmap_memory(base.device, vertex_input_buffer_memory);
-        base.device_fn
-            .bind_buffer_memory(
-                base.device,
-                vertex_input_buffer,
-                vertex_input_buffer_memory,
-                0,
-            )
+            .bind_buffer_memory(base.device, vertex_input_buffer, vertex_input_buffer_memory, 0)
             .unwrap();
 
-        let mut vertex_spv_file =
-            Cursor::new(&include_bytes!("../../shader/triangle/vert.spv")[..]);
+        let mut vertex_spv_file = Cursor::new(&include_bytes!("../../shader/triangle/vert.spv")[..]);
         let mut frag_spv_file = Cursor::new(&include_bytes!("../../shader/triangle/frag.spv")[..]);
 
-        let vertex_code =
-            read_spv(&mut vertex_spv_file).expect("Failed to read vertex shader spv file");
+        let vertex_code = read_spv(&mut vertex_spv_file).expect("Failed to read vertex shader spv file");
         let vertex_shader_info = vk::ShaderModuleCreateInfo::default().code(&vertex_code);
 
-        let frag_code =
-            read_spv(&mut frag_spv_file).expect("Failed to read fragment shader spv file");
+        let frag_code = read_spv(&mut frag_spv_file).expect("Failed to read fragment shader spv file");
         let frag_shader_info = vk::ShaderModuleCreateInfo::default().code(&frag_code);
 
         let vertex_shader_module = base
@@ -335,8 +321,7 @@ fn main() -> Result<(), Box<dyn Error>> {
             .attachments(&color_blend_attachment_states);
 
         let dynamic_state = [vk::DynamicState::VIEWPORT, vk::DynamicState::SCISSOR];
-        let dynamic_state_info =
-            vk::PipelineDynamicStateCreateInfo::default().dynamic_states(&dynamic_state);
+        let dynamic_state_info = vk::PipelineDynamicStateCreateInfo::default().dynamic_states(&dynamic_state);
 
         let graphic_pipeline_info = vk::GraphicsPipelineCreateInfo::default()
             .stages(&shader_stage_create_infos)
@@ -365,10 +350,8 @@ fn main() -> Result<(), Box<dyn Error>> {
         let graphic_pipeline = graphics_pipelines[0];
 
         let _ = base.render_loop(|frame_index| {
-            let present_complete_semaphore =
-                base.present_complete_semaphores[frame_index % MAX_FRAME_LATENCY];
-            let draw_commands_reuse_fence =
-                base.draw_commands_reuse_fences[frame_index % MAX_FRAME_LATENCY];
+            let present_complete_semaphore = base.present_complete_semaphores[frame_index % MAX_FRAME_LATENCY];
+            let draw_commands_reuse_fence = base.draw_commands_reuse_fences[frame_index % MAX_FRAME_LATENCY];
             let draw_command_buffer = base.draw_command_buffers[frame_index % MAX_FRAME_LATENCY];
 
             let (present_index, _) = base
@@ -388,15 +371,11 @@ fn main() -> Result<(), Box<dyn Error>> {
                     },
                 },
                 vk::ClearValue {
-                    depth_stencil: vk::ClearDepthStencilValue {
-                        depth: 1.0,
-                        stencil: 0,
-                    },
+                    depth_stencil: vk::ClearDepthStencilValue { depth: 1.0, stencil: 0 },
                 },
             ];
 
-            let rendering_complete_semaphore =
-                base.rendering_complete_semaphores[present_index as usize];
+            let rendering_complete_semaphore = base.rendering_complete_semaphores[present_index as usize];
 
             let render_pass_begin_info = vk::RenderPassBeginInfo::default()
                 .render_pass(renderpass)
@@ -419,33 +398,12 @@ fn main() -> Result<(), Box<dyn Error>> {
                         &render_pass_begin_info,
                         vk::SubpassContents::INLINE,
                     );
-                    device_fn.cmd_bind_pipeline(
-                        draw_command_buffer,
-                        vk::PipelineBindPoint::GRAPHICS,
-                        graphic_pipeline,
-                    );
+                    device_fn.cmd_bind_pipeline(draw_command_buffer, vk::PipelineBindPoint::GRAPHICS, graphic_pipeline);
                     device_fn.cmd_set_viewport(draw_command_buffer, 0, &viewports);
                     device_fn.cmd_set_scissor(draw_command_buffer, 0, &scissors);
-                    device_fn.cmd_bind_vertex_buffers(
-                        draw_command_buffer,
-                        0,
-                        &[vertex_input_buffer],
-                        &[0],
-                    );
-                    device_fn.cmd_bind_index_buffer(
-                        draw_command_buffer,
-                        index_buffer,
-                        0,
-                        vk::IndexType::UINT32,
-                    );
-                    device_fn.cmd_draw_indexed(
-                        draw_command_buffer,
-                        index_buffer_data.len() as u32,
-                        1,
-                        0,
-                        0,
-                        1,
-                    );
+                    device_fn.cmd_bind_vertex_buffers(draw_command_buffer, 0, &[vertex_input_buffer], &[0]);
+                    device_fn.cmd_bind_index_buffer(draw_command_buffer, index_buffer, 0, vk::IndexType::UINT32);
+                    device_fn.cmd_draw_indexed(draw_command_buffer, index_buffer_data.len() as u32, 1, 0, 0, 1);
                     device_fn.cmd_end_render_pass(draw_command_buffer);
                 },
             );
@@ -471,20 +429,15 @@ fn main() -> Result<(), Box<dyn Error>> {
             .destroy_shader_module(base.device, vertex_shader_module, None);
         base.device_fn
             .destroy_shader_module(base.device, fragment_shader_module, None);
-        base.device_fn
-            .free_memory(base.device, index_buffer_memory, None);
-        base.device_fn
-            .destroy_buffer(base.device, index_buffer, None);
+        base.device_fn.free_memory(base.device, index_buffer_memory, None);
+        base.device_fn.destroy_buffer(base.device, index_buffer, None);
         base.device_fn
             .free_memory(base.device, vertex_input_buffer_memory, None);
-        base.device_fn
-            .destroy_buffer(base.device, vertex_input_buffer, None);
+        base.device_fn.destroy_buffer(base.device, vertex_input_buffer, None);
         for framebuffer in framebuffers {
-            base.device_fn
-                .destroy_framebuffer(base.device, framebuffer, None);
+            base.device_fn.destroy_framebuffer(base.device, framebuffer, None);
         }
-        base.device_fn
-            .destroy_render_pass(base.device, renderpass, None);
+        base.device_fn.destroy_render_pass(base.device, renderpass, None);
     }
 
     Ok(())

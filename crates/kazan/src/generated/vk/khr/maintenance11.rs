@@ -38,8 +38,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceMaintenance11FeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_MAINTENANCE_11_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_MAINTENANCE_11_FEATURES_KHR;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceMaintenance11FeaturesKHR<'_> {}
@@ -89,17 +88,12 @@ pub(super) mod defs {
         }
     }
 
-    unsafe impl<'a> TaggedStructure<'a>
-        for QueueFamilyOptimalImageTransferGranularityPropertiesKHR<'a>
-    {
+    unsafe impl<'a> TaggedStructure<'a> for QueueFamilyOptimalImageTransferGranularityPropertiesKHR<'a> {
         const STRUCTURE_TYPE: StructureType =
             StructureType::QUEUE_FAMILY_OPTIMAL_IMAGE_TRANSFER_GRANULARITY_PROPERTIES_KHR;
     }
 
-    unsafe impl Extends<QueueFamilyProperties2<'_>>
-        for QueueFamilyOptimalImageTransferGranularityPropertiesKHR<'_>
-    {
-    }
+    unsafe impl Extends<QueueFamilyProperties2<'_>> for QueueFamilyOptimalImageTransferGranularityPropertiesKHR<'_> {}
 
     impl Default for QueueFamilyOptimalImageTransferGranularityPropertiesKHR<'_> {
         fn default() -> Self {
@@ -114,10 +108,7 @@ pub(super) mod defs {
 
     impl<'a> QueueFamilyOptimalImageTransferGranularityPropertiesKHR<'a> {
         #[inline]
-        pub fn optimal_image_transfer_granularity(
-            mut self,
-            optimal_image_transfer_granularity: Extent3D,
-        ) -> Self {
+        pub fn optimal_image_transfer_granularity(mut self, optimal_image_transfer_granularity: Extent3D) -> Self {
             self.optimal_image_transfer_granularity = optimal_image_transfer_granularity;
             self
         }
@@ -129,8 +120,7 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceMaintenance11FeaturesKHR =
-        PhysicalDeviceMaintenance11FeaturesKHR<'static>;
+    pub type VkPhysicalDeviceMaintenance11FeaturesKHR = PhysicalDeviceMaintenance11FeaturesKHR<'static>;
     pub type VkQueueFamilyOptimalImageTransferGranularityPropertiesKHR =
         QueueFamilyOptimalImageTransferGranularityPropertiesKHR<'static>;
     impl PhysicalDeviceMaintenance11FeaturesKHR<'_> {
@@ -141,9 +131,7 @@ pub(super) mod ffi {
     }
     impl QueueFamilyOptimalImageTransferGranularityPropertiesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkQueueFamilyOptimalImageTransferGranularityPropertiesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkQueueFamilyOptimalImageTransferGranularityPropertiesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }

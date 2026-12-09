@@ -16,8 +16,7 @@ pub(super) mod defs {
     use core::ptr;
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceShaderIntegerDotProductFeaturesKHR.html>
-    pub type PhysicalDeviceShaderIntegerDotProductFeaturesKHR<'a> =
-        PhysicalDeviceShaderIntegerDotProductFeatures<'a>;
+    pub type PhysicalDeviceShaderIntegerDotProductFeaturesKHR<'a> = PhysicalDeviceShaderIntegerDotProductFeatures<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceShaderIntegerDotProductPropertiesKHR.html>
     pub type PhysicalDeviceShaderIntegerDotProductPropertiesKHR<'a> =
         PhysicalDeviceShaderIntegerDotProductProperties<'a>;

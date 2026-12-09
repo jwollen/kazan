@@ -18,8 +18,7 @@ pub(super) mod defs {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceHostImageCopyFeaturesEXT.html>
     pub type PhysicalDeviceHostImageCopyFeaturesEXT<'a> = PhysicalDeviceHostImageCopyFeatures<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceHostImageCopyPropertiesEXT.html>
-    pub type PhysicalDeviceHostImageCopyPropertiesEXT<'a> =
-        PhysicalDeviceHostImageCopyProperties<'a>;
+    pub type PhysicalDeviceHostImageCopyPropertiesEXT<'a> = PhysicalDeviceHostImageCopyProperties<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkMemoryToImageCopyEXT.html>
     pub type MemoryToImageCopyEXT<'a> = MemoryToImageCopy<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkImageToMemoryCopyEXT.html>
@@ -54,10 +53,8 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceHostImageCopyFeaturesEXT =
-        PhysicalDeviceHostImageCopyFeaturesEXT<'static>;
-    pub type VkPhysicalDeviceHostImageCopyPropertiesEXT =
-        PhysicalDeviceHostImageCopyPropertiesEXT<'static>;
+    pub type VkPhysicalDeviceHostImageCopyFeaturesEXT = PhysicalDeviceHostImageCopyFeaturesEXT<'static>;
+    pub type VkPhysicalDeviceHostImageCopyPropertiesEXT = PhysicalDeviceHostImageCopyPropertiesEXT<'static>;
     pub type VkMemoryToImageCopyEXT = MemoryToImageCopyEXT<'static>;
     pub type VkImageToMemoryCopyEXT = ImageToMemoryCopyEXT<'static>;
     pub type VkCopyMemoryToImageInfoEXT = CopyMemoryToImageInfoEXT<'static>;
@@ -65,8 +62,7 @@ pub(super) mod ffi {
     pub type VkCopyImageToImageInfoEXT = CopyImageToImageInfoEXT<'static>;
     pub type VkHostImageLayoutTransitionInfoEXT = HostImageLayoutTransitionInfoEXT<'static>;
     pub type VkSubresourceHostMemcpySizeEXT = SubresourceHostMemcpySizeEXT<'static>;
-    pub type VkHostImageCopyDevicePerformanceQueryEXT =
-        HostImageCopyDevicePerformanceQueryEXT<'static>;
+    pub type VkHostImageCopyDevicePerformanceQueryEXT = HostImageCopyDevicePerformanceQueryEXT<'static>;
     pub type VkImageSubresource2EXT = ImageSubresource2EXT<'static>;
     pub type VkSubresourceLayout2EXT = SubresourceLayout2EXT<'static>;
     pub type VkHostImageCopyFlagsEXT = HostImageCopyFlagsEXT;
@@ -86,18 +82,10 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                copy_memory_to_image: transmute(
-                    load(c"vkCopyMemoryToImageEXT").ok_or(MissingEntryPointError)?,
-                ),
-                copy_image_to_memory: transmute(
-                    load(c"vkCopyImageToMemoryEXT").ok_or(MissingEntryPointError)?,
-                ),
-                copy_image_to_image: transmute(
-                    load(c"vkCopyImageToImageEXT").ok_or(MissingEntryPointError)?,
-                ),
-                transition_image_layout: transmute(
-                    load(c"vkTransitionImageLayoutEXT").ok_or(MissingEntryPointError)?,
-                ),
+                copy_memory_to_image: transmute(load(c"vkCopyMemoryToImageEXT").ok_or(MissingEntryPointError)?),
+                copy_image_to_memory: transmute(load(c"vkCopyImageToMemoryEXT").ok_or(MissingEntryPointError)?),
+                copy_image_to_image: transmute(load(c"vkCopyImageToImageEXT").ok_or(MissingEntryPointError)?),
+                transition_image_layout: transmute(load(c"vkTransitionImageLayoutEXT").ok_or(MissingEntryPointError)?),
                 get_image_subresource_layout2: transmute(
                     load(c"vkGetImageSubresourceLayout2EXT").ok_or(MissingEntryPointError)?,
                 ),

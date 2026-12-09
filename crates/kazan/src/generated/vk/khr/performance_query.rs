@@ -33,10 +33,7 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDevicePerformanceQueryFeaturesKHR")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "performance_counter_query_pools",
-                    &self.performance_counter_query_pools,
-                )
+                .field("performance_counter_query_pools", &self.performance_counter_query_pools)
                 .field(
                     "performance_counter_multiple_query_pools",
                     &self.performance_counter_multiple_query_pools,
@@ -46,8 +43,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDevicePerformanceQueryFeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_PERFORMANCE_QUERY_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_PERFORMANCE_QUERY_FEATURES_KHR;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDevicePerformanceQueryFeaturesKHR<'_> {}
@@ -67,10 +63,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDevicePerformanceQueryFeaturesKHR<'a> {
         #[inline]
-        pub fn performance_counter_query_pools(
-            mut self,
-            performance_counter_query_pools: bool,
-        ) -> Self {
+        pub fn performance_counter_query_pools(mut self, performance_counter_query_pools: bool) -> Self {
             self.performance_counter_query_pools = performance_counter_query_pools.into();
             self
         }
@@ -80,8 +73,7 @@ pub(super) mod defs {
             mut self,
             performance_counter_multiple_query_pools: bool,
         ) -> Self {
-            self.performance_counter_multiple_query_pools =
-                performance_counter_multiple_query_pools.into();
+            self.performance_counter_multiple_query_pools = performance_counter_multiple_query_pools.into();
             self
         }
     }
@@ -112,14 +104,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDevicePerformanceQueryPropertiesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_PERFORMANCE_QUERY_PROPERTIES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_PERFORMANCE_QUERY_PROPERTIES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDevicePerformanceQueryPropertiesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDevicePerformanceQueryPropertiesKHR<'_> {}
 
     impl Default for PhysicalDevicePerformanceQueryPropertiesKHR<'_> {
         fn default() -> Self {
@@ -134,10 +122,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDevicePerformanceQueryPropertiesKHR<'a> {
         #[inline]
-        pub fn allow_command_buffer_query_copies(
-            mut self,
-            allow_command_buffer_query_copies: bool,
-        ) -> Self {
+        pub fn allow_command_buffer_query_copies(mut self, allow_command_buffer_query_copies: bool) -> Self {
             self.allow_command_buffer_query_copies = allow_command_buffer_query_copies.into();
             self
         }
@@ -269,28 +254,19 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn name(
-            mut self,
-            name: &CStr,
-        ) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
+        pub fn name(mut self, name: &CStr) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
             self.name.write_c_str(name)?;
             Ok(self)
         }
 
         #[inline]
-        pub fn category(
-            mut self,
-            category: &CStr,
-        ) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
+        pub fn category(mut self, category: &CStr) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
             self.category.write_c_str(category)?;
             Ok(self)
         }
 
         #[inline]
-        pub fn description(
-            mut self,
-            description: &CStr,
-        ) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
+        pub fn description(mut self, description: &CStr) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
             self.description.write_c_str(description)?;
             Ok(self)
         }
@@ -668,11 +644,7 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct AcquireProfilingLockFlagsKHR(Flags);
-    vk_bitflags_wrapped!(
-        AcquireProfilingLockFlagsKHR,
-        Flags,
-        AcquireProfilingLockFlagBitsKHR
-    );
+    vk_bitflags_wrapped!(AcquireProfilingLockFlagsKHR, Flags, AcquireProfilingLockFlagBitsKHR);
 
     impl fmt::Debug for AcquireProfilingLockFlagsKHR {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -711,17 +683,14 @@ pub(super) mod defs {
             p_counter_descriptions: *mut PerformanceCounterDescriptionKHR<'_>,
         ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR.html>
-    pub type PFN_vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR =
-        unsafe extern "system" fn(
-            physical_device: PhysicalDevice,
-            p_performance_query_create_info: *const QueryPoolPerformanceCreateInfoKHR<'_>,
-            p_num_passes: *mut u32,
-        );
+    pub type PFN_vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR = unsafe extern "system" fn(
+        physical_device: PhysicalDevice,
+        p_performance_query_create_info: *const QueryPoolPerformanceCreateInfoKHR<'_>,
+        p_num_passes: *mut u32,
+    );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkAcquireProfilingLockKHR.html>
-    pub type PFN_vkAcquireProfilingLockKHR = unsafe extern "system" fn(
-        device: Device,
-        p_info: *const AcquireProfilingLockInfoKHR<'_>,
-    ) -> vk::Result;
+    pub type PFN_vkAcquireProfilingLockKHR =
+        unsafe extern "system" fn(device: Device, p_info: *const AcquireProfilingLockInfoKHR<'_>) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkReleaseProfilingLockKHR.html>
     pub type PFN_vkReleaseProfilingLockKHR = unsafe extern "system" fn(device: Device);
 }
@@ -731,10 +700,8 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDevicePerformanceQueryFeaturesKHR =
-        PhysicalDevicePerformanceQueryFeaturesKHR<'static>;
-    pub type VkPhysicalDevicePerformanceQueryPropertiesKHR =
-        PhysicalDevicePerformanceQueryPropertiesKHR<'static>;
+    pub type VkPhysicalDevicePerformanceQueryFeaturesKHR = PhysicalDevicePerformanceQueryFeaturesKHR<'static>;
+    pub type VkPhysicalDevicePerformanceQueryPropertiesKHR = PhysicalDevicePerformanceQueryPropertiesKHR<'static>;
     pub type VkPerformanceCounterKHR = PerformanceCounterKHR<'static>;
     pub type VkPerformanceCounterDescriptionKHR = PerformanceCounterDescriptionKHR<'static>;
     pub type VkQueryPoolPerformanceCreateInfoKHR = QueryPoolPerformanceCreateInfoKHR<'static>;
@@ -756,9 +723,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDevicePerformanceQueryPropertiesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDevicePerformanceQueryPropertiesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDevicePerformanceQueryPropertiesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -812,8 +777,7 @@ impl LoadInstanceFn for InstanceFn {
                         .ok_or(MissingEntryPointError)?,
                 ),
                 get_physical_device_queue_family_performance_query_passes: transmute(
-                    load(c"vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR").ok_or(MissingEntryPointError)?,
                 ),
             })
         }
@@ -832,8 +796,7 @@ impl InstanceFn {
     ) -> crate::Result<()> {
         unsafe {
             let call = |counter_count, counters, counter_descriptions| {
-                let result = (self
-                    .enumerate_physical_device_queue_family_performance_query_counters)(
+                let result = (self.enumerate_physical_device_queue_family_performance_query_counters)(
                     physical_device,
                     queue_family_index,
                     counter_count,
@@ -895,12 +858,8 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                acquire_profiling_lock: transmute(
-                    load(c"vkAcquireProfilingLockKHR").ok_or(MissingEntryPointError)?,
-                ),
-                release_profiling_lock: transmute(
-                    load(c"vkReleaseProfilingLockKHR").ok_or(MissingEntryPointError)?,
-                ),
+                acquire_profiling_lock: transmute(load(c"vkAcquireProfilingLockKHR").ok_or(MissingEntryPointError)?),
+                release_profiling_lock: transmute(load(c"vkReleaseProfilingLockKHR").ok_or(MissingEntryPointError)?),
             })
         }
     }

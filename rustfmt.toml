@@ -1,0 +1,3 @@
+# Generated identifiers can be long enough that rustfmt cannot fit them in the
+# default 100 columns, in which case it silently skips the whole expression.
+max_width = 120

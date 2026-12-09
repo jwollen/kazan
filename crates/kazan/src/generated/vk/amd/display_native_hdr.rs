@@ -38,8 +38,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DisplayNativeHdrSurfaceCapabilitiesAMD<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DISPLAY_NATIVE_HDR_SURFACE_CAPABILITIES_AMD;
+        const STRUCTURE_TYPE: StructureType = StructureType::DISPLAY_NATIVE_HDR_SURFACE_CAPABILITIES_AMD;
     }
 
     unsafe impl Extends<SurfaceCapabilities2KHR<'_>> for DisplayNativeHdrSurfaceCapabilitiesAMD<'_> {}
@@ -86,8 +85,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for SwapchainDisplayNativeHdrCreateInfoAMD<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::SWAPCHAIN_DISPLAY_NATIVE_HDR_CREATE_INFO_AMD;
+        const STRUCTURE_TYPE: StructureType = StructureType::SWAPCHAIN_DISPLAY_NATIVE_HDR_CREATE_INFO_AMD;
     }
 
     unsafe impl Extends<SwapchainCreateInfoKHR<'_>> for SwapchainDisplayNativeHdrCreateInfoAMD<'_> {}
@@ -112,11 +110,8 @@ pub(super) mod defs {
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkSetLocalDimmingAMD.html>
-    pub type PFN_vkSetLocalDimmingAMD = unsafe extern "system" fn(
-        device: Device,
-        swap_chain: SwapchainKHR,
-        local_dimming_enable: Bool32,
-    );
+    pub type PFN_vkSetLocalDimmingAMD =
+        unsafe extern "system" fn(device: Device, swap_chain: SwapchainKHR, local_dimming_enable: Bool32);
 }
 
 #[cfg(feature = "ffi")]
@@ -124,10 +119,8 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkDisplayNativeHdrSurfaceCapabilitiesAMD =
-        DisplayNativeHdrSurfaceCapabilitiesAMD<'static>;
-    pub type VkSwapchainDisplayNativeHdrCreateInfoAMD =
-        SwapchainDisplayNativeHdrCreateInfoAMD<'static>;
+    pub type VkDisplayNativeHdrSurfaceCapabilitiesAMD = DisplayNativeHdrSurfaceCapabilitiesAMD<'static>;
+    pub type VkSwapchainDisplayNativeHdrCreateInfoAMD = SwapchainDisplayNativeHdrCreateInfoAMD<'static>;
     impl DisplayNativeHdrSurfaceCapabilitiesAMD<'_> {
         #[inline]
         pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkDisplayNativeHdrSurfaceCapabilitiesAMD {
@@ -152,9 +145,7 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                set_local_dimming: transmute(
-                    load(c"vkSetLocalDimmingAMD").ok_or(MissingEntryPointError)?,
-                ),
+                set_local_dimming: transmute(load(c"vkSetLocalDimmingAMD").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -163,12 +154,7 @@ impl LoadDeviceFn for DeviceFn {
 impl DeviceFn {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkSetLocalDimmingAMD.html>
     #[inline]
-    pub unsafe fn set_local_dimming(
-        &self,
-        device: Device,
-        swap_chain: SwapchainKHR,
-        local_dimming_enable: bool,
-    ) {
+    pub unsafe fn set_local_dimming(&self, device: Device, swap_chain: SwapchainKHR, local_dimming_enable: bool) {
         unsafe { (self.set_local_dimming)(device, swap_chain, local_dimming_enable.into()) }
     }
 }

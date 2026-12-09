@@ -38,18 +38,11 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceExternalFormatResolveFeaturesANDROID<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_EXTERNAL_FORMAT_RESOLVE_FEATURES_ANDROID;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_EXTERNAL_FORMAT_RESOLVE_FEATURES_ANDROID;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceExternalFormatResolveFeaturesANDROID<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceExternalFormatResolveFeaturesANDROID<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceExternalFormatResolveFeaturesANDROID<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceExternalFormatResolveFeaturesANDROID<'_> {}
 
     impl Default for PhysicalDeviceExternalFormatResolveFeaturesANDROID<'_> {
         fn default() -> Self {
@@ -106,14 +99,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceExternalFormatResolvePropertiesANDROID<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_EXTERNAL_FORMAT_RESOLVE_PROPERTIES_ANDROID;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_EXTERNAL_FORMAT_RESOLVE_PROPERTIES_ANDROID;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceExternalFormatResolvePropertiesANDROID<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceExternalFormatResolvePropertiesANDROID<'_> {}
 
     impl Default for PhysicalDeviceExternalFormatResolvePropertiesANDROID<'_> {
         fn default() -> Self {
@@ -181,8 +170,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for AndroidHardwareBufferFormatResolvePropertiesANDROID<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::ANDROID_HARDWARE_BUFFER_FORMAT_RESOLVE_PROPERTIES_ANDROID;
+        const STRUCTURE_TYPE: StructureType = StructureType::ANDROID_HARDWARE_BUFFER_FORMAT_RESOLVE_PROPERTIES_ANDROID;
     }
 
     unsafe impl Extends<AndroidHardwareBufferPropertiesANDROID<'_>>
@@ -223,25 +211,19 @@ pub(super) mod ffi {
         AndroidHardwareBufferFormatResolvePropertiesANDROID<'static>;
     impl PhysicalDeviceExternalFormatResolveFeaturesANDROID<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceExternalFormatResolveFeaturesANDROID {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceExternalFormatResolveFeaturesANDROID {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceExternalFormatResolvePropertiesANDROID<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceExternalFormatResolvePropertiesANDROID {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceExternalFormatResolvePropertiesANDROID {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl AndroidHardwareBufferFormatResolvePropertiesANDROID<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkAndroidHardwareBufferFormatResolvePropertiesANDROID {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkAndroidHardwareBufferFormatResolvePropertiesANDROID {
             unsafe { core::mem::transmute(self) }
         }
     }

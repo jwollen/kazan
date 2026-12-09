@@ -144,14 +144,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoDecodeAV1SessionParametersCreateInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_DECODE_AV1_SESSION_PARAMETERS_CREATE_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_DECODE_AV1_SESSION_PARAMETERS_CREATE_INFO_KHR;
     }
 
-    unsafe impl Extends<VideoSessionParametersCreateInfoKHR<'_>>
-        for VideoDecodeAV1SessionParametersCreateInfoKHR<'_>
-    {
-    }
+    unsafe impl Extends<VideoSessionParametersCreateInfoKHR<'_>> for VideoDecodeAV1SessionParametersCreateInfoKHR<'_> {}
 
     impl Default for VideoDecodeAV1SessionParametersCreateInfoKHR<'_> {
         fn default() -> Self {
@@ -166,10 +162,7 @@ pub(super) mod defs {
 
     impl<'a> VideoDecodeAV1SessionParametersCreateInfoKHR<'a> {
         #[inline]
-        pub fn std_sequence_header(
-            mut self,
-            std_sequence_header: &'a StdVideoAV1SequenceHeader<'a>,
-        ) -> Self {
+        pub fn std_sequence_header(mut self, std_sequence_header: &'a StdVideoAV1SequenceHeader<'a>) -> Self {
             self.p_std_sequence_header = std_sequence_header;
             self
         }
@@ -198,10 +191,7 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("p_std_picture_info", &self.p_std_picture_info)
-                .field(
-                    "reference_name_slot_indices",
-                    &self.reference_name_slot_indices,
-                )
+                .field("reference_name_slot_indices", &self.reference_name_slot_indices)
                 .field("frame_header_offset", &self.frame_header_offset)
                 .field("tile_count", &self.tile_count)
                 .field("p_tile_offsets", &self.p_tile_offsets)
@@ -234,10 +224,7 @@ pub(super) mod defs {
 
     impl<'a> VideoDecodeAV1PictureInfoKHR<'a> {
         #[inline]
-        pub fn std_picture_info(
-            mut self,
-            std_picture_info: &'a StdVideoDecodeAV1PictureInfo<'a>,
-        ) -> Self {
+        pub fn std_picture_info(mut self, std_picture_info: &'a StdVideoDecodeAV1PictureInfo<'a>) -> Self {
             self.p_std_picture_info = std_picture_info;
             self
         }
@@ -308,10 +295,7 @@ pub(super) mod defs {
 
     impl<'a> VideoDecodeAV1DpbSlotInfoKHR<'a> {
         #[inline]
-        pub fn std_reference_info(
-            mut self,
-            std_reference_info: &'a StdVideoDecodeAV1ReferenceInfo,
-        ) -> Self {
+        pub fn std_reference_info(mut self, std_reference_info: &'a StdVideoDecodeAV1ReferenceInfo) -> Self {
             self.p_std_reference_info = std_reference_info;
             self
         }
@@ -325,8 +309,7 @@ pub(super) mod ffi {
 
     pub type VkVideoDecodeAV1ProfileInfoKHR = VideoDecodeAV1ProfileInfoKHR<'static>;
     pub type VkVideoDecodeAV1CapabilitiesKHR = VideoDecodeAV1CapabilitiesKHR<'static>;
-    pub type VkVideoDecodeAV1SessionParametersCreateInfoKHR =
-        VideoDecodeAV1SessionParametersCreateInfoKHR<'static>;
+    pub type VkVideoDecodeAV1SessionParametersCreateInfoKHR = VideoDecodeAV1SessionParametersCreateInfoKHR<'static>;
     pub type VkVideoDecodeAV1PictureInfoKHR = VideoDecodeAV1PictureInfoKHR<'static>;
     pub type VkVideoDecodeAV1DpbSlotInfoKHR = VideoDecodeAV1DpbSlotInfoKHR<'static>;
     impl VideoDecodeAV1ProfileInfoKHR<'_> {
@@ -343,9 +326,7 @@ pub(super) mod ffi {
     }
     impl VideoDecodeAV1SessionParametersCreateInfoKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkVideoDecodeAV1SessionParametersCreateInfoKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkVideoDecodeAV1SessionParametersCreateInfoKHR {
             unsafe { core::mem::transmute(self) }
         }
     }

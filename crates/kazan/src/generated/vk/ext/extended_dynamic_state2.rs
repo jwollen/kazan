@@ -52,14 +52,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceExtendedDynamicState2FeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_2_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_2_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceExtendedDynamicState2FeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceExtendedDynamicState2FeaturesEXT<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceExtendedDynamicState2FeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceExtendedDynamicState2FeaturesEXT<'_> {
@@ -83,10 +79,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn extended_dynamic_state2_logic_op(
-            mut self,
-            extended_dynamic_state2_logic_op: bool,
-        ) -> Self {
+        pub fn extended_dynamic_state2_logic_op(mut self, extended_dynamic_state2_logic_op: bool) -> Self {
             self.extended_dynamic_state2_logic_op = extended_dynamic_state2_logic_op.into();
             self
         }
@@ -96,8 +89,7 @@ pub(super) mod defs {
             mut self,
             extended_dynamic_state2_patch_control_points: bool,
         ) -> Self {
-            self.extended_dynamic_state2_patch_control_points =
-                extended_dynamic_state2_patch_control_points.into();
+            self.extended_dynamic_state2_patch_control_points = extended_dynamic_state2_patch_control_points.into();
             self
         }
     }
@@ -106,8 +98,7 @@ pub(super) mod defs {
     pub type PFN_vkCmdSetPatchControlPointsEXT =
         unsafe extern "system" fn(command_buffer: CommandBuffer, patch_control_points: u32);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetLogicOpEXT.html>
-    pub type PFN_vkCmdSetLogicOpEXT =
-        unsafe extern "system" fn(command_buffer: CommandBuffer, logic_op: LogicOp);
+    pub type PFN_vkCmdSetLogicOpEXT = unsafe extern "system" fn(command_buffer: CommandBuffer, logic_op: LogicOp);
 }
 
 #[cfg(feature = "ffi")]
@@ -115,13 +106,10 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceExtendedDynamicState2FeaturesEXT =
-        PhysicalDeviceExtendedDynamicState2FeaturesEXT<'static>;
+    pub type VkPhysicalDeviceExtendedDynamicState2FeaturesEXT = PhysicalDeviceExtendedDynamicState2FeaturesEXT<'static>;
     impl PhysicalDeviceExtendedDynamicState2FeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceExtendedDynamicState2FeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceExtendedDynamicState2FeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -150,9 +138,7 @@ impl LoadDeviceFn for DeviceFn {
                 cmd_set_depth_bias_enable: transmute(
                     load(c"vkCmdSetDepthBiasEnableEXT").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_set_logic_op: transmute(
-                    load(c"vkCmdSetLogicOpEXT").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_set_logic_op: transmute(load(c"vkCmdSetLogicOpEXT").ok_or(MissingEntryPointError)?),
                 cmd_set_primitive_restart_enable: transmute(
                     load(c"vkCmdSetPrimitiveRestartEnableEXT").ok_or(MissingEntryPointError)?,
                 ),
@@ -164,11 +150,7 @@ impl LoadDeviceFn for DeviceFn {
 impl DeviceFn {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetPatchControlPointsEXT.html>
     #[inline]
-    pub unsafe fn cmd_set_patch_control_points(
-        &self,
-        command_buffer: CommandBuffer,
-        patch_control_points: u32,
-    ) {
+    pub unsafe fn cmd_set_patch_control_points(&self, command_buffer: CommandBuffer, patch_control_points: u32) {
         unsafe { (self.cmd_set_patch_control_points)(command_buffer, patch_control_points) }
     }
 
@@ -179,21 +161,12 @@ impl DeviceFn {
         command_buffer: CommandBuffer,
         rasterizer_discard_enable: bool,
     ) {
-        unsafe {
-            (self.cmd_set_rasterizer_discard_enable)(
-                command_buffer,
-                rasterizer_discard_enable.into(),
-            )
-        }
+        unsafe { (self.cmd_set_rasterizer_discard_enable)(command_buffer, rasterizer_discard_enable.into()) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetDepthBiasEnableEXT.html>
     #[inline]
-    pub unsafe fn cmd_set_depth_bias_enable(
-        &self,
-        command_buffer: CommandBuffer,
-        depth_bias_enable: bool,
-    ) {
+    pub unsafe fn cmd_set_depth_bias_enable(&self, command_buffer: CommandBuffer, depth_bias_enable: bool) {
         unsafe { (self.cmd_set_depth_bias_enable)(command_buffer, depth_bias_enable.into()) }
     }
 
@@ -210,8 +183,6 @@ impl DeviceFn {
         command_buffer: CommandBuffer,
         primitive_restart_enable: bool,
     ) {
-        unsafe {
-            (self.cmd_set_primitive_restart_enable)(command_buffer, primitive_restart_enable.into())
-        }
+        unsafe { (self.cmd_set_primitive_restart_enable)(command_buffer, primitive_restart_enable.into()) }
     }
 }

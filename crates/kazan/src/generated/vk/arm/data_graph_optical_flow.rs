@@ -38,14 +38,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DataGraphPipelineResourceInfoImageLayoutARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DATA_GRAPH_PIPELINE_RESOURCE_INFO_IMAGE_LAYOUT_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::DATA_GRAPH_PIPELINE_RESOURCE_INFO_IMAGE_LAYOUT_ARM;
     }
 
-    unsafe impl Extends<DataGraphPipelineResourceInfoARM<'_>>
-        for DataGraphPipelineResourceInfoImageLayoutARM<'_>
-    {
-    }
+    unsafe impl Extends<DataGraphPipelineResourceInfoARM<'_>> for DataGraphPipelineResourceInfoImageLayoutARM<'_> {}
 
     impl Default for DataGraphPipelineResourceInfoImageLayoutARM<'_> {
         fn default() -> Self {
@@ -93,8 +89,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DataGraphPipelineSingleNodeConnectionARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DATA_GRAPH_PIPELINE_SINGLE_NODE_CONNECTION_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::DATA_GRAPH_PIPELINE_SINGLE_NODE_CONNECTION_ARM;
     }
 
     impl Default for DataGraphPipelineSingleNodeConnectionARM<'_> {
@@ -153,14 +148,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceDataGraphOpticalFlowFeaturesARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_DATA_GRAPH_OPTICAL_FLOW_FEATURES_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_DATA_GRAPH_OPTICAL_FLOW_FEATURES_ARM;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceDataGraphOpticalFlowFeaturesARM<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceDataGraphOpticalFlowFeaturesARM<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceDataGraphOpticalFlowFeaturesARM<'_> {}
 
     impl Default for PhysicalDeviceDataGraphOpticalFlowFeaturesARM<'_> {
@@ -206,10 +197,7 @@ pub(super) mod defs {
             f.debug_struct("QueueFamilyDataGraphOpticalFlowPropertiesARM")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "supported_output_grid_sizes",
-                    &self.supported_output_grid_sizes,
-                )
+                .field("supported_output_grid_sizes", &self.supported_output_grid_sizes)
                 .field("supported_hint_grid_sizes", &self.supported_hint_grid_sizes)
                 .field("hint_supported", &self.hint_supported)
                 .field("cost_supported", &self.cost_supported)
@@ -222,8 +210,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for QueueFamilyDataGraphOpticalFlowPropertiesARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::QUEUE_FAMILY_DATA_GRAPH_OPTICAL_FLOW_PROPERTIES_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::QUEUE_FAMILY_DATA_GRAPH_OPTICAL_FLOW_PROPERTIES_ARM;
     }
 
     impl Default for QueueFamilyDataGraphOpticalFlowPropertiesARM<'_> {
@@ -323,14 +310,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DataGraphOpticalFlowImageFormatInfoARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DATA_GRAPH_OPTICAL_FLOW_IMAGE_FORMAT_INFO_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::DATA_GRAPH_OPTICAL_FLOW_IMAGE_FORMAT_INFO_ARM;
     }
 
-    unsafe impl Extends<PhysicalDeviceImageFormatInfo2<'_>>
-        for DataGraphOpticalFlowImageFormatInfoARM<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceImageFormatInfo2<'_>> for DataGraphOpticalFlowImageFormatInfoARM<'_> {}
     unsafe impl Extends<ImageCreateInfo<'_>> for DataGraphOpticalFlowImageFormatInfoARM<'_> {}
 
     impl Default for DataGraphOpticalFlowImageFormatInfoARM<'_> {
@@ -375,8 +358,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DataGraphOpticalFlowImageFormatPropertiesARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DATA_GRAPH_OPTICAL_FLOW_IMAGE_FORMAT_PROPERTIES_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::DATA_GRAPH_OPTICAL_FLOW_IMAGE_FORMAT_PROPERTIES_ARM;
     }
 
     impl Default for DataGraphOpticalFlowImageFormatPropertiesARM<'_> {
@@ -425,14 +407,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DataGraphPipelineSingleNodeCreateInfoARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DATA_GRAPH_PIPELINE_SINGLE_NODE_CREATE_INFO_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::DATA_GRAPH_PIPELINE_SINGLE_NODE_CREATE_INFO_ARM;
     }
 
-    unsafe impl Extends<DataGraphPipelineCreateInfoARM<'_>>
-        for DataGraphPipelineSingleNodeCreateInfoARM<'_>
-    {
-    }
+    unsafe impl Extends<DataGraphPipelineCreateInfoARM<'_>> for DataGraphPipelineSingleNodeCreateInfoARM<'_> {}
 
     impl Default for DataGraphPipelineSingleNodeCreateInfoARM<'_> {
         fn default() -> Self {
@@ -455,10 +433,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn connections(
-            mut self,
-            connections: &'a [DataGraphPipelineSingleNodeConnectionARM<'_>],
-        ) -> Self {
+        pub fn connections(mut self, connections: &'a [DataGraphPipelineSingleNodeConnectionARM<'_>]) -> Self {
             self.connection_count = connections.len().try_into().unwrap();
             self.p_connections = connections.as_ptr() as _;
             self
@@ -504,14 +479,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DataGraphPipelineOpticalFlowCreateInfoARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DATA_GRAPH_PIPELINE_OPTICAL_FLOW_CREATE_INFO_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::DATA_GRAPH_PIPELINE_OPTICAL_FLOW_CREATE_INFO_ARM;
     }
 
-    unsafe impl Extends<DataGraphPipelineCreateInfoARM<'_>>
-        for DataGraphPipelineOpticalFlowCreateInfoARM<'_>
-    {
-    }
+    unsafe impl Extends<DataGraphPipelineCreateInfoARM<'_>> for DataGraphPipelineOpticalFlowCreateInfoARM<'_> {}
 
     impl Default for DataGraphPipelineOpticalFlowCreateInfoARM<'_> {
         fn default() -> Self {
@@ -564,28 +535,19 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn output_grid_size(
-            mut self,
-            output_grid_size: DataGraphOpticalFlowGridSizeFlagsARM,
-        ) -> Self {
+        pub fn output_grid_size(mut self, output_grid_size: DataGraphOpticalFlowGridSizeFlagsARM) -> Self {
             self.output_grid_size = output_grid_size;
             self
         }
 
         #[inline]
-        pub fn hint_grid_size(
-            mut self,
-            hint_grid_size: DataGraphOpticalFlowGridSizeFlagsARM,
-        ) -> Self {
+        pub fn hint_grid_size(mut self, hint_grid_size: DataGraphOpticalFlowGridSizeFlagsARM) -> Self {
             self.hint_grid_size = hint_grid_size;
             self
         }
 
         #[inline]
-        pub fn performance_level(
-            mut self,
-            performance_level: DataGraphOpticalFlowPerformanceLevelARM,
-        ) -> Self {
+        pub fn performance_level(mut self, performance_level: DataGraphOpticalFlowPerformanceLevelARM) -> Self {
             self.performance_level = performance_level;
             self
         }
@@ -622,14 +584,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DataGraphPipelineOpticalFlowDispatchInfoARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DATA_GRAPH_PIPELINE_OPTICAL_FLOW_DISPATCH_INFO_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::DATA_GRAPH_PIPELINE_OPTICAL_FLOW_DISPATCH_INFO_ARM;
     }
 
-    unsafe impl Extends<DataGraphPipelineDispatchInfoARM<'_>>
-        for DataGraphPipelineOpticalFlowDispatchInfoARM<'_>
-    {
-    }
+    unsafe impl Extends<DataGraphPipelineDispatchInfoARM<'_>> for DataGraphPipelineOpticalFlowDispatchInfoARM<'_> {}
 
     impl Default for DataGraphPipelineOpticalFlowDispatchInfoARM<'_> {
         fn default() -> Self {
@@ -786,22 +744,10 @@ pub(super) mod defs {
     impl fmt::Debug for DataGraphOpticalFlowGridSizeFlagsARM {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
-                (
-                    DataGraphOpticalFlowGridSizeFlagBitsARM::_1X1_ARM.0,
-                    "_1X1_ARM",
-                ),
-                (
-                    DataGraphOpticalFlowGridSizeFlagBitsARM::_2X2_ARM.0,
-                    "_2X2_ARM",
-                ),
-                (
-                    DataGraphOpticalFlowGridSizeFlagBitsARM::_4X4_ARM.0,
-                    "_4X4_ARM",
-                ),
-                (
-                    DataGraphOpticalFlowGridSizeFlagBitsARM::_8X8_ARM.0,
-                    "_8X8_ARM",
-                ),
+                (DataGraphOpticalFlowGridSizeFlagBitsARM::_1X1_ARM.0, "_1X1_ARM"),
+                (DataGraphOpticalFlowGridSizeFlagBitsARM::_2X2_ARM.0, "_2X2_ARM"),
+                (DataGraphOpticalFlowGridSizeFlagBitsARM::_4X4_ARM.0, "_4X4_ARM"),
+                (DataGraphOpticalFlowGridSizeFlagBitsARM::_8X8_ARM.0, "_8X8_ARM"),
             ];
             debug_flags(f, KNOWN, self.0)
         }
@@ -853,22 +799,10 @@ pub(super) mod defs {
     impl fmt::Debug for DataGraphOpticalFlowImageUsageFlagsARM {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
-                (
-                    DataGraphOpticalFlowImageUsageFlagBitsARM::INPUT_ARM.0,
-                    "INPUT_ARM",
-                ),
-                (
-                    DataGraphOpticalFlowImageUsageFlagBitsARM::OUTPUT_ARM.0,
-                    "OUTPUT_ARM",
-                ),
-                (
-                    DataGraphOpticalFlowImageUsageFlagBitsARM::HINT_ARM.0,
-                    "HINT_ARM",
-                ),
-                (
-                    DataGraphOpticalFlowImageUsageFlagBitsARM::COST_ARM.0,
-                    "COST_ARM",
-                ),
+                (DataGraphOpticalFlowImageUsageFlagBitsARM::INPUT_ARM.0, "INPUT_ARM"),
+                (DataGraphOpticalFlowImageUsageFlagBitsARM::OUTPUT_ARM.0, "OUTPUT_ARM"),
+                (DataGraphOpticalFlowImageUsageFlagBitsARM::HINT_ARM.0, "HINT_ARM"),
+                (DataGraphOpticalFlowImageUsageFlagBitsARM::COST_ARM.0, "COST_ARM"),
             ];
             debug_flags(f, KNOWN, self.0)
         }
@@ -1046,41 +980,29 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkDataGraphPipelineResourceInfoImageLayoutARM =
-        DataGraphPipelineResourceInfoImageLayoutARM<'static>;
-    pub type VkDataGraphPipelineSingleNodeConnectionARM =
-        DataGraphPipelineSingleNodeConnectionARM<'static>;
-    pub type VkPhysicalDeviceDataGraphOpticalFlowFeaturesARM =
-        PhysicalDeviceDataGraphOpticalFlowFeaturesARM<'static>;
-    pub type VkQueueFamilyDataGraphOpticalFlowPropertiesARM =
-        QueueFamilyDataGraphOpticalFlowPropertiesARM<'static>;
-    pub type VkDataGraphOpticalFlowImageFormatInfoARM =
-        DataGraphOpticalFlowImageFormatInfoARM<'static>;
-    pub type VkDataGraphOpticalFlowImageFormatPropertiesARM =
-        DataGraphOpticalFlowImageFormatPropertiesARM<'static>;
-    pub type VkDataGraphPipelineSingleNodeCreateInfoARM =
-        DataGraphPipelineSingleNodeCreateInfoARM<'static>;
-    pub type VkDataGraphPipelineOpticalFlowCreateInfoARM =
-        DataGraphPipelineOpticalFlowCreateInfoARM<'static>;
-    pub type VkDataGraphPipelineOpticalFlowDispatchInfoARM =
-        DataGraphPipelineOpticalFlowDispatchInfoARM<'static>;
+    pub type VkDataGraphPipelineResourceInfoImageLayoutARM = DataGraphPipelineResourceInfoImageLayoutARM<'static>;
+    pub type VkDataGraphPipelineSingleNodeConnectionARM = DataGraphPipelineSingleNodeConnectionARM<'static>;
+    pub type VkPhysicalDeviceDataGraphOpticalFlowFeaturesARM = PhysicalDeviceDataGraphOpticalFlowFeaturesARM<'static>;
+    pub type VkQueueFamilyDataGraphOpticalFlowPropertiesARM = QueueFamilyDataGraphOpticalFlowPropertiesARM<'static>;
+    pub type VkDataGraphOpticalFlowImageFormatInfoARM = DataGraphOpticalFlowImageFormatInfoARM<'static>;
+    pub type VkDataGraphOpticalFlowImageFormatPropertiesARM = DataGraphOpticalFlowImageFormatPropertiesARM<'static>;
+    pub type VkDataGraphPipelineSingleNodeCreateInfoARM = DataGraphPipelineSingleNodeCreateInfoARM<'static>;
+    pub type VkDataGraphPipelineOpticalFlowCreateInfoARM = DataGraphPipelineOpticalFlowCreateInfoARM<'static>;
+    pub type VkDataGraphPipelineOpticalFlowDispatchInfoARM = DataGraphPipelineOpticalFlowDispatchInfoARM<'static>;
     pub type VkDataGraphOpticalFlowPerformanceLevelARM = DataGraphOpticalFlowPerformanceLevelARM;
     pub type VkDataGraphPipelineNodeConnectionTypeARM = DataGraphPipelineNodeConnectionTypeARM;
     pub type VkDataGraphPipelineNodeTypeARM = DataGraphPipelineNodeTypeARM;
     pub type VkDataGraphOpticalFlowGridSizeFlagsARM = DataGraphOpticalFlowGridSizeFlagsARM;
     pub type VkDataGraphOpticalFlowGridSizeFlagBitsARM = DataGraphOpticalFlowGridSizeFlagBitsARM;
     pub type VkDataGraphOpticalFlowImageUsageFlagsARM = DataGraphOpticalFlowImageUsageFlagsARM;
-    pub type VkDataGraphOpticalFlowImageUsageFlagBitsARM =
-        DataGraphOpticalFlowImageUsageFlagBitsARM;
+    pub type VkDataGraphOpticalFlowImageUsageFlagBitsARM = DataGraphOpticalFlowImageUsageFlagBitsARM;
     pub type VkDataGraphOpticalFlowCreateFlagsARM = DataGraphOpticalFlowCreateFlagsARM;
     pub type VkDataGraphOpticalFlowCreateFlagBitsARM = DataGraphOpticalFlowCreateFlagBitsARM;
     pub type VkDataGraphOpticalFlowExecuteFlagsARM = DataGraphOpticalFlowExecuteFlagsARM;
     pub type VkDataGraphOpticalFlowExecuteFlagBitsARM = DataGraphOpticalFlowExecuteFlagBitsARM;
     impl DataGraphPipelineResourceInfoImageLayoutARM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkDataGraphPipelineResourceInfoImageLayoutARM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkDataGraphPipelineResourceInfoImageLayoutARM {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -1092,17 +1014,13 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceDataGraphOpticalFlowFeaturesARM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceDataGraphOpticalFlowFeaturesARM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceDataGraphOpticalFlowFeaturesARM {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl QueueFamilyDataGraphOpticalFlowPropertiesARM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkQueueFamilyDataGraphOpticalFlowPropertiesARM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkQueueFamilyDataGraphOpticalFlowPropertiesARM {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -1114,9 +1032,7 @@ pub(super) mod ffi {
     }
     impl DataGraphOpticalFlowImageFormatPropertiesARM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkDataGraphOpticalFlowImageFormatPropertiesARM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkDataGraphOpticalFlowImageFormatPropertiesARM {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -1134,9 +1050,7 @@ pub(super) mod ffi {
     }
     impl DataGraphPipelineOpticalFlowDispatchInfoARM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkDataGraphPipelineOpticalFlowDispatchInfoARM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkDataGraphPipelineOpticalFlowDispatchInfoARM {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -1177,14 +1091,11 @@ impl InstanceFn {
         queue_family_index: u32,
         queue_family_data_graph_properties: &QueueFamilyDataGraphPropertiesARM<'a>,
         optical_flow_image_format_info: &DataGraphOpticalFlowImageFormatInfoARM<'a>,
-        mut image_format_properties: impl EnumerateInto<
-            DataGraphOpticalFlowImageFormatPropertiesARM<'a>,
-        >,
+        mut image_format_properties: impl EnumerateInto<DataGraphOpticalFlowImageFormatPropertiesARM<'a>>,
     ) -> crate::Result<()> {
         unsafe {
             let call = |format_count, image_format_properties| {
-                let result = (self
-                    .get_physical_device_queue_family_data_graph_optical_flow_image_formats)(
+                let result = (self.get_physical_device_queue_family_data_graph_optical_flow_image_formats)(
                     physical_device,
                     queue_family_index,
                     queue_family_data_graph_properties,
@@ -1220,8 +1131,7 @@ impl InstanceFn {
         properties: &mut BaseOutStructure<'_>,
     ) -> crate::Result<()> {
         unsafe {
-            let result = (self
-                .get_physical_device_queue_family_data_graph_engine_operation_properties)(
+            let result = (self.get_physical_device_queue_family_data_graph_engine_operation_properties)(
                 physical_device,
                 queue_family_index,
                 queue_family_data_graph_properties,

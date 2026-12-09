@@ -38,8 +38,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoEncodeSessionParametersGetInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_ENCODE_SESSION_PARAMETERS_GET_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_ENCODE_SESSION_PARAMETERS_GET_INFO_KHR;
     }
 
     impl Default for VideoEncodeSessionParametersGetInfoKHR<'_> {
@@ -55,10 +54,7 @@ pub(super) mod defs {
 
     impl<'a> VideoEncodeSessionParametersGetInfoKHR<'a> {
         #[inline]
-        pub fn video_session_parameters(
-            mut self,
-            video_session_parameters: VideoSessionParametersKHR,
-        ) -> Self {
+        pub fn video_session_parameters(mut self, video_session_parameters: VideoSessionParametersKHR) -> Self {
             self.video_session_parameters = video_session_parameters;
             self
         }
@@ -87,8 +83,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoEncodeSessionParametersFeedbackInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_ENCODE_SESSION_PARAMETERS_FEEDBACK_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_ENCODE_SESSION_PARAMETERS_FEEDBACK_INFO_KHR;
     }
 
     impl Default for VideoEncodeSessionParametersFeedbackInfoKHR<'_> {
@@ -164,10 +159,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn video_content_hints(
-            mut self,
-            video_content_hints: VideoEncodeContentFlagsKHR,
-        ) -> Self {
+        pub fn video_content_hints(mut self, video_content_hints: VideoEncodeContentFlagsKHR) -> Self {
             self.video_content_hints = video_content_hints;
             self
         }
@@ -269,38 +261,26 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn src_picture_resource(
-            mut self,
-            src_picture_resource: VideoPictureResourceInfoKHR<'a>,
-        ) -> Self {
+        pub fn src_picture_resource(mut self, src_picture_resource: VideoPictureResourceInfoKHR<'a>) -> Self {
             self.src_picture_resource = src_picture_resource;
             self
         }
 
         #[inline]
-        pub fn setup_reference_slot(
-            mut self,
-            setup_reference_slot: &'a VideoReferenceSlotInfoKHR<'a>,
-        ) -> Self {
+        pub fn setup_reference_slot(mut self, setup_reference_slot: &'a VideoReferenceSlotInfoKHR<'a>) -> Self {
             self.p_setup_reference_slot = setup_reference_slot;
             self
         }
 
         #[inline]
-        pub fn reference_slots(
-            mut self,
-            reference_slots: &'a [VideoReferenceSlotInfoKHR<'_>],
-        ) -> Self {
+        pub fn reference_slots(mut self, reference_slots: &'a [VideoReferenceSlotInfoKHR<'_>]) -> Self {
             self.reference_slot_count = reference_slots.len().try_into().unwrap();
             self.p_reference_slots = reference_slots.as_ptr() as _;
             self
         }
 
         #[inline]
-        pub fn preceding_externally_encoded_bytes(
-            mut self,
-            preceding_externally_encoded_bytes: u32,
-        ) -> Self {
+        pub fn preceding_externally_encoded_bytes(mut self, preceding_externally_encoded_bytes: u32) -> Self {
             self.preceding_externally_encoded_bytes = preceding_externally_encoded_bytes;
             self
         }
@@ -329,8 +309,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for QueryPoolVideoEncodeFeedbackCreateInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::QUERY_POOL_VIDEO_ENCODE_FEEDBACK_CREATE_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::QUERY_POOL_VIDEO_ENCODE_FEEDBACK_CREATE_INFO_KHR;
     }
 
     unsafe impl Extends<QueryPoolCreateInfo<'_>> for QueryPoolVideoEncodeFeedbackCreateInfoKHR<'_> {}
@@ -348,10 +327,7 @@ pub(super) mod defs {
 
     impl<'a> QueryPoolVideoEncodeFeedbackCreateInfoKHR<'a> {
         #[inline]
-        pub fn encode_feedback_flags(
-            mut self,
-            encode_feedback_flags: VideoEncodeFeedbackFlagsKHR,
-        ) -> Self {
+        pub fn encode_feedback_flags(mut self, encode_feedback_flags: VideoEncodeFeedbackFlagsKHR) -> Self {
             self.encode_feedback_flags = encode_feedback_flags;
             self
         }
@@ -384,10 +360,7 @@ pub(super) mod defs {
     }
 
     unsafe impl Extends<VideoCodingControlInfoKHR<'_>> for VideoEncodeQualityLevelInfoKHR<'_> {}
-    unsafe impl Extends<VideoSessionParametersCreateInfoKHR<'_>>
-        for VideoEncodeQualityLevelInfoKHR<'_>
-    {
-    }
+    unsafe impl Extends<VideoSessionParametersCreateInfoKHR<'_>> for VideoEncodeQualityLevelInfoKHR<'_> {}
 
     impl Default for VideoEncodeQualityLevelInfoKHR<'_> {
         fn default() -> Self {
@@ -433,8 +406,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceVideoEncodeQualityLevelInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_VIDEO_ENCODE_QUALITY_LEVEL_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_VIDEO_ENCODE_QUALITY_LEVEL_INFO_KHR;
     }
 
     impl Default for PhysicalDeviceVideoEncodeQualityLevelInfoKHR<'_> {
@@ -481,10 +453,7 @@ pub(super) mod defs {
             f.debug_struct("VideoEncodeQualityLevelPropertiesKHR")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "preferred_rate_control_mode",
-                    &self.preferred_rate_control_mode,
-                )
+                .field("preferred_rate_control_mode", &self.preferred_rate_control_mode)
                 .field(
                     "preferred_rate_control_layer_count",
                     &self.preferred_rate_control_layer_count,
@@ -494,8 +463,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoEncodeQualityLevelPropertiesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_ENCODE_QUALITY_LEVEL_PROPERTIES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_ENCODE_QUALITY_LEVEL_PROPERTIES_KHR;
     }
 
     impl Default for VideoEncodeQualityLevelPropertiesKHR<'_> {
@@ -521,10 +489,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn preferred_rate_control_layer_count(
-            mut self,
-            preferred_rate_control_layer_count: u32,
-        ) -> Self {
+        pub fn preferred_rate_control_layer_count(mut self, preferred_rate_control_layer_count: u32) -> Self {
             self.preferred_rate_control_layer_count = preferred_rate_control_layer_count;
             self
         }
@@ -596,10 +561,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn rate_control_mode(
-            mut self,
-            rate_control_mode: VideoEncodeRateControlModeFlagBitsKHR,
-        ) -> Self {
+        pub fn rate_control_mode(mut self, rate_control_mode: VideoEncodeRateControlModeFlagBitsKHR) -> Self {
             self.rate_control_mode = rate_control_mode;
             self
         }
@@ -618,10 +580,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn initial_virtual_buffer_size_in_ms(
-            mut self,
-            initial_virtual_buffer_size_in_ms: u32,
-        ) -> Self {
+        pub fn initial_virtual_buffer_size_in_ms(mut self, initial_virtual_buffer_size_in_ms: u32) -> Self {
             self.initial_virtual_buffer_size_in_ms = initial_virtual_buffer_size_in_ms;
             self
         }
@@ -656,8 +615,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoEncodeRateControlLayerInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_ENCODE_RATE_CONTROL_LAYER_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_ENCODE_RATE_CONTROL_LAYER_INFO_KHR;
     }
 
     impl Default for VideoEncodeRateControlLayerInfoKHR<'_> {
@@ -732,10 +690,7 @@ pub(super) mod defs {
                     "encode_input_picture_granularity",
                     &self.encode_input_picture_granularity,
                 )
-                .field(
-                    "supported_encode_feedback_flags",
-                    &self.supported_encode_feedback_flags,
-                )
+                .field("supported_encode_feedback_flags", &self.supported_encode_feedback_flags)
                 .finish()
         }
     }
@@ -771,10 +726,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn rate_control_modes(
-            mut self,
-            rate_control_modes: VideoEncodeRateControlModeFlagsKHR,
-        ) -> Self {
+        pub fn rate_control_modes(mut self, rate_control_modes: VideoEncodeRateControlModeFlagsKHR) -> Self {
             self.rate_control_modes = rate_control_modes;
             self
         }
@@ -798,10 +750,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn encode_input_picture_granularity(
-            mut self,
-            encode_input_picture_granularity: Extent2D,
-        ) -> Self {
+        pub fn encode_input_picture_granularity(mut self, encode_input_picture_granularity: Extent2D) -> Self {
             self.encode_input_picture_granularity = encode_input_picture_granularity;
             self
         }
@@ -865,18 +814,12 @@ pub(super) mod defs {
     impl fmt::Debug for VideoEncodeFlagsKHR {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
-                (
-                    VideoEncodeFlagBitsKHR::INTRA_REFRESH_KHR.0,
-                    "INTRA_REFRESH_KHR",
-                ),
+                (VideoEncodeFlagBitsKHR::INTRA_REFRESH_KHR.0, "INTRA_REFRESH_KHR"),
                 (
                     VideoEncodeFlagBitsKHR::WITH_QUANTIZATION_DELTA_MAP_KHR.0,
                     "WITH_QUANTIZATION_DELTA_MAP_KHR",
                 ),
-                (
-                    VideoEncodeFlagBitsKHR::WITH_EMPHASIS_MAP_KHR.0,
-                    "WITH_EMPHASIS_MAP_KHR",
-                ),
+                (VideoEncodeFlagBitsKHR::WITH_EMPHASIS_MAP_KHR.0, "WITH_EMPHASIS_MAP_KHR"),
             ];
             debug_flags(f, KNOWN, self.0)
         }
@@ -925,22 +868,10 @@ pub(super) mod defs {
     impl fmt::Debug for VideoEncodeUsageFlagsKHR {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
-                (
-                    VideoEncodeUsageFlagBitsKHR::TRANSCODING_KHR.0,
-                    "TRANSCODING_KHR",
-                ),
-                (
-                    VideoEncodeUsageFlagBitsKHR::STREAMING_KHR.0,
-                    "STREAMING_KHR",
-                ),
-                (
-                    VideoEncodeUsageFlagBitsKHR::RECORDING_KHR.0,
-                    "RECORDING_KHR",
-                ),
-                (
-                    VideoEncodeUsageFlagBitsKHR::CONFERENCING_KHR.0,
-                    "CONFERENCING_KHR",
-                ),
+                (VideoEncodeUsageFlagBitsKHR::TRANSCODING_KHR.0, "TRANSCODING_KHR"),
+                (VideoEncodeUsageFlagBitsKHR::STREAMING_KHR.0, "STREAMING_KHR"),
+                (VideoEncodeUsageFlagBitsKHR::RECORDING_KHR.0, "RECORDING_KHR"),
+                (VideoEncodeUsageFlagBitsKHR::CONFERENCING_KHR.0, "CONFERENCING_KHR"),
             ];
             debug_flags(f, KNOWN, self.0)
         }
@@ -979,11 +910,7 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct VideoEncodeContentFlagsKHR(Flags);
-    vk_bitflags_wrapped!(
-        VideoEncodeContentFlagsKHR,
-        Flags,
-        VideoEncodeContentFlagBitsKHR
-    );
+    vk_bitflags_wrapped!(VideoEncodeContentFlagsKHR, Flags, VideoEncodeContentFlagBitsKHR);
 
     impl VideoEncodeContentFlagsKHR {
         pub const DEFAULT: Self = Self(0);
@@ -994,10 +921,7 @@ pub(super) mod defs {
             const KNOWN: &[(Flags, &str)] = &[
                 (VideoEncodeContentFlagBitsKHR::CAMERA_KHR.0, "CAMERA_KHR"),
                 (VideoEncodeContentFlagBitsKHR::DESKTOP_KHR.0, "DESKTOP_KHR"),
-                (
-                    VideoEncodeContentFlagBitsKHR::RENDERED_KHR.0,
-                    "RENDERED_KHR",
-                ),
+                (VideoEncodeContentFlagBitsKHR::RENDERED_KHR.0, "RENDERED_KHR"),
             ];
             debug_flags(f, KNOWN, self.0)
         }
@@ -1034,11 +958,7 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct VideoEncodeCapabilityFlagsKHR(Flags);
-    vk_bitflags_wrapped!(
-        VideoEncodeCapabilityFlagsKHR,
-        Flags,
-        VideoEncodeCapabilityFlagBitsKHR
-    );
+    vk_bitflags_wrapped!(VideoEncodeCapabilityFlagsKHR, Flags, VideoEncodeCapabilityFlagBitsKHR);
 
     impl fmt::Debug for VideoEncodeCapabilityFlagsKHR {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -1048,18 +968,14 @@ pub(super) mod defs {
                     "PRECEDING_EXTERNALLY_ENCODED_BYTES_KHR",
                 ),
                 (
-                    VideoEncodeCapabilityFlagBitsKHR::INSUFFICIENTSTREAM_BUFFER_RANGE_DETECTION_KHR
-                        .0,
+                    VideoEncodeCapabilityFlagBitsKHR::INSUFFICIENTSTREAM_BUFFER_RANGE_DETECTION_KHR.0,
                     "INSUFFICIENTSTREAM_BUFFER_RANGE_DETECTION_KHR",
                 ),
                 (
                     VideoEncodeCapabilityFlagBitsKHR::QUANTIZATION_DELTA_MAP_KHR.0,
                     "QUANTIZATION_DELTA_MAP_KHR",
                 ),
-                (
-                    VideoEncodeCapabilityFlagBitsKHR::EMPHASIS_MAP_KHR.0,
-                    "EMPHASIS_MAP_KHR",
-                ),
+                (VideoEncodeCapabilityFlagBitsKHR::EMPHASIS_MAP_KHR.0, "EMPHASIS_MAP_KHR"),
             ];
             debug_flags(f, KNOWN, self.0)
         }
@@ -1081,9 +997,7 @@ pub(super) mod defs {
     impl fmt::Debug for VideoEncodeCapabilityFlagBitsKHR {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             let name = match *self {
-                Self::PRECEDING_EXTERNALLY_ENCODED_BYTES_KHR => {
-                    Some("PRECEDING_EXTERNALLY_ENCODED_BYTES_KHR")
-                }
+                Self::PRECEDING_EXTERNALLY_ENCODED_BYTES_KHR => Some("PRECEDING_EXTERNALLY_ENCODED_BYTES_KHR"),
                 Self::INSUFFICIENTSTREAM_BUFFER_RANGE_DETECTION_KHR => {
                     Some("INSUFFICIENTSTREAM_BUFFER_RANGE_DETECTION_KHR")
                 }
@@ -1103,11 +1017,7 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct VideoEncodeFeedbackFlagsKHR(Flags);
-    vk_bitflags_wrapped!(
-        VideoEncodeFeedbackFlagsKHR,
-        Flags,
-        VideoEncodeFeedbackFlagBitsKHR
-    );
+    vk_bitflags_wrapped!(VideoEncodeFeedbackFlagsKHR, Flags, VideoEncodeFeedbackFlagBitsKHR);
 
     impl fmt::Debug for VideoEncodeFeedbackFlagsKHR {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -1136,14 +1046,8 @@ pub(super) mod defs {
                     VideoEncodeFeedbackFlagBitsKHR::MAX_QUANTIZATION_KHR.0,
                     "MAX_QUANTIZATION_KHR",
                 ),
-                (
-                    VideoEncodeFeedbackFlagBitsKHR::INTRA_PIXELS_KHR.0,
-                    "INTRA_PIXELS_KHR",
-                ),
-                (
-                    VideoEncodeFeedbackFlagBitsKHR::INTER_PIXELS_KHR.0,
-                    "INTER_PIXELS_KHR",
-                ),
+                (VideoEncodeFeedbackFlagBitsKHR::INTRA_PIXELS_KHR.0, "INTRA_PIXELS_KHR"),
+                (VideoEncodeFeedbackFlagBitsKHR::INTER_PIXELS_KHR.0, "INTER_PIXELS_KHR"),
                 (
                     VideoEncodeFeedbackFlagBitsKHR::SKIPPED_PIXELS_KHR.0,
                     "SKIPPED_PIXELS_KHR",
@@ -1228,10 +1132,7 @@ pub(super) mod defs {
     impl fmt::Debug for VideoEncodeRateControlModeFlagsKHR {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
-                (
-                    VideoEncodeRateControlModeFlagBitsKHR::DISABLED_KHR.0,
-                    "DISABLED_KHR",
-                ),
+                (VideoEncodeRateControlModeFlagBitsKHR::DISABLED_KHR.0, "DISABLED_KHR"),
                 (VideoEncodeRateControlModeFlagBitsKHR::CBR_KHR.0, "CBR_KHR"),
                 (VideoEncodeRateControlModeFlagBitsKHR::VBR_KHR.0, "VBR_KHR"),
             ];
@@ -1267,12 +1168,11 @@ pub(super) mod defs {
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceVideoEncodeQualityLevelPropertiesKHR.html>
-    pub type PFN_vkGetPhysicalDeviceVideoEncodeQualityLevelPropertiesKHR =
-        unsafe extern "system" fn(
-            physical_device: PhysicalDevice,
-            p_quality_level_info: *const PhysicalDeviceVideoEncodeQualityLevelInfoKHR<'_>,
-            p_quality_level_properties: *mut VideoEncodeQualityLevelPropertiesKHR<'_>,
-        ) -> vk::Result;
+    pub type PFN_vkGetPhysicalDeviceVideoEncodeQualityLevelPropertiesKHR = unsafe extern "system" fn(
+        physical_device: PhysicalDevice,
+        p_quality_level_info: *const PhysicalDeviceVideoEncodeQualityLevelInfoKHR<'_>,
+        p_quality_level_properties: *mut VideoEncodeQualityLevelPropertiesKHR<'_>,
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetEncodedVideoSessionParametersKHR.html>
     pub type PFN_vkGetEncodedVideoSessionParametersKHR = unsafe extern "system" fn(
         device: Device,
@@ -1280,13 +1180,10 @@ pub(super) mod defs {
         p_feedback_info: *mut VideoEncodeSessionParametersFeedbackInfoKHR<'_>,
         p_data_size: *mut usize,
         p_data: *mut c_void,
-    )
-        -> vk::Result;
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdEncodeVideoKHR.html>
-    pub type PFN_vkCmdEncodeVideoKHR = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_encode_info: *const VideoEncodeInfoKHR<'_>,
-    );
+    pub type PFN_vkCmdEncodeVideoKHR =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_encode_info: *const VideoEncodeInfoKHR<'_>);
 }
 
 #[cfg(feature = "ffi")]
@@ -1294,17 +1191,13 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkVideoEncodeSessionParametersGetInfoKHR =
-        VideoEncodeSessionParametersGetInfoKHR<'static>;
-    pub type VkVideoEncodeSessionParametersFeedbackInfoKHR =
-        VideoEncodeSessionParametersFeedbackInfoKHR<'static>;
+    pub type VkVideoEncodeSessionParametersGetInfoKHR = VideoEncodeSessionParametersGetInfoKHR<'static>;
+    pub type VkVideoEncodeSessionParametersFeedbackInfoKHR = VideoEncodeSessionParametersFeedbackInfoKHR<'static>;
     pub type VkVideoEncodeUsageInfoKHR = VideoEncodeUsageInfoKHR<'static>;
     pub type VkVideoEncodeInfoKHR = VideoEncodeInfoKHR<'static>;
-    pub type VkQueryPoolVideoEncodeFeedbackCreateInfoKHR =
-        QueryPoolVideoEncodeFeedbackCreateInfoKHR<'static>;
+    pub type VkQueryPoolVideoEncodeFeedbackCreateInfoKHR = QueryPoolVideoEncodeFeedbackCreateInfoKHR<'static>;
     pub type VkVideoEncodeQualityLevelInfoKHR = VideoEncodeQualityLevelInfoKHR<'static>;
-    pub type VkPhysicalDeviceVideoEncodeQualityLevelInfoKHR =
-        PhysicalDeviceVideoEncodeQualityLevelInfoKHR<'static>;
+    pub type VkPhysicalDeviceVideoEncodeQualityLevelInfoKHR = PhysicalDeviceVideoEncodeQualityLevelInfoKHR<'static>;
     pub type VkVideoEncodeQualityLevelPropertiesKHR = VideoEncodeQualityLevelPropertiesKHR<'static>;
     pub type VkVideoEncodeRateControlInfoKHR = VideoEncodeRateControlInfoKHR<'static>;
     pub type VkVideoEncodeRateControlLayerInfoKHR = VideoEncodeRateControlLayerInfoKHR<'static>;
@@ -1331,9 +1224,7 @@ pub(super) mod ffi {
     }
     impl VideoEncodeSessionParametersFeedbackInfoKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkVideoEncodeSessionParametersFeedbackInfoKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkVideoEncodeSessionParametersFeedbackInfoKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -1363,9 +1254,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceVideoEncodeQualityLevelInfoKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceVideoEncodeQualityLevelInfoKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceVideoEncodeQualityLevelInfoKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -1407,8 +1296,7 @@ impl LoadInstanceFn for InstanceFn {
         unsafe {
             Ok(Self {
                 get_physical_device_video_encode_quality_level_properties: transmute(
-                    load(c"vkGetPhysicalDeviceVideoEncodeQualityLevelPropertiesKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceVideoEncodeQualityLevelPropertiesKHR").ok_or(MissingEntryPointError)?,
                 ),
             })
         }
@@ -1453,9 +1341,7 @@ impl LoadDeviceFn for DeviceFn {
                 get_encoded_video_session_parameters: transmute(
                     load(c"vkGetEncodedVideoSessionParametersKHR").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_encode_video: transmute(
-                    load(c"vkCmdEncodeVideoKHR").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_encode_video: transmute(load(c"vkCmdEncodeVideoKHR").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -1472,25 +1358,22 @@ impl DeviceFn {
         mut data: impl EnumerateInto<u8>,
     ) -> crate::Result<()> {
         unsafe {
-            let call = |data_size,
-                        data,
-                        feedback_info: Option<
-                &mut VideoEncodeSessionParametersFeedbackInfoKHR<'a>,
-            >| {
-                let result = (self.get_encoded_video_session_parameters)(
-                    device,
-                    video_session_parameters_info,
-                    feedback_info.to_raw_mut_ptr(),
-                    data_size,
-                    data as _,
-                );
+            let call =
+                |data_size, data, feedback_info: Option<&mut VideoEncodeSessionParametersFeedbackInfoKHR<'a>>| {
+                    let result = (self.get_encoded_video_session_parameters)(
+                        device,
+                        video_session_parameters_info,
+                        feedback_info.to_raw_mut_ptr(),
+                        data_size,
+                        data as _,
+                    );
 
-                match result {
-                    VkResult::SUCCESS => Ok(()),
-                    VkResult::INCOMPLETE => Ok(()),
-                    err => Err(err),
-                }
-            };
+                    match result {
+                        VkResult::SUCCESS => Ok(()),
+                        VkResult::INCOMPLETE => Ok(()),
+                        err => Err(err),
+                    }
+                };
             let mut len = 0;
             call(&mut len, std::ptr::null_mut(), None)?;
             let capacity = len.try_into().expect("failed to convert `N` to usize");
@@ -1504,11 +1387,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdEncodeVideoKHR.html>
     #[inline]
-    pub unsafe fn cmd_encode_video(
-        &self,
-        command_buffer: CommandBuffer,
-        encode_info: &VideoEncodeInfoKHR<'_>,
-    ) {
+    pub unsafe fn cmd_encode_video(&self, command_buffer: CommandBuffer, encode_info: &VideoEncodeInfoKHR<'_>) {
         unsafe { (self.cmd_encode_video)(command_buffer, encode_info) }
     }
 }

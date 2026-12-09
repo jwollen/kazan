@@ -242,10 +242,7 @@ pub(super) mod defs {
                 .field("flags", &self.flags)
                 .field("message_severity", &self.message_severity)
                 .field("message_type", &self.message_type)
-                .field(
-                    "pfn_user_callback",
-                    &self.pfn_user_callback.map(|f| f as *const ()),
-                )
+                .field("pfn_user_callback", &self.pfn_user_callback.map(|f| f as *const ()))
                 .field("p_user_data", &self.p_user_data)
                 .finish()
         }
@@ -280,10 +277,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn message_severity(
-            mut self,
-            message_severity: DebugUtilsMessageSeverityFlagsEXT,
-        ) -> Self {
+        pub fn message_severity(mut self, message_severity: DebugUtilsMessageSeverityFlagsEXT) -> Self {
             self.message_severity = message_severity;
             self
         }
@@ -295,10 +289,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn pfn_user_callback(
-            mut self,
-            pfn_user_callback: PFN_vkDebugUtilsMessengerCallbackEXT,
-        ) -> Self {
+        pub fn pfn_user_callback(mut self, pfn_user_callback: PFN_vkDebugUtilsMessengerCallbackEXT) -> Self {
             self.pfn_user_callback = Some(pfn_user_callback);
             self
         }
@@ -337,9 +328,7 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("flags", &self.flags)
-                .field("p_message_id_name", &unsafe {
-                    as_c_str(self.p_message_id_name)
-                })
+                .field("p_message_id_name", &unsafe { as_c_str(self.p_message_id_name) })
                 .field("message_id_number", &self.message_id_number)
                 .field("p_message", &unsafe { as_c_str(self.p_message) })
                 .field("queue_label_count", &self.queue_label_count)
@@ -353,8 +342,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DebugUtilsMessengerCallbackDataEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DEBUG_UTILS_MESSENGER_CALLBACK_DATA_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::DEBUG_UTILS_MESSENGER_CALLBACK_DATA_EXT;
     }
 
     impl Default for DebugUtilsMessengerCallbackDataEXT<'_> {
@@ -437,19 +425,10 @@ pub(super) mod defs {
     impl fmt::Debug for DebugUtilsMessageSeverityFlagsEXT {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
-                (
-                    DebugUtilsMessageSeverityFlagBitsEXT::VERBOSE_EXT.0,
-                    "VERBOSE_EXT",
-                ),
+                (DebugUtilsMessageSeverityFlagBitsEXT::VERBOSE_EXT.0, "VERBOSE_EXT"),
                 (DebugUtilsMessageSeverityFlagBitsEXT::INFO_EXT.0, "INFO_EXT"),
-                (
-                    DebugUtilsMessageSeverityFlagBitsEXT::WARNING_EXT.0,
-                    "WARNING_EXT",
-                ),
-                (
-                    DebugUtilsMessageSeverityFlagBitsEXT::ERROR_EXT.0,
-                    "ERROR_EXT",
-                ),
+                (DebugUtilsMessageSeverityFlagBitsEXT::WARNING_EXT.0, "WARNING_EXT"),
+                (DebugUtilsMessageSeverityFlagBitsEXT::ERROR_EXT.0, "ERROR_EXT"),
             ];
             debug_flags(f, KNOWN, self.0)
         }
@@ -488,27 +467,14 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct DebugUtilsMessageTypeFlagsEXT(Flags);
-    vk_bitflags_wrapped!(
-        DebugUtilsMessageTypeFlagsEXT,
-        Flags,
-        DebugUtilsMessageTypeFlagBitsEXT
-    );
+    vk_bitflags_wrapped!(DebugUtilsMessageTypeFlagsEXT, Flags, DebugUtilsMessageTypeFlagBitsEXT);
 
     impl fmt::Debug for DebugUtilsMessageTypeFlagsEXT {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
-                (
-                    DebugUtilsMessageTypeFlagBitsEXT::GENERAL_EXT.0,
-                    "GENERAL_EXT",
-                ),
-                (
-                    DebugUtilsMessageTypeFlagBitsEXT::VALIDATION_EXT.0,
-                    "VALIDATION_EXT",
-                ),
-                (
-                    DebugUtilsMessageTypeFlagBitsEXT::PERFORMANCE_EXT.0,
-                    "PERFORMANCE_EXT",
-                ),
+                (DebugUtilsMessageTypeFlagBitsEXT::GENERAL_EXT.0, "GENERAL_EXT"),
+                (DebugUtilsMessageTypeFlagBitsEXT::VALIDATION_EXT.0, "VALIDATION_EXT"),
+                (DebugUtilsMessageTypeFlagBitsEXT::PERFORMANCE_EXT.0, "PERFORMANCE_EXT"),
                 (
                     DebugUtilsMessageTypeFlagBitsEXT::DEVICE_ADDRESS_BINDING_EXT.0,
                     "DEVICE_ADDRESS_BINDING_EXT",
@@ -581,15 +547,11 @@ pub(super) mod defs {
     ) -> Bool32;
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkSetDebugUtilsObjectNameEXT.html>
-    pub type PFN_vkSetDebugUtilsObjectNameEXT = unsafe extern "system" fn(
-        device: Device,
-        p_name_info: *const DebugUtilsObjectNameInfoEXT<'_>,
-    ) -> vk::Result;
+    pub type PFN_vkSetDebugUtilsObjectNameEXT =
+        unsafe extern "system" fn(device: Device, p_name_info: *const DebugUtilsObjectNameInfoEXT<'_>) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkSetDebugUtilsObjectTagEXT.html>
-    pub type PFN_vkSetDebugUtilsObjectTagEXT = unsafe extern "system" fn(
-        device: Device,
-        p_tag_info: *const DebugUtilsObjectTagInfoEXT<'_>,
-    ) -> vk::Result;
+    pub type PFN_vkSetDebugUtilsObjectTagEXT =
+        unsafe extern "system" fn(device: Device, p_tag_info: *const DebugUtilsObjectTagInfoEXT<'_>) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkQueueBeginDebugUtilsLabelEXT.html>
     pub type PFN_vkQueueBeginDebugUtilsLabelEXT =
         unsafe extern "system" fn(queue: Queue, p_label_info: *const DebugUtilsLabelEXT<'_>);
@@ -599,18 +561,13 @@ pub(super) mod defs {
     pub type PFN_vkQueueInsertDebugUtilsLabelEXT =
         unsafe extern "system" fn(queue: Queue, p_label_info: *const DebugUtilsLabelEXT<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdBeginDebugUtilsLabelEXT.html>
-    pub type PFN_vkCmdBeginDebugUtilsLabelEXT = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_label_info: *const DebugUtilsLabelEXT<'_>,
-    );
+    pub type PFN_vkCmdBeginDebugUtilsLabelEXT =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_label_info: *const DebugUtilsLabelEXT<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdEndDebugUtilsLabelEXT.html>
-    pub type PFN_vkCmdEndDebugUtilsLabelEXT =
-        unsafe extern "system" fn(command_buffer: CommandBuffer);
+    pub type PFN_vkCmdEndDebugUtilsLabelEXT = unsafe extern "system" fn(command_buffer: CommandBuffer);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdInsertDebugUtilsLabelEXT.html>
-    pub type PFN_vkCmdInsertDebugUtilsLabelEXT = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_label_info: *const DebugUtilsLabelEXT<'_>,
-    );
+    pub type PFN_vkCmdInsertDebugUtilsLabelEXT =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_label_info: *const DebugUtilsLabelEXT<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCreateDebugUtilsMessengerEXT.html>
     pub type PFN_vkCreateDebugUtilsMessengerEXT = unsafe extern "system" fn(
         instance: Instance,
@@ -753,14 +710,7 @@ impl InstanceFn {
         message_types: DebugUtilsMessageTypeFlagsEXT,
         callback_data: &DebugUtilsMessengerCallbackDataEXT<'_>,
     ) {
-        unsafe {
-            (self.submit_debug_utils_message)(
-                instance,
-                message_severity,
-                message_types,
-                callback_data,
-            )
-        }
+        unsafe { (self.submit_debug_utils_message)(instance, message_severity, message_types, callback_data) }
     }
 }
 
@@ -847,11 +797,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkQueueBeginDebugUtilsLabelEXT.html>
     #[inline]
-    pub unsafe fn queue_begin_debug_utils_label(
-        &self,
-        queue: Queue,
-        label_info: &DebugUtilsLabelEXT<'_>,
-    ) {
+    pub unsafe fn queue_begin_debug_utils_label(&self, queue: Queue, label_info: &DebugUtilsLabelEXT<'_>) {
         unsafe { (self.queue_begin_debug_utils_label)(queue, label_info) }
     }
 
@@ -863,11 +809,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkQueueInsertDebugUtilsLabelEXT.html>
     #[inline]
-    pub unsafe fn queue_insert_debug_utils_label(
-        &self,
-        queue: Queue,
-        label_info: &DebugUtilsLabelEXT<'_>,
-    ) {
+    pub unsafe fn queue_insert_debug_utils_label(&self, queue: Queue, label_info: &DebugUtilsLabelEXT<'_>) {
         unsafe { (self.queue_insert_debug_utils_label)(queue, label_info) }
     }
 

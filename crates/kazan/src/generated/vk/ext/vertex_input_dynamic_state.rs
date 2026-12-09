@@ -32,23 +32,16 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceVertexInputDynamicStateFeaturesEXT")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "vertex_input_dynamic_state",
-                    &self.vertex_input_dynamic_state,
-                )
+                .field("vertex_input_dynamic_state", &self.vertex_input_dynamic_state)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceVertexInputDynamicStateFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_VERTEX_INPUT_DYNAMIC_STATE_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_VERTEX_INPUT_DYNAMIC_STATE_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceVertexInputDynamicStateFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceVertexInputDynamicStateFeaturesEXT<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceVertexInputDynamicStateFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceVertexInputDynamicStateFeaturesEXT<'_> {
@@ -171,8 +164,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VertexInputAttributeDescription2EXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VERTEX_INPUT_ATTRIBUTE_DESCRIPTION_2_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::VERTEX_INPUT_ATTRIBUTE_DESCRIPTION_2_EXT;
     }
 
     impl Default for VertexInputAttributeDescription2EXT<'_> {
@@ -236,9 +228,7 @@ pub(super) mod ffi {
     pub type VkVertexInputAttributeDescription2EXT = VertexInputAttributeDescription2EXT<'static>;
     impl PhysicalDeviceVertexInputDynamicStateFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceVertexInputDynamicStateFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceVertexInputDynamicStateFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -266,9 +256,7 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                cmd_set_vertex_input: transmute(
-                    load(c"vkCmdSetVertexInputEXT").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_set_vertex_input: transmute(load(c"vkCmdSetVertexInputEXT").ok_or(MissingEntryPointError)?),
             })
         }
     }

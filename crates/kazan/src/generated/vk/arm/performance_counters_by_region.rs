@@ -32,10 +32,7 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDevicePerformanceCountersByRegionFeaturesARM")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "performance_counters_by_region",
-                    &self.performance_counters_by_region,
-                )
+                .field("performance_counters_by_region", &self.performance_counters_by_region)
                 .finish()
         }
     }
@@ -45,14 +42,8 @@ pub(super) mod defs {
             StructureType::PHYSICAL_DEVICE_PERFORMANCE_COUNTERS_BY_REGION_FEATURES_ARM;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDevicePerformanceCountersByRegionFeaturesARM<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDevicePerformanceCountersByRegionFeaturesARM<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDevicePerformanceCountersByRegionFeaturesARM<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDevicePerformanceCountersByRegionFeaturesARM<'_> {}
 
     impl Default for PhysicalDevicePerformanceCountersByRegionFeaturesARM<'_> {
         fn default() -> Self {
@@ -67,10 +58,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDevicePerformanceCountersByRegionFeaturesARM<'a> {
         #[inline]
-        pub fn performance_counters_by_region(
-            mut self,
-            performance_counters_by_region: bool,
-        ) -> Self {
+        pub fn performance_counters_by_region(mut self, performance_counters_by_region: bool) -> Self {
             self.performance_counters_by_region = performance_counters_by_region.into();
             self
         }
@@ -101,10 +89,7 @@ pub(super) mod defs {
                     "max_per_region_performance_counters",
                     &self.max_per_region_performance_counters,
                 )
-                .field(
-                    "performance_counter_region_size",
-                    &self.performance_counter_region_size,
-                )
+                .field("performance_counter_region_size", &self.performance_counter_region_size)
                 .field("row_stride_alignment", &self.row_stride_alignment)
                 .field("region_alignment", &self.region_alignment)
                 .field("identity_transform_order", &self.identity_transform_order)
@@ -117,10 +102,7 @@ pub(super) mod defs {
             StructureType::PHYSICAL_DEVICE_PERFORMANCE_COUNTERS_BY_REGION_PROPERTIES_ARM;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDevicePerformanceCountersByRegionPropertiesARM<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDevicePerformanceCountersByRegionPropertiesARM<'_> {}
 
     impl Default for PhysicalDevicePerformanceCountersByRegionPropertiesARM<'_> {
         fn default() -> Self {
@@ -139,19 +121,13 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDevicePerformanceCountersByRegionPropertiesARM<'a> {
         #[inline]
-        pub fn max_per_region_performance_counters(
-            mut self,
-            max_per_region_performance_counters: u32,
-        ) -> Self {
+        pub fn max_per_region_performance_counters(mut self, max_per_region_performance_counters: u32) -> Self {
             self.max_per_region_performance_counters = max_per_region_performance_counters;
             self
         }
 
         #[inline]
-        pub fn performance_counter_region_size(
-            mut self,
-            performance_counter_region_size: Extent2D,
-        ) -> Self {
+        pub fn performance_counter_region_size(mut self, performance_counter_region_size: Extent2D) -> Self {
             self.performance_counter_region_size = performance_counter_region_size;
             self
         }
@@ -268,10 +244,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn name(
-            mut self,
-            name: &CStr,
-        ) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
+        pub fn name(mut self, name: &CStr) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
             self.name.write_c_str(name)?;
             Ok(self)
         }
@@ -308,14 +281,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for RenderPassPerformanceCountersByRegionBeginInfoARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::RENDER_PASS_PERFORMANCE_COUNTERS_BY_REGION_BEGIN_INFO_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::RENDER_PASS_PERFORMANCE_COUNTERS_BY_REGION_BEGIN_INFO_ARM;
     }
 
-    unsafe impl Extends<RenderPassBeginInfo<'_>>
-        for RenderPassPerformanceCountersByRegionBeginInfoARM<'_>
-    {
-    }
+    unsafe impl Extends<RenderPassBeginInfo<'_>> for RenderPassPerformanceCountersByRegionBeginInfoARM<'_> {}
     unsafe impl Extends<RenderingInfo<'_>> for RenderPassPerformanceCountersByRegionBeginInfoARM<'_> {}
 
     impl Default for RenderPassPerformanceCountersByRegionBeginInfoARM<'_> {
@@ -394,17 +363,13 @@ pub(super) mod ffi {
     pub type VkPerformanceCounterDescriptionFlagsARM = PerformanceCounterDescriptionFlagsARM;
     impl PhysicalDevicePerformanceCountersByRegionFeaturesARM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDevicePerformanceCountersByRegionFeaturesARM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDevicePerformanceCountersByRegionFeaturesARM {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDevicePerformanceCountersByRegionPropertiesARM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDevicePerformanceCountersByRegionPropertiesARM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDevicePerformanceCountersByRegionPropertiesARM {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -422,9 +387,7 @@ pub(super) mod ffi {
     }
     impl RenderPassPerformanceCountersByRegionBeginInfoARM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkRenderPassPerformanceCountersByRegionBeginInfoARM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkRenderPassPerformanceCountersByRegionBeginInfoARM {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -462,8 +425,7 @@ impl InstanceFn {
     ) -> crate::Result<()> {
         unsafe {
             let call = |counter_count, counters, counter_descriptions| {
-                let result = (self
-                    .enumerate_physical_device_queue_family_performance_counters_by_region)(
+                let result = (self.enumerate_physical_device_queue_family_performance_counters_by_region)(
                     physical_device,
                     queue_family_index,
                     counter_count,

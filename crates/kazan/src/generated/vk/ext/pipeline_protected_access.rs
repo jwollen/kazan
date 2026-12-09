@@ -16,8 +16,7 @@ pub(super) mod defs {
     use core::ptr;
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDevicePipelineProtectedAccessFeaturesEXT.html>
-    pub type PhysicalDevicePipelineProtectedAccessFeaturesEXT<'a> =
-        PhysicalDevicePipelineProtectedAccessFeatures<'a>;
+    pub type PhysicalDevicePipelineProtectedAccessFeaturesEXT<'a> = PhysicalDevicePipelineProtectedAccessFeatures<'a>;
 }
 
 #[cfg(feature = "ffi")]

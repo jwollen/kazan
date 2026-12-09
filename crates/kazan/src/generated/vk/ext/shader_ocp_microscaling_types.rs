@@ -37,28 +37,18 @@ pub(super) mod defs {
                 .field("p_next", &self.p_next)
                 .field("shader_float4", &self.shader_float4)
                 .field("shader_float6", &self.shader_float6)
-                .field(
-                    "shader_float8_unsigned_e8m0",
-                    &self.shader_float8_unsigned_e8m0,
-                )
+                .field("shader_float8_unsigned_e8m0", &self.shader_float8_unsigned_e8m0)
                 .field("shader_mx_int8", &self.shader_mx_int8)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_OCP_MICROSCALING_TYPES_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_OCP_MICROSCALING_TYPES_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT<'_> {
         fn default() -> Self {
@@ -110,9 +100,7 @@ pub(super) mod ffi {
         PhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT<'static>;
     impl PhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

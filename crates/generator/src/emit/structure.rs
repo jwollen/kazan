@@ -5,11 +5,7 @@ use anyhow::Result;
 use crate::{analysis::Analysis, write_doc_link, xml};
 
 use crate::model::structure as ms;
-pub fn generate_structs(
-    file: &mut impl Write,
-    analysis: &Analysis,
-    structs: &[&xml::Structure],
-) -> Result<()> {
+pub fn generate_structs(file: &mut impl Write, analysis: &Analysis, structs: &[&xml::Structure]) -> Result<()> {
     for ty in structs {
         let model = crate::build::structure::build_struct(analysis, ty);
         emit_struct(file, &model)?;
@@ -113,10 +109,7 @@ fn emit_debug_impl(
             } => {
                 let mask = (1u64 << width) - 1;
                 if *offset == 0 {
-                    writeln!(
-                        file,
-                        ".field(\"{field_name}\", &(self.{backing_field} & {mask:#x}))"
-                    )?;
+                    writeln!(file, ".field(\"{field_name}\", &(self.{backing_field} & {mask:#x}))")?;
                 } else {
                     writeln!(
                         file,
@@ -143,25 +136,15 @@ fn emit_trait_impls(file: &mut impl Write, s: &ms::StructDef) -> Result<()> {
                     s.name, stype_suffix
                 )?;
             }
-            ms::TraitImpl::Extends {
-                target,
-                provisional,
-            } => {
+            ms::TraitImpl::Extends { target, provisional } => {
                 if *provisional {
                     writeln!(file, "#[cfg(feature = \"provisional\")]")?;
                 }
-                writeln!(
-                    file,
-                    "unsafe impl Extends<{}<'_>> for {}<'_> {{}}",
-                    target, s.name
-                )?;
+                writeln!(file, "unsafe impl Extends<{}<'_>> for {}<'_> {{}}", target, s.name)?;
             }
         }
     }
-    if s.trait_impls
-        .iter()
-        .any(|t| matches!(t, ms::TraitImpl::Extends { .. }))
-    {
+    if s.trait_impls.iter().any(|t| matches!(t, ms::TraitImpl::Extends { .. })) {
         writeln!(file)?;
     }
     Ok(())
@@ -248,10 +231,7 @@ fn emit_setters(file: &mut impl Write, s: &ms::StructDef, lifetime_spec: &str) -
 
         let is_cstr_array = matches!(&setter.kind, ms::SetterKind::CStrToArray { .. });
         if is_cstr_array {
-            writeln!(
-                file,
-                ") -> core::result::Result<Self, CStrTooLargeForStaticArray> {{"
-            )?;
+            writeln!(file, ") -> core::result::Result<Self, CStrTooLargeForStaticArray> {{")?;
         } else {
             writeln!(file, ") -> Self {{")?;
         }
@@ -260,9 +240,7 @@ fn emit_setters(file: &mut impl Write, s: &ms::StructDef, lifetime_spec: &str) -
             ms::SetterKind::Value { param, assignment } => {
                 emit_value_setter_body(file, s, param, *assignment)?;
             }
-            ms::SetterKind::Array {
-                len_field, params, ..
-            } => {
+            ms::SetterKind::Array { len_field, params, .. } => {
                 emit_array_setter_body(file, s, *len_field, params)?;
             }
             ms::SetterKind::Bitfield {
@@ -283,18 +261,10 @@ fn emit_setters(file: &mut impl Write, s: &ms::StructDef, lifetime_spec: &str) -
                 )?;
             }
             ms::SetterKind::CStrToPtr { param, field } => {
-                writeln!(
-                    file,
-                    "self.{} = {}.as_ptr();",
-                    s.fields[*field].name, param.name
-                )?;
+                writeln!(file, "self.{} = {}.as_ptr();", s.fields[*field].name, param.name)?;
             }
             ms::SetterKind::CStrToArray { param, field } => {
-                writeln!(
-                    file,
-                    "self.{}.write_c_str({})?;",
-                    s.fields[*field].name, param.name
-                )?;
+                writeln!(file, "self.{}.write_c_str({})?;", s.fields[*field].name, param.name)?;
             }
         }
 
@@ -374,11 +344,7 @@ fn emit_array_setter_body(
     if first_required.is_none() {
         write!(file, "self.{len_member_name} = None")?;
         for param in params {
-            write!(
-                file,
-                ".or_else(|| {}.as_deref().map(|s| s.len()))",
-                param.name
-            )?;
+            write!(file, ".or_else(|| {}.as_deref().map(|s| s.len()))", param.name)?;
         }
         writeln!(file, ".unwrap_or(0).try_into().unwrap();")?;
     } else {
@@ -464,8 +430,7 @@ fn emit_optional_array_assignment(
                 "if let Some(s) = {param_name} {{ self.{member_name}[..s.len()].copy_from_slice(s); }}"
             )?;
         }
-        Some(ms::ArrayAssignment::PtrFromSlice { is_const })
-        | Some(ms::ArrayAssignment::PtrFromRef { is_const }) => {
+        Some(ms::ArrayAssignment::PtrFromSlice { is_const }) | Some(ms::ArrayAssignment::PtrFromRef { is_const }) => {
             let (map_expr, null_expr) = if is_const {
                 ("|s| s.as_ptr() as _", "ptr::null()")
             } else {

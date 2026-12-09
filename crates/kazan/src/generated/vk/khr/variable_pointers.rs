@@ -16,11 +16,9 @@ pub(super) mod defs {
     use core::ptr;
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceVariablePointersFeaturesKHR.html>
-    pub type PhysicalDeviceVariablePointersFeaturesKHR<'a> =
-        PhysicalDeviceVariablePointersFeatures<'a>;
+    pub type PhysicalDeviceVariablePointersFeaturesKHR<'a> = PhysicalDeviceVariablePointersFeatures<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceVariablePointerFeaturesKHR.html>
-    pub type PhysicalDeviceVariablePointerFeaturesKHR<'a> =
-        PhysicalDeviceVariablePointersFeatures<'a>;
+    pub type PhysicalDeviceVariablePointerFeaturesKHR<'a> = PhysicalDeviceVariablePointersFeatures<'a>;
 }
 
 #[cfg(feature = "ffi")]
@@ -28,8 +26,6 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceVariablePointersFeaturesKHR =
-        PhysicalDeviceVariablePointersFeaturesKHR<'static>;
-    pub type VkPhysicalDeviceVariablePointerFeaturesKHR =
-        PhysicalDeviceVariablePointerFeaturesKHR<'static>;
+    pub type VkPhysicalDeviceVariablePointersFeaturesKHR = PhysicalDeviceVariablePointersFeaturesKHR<'static>;
+    pub type VkPhysicalDeviceVariablePointerFeaturesKHR = PhysicalDeviceVariablePointerFeaturesKHR<'static>;
 }

@@ -281,17 +281,13 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceCudaKernelLaunchFeaturesNV")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "cuda_kernel_launch_features",
-                    &self.cuda_kernel_launch_features,
-                )
+                .field("cuda_kernel_launch_features", &self.cuda_kernel_launch_features)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceCudaKernelLaunchFeaturesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_CUDA_KERNEL_LAUNCH_FEATURES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_CUDA_KERNEL_LAUNCH_FEATURES_NV;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceCudaKernelLaunchFeaturesNV<'_> {}
@@ -341,14 +337,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceCudaKernelLaunchPropertiesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_CUDA_KERNEL_LAUNCH_PROPERTIES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_CUDA_KERNEL_LAUNCH_PROPERTIES_NV;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceCudaKernelLaunchPropertiesNV<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceCudaKernelLaunchPropertiesNV<'_> {}
 
     impl Default for PhysicalDeviceCudaKernelLaunchPropertiesNV<'_> {
         fn default() -> Self {
@@ -398,11 +390,8 @@ pub(super) mod defs {
         p_function: *mut CudaFunctionNV,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkDestroyCudaModuleNV.html>
-    pub type PFN_vkDestroyCudaModuleNV = unsafe extern "system" fn(
-        device: Device,
-        module: CudaModuleNV,
-        p_allocator: *const AllocationCallbacks<'_>,
-    );
+    pub type PFN_vkDestroyCudaModuleNV =
+        unsafe extern "system" fn(device: Device, module: CudaModuleNV, p_allocator: *const AllocationCallbacks<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkDestroyCudaFunctionNV.html>
     pub type PFN_vkDestroyCudaFunctionNV = unsafe extern "system" fn(
         device: Device,
@@ -410,10 +399,8 @@ pub(super) mod defs {
         p_allocator: *const AllocationCallbacks<'_>,
     );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdCudaLaunchKernelNV.html>
-    pub type PFN_vkCmdCudaLaunchKernelNV = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_launch_info: *const CudaLaunchInfoNV<'_>,
-    );
+    pub type PFN_vkCmdCudaLaunchKernelNV =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_launch_info: *const CudaLaunchInfoNV<'_>);
 }
 
 #[cfg(feature = "ffi")]
@@ -426,10 +413,8 @@ pub(super) mod ffi {
     pub type VkCudaModuleCreateInfoNV = CudaModuleCreateInfoNV<'static>;
     pub type VkCudaFunctionCreateInfoNV = CudaFunctionCreateInfoNV<'static>;
     pub type VkCudaLaunchInfoNV = CudaLaunchInfoNV<'static>;
-    pub type VkPhysicalDeviceCudaKernelLaunchFeaturesNV =
-        PhysicalDeviceCudaKernelLaunchFeaturesNV<'static>;
-    pub type VkPhysicalDeviceCudaKernelLaunchPropertiesNV =
-        PhysicalDeviceCudaKernelLaunchPropertiesNV<'static>;
+    pub type VkPhysicalDeviceCudaKernelLaunchFeaturesNV = PhysicalDeviceCudaKernelLaunchFeaturesNV<'static>;
+    pub type VkPhysicalDeviceCudaKernelLaunchPropertiesNV = PhysicalDeviceCudaKernelLaunchPropertiesNV<'static>;
     impl CudaModuleCreateInfoNV<'_> {
         #[inline]
         pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkCudaModuleCreateInfoNV {
@@ -456,9 +441,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceCudaKernelLaunchPropertiesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceCudaKernelLaunchPropertiesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceCudaKernelLaunchPropertiesNV {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -479,24 +462,12 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                create_cuda_module: transmute(
-                    load(c"vkCreateCudaModuleNV").ok_or(MissingEntryPointError)?,
-                ),
-                get_cuda_module_cache: transmute(
-                    load(c"vkGetCudaModuleCacheNV").ok_or(MissingEntryPointError)?,
-                ),
-                create_cuda_function: transmute(
-                    load(c"vkCreateCudaFunctionNV").ok_or(MissingEntryPointError)?,
-                ),
-                destroy_cuda_module: transmute(
-                    load(c"vkDestroyCudaModuleNV").ok_or(MissingEntryPointError)?,
-                ),
-                destroy_cuda_function: transmute(
-                    load(c"vkDestroyCudaFunctionNV").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_cuda_launch_kernel: transmute(
-                    load(c"vkCmdCudaLaunchKernelNV").ok_or(MissingEntryPointError)?,
-                ),
+                create_cuda_module: transmute(load(c"vkCreateCudaModuleNV").ok_or(MissingEntryPointError)?),
+                get_cuda_module_cache: transmute(load(c"vkGetCudaModuleCacheNV").ok_or(MissingEntryPointError)?),
+                create_cuda_function: transmute(load(c"vkCreateCudaFunctionNV").ok_or(MissingEntryPointError)?),
+                destroy_cuda_module: transmute(load(c"vkDestroyCudaModuleNV").ok_or(MissingEntryPointError)?),
+                destroy_cuda_function: transmute(load(c"vkDestroyCudaFunctionNV").ok_or(MissingEntryPointError)?),
+                cmd_cuda_launch_kernel: transmute(load(c"vkCmdCudaLaunchKernelNV").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -513,12 +484,7 @@ impl DeviceFn {
     ) -> crate::Result<CudaModuleNV> {
         unsafe {
             let mut module = core::mem::MaybeUninit::uninit();
-            let result = (self.create_cuda_module)(
-                device,
-                create_info,
-                allocator.to_raw_ptr(),
-                module.as_mut_ptr(),
-            );
+            let result = (self.create_cuda_module)(device, create_info, allocator.to_raw_ptr(), module.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(module.assume_init()),
@@ -537,8 +503,7 @@ impl DeviceFn {
     ) -> crate::Result<()> {
         unsafe {
             let call = |cache_size, cache_data| {
-                let result =
-                    (self.get_cuda_module_cache)(device, module, cache_size, cache_data as _);
+                let result = (self.get_cuda_module_cache)(device, module, cache_size, cache_data as _);
 
                 match result {
                     VkResult::SUCCESS => Ok(()),
@@ -567,12 +532,8 @@ impl DeviceFn {
     ) -> crate::Result<CudaFunctionNV> {
         unsafe {
             let mut function = core::mem::MaybeUninit::uninit();
-            let result = (self.create_cuda_function)(
-                device,
-                create_info,
-                allocator.to_raw_ptr(),
-                function.as_mut_ptr(),
-            );
+            let result =
+                (self.create_cuda_function)(device, create_info, allocator.to_raw_ptr(), function.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(function.assume_init()),
@@ -605,11 +566,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdCudaLaunchKernelNV.html>
     #[inline]
-    pub unsafe fn cmd_cuda_launch_kernel(
-        &self,
-        command_buffer: CommandBuffer,
-        launch_info: &CudaLaunchInfoNV<'_>,
-    ) {
+    pub unsafe fn cmd_cuda_launch_kernel(&self, command_buffer: CommandBuffer, launch_info: &CudaLaunchInfoNV<'_>) {
         unsafe { (self.cmd_cuda_launch_kernel)(command_buffer, launch_info) }
     }
 }

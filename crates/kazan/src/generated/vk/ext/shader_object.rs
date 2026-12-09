@@ -22,8 +22,7 @@ pub(super) mod defs {
     );
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkShaderRequiredSubgroupSizeCreateInfoEXT.html>
-    pub type ShaderRequiredSubgroupSizeCreateInfoEXT<'a> =
-        PipelineShaderStageRequiredSubgroupSizeCreateInfo<'a>;
+    pub type ShaderRequiredSubgroupSizeCreateInfoEXT<'a> = PipelineShaderStageRequiredSubgroupSizeCreateInfo<'a>;
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceShaderObjectFeaturesEXT.html>
     #[repr(C)]
@@ -48,8 +47,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderObjectFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_OBJECT_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_OBJECT_FEATURES_EXT;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceShaderObjectFeaturesEXT<'_> {}
@@ -99,8 +97,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderObjectPropertiesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_OBJECT_PROPERTIES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_OBJECT_PROPERTIES_EXT;
     }
 
     unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceShaderObjectPropertiesEXT<'_> {}
@@ -247,20 +244,14 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn push_constant_ranges(
-            mut self,
-            push_constant_ranges: &'a [PushConstantRange],
-        ) -> Self {
+        pub fn push_constant_ranges(mut self, push_constant_ranges: &'a [PushConstantRange]) -> Self {
             self.push_constant_range_count = push_constant_ranges.len().try_into().unwrap();
             self.p_push_constant_ranges = push_constant_ranges.as_ptr() as _;
             self
         }
 
         #[inline]
-        pub fn specialization_info(
-            mut self,
-            specialization_info: &'a SpecializationInfo<'a>,
-        ) -> Self {
+        pub fn specialization_info(mut self, specialization_info: &'a SpecializationInfo<'a>) -> Self {
             self.p_specialization_info = specialization_info;
             self
         }
@@ -314,18 +305,12 @@ pub(super) mod defs {
                     ShaderCreateFlagBitsEXT::INSTRUMENT_SHADER_ARM.0,
                     "INSTRUMENT_SHADER_ARM",
                 ),
-                (
-                    ShaderCreateFlagBitsEXT::DESCRIPTOR_HEAP_EXT.0,
-                    "DESCRIPTOR_HEAP_EXT",
-                ),
+                (ShaderCreateFlagBitsEXT::DESCRIPTOR_HEAP_EXT.0, "DESCRIPTOR_HEAP_EXT"),
                 (
                     ShaderCreateFlagBitsEXT::INDIRECT_BINDABLE_EXT.0,
                     "INDIRECT_BINDABLE_EXT",
                 ),
-                (
-                    ShaderCreateFlagBitsEXT::_64_INDEXING_EXT.0,
-                    "_64_INDEXING_EXT",
-                ),
+                (ShaderCreateFlagBitsEXT::_64_INDEXING_EXT.0, "_64_INDEXING_EXT"),
                 (
                     ShaderCreateFlagBitsEXT::ALLOW_VARYING_SUBGROUP_SIZE_EXT.0,
                     "ALLOW_VARYING_SUBGROUP_SIZE_EXT",
@@ -334,14 +319,8 @@ pub(super) mod defs {
                     ShaderCreateFlagBitsEXT::REQUIRE_FULL_SUBGROUPS_EXT.0,
                     "REQUIRE_FULL_SUBGROUPS_EXT",
                 ),
-                (
-                    ShaderCreateFlagBitsEXT::NO_TASK_SHADER_EXT.0,
-                    "NO_TASK_SHADER_EXT",
-                ),
-                (
-                    ShaderCreateFlagBitsEXT::DISPATCH_BASE_EXT.0,
-                    "DISPATCH_BASE_EXT",
-                ),
+                (ShaderCreateFlagBitsEXT::NO_TASK_SHADER_EXT.0, "NO_TASK_SHADER_EXT"),
+                (ShaderCreateFlagBitsEXT::DISPATCH_BASE_EXT.0, "DISPATCH_BASE_EXT"),
                 (
                     ShaderCreateFlagBitsEXT::FRAGMENT_SHADING_RATE_ATTACHMENT_EXT.0,
                     "FRAGMENT_SHADING_RATE_ATTACHMENT_EXT",
@@ -350,10 +329,7 @@ pub(super) mod defs {
                     ShaderCreateFlagBitsEXT::FRAGMENT_DENSITY_MAP_ATTACHMENT_EXT.0,
                     "FRAGMENT_DENSITY_MAP_ATTACHMENT_EXT",
                 ),
-                (
-                    ShaderCreateFlagBitsEXT::INDEPENDENT_SETS_KHR.0,
-                    "INDEPENDENT_SETS_KHR",
-                ),
+                (ShaderCreateFlagBitsEXT::INDEPENDENT_SETS_KHR.0, "INDEPENDENT_SETS_KHR"),
                 (
                     ShaderCreateFlagBitsEXT::OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_EXT.0,
                     "OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_EXT",
@@ -409,12 +385,8 @@ pub(super) mod defs {
                 Self::REQUIRE_FULL_SUBGROUPS_EXT => Some("REQUIRE_FULL_SUBGROUPS_EXT"),
                 Self::NO_TASK_SHADER_EXT => Some("NO_TASK_SHADER_EXT"),
                 Self::DISPATCH_BASE_EXT => Some("DISPATCH_BASE_EXT"),
-                Self::FRAGMENT_SHADING_RATE_ATTACHMENT_EXT => {
-                    Some("FRAGMENT_SHADING_RATE_ATTACHMENT_EXT")
-                }
-                Self::FRAGMENT_DENSITY_MAP_ATTACHMENT_EXT => {
-                    Some("FRAGMENT_DENSITY_MAP_ATTACHMENT_EXT")
-                }
+                Self::FRAGMENT_SHADING_RATE_ATTACHMENT_EXT => Some("FRAGMENT_SHADING_RATE_ATTACHMENT_EXT"),
+                Self::FRAGMENT_DENSITY_MAP_ATTACHMENT_EXT => Some("FRAGMENT_DENSITY_MAP_ATTACHMENT_EXT"),
                 Self::INDEPENDENT_SETS_KHR => Some("INDEPENDENT_SETS_KHR"),
                 Self::OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_EXT => {
                     Some("OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_EXT")
@@ -438,11 +410,8 @@ pub(super) mod defs {
         p_shaders: *mut ShaderEXT,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkDestroyShaderEXT.html>
-    pub type PFN_vkDestroyShaderEXT = unsafe extern "system" fn(
-        device: Device,
-        shader: ShaderEXT,
-        p_allocator: *const AllocationCallbacks<'_>,
-    );
+    pub type PFN_vkDestroyShaderEXT =
+        unsafe extern "system" fn(device: Device, shader: ShaderEXT, p_allocator: *const AllocationCallbacks<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetShaderBinaryDataEXT.html>
     pub type PFN_vkGetShaderBinaryDataEXT = unsafe extern "system" fn(
         device: Device,
@@ -471,16 +440,13 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkShaderEXT = ShaderEXT;
-    pub type VkPhysicalDeviceShaderObjectFeaturesEXT =
-        PhysicalDeviceShaderObjectFeaturesEXT<'static>;
-    pub type VkPhysicalDeviceShaderObjectPropertiesEXT =
-        PhysicalDeviceShaderObjectPropertiesEXT<'static>;
+    pub type VkPhysicalDeviceShaderObjectFeaturesEXT = PhysicalDeviceShaderObjectFeaturesEXT<'static>;
+    pub type VkPhysicalDeviceShaderObjectPropertiesEXT = PhysicalDeviceShaderObjectPropertiesEXT<'static>;
     pub type VkShaderCreateInfoEXT = ShaderCreateInfoEXT<'static>;
     pub type VkShaderCodeTypeEXT = ShaderCodeTypeEXT;
     pub type VkShaderCreateFlagsEXT = ShaderCreateFlagsEXT;
     pub type VkShaderCreateFlagBitsEXT = ShaderCreateFlagBitsEXT;
-    pub type VkShaderRequiredSubgroupSizeCreateInfoEXT =
-        ShaderRequiredSubgroupSizeCreateInfoEXT<'static>;
+    pub type VkShaderRequiredSubgroupSizeCreateInfoEXT = ShaderRequiredSubgroupSizeCreateInfoEXT<'static>;
     impl PhysicalDeviceShaderObjectFeaturesEXT<'_> {
         #[inline]
         pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceShaderObjectFeaturesEXT {
@@ -537,8 +503,7 @@ pub struct DeviceFn {
     cmd_set_color_write_mask: PFN_vkCmdSetColorWriteMaskEXT,
     cmd_set_rasterization_stream: Option<PFN_vkCmdSetRasterizationStreamEXT>,
     cmd_set_conservative_rasterization_mode: Option<PFN_vkCmdSetConservativeRasterizationModeEXT>,
-    cmd_set_extra_primitive_overestimation_size:
-        Option<PFN_vkCmdSetExtraPrimitiveOverestimationSizeEXT>,
+    cmd_set_extra_primitive_overestimation_size: Option<PFN_vkCmdSetExtraPrimitiveOverestimationSizeEXT>,
     cmd_set_depth_clip_enable: Option<PFN_vkCmdSetDepthClipEnableEXT>,
     cmd_set_sample_locations_enable: Option<PFN_vkCmdSetSampleLocationsEnableEXT>,
     cmd_set_color_blend_advanced: Option<PFN_vkCmdSetColorBlendAdvancedEXT>,
@@ -554,8 +519,7 @@ pub struct DeviceFn {
     cmd_set_coverage_modulation_table_enable: Option<PFN_vkCmdSetCoverageModulationTableEnableNV>,
     cmd_set_coverage_modulation_table: Option<PFN_vkCmdSetCoverageModulationTableNV>,
     cmd_set_shading_rate_image_enable: Option<PFN_vkCmdSetShadingRateImageEnableNV>,
-    cmd_set_representative_fragment_test_enable:
-        Option<PFN_vkCmdSetRepresentativeFragmentTestEnableNV>,
+    cmd_set_representative_fragment_test_enable: Option<PFN_vkCmdSetRepresentativeFragmentTestEnableNV>,
     cmd_set_coverage_reduction_mode: Option<PFN_vkCmdSetCoverageReductionModeNV>,
     cmd_set_depth_clamp_range: Option<PFN_vkCmdSetDepthClampRangeEXT>,
 }
@@ -566,24 +530,12 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                create_shaders: transmute(
-                    load(c"vkCreateShadersEXT").ok_or(MissingEntryPointError)?,
-                ),
-                destroy_shader: transmute(
-                    load(c"vkDestroyShaderEXT").ok_or(MissingEntryPointError)?,
-                ),
-                get_shader_binary_data: transmute(
-                    load(c"vkGetShaderBinaryDataEXT").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_bind_shaders: transmute(
-                    load(c"vkCmdBindShadersEXT").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_set_cull_mode: transmute(
-                    load(c"vkCmdSetCullModeEXT").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_set_front_face: transmute(
-                    load(c"vkCmdSetFrontFaceEXT").ok_or(MissingEntryPointError)?,
-                ),
+                create_shaders: transmute(load(c"vkCreateShadersEXT").ok_or(MissingEntryPointError)?),
+                destroy_shader: transmute(load(c"vkDestroyShaderEXT").ok_or(MissingEntryPointError)?),
+                get_shader_binary_data: transmute(load(c"vkGetShaderBinaryDataEXT").ok_or(MissingEntryPointError)?),
+                cmd_bind_shaders: transmute(load(c"vkCmdBindShadersEXT").ok_or(MissingEntryPointError)?),
+                cmd_set_cull_mode: transmute(load(c"vkCmdSetCullModeEXT").ok_or(MissingEntryPointError)?),
+                cmd_set_front_face: transmute(load(c"vkCmdSetFrontFaceEXT").ok_or(MissingEntryPointError)?),
                 cmd_set_primitive_topology: transmute(
                     load(c"vkCmdSetPrimitiveTopologyEXT").ok_or(MissingEntryPointError)?,
                 ),
@@ -593,30 +545,22 @@ impl LoadDeviceFn for DeviceFn {
                 cmd_set_scissor_with_count: transmute(
                     load(c"vkCmdSetScissorWithCountEXT").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_bind_vertex_buffers2: transmute(
-                    load(c"vkCmdBindVertexBuffers2EXT").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_bind_vertex_buffers2: transmute(load(c"vkCmdBindVertexBuffers2EXT").ok_or(MissingEntryPointError)?),
                 cmd_set_depth_test_enable: transmute(
                     load(c"vkCmdSetDepthTestEnableEXT").ok_or(MissingEntryPointError)?,
                 ),
                 cmd_set_depth_write_enable: transmute(
                     load(c"vkCmdSetDepthWriteEnableEXT").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_set_depth_compare_op: transmute(
-                    load(c"vkCmdSetDepthCompareOpEXT").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_set_depth_compare_op: transmute(load(c"vkCmdSetDepthCompareOpEXT").ok_or(MissingEntryPointError)?),
                 cmd_set_depth_bounds_test_enable: transmute(
                     load(c"vkCmdSetDepthBoundsTestEnableEXT").ok_or(MissingEntryPointError)?,
                 ),
                 cmd_set_stencil_test_enable: transmute(
                     load(c"vkCmdSetStencilTestEnableEXT").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_set_stencil_op: transmute(
-                    load(c"vkCmdSetStencilOpEXT").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_set_vertex_input: transmute(
-                    load(c"vkCmdSetVertexInputEXT").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_set_stencil_op: transmute(load(c"vkCmdSetStencilOpEXT").ok_or(MissingEntryPointError)?),
+                cmd_set_vertex_input: transmute(load(c"vkCmdSetVertexInputEXT").ok_or(MissingEntryPointError)?),
                 cmd_set_patch_control_points: transmute(
                     load(c"vkCmdSetPatchControlPointsEXT").ok_or(MissingEntryPointError)?,
                 ),
@@ -626,9 +570,7 @@ impl LoadDeviceFn for DeviceFn {
                 cmd_set_depth_bias_enable: transmute(
                     load(c"vkCmdSetDepthBiasEnableEXT").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_set_logic_op: transmute(
-                    load(c"vkCmdSetLogicOpEXT").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_set_logic_op: transmute(load(c"vkCmdSetLogicOpEXT").ok_or(MissingEntryPointError)?),
                 cmd_set_primitive_restart_enable: transmute(
                     load(c"vkCmdSetPrimitiveRestartEnableEXT").ok_or(MissingEntryPointError)?,
                 ),
@@ -638,81 +580,49 @@ impl LoadDeviceFn for DeviceFn {
                 cmd_set_depth_clamp_enable: transmute(
                     load(c"vkCmdSetDepthClampEnableEXT").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_set_polygon_mode: transmute(
-                    load(c"vkCmdSetPolygonModeEXT").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_set_polygon_mode: transmute(load(c"vkCmdSetPolygonModeEXT").ok_or(MissingEntryPointError)?),
                 cmd_set_rasterization_samples: transmute(
                     load(c"vkCmdSetRasterizationSamplesEXT").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_set_sample_mask: transmute(
-                    load(c"vkCmdSetSampleMaskEXT").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_set_sample_mask: transmute(load(c"vkCmdSetSampleMaskEXT").ok_or(MissingEntryPointError)?),
                 cmd_set_alpha_to_coverage_enable: transmute(
                     load(c"vkCmdSetAlphaToCoverageEnableEXT").ok_or(MissingEntryPointError)?,
                 ),
                 cmd_set_alpha_to_one_enable: transmute(
                     load(c"vkCmdSetAlphaToOneEnableEXT").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_set_logic_op_enable: transmute(
-                    load(c"vkCmdSetLogicOpEnableEXT").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_set_logic_op_enable: transmute(load(c"vkCmdSetLogicOpEnableEXT").ok_or(MissingEntryPointError)?),
                 cmd_set_color_blend_enable: transmute(
                     load(c"vkCmdSetColorBlendEnableEXT").ok_or(MissingEntryPointError)?,
                 ),
                 cmd_set_color_blend_equation: transmute(
                     load(c"vkCmdSetColorBlendEquationEXT").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_set_color_write_mask: transmute(
-                    load(c"vkCmdSetColorWriteMaskEXT").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_set_color_write_mask: transmute(load(c"vkCmdSetColorWriteMaskEXT").ok_or(MissingEntryPointError)?),
                 cmd_set_rasterization_stream: transmute(load(c"vkCmdSetRasterizationStreamEXT")),
-                cmd_set_conservative_rasterization_mode: transmute(load(
-                    c"vkCmdSetConservativeRasterizationModeEXT",
-                )),
+                cmd_set_conservative_rasterization_mode: transmute(load(c"vkCmdSetConservativeRasterizationModeEXT")),
                 cmd_set_extra_primitive_overestimation_size: transmute(load(
                     c"vkCmdSetExtraPrimitiveOverestimationSizeEXT",
                 )),
                 cmd_set_depth_clip_enable: transmute(load(c"vkCmdSetDepthClipEnableEXT")),
-                cmd_set_sample_locations_enable: transmute(load(
-                    c"vkCmdSetSampleLocationsEnableEXT",
-                )),
+                cmd_set_sample_locations_enable: transmute(load(c"vkCmdSetSampleLocationsEnableEXT")),
                 cmd_set_color_blend_advanced: transmute(load(c"vkCmdSetColorBlendAdvancedEXT")),
                 cmd_set_provoking_vertex_mode: transmute(load(c"vkCmdSetProvokingVertexModeEXT")),
-                cmd_set_line_rasterization_mode: transmute(load(
-                    c"vkCmdSetLineRasterizationModeEXT",
-                )),
+                cmd_set_line_rasterization_mode: transmute(load(c"vkCmdSetLineRasterizationModeEXT")),
                 cmd_set_line_stipple_enable: transmute(load(c"vkCmdSetLineStippleEnableEXT")),
-                cmd_set_depth_clip_negative_one_to_one: transmute(load(
-                    c"vkCmdSetDepthClipNegativeOneToOneEXT",
-                )),
-                cmd_set_viewport_w_scaling_enable: transmute(load(
-                    c"vkCmdSetViewportWScalingEnableNV",
-                )),
+                cmd_set_depth_clip_negative_one_to_one: transmute(load(c"vkCmdSetDepthClipNegativeOneToOneEXT")),
+                cmd_set_viewport_w_scaling_enable: transmute(load(c"vkCmdSetViewportWScalingEnableNV")),
                 cmd_set_viewport_swizzle: transmute(load(c"vkCmdSetViewportSwizzleNV")),
-                cmd_set_coverage_to_color_enable: transmute(load(
-                    c"vkCmdSetCoverageToColorEnableNV",
-                )),
-                cmd_set_coverage_to_color_location: transmute(load(
-                    c"vkCmdSetCoverageToColorLocationNV",
-                )),
-                cmd_set_coverage_modulation_mode: transmute(load(
-                    c"vkCmdSetCoverageModulationModeNV",
-                )),
-                cmd_set_coverage_modulation_table_enable: transmute(load(
-                    c"vkCmdSetCoverageModulationTableEnableNV",
-                )),
-                cmd_set_coverage_modulation_table: transmute(load(
-                    c"vkCmdSetCoverageModulationTableNV",
-                )),
-                cmd_set_shading_rate_image_enable: transmute(load(
-                    c"vkCmdSetShadingRateImageEnableNV",
-                )),
+                cmd_set_coverage_to_color_enable: transmute(load(c"vkCmdSetCoverageToColorEnableNV")),
+                cmd_set_coverage_to_color_location: transmute(load(c"vkCmdSetCoverageToColorLocationNV")),
+                cmd_set_coverage_modulation_mode: transmute(load(c"vkCmdSetCoverageModulationModeNV")),
+                cmd_set_coverage_modulation_table_enable: transmute(load(c"vkCmdSetCoverageModulationTableEnableNV")),
+                cmd_set_coverage_modulation_table: transmute(load(c"vkCmdSetCoverageModulationTableNV")),
+                cmd_set_shading_rate_image_enable: transmute(load(c"vkCmdSetShadingRateImageEnableNV")),
                 cmd_set_representative_fragment_test_enable: transmute(load(
                     c"vkCmdSetRepresentativeFragmentTestEnableNV",
                 )),
-                cmd_set_coverage_reduction_mode: transmute(load(
-                    c"vkCmdSetCoverageReductionModeNV",
-                )),
+                cmd_set_coverage_reduction_mode: transmute(load(c"vkCmdSetCoverageReductionModeNV")),
                 cmd_set_depth_clamp_range: transmute(load(c"vkCmdSetDepthClampRangeEXT")),
             })
         }
@@ -807,11 +717,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCullModeEXT.html>
     #[inline]
-    pub unsafe fn cmd_set_cull_mode(
-        &self,
-        command_buffer: CommandBuffer,
-        cull_mode: CullModeFlags,
-    ) {
+    pub unsafe fn cmd_set_cull_mode(&self, command_buffer: CommandBuffer, cull_mode: CullModeFlags) {
         unsafe { (self.cmd_set_cull_mode)(command_buffer, cull_mode) }
     }
 
@@ -833,11 +739,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetViewportWithCountEXT.html>
     #[inline]
-    pub unsafe fn cmd_set_viewport_with_count(
-        &self,
-        command_buffer: CommandBuffer,
-        viewports: &[Viewport],
-    ) {
+    pub unsafe fn cmd_set_viewport_with_count(&self, command_buffer: CommandBuffer, viewports: &[Viewport]) {
         unsafe {
             (self.cmd_set_viewport_with_count)(
                 command_buffer,
@@ -849,11 +751,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetScissorWithCountEXT.html>
     #[inline]
-    pub unsafe fn cmd_set_scissor_with_count(
-        &self,
-        command_buffer: CommandBuffer,
-        scissors: &[Rect2D],
-    ) {
+    pub unsafe fn cmd_set_scissor_with_count(&self, command_buffer: CommandBuffer, scissors: &[Rect2D]) {
         unsafe {
             (self.cmd_set_scissor_with_count)(
                 command_buffer,
@@ -892,31 +790,19 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetDepthTestEnableEXT.html>
     #[inline]
-    pub unsafe fn cmd_set_depth_test_enable(
-        &self,
-        command_buffer: CommandBuffer,
-        depth_test_enable: bool,
-    ) {
+    pub unsafe fn cmd_set_depth_test_enable(&self, command_buffer: CommandBuffer, depth_test_enable: bool) {
         unsafe { (self.cmd_set_depth_test_enable)(command_buffer, depth_test_enable.into()) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetDepthWriteEnableEXT.html>
     #[inline]
-    pub unsafe fn cmd_set_depth_write_enable(
-        &self,
-        command_buffer: CommandBuffer,
-        depth_write_enable: bool,
-    ) {
+    pub unsafe fn cmd_set_depth_write_enable(&self, command_buffer: CommandBuffer, depth_write_enable: bool) {
         unsafe { (self.cmd_set_depth_write_enable)(command_buffer, depth_write_enable.into()) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetDepthCompareOpEXT.html>
     #[inline]
-    pub unsafe fn cmd_set_depth_compare_op(
-        &self,
-        command_buffer: CommandBuffer,
-        depth_compare_op: CompareOp,
-    ) {
+    pub unsafe fn cmd_set_depth_compare_op(&self, command_buffer: CommandBuffer, depth_compare_op: CompareOp) {
         unsafe { (self.cmd_set_depth_compare_op)(command_buffer, depth_compare_op) }
     }
 
@@ -927,18 +813,12 @@ impl DeviceFn {
         command_buffer: CommandBuffer,
         depth_bounds_test_enable: bool,
     ) {
-        unsafe {
-            (self.cmd_set_depth_bounds_test_enable)(command_buffer, depth_bounds_test_enable.into())
-        }
+        unsafe { (self.cmd_set_depth_bounds_test_enable)(command_buffer, depth_bounds_test_enable.into()) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetStencilTestEnableEXT.html>
     #[inline]
-    pub unsafe fn cmd_set_stencil_test_enable(
-        &self,
-        command_buffer: CommandBuffer,
-        stencil_test_enable: bool,
-    ) {
+    pub unsafe fn cmd_set_stencil_test_enable(&self, command_buffer: CommandBuffer, stencil_test_enable: bool) {
         unsafe { (self.cmd_set_stencil_test_enable)(command_buffer, stencil_test_enable.into()) }
     }
 
@@ -953,16 +833,7 @@ impl DeviceFn {
         depth_fail_op: StencilOp,
         compare_op: CompareOp,
     ) {
-        unsafe {
-            (self.cmd_set_stencil_op)(
-                command_buffer,
-                face_mask,
-                fail_op,
-                pass_op,
-                depth_fail_op,
-                compare_op,
-            )
-        }
+        unsafe { (self.cmd_set_stencil_op)(command_buffer, face_mask, fail_op, pass_op, depth_fail_op, compare_op) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetVertexInputEXT.html>
@@ -986,11 +857,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetPatchControlPointsEXT.html>
     #[inline]
-    pub unsafe fn cmd_set_patch_control_points(
-        &self,
-        command_buffer: CommandBuffer,
-        patch_control_points: u32,
-    ) {
+    pub unsafe fn cmd_set_patch_control_points(&self, command_buffer: CommandBuffer, patch_control_points: u32) {
         unsafe { (self.cmd_set_patch_control_points)(command_buffer, patch_control_points) }
     }
 
@@ -1001,21 +868,12 @@ impl DeviceFn {
         command_buffer: CommandBuffer,
         rasterizer_discard_enable: bool,
     ) {
-        unsafe {
-            (self.cmd_set_rasterizer_discard_enable)(
-                command_buffer,
-                rasterizer_discard_enable.into(),
-            )
-        }
+        unsafe { (self.cmd_set_rasterizer_discard_enable)(command_buffer, rasterizer_discard_enable.into()) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetDepthBiasEnableEXT.html>
     #[inline]
-    pub unsafe fn cmd_set_depth_bias_enable(
-        &self,
-        command_buffer: CommandBuffer,
-        depth_bias_enable: bool,
-    ) {
+    pub unsafe fn cmd_set_depth_bias_enable(&self, command_buffer: CommandBuffer, depth_bias_enable: bool) {
         unsafe { (self.cmd_set_depth_bias_enable)(command_buffer, depth_bias_enable.into()) }
     }
 
@@ -1032,9 +890,7 @@ impl DeviceFn {
         command_buffer: CommandBuffer,
         primitive_restart_enable: bool,
     ) {
-        unsafe {
-            (self.cmd_set_primitive_restart_enable)(command_buffer, primitive_restart_enable.into())
-        }
+        unsafe { (self.cmd_set_primitive_restart_enable)(command_buffer, primitive_restart_enable.into()) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetTessellationDomainOriginEXT.html>
@@ -1049,21 +905,13 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetDepthClampEnableEXT.html>
     #[inline]
-    pub unsafe fn cmd_set_depth_clamp_enable(
-        &self,
-        command_buffer: CommandBuffer,
-        depth_clamp_enable: bool,
-    ) {
+    pub unsafe fn cmd_set_depth_clamp_enable(&self, command_buffer: CommandBuffer, depth_clamp_enable: bool) {
         unsafe { (self.cmd_set_depth_clamp_enable)(command_buffer, depth_clamp_enable.into()) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetPolygonModeEXT.html>
     #[inline]
-    pub unsafe fn cmd_set_polygon_mode(
-        &self,
-        command_buffer: CommandBuffer,
-        polygon_mode: PolygonMode,
-    ) {
+    pub unsafe fn cmd_set_polygon_mode(&self, command_buffer: CommandBuffer, polygon_mode: PolygonMode) {
         unsafe { (self.cmd_set_polygon_mode)(command_buffer, polygon_mode) }
     }
 
@@ -1095,28 +943,18 @@ impl DeviceFn {
         command_buffer: CommandBuffer,
         alpha_to_coverage_enable: bool,
     ) {
-        unsafe {
-            (self.cmd_set_alpha_to_coverage_enable)(command_buffer, alpha_to_coverage_enable.into())
-        }
+        unsafe { (self.cmd_set_alpha_to_coverage_enable)(command_buffer, alpha_to_coverage_enable.into()) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetAlphaToOneEnableEXT.html>
     #[inline]
-    pub unsafe fn cmd_set_alpha_to_one_enable(
-        &self,
-        command_buffer: CommandBuffer,
-        alpha_to_one_enable: bool,
-    ) {
+    pub unsafe fn cmd_set_alpha_to_one_enable(&self, command_buffer: CommandBuffer, alpha_to_one_enable: bool) {
         unsafe { (self.cmd_set_alpha_to_one_enable)(command_buffer, alpha_to_one_enable.into()) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetLogicOpEnableEXT.html>
     #[inline]
-    pub unsafe fn cmd_set_logic_op_enable(
-        &self,
-        command_buffer: CommandBuffer,
-        logic_op_enable: bool,
-    ) {
+    pub unsafe fn cmd_set_logic_op_enable(&self, command_buffer: CommandBuffer, logic_op_enable: bool) {
         unsafe { (self.cmd_set_logic_op_enable)(command_buffer, logic_op_enable.into()) }
     }
 
@@ -1176,14 +1014,8 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetRasterizationStreamEXT.html>
     #[inline]
-    pub unsafe fn cmd_set_rasterization_stream(
-        &self,
-        command_buffer: CommandBuffer,
-        rasterization_stream: u32,
-    ) {
-        unsafe {
-            (self.cmd_set_rasterization_stream.unwrap())(command_buffer, rasterization_stream)
-        }
+    pub unsafe fn cmd_set_rasterization_stream(&self, command_buffer: CommandBuffer, rasterization_stream: u32) {
+        unsafe { (self.cmd_set_rasterization_stream.unwrap())(command_buffer, rasterization_stream) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetConservativeRasterizationModeEXT.html>
@@ -1194,10 +1026,7 @@ impl DeviceFn {
         conservative_rasterization_mode: ConservativeRasterizationModeEXT,
     ) {
         unsafe {
-            (self.cmd_set_conservative_rasterization_mode.unwrap())(
-                command_buffer,
-                conservative_rasterization_mode,
-            )
+            (self.cmd_set_conservative_rasterization_mode.unwrap())(command_buffer, conservative_rasterization_mode)
         }
     }
 
@@ -1218,29 +1047,14 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetDepthClipEnableEXT.html>
     #[inline]
-    pub unsafe fn cmd_set_depth_clip_enable(
-        &self,
-        command_buffer: CommandBuffer,
-        depth_clip_enable: bool,
-    ) {
-        unsafe {
-            (self.cmd_set_depth_clip_enable.unwrap())(command_buffer, depth_clip_enable.into())
-        }
+    pub unsafe fn cmd_set_depth_clip_enable(&self, command_buffer: CommandBuffer, depth_clip_enable: bool) {
+        unsafe { (self.cmd_set_depth_clip_enable.unwrap())(command_buffer, depth_clip_enable.into()) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetSampleLocationsEnableEXT.html>
     #[inline]
-    pub unsafe fn cmd_set_sample_locations_enable(
-        &self,
-        command_buffer: CommandBuffer,
-        sample_locations_enable: bool,
-    ) {
-        unsafe {
-            (self.cmd_set_sample_locations_enable.unwrap())(
-                command_buffer,
-                sample_locations_enable.into(),
-            )
-        }
+    pub unsafe fn cmd_set_sample_locations_enable(&self, command_buffer: CommandBuffer, sample_locations_enable: bool) {
+        unsafe { (self.cmd_set_sample_locations_enable.unwrap())(command_buffer, sample_locations_enable.into()) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetColorBlendAdvancedEXT.html>
@@ -1268,9 +1082,7 @@ impl DeviceFn {
         command_buffer: CommandBuffer,
         provoking_vertex_mode: ProvokingVertexModeEXT,
     ) {
-        unsafe {
-            (self.cmd_set_provoking_vertex_mode.unwrap())(command_buffer, provoking_vertex_mode)
-        }
+        unsafe { (self.cmd_set_provoking_vertex_mode.unwrap())(command_buffer, provoking_vertex_mode) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetLineRasterizationModeEXT.html>
@@ -1280,21 +1092,13 @@ impl DeviceFn {
         command_buffer: CommandBuffer,
         line_rasterization_mode: LineRasterizationModeEXT,
     ) {
-        unsafe {
-            (self.cmd_set_line_rasterization_mode.unwrap())(command_buffer, line_rasterization_mode)
-        }
+        unsafe { (self.cmd_set_line_rasterization_mode.unwrap())(command_buffer, line_rasterization_mode) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetLineStippleEnableEXT.html>
     #[inline]
-    pub unsafe fn cmd_set_line_stipple_enable(
-        &self,
-        command_buffer: CommandBuffer,
-        stippled_line_enable: bool,
-    ) {
-        unsafe {
-            (self.cmd_set_line_stipple_enable.unwrap())(command_buffer, stippled_line_enable.into())
-        }
+    pub unsafe fn cmd_set_line_stipple_enable(&self, command_buffer: CommandBuffer, stippled_line_enable: bool) {
+        unsafe { (self.cmd_set_line_stipple_enable.unwrap())(command_buffer, stippled_line_enable.into()) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetDepthClipNegativeOneToOneEXT.html>
@@ -1304,12 +1108,7 @@ impl DeviceFn {
         command_buffer: CommandBuffer,
         negative_one_to_one: bool,
     ) {
-        unsafe {
-            (self.cmd_set_depth_clip_negative_one_to_one.unwrap())(
-                command_buffer,
-                negative_one_to_one.into(),
-            )
-        }
+        unsafe { (self.cmd_set_depth_clip_negative_one_to_one.unwrap())(command_buffer, negative_one_to_one.into()) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetViewportWScalingEnableNV.html>
@@ -1319,12 +1118,7 @@ impl DeviceFn {
         command_buffer: CommandBuffer,
         viewport_w_scaling_enable: bool,
     ) {
-        unsafe {
-            (self.cmd_set_viewport_w_scaling_enable.unwrap())(
-                command_buffer,
-                viewport_w_scaling_enable.into(),
-            )
-        }
+        unsafe { (self.cmd_set_viewport_w_scaling_enable.unwrap())(command_buffer, viewport_w_scaling_enable.into()) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetViewportSwizzleNV.html>
@@ -1352,12 +1146,7 @@ impl DeviceFn {
         command_buffer: CommandBuffer,
         coverage_to_color_enable: bool,
     ) {
-        unsafe {
-            (self.cmd_set_coverage_to_color_enable.unwrap())(
-                command_buffer,
-                coverage_to_color_enable.into(),
-            )
-        }
+        unsafe { (self.cmd_set_coverage_to_color_enable.unwrap())(command_buffer, coverage_to_color_enable.into()) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCoverageToColorLocationNV.html>
@@ -1367,12 +1156,7 @@ impl DeviceFn {
         command_buffer: CommandBuffer,
         coverage_to_color_location: u32,
     ) {
-        unsafe {
-            (self.cmd_set_coverage_to_color_location.unwrap())(
-                command_buffer,
-                coverage_to_color_location,
-            )
-        }
+        unsafe { (self.cmd_set_coverage_to_color_location.unwrap())(command_buffer, coverage_to_color_location) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCoverageModulationModeNV.html>
@@ -1382,12 +1166,7 @@ impl DeviceFn {
         command_buffer: CommandBuffer,
         coverage_modulation_mode: CoverageModulationModeNV,
     ) {
-        unsafe {
-            (self.cmd_set_coverage_modulation_mode.unwrap())(
-                command_buffer,
-                coverage_modulation_mode,
-            )
-        }
+        unsafe { (self.cmd_set_coverage_modulation_mode.unwrap())(command_buffer, coverage_modulation_mode) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCoverageModulationTableEnableNV.html>
@@ -1428,12 +1207,7 @@ impl DeviceFn {
         command_buffer: CommandBuffer,
         shading_rate_image_enable: bool,
     ) {
-        unsafe {
-            (self.cmd_set_shading_rate_image_enable.unwrap())(
-                command_buffer,
-                shading_rate_image_enable.into(),
-            )
-        }
+        unsafe { (self.cmd_set_shading_rate_image_enable.unwrap())(command_buffer, shading_rate_image_enable.into()) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetRepresentativeFragmentTestEnableNV.html>
@@ -1458,9 +1232,7 @@ impl DeviceFn {
         command_buffer: CommandBuffer,
         coverage_reduction_mode: CoverageReductionModeNV,
     ) {
-        unsafe {
-            (self.cmd_set_coverage_reduction_mode.unwrap())(command_buffer, coverage_reduction_mode)
-        }
+        unsafe { (self.cmd_set_coverage_reduction_mode.unwrap())(command_buffer, coverage_reduction_mode) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetDepthClampRangeEXT.html>
@@ -1472,11 +1244,7 @@ impl DeviceFn {
         depth_clamp_range: Option<&DepthClampRangeEXT>,
     ) {
         unsafe {
-            (self.cmd_set_depth_clamp_range.unwrap())(
-                command_buffer,
-                depth_clamp_mode,
-                depth_clamp_range.to_raw_ptr(),
-            )
+            (self.cmd_set_depth_clamp_range.unwrap())(command_buffer, depth_clamp_mode, depth_clamp_range.to_raw_ptr())
         }
     }
 }

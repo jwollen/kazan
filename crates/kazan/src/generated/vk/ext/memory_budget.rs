@@ -40,14 +40,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceMemoryBudgetPropertiesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_MEMORY_BUDGET_PROPERTIES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_MEMORY_BUDGET_PROPERTIES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceMemoryProperties2<'_>>
-        for PhysicalDeviceMemoryBudgetPropertiesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceMemoryProperties2<'_>> for PhysicalDeviceMemoryBudgetPropertiesEXT<'_> {}
 
     impl Default for PhysicalDeviceMemoryBudgetPropertiesEXT<'_> {
         fn default() -> Self {
@@ -81,8 +77,7 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceMemoryBudgetPropertiesEXT =
-        PhysicalDeviceMemoryBudgetPropertiesEXT<'static>;
+    pub type VkPhysicalDeviceMemoryBudgetPropertiesEXT = PhysicalDeviceMemoryBudgetPropertiesEXT<'static>;
     impl PhysicalDeviceMemoryBudgetPropertiesEXT<'_> {
         #[inline]
         pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceMemoryBudgetPropertiesEXT {

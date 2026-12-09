@@ -64,16 +64,16 @@ pub(super) mod defs {
         pub chroma_log2_weight_denom: u8,
         pub luma_weight_l0: [i8; STD_VIDEO_H264_MAX_NUM_LIST_REF as usize],
         pub luma_offset_l0: [i8; STD_VIDEO_H264_MAX_NUM_LIST_REF as usize],
-        pub chroma_weight_l0: [[i8; STD_VIDEO_H264_MAX_CHROMA_PLANES as usize];
-            STD_VIDEO_H264_MAX_NUM_LIST_REF as usize],
-        pub chroma_offset_l0: [[i8; STD_VIDEO_H264_MAX_CHROMA_PLANES as usize];
-            STD_VIDEO_H264_MAX_NUM_LIST_REF as usize],
+        pub chroma_weight_l0:
+            [[i8; STD_VIDEO_H264_MAX_CHROMA_PLANES as usize]; STD_VIDEO_H264_MAX_NUM_LIST_REF as usize],
+        pub chroma_offset_l0:
+            [[i8; STD_VIDEO_H264_MAX_CHROMA_PLANES as usize]; STD_VIDEO_H264_MAX_NUM_LIST_REF as usize],
         pub luma_weight_l1: [i8; STD_VIDEO_H264_MAX_NUM_LIST_REF as usize],
         pub luma_offset_l1: [i8; STD_VIDEO_H264_MAX_NUM_LIST_REF as usize],
-        pub chroma_weight_l1: [[i8; STD_VIDEO_H264_MAX_CHROMA_PLANES as usize];
-            STD_VIDEO_H264_MAX_NUM_LIST_REF as usize],
-        pub chroma_offset_l1: [[i8; STD_VIDEO_H264_MAX_CHROMA_PLANES as usize];
-            STD_VIDEO_H264_MAX_NUM_LIST_REF as usize],
+        pub chroma_weight_l1:
+            [[i8; STD_VIDEO_H264_MAX_CHROMA_PLANES as usize]; STD_VIDEO_H264_MAX_NUM_LIST_REF as usize],
+        pub chroma_offset_l1:
+            [[i8; STD_VIDEO_H264_MAX_CHROMA_PLANES as usize]; STD_VIDEO_H264_MAX_NUM_LIST_REF as usize],
     }
 
     impl Default for StdVideoEncodeH264WeightTable {
@@ -114,19 +114,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn luma_weight_l0(
-            mut self,
-            luma_weight_l0: [i8; STD_VIDEO_H264_MAX_NUM_LIST_REF as usize],
-        ) -> Self {
+        pub fn luma_weight_l0(mut self, luma_weight_l0: [i8; STD_VIDEO_H264_MAX_NUM_LIST_REF as usize]) -> Self {
             self.luma_weight_l0 = luma_weight_l0;
             self
         }
 
         #[inline]
-        pub fn luma_offset_l0(
-            mut self,
-            luma_offset_l0: [i8; STD_VIDEO_H264_MAX_NUM_LIST_REF as usize],
-        ) -> Self {
+        pub fn luma_offset_l0(mut self, luma_offset_l0: [i8; STD_VIDEO_H264_MAX_NUM_LIST_REF as usize]) -> Self {
             self.luma_offset_l0 = luma_offset_l0;
             self
         }
@@ -152,19 +146,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn luma_weight_l1(
-            mut self,
-            luma_weight_l1: [i8; STD_VIDEO_H264_MAX_NUM_LIST_REF as usize],
-        ) -> Self {
+        pub fn luma_weight_l1(mut self, luma_weight_l1: [i8; STD_VIDEO_H264_MAX_NUM_LIST_REF as usize]) -> Self {
             self.luma_weight_l1 = luma_weight_l1;
             self
         }
 
         #[inline]
-        pub fn luma_offset_l1(
-            mut self,
-            luma_offset_l1: [i8; STD_VIDEO_H264_MAX_NUM_LIST_REF as usize],
-        ) -> Self {
+        pub fn luma_offset_l1(mut self, luma_offset_l1: [i8; STD_VIDEO_H264_MAX_NUM_LIST_REF as usize]) -> Self {
             self.luma_offset_l1 = luma_offset_l1;
             self
         }
@@ -207,10 +195,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn num_ref_idx_active_override_flag(
-            mut self,
-            num_ref_idx_active_override_flag: bool,
-        ) -> Self {
+        pub fn num_ref_idx_active_override_flag(mut self, num_ref_idx_active_override_flag: bool) -> Self {
             set_bitfield_bool::<1>(&mut self._bitfield_0, num_ref_idx_active_override_flag);
             self
         }
@@ -251,10 +236,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn adaptive_ref_pic_marking_mode_flag(
-            mut self,
-            adaptive_ref_pic_marking_mode_flag: bool,
-        ) -> Self {
+        pub fn adaptive_ref_pic_marking_mode_flag(mut self, adaptive_ref_pic_marking_mode_flag: bool) -> Self {
             set_bitfield_bool::<4>(&mut self._bitfield_0, adaptive_ref_pic_marking_mode_flag);
             self
         }
@@ -288,19 +270,13 @@ pub(super) mod defs {
 
     impl StdVideoEncodeH264ReferenceListsInfoFlags {
         #[inline]
-        pub fn ref_pic_list_modification_flag_l0(
-            mut self,
-            ref_pic_list_modification_flag_l0: bool,
-        ) -> Self {
+        pub fn ref_pic_list_modification_flag_l0(mut self, ref_pic_list_modification_flag_l0: bool) -> Self {
             set_bitfield_bool::<0>(&mut self._bitfield_0, ref_pic_list_modification_flag_l0);
             self
         }
 
         #[inline]
-        pub fn ref_pic_list_modification_flag_l1(
-            mut self,
-            ref_pic_list_modification_flag_l1: bool,
-        ) -> Self {
+        pub fn ref_pic_list_modification_flag_l1(mut self, ref_pic_list_modification_flag_l1: bool) -> Self {
             set_bitfield_bool::<1>(&mut self._bitfield_0, ref_pic_list_modification_flag_l1);
             self
         }
@@ -413,32 +389,17 @@ pub(super) mod defs {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             f.debug_struct("StdVideoEncodeH264ReferenceListsInfo")
                 .field("flags", &self.flags)
-                .field(
-                    "num_ref_idx_l0_active_minus1",
-                    &self.num_ref_idx_l0_active_minus1,
-                )
-                .field(
-                    "num_ref_idx_l1_active_minus1",
-                    &self.num_ref_idx_l1_active_minus1,
-                )
+                .field("num_ref_idx_l0_active_minus1", &self.num_ref_idx_l0_active_minus1)
+                .field("num_ref_idx_l1_active_minus1", &self.num_ref_idx_l1_active_minus1)
                 .field("ref_pic_list0", &self.ref_pic_list0)
                 .field("ref_pic_list1", &self.ref_pic_list1)
                 .field("ref_list0_mod_op_count", &self.ref_list0_mod_op_count)
                 .field("ref_list1_mod_op_count", &self.ref_list1_mod_op_count)
                 .field("ref_pic_marking_op_count", &self.ref_pic_marking_op_count)
                 .field("reserved1", &self.reserved1)
-                .field(
-                    "p_ref_list0_mod_operations",
-                    &self.p_ref_list0_mod_operations,
-                )
-                .field(
-                    "p_ref_list1_mod_operations",
-                    &self.p_ref_list1_mod_operations,
-                )
-                .field(
-                    "p_ref_pic_marking_operations",
-                    &self.p_ref_pic_marking_operations,
-                )
+                .field("p_ref_list0_mod_operations", &self.p_ref_list0_mod_operations)
+                .field("p_ref_list1_mod_operations", &self.p_ref_list1_mod_operations)
+                .field("p_ref_pic_marking_operations", &self.p_ref_pic_marking_operations)
                 .finish()
         }
     }
@@ -483,19 +444,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn ref_pic_list0(
-            mut self,
-            ref_pic_list0: [u8; STD_VIDEO_H264_MAX_NUM_LIST_REF as usize],
-        ) -> Self {
+        pub fn ref_pic_list0(mut self, ref_pic_list0: [u8; STD_VIDEO_H264_MAX_NUM_LIST_REF as usize]) -> Self {
             self.ref_pic_list0 = ref_pic_list0;
             self
         }
 
         #[inline]
-        pub fn ref_pic_list1(
-            mut self,
-            ref_pic_list1: [u8; STD_VIDEO_H264_MAX_NUM_LIST_REF as usize],
-        ) -> Self {
+        pub fn ref_pic_list1(mut self, ref_pic_list1: [u8; STD_VIDEO_H264_MAX_NUM_LIST_REF as usize]) -> Self {
             self.ref_pic_list1 = ref_pic_list1;
             self
         }
@@ -647,10 +602,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn ref_lists(
-            mut self,
-            ref_lists: &'a StdVideoEncodeH264ReferenceListsInfo<'a>,
-        ) -> Self {
+        pub fn ref_lists(mut self, ref_lists: &'a StdVideoEncodeH264ReferenceListsInfo<'a>) -> Self {
             self.p_ref_lists = ref_lists;
             self
         }
@@ -740,18 +692,12 @@ pub(super) mod defs {
                 .field("flags", &self.flags)
                 .field("first_mb_in_slice", &self.first_mb_in_slice)
                 .field("slice_type", &self.slice_type)
-                .field(
-                    "slice_alpha_c0_offset_div2",
-                    &self.slice_alpha_c0_offset_div2,
-                )
+                .field("slice_alpha_c0_offset_div2", &self.slice_alpha_c0_offset_div2)
                 .field("slice_beta_offset_div2", &self.slice_beta_offset_div2)
                 .field("slice_qp_delta", &self.slice_qp_delta)
                 .field("reserved1", &self.reserved1)
                 .field("cabac_init_idc", &self.cabac_init_idc)
-                .field(
-                    "disable_deblocking_filter_idc",
-                    &self.disable_deblocking_filter_idc,
-                )
+                .field("disable_deblocking_filter_idc", &self.disable_deblocking_filter_idc)
                 .field("p_weight_table", &self.p_weight_table)
                 .finish()
         }
@@ -850,15 +796,11 @@ pub(super) mod ffi {
     pub type StdVideoEncodeH264WeightTable = super::defs::StdVideoEncodeH264WeightTable;
     pub type StdVideoEncodeH264SliceHeaderFlags = super::defs::StdVideoEncodeH264SliceHeaderFlags;
     pub type StdVideoEncodeH264PictureInfoFlags = super::defs::StdVideoEncodeH264PictureInfoFlags;
-    pub type StdVideoEncodeH264ReferenceInfoFlags =
-        super::defs::StdVideoEncodeH264ReferenceInfoFlags;
-    pub type StdVideoEncodeH264ReferenceListsInfoFlags =
-        super::defs::StdVideoEncodeH264ReferenceListsInfoFlags;
+    pub type StdVideoEncodeH264ReferenceInfoFlags = super::defs::StdVideoEncodeH264ReferenceInfoFlags;
+    pub type StdVideoEncodeH264ReferenceListsInfoFlags = super::defs::StdVideoEncodeH264ReferenceListsInfoFlags;
     pub type StdVideoEncodeH264RefListModEntry = super::defs::StdVideoEncodeH264RefListModEntry;
-    pub type StdVideoEncodeH264RefPicMarkingEntry =
-        super::defs::StdVideoEncodeH264RefPicMarkingEntry;
-    pub type StdVideoEncodeH264ReferenceListsInfo =
-        super::defs::StdVideoEncodeH264ReferenceListsInfo<'static>;
+    pub type StdVideoEncodeH264RefPicMarkingEntry = super::defs::StdVideoEncodeH264RefPicMarkingEntry;
+    pub type StdVideoEncodeH264ReferenceListsInfo = super::defs::StdVideoEncodeH264ReferenceListsInfo<'static>;
     pub type StdVideoEncodeH264PictureInfo = super::defs::StdVideoEncodeH264PictureInfo<'static>;
     pub type StdVideoEncodeH264ReferenceInfo = super::defs::StdVideoEncodeH264ReferenceInfo;
     pub type StdVideoEncodeH264SliceHeader = super::defs::StdVideoEncodeH264SliceHeader<'static>;

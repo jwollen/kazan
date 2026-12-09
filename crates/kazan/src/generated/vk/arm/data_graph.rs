@@ -45,26 +45,19 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("data_graph", &self.data_graph)
-                .field(
-                    "data_graph_update_after_bind",
-                    &self.data_graph_update_after_bind,
-                )
+                .field("data_graph_update_after_bind", &self.data_graph_update_after_bind)
                 .field(
                     "data_graph_specialization_constants",
                     &self.data_graph_specialization_constants,
                 )
-                .field(
-                    "data_graph_descriptor_buffer",
-                    &self.data_graph_descriptor_buffer,
-                )
+                .field("data_graph_descriptor_buffer", &self.data_graph_descriptor_buffer)
                 .field("data_graph_shader_module", &self.data_graph_shader_module)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceDataGraphFeaturesARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_DATA_GRAPH_FEATURES_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_DATA_GRAPH_FEATURES_ARM;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceDataGraphFeaturesARM<'_> {}
@@ -99,10 +92,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn data_graph_specialization_constants(
-            mut self,
-            data_graph_specialization_constants: bool,
-        ) -> Self {
+        pub fn data_graph_specialization_constants(mut self, data_graph_specialization_constants: bool) -> Self {
             self.data_graph_specialization_constants = data_graph_specialization_constants.into();
             self
         }
@@ -146,9 +136,7 @@ pub(super) mod defs {
         }
     }
 
-    unsafe impl<'a> TaggedStructure<'a>
-        for DataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM<'a>
-    {
+    unsafe impl<'a> TaggedStructure<'a> for DataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM<'a> {
         const STRUCTURE_TYPE: StructureType =
             StructureType::DATA_GRAPH_PIPELINE_CONSTANT_TENSOR_SEMI_STRUCTURED_SPARSITY_INFO_ARM;
     }
@@ -325,22 +313,16 @@ pub(super) mod defs {
             f.debug_struct("DataGraphPipelineCompilerControlCreateInfoARM")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field("p_vendor_options", &unsafe {
-                    as_c_str(self.p_vendor_options)
-                })
+                .field("p_vendor_options", &unsafe { as_c_str(self.p_vendor_options) })
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DataGraphPipelineCompilerControlCreateInfoARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DATA_GRAPH_PIPELINE_COMPILER_CONTROL_CREATE_INFO_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::DATA_GRAPH_PIPELINE_COMPILER_CONTROL_CREATE_INFO_ARM;
     }
 
-    unsafe impl Extends<DataGraphPipelineCreateInfoARM<'_>>
-        for DataGraphPipelineCompilerControlCreateInfoARM<'_>
-    {
-    }
+    unsafe impl Extends<DataGraphPipelineCreateInfoARM<'_>> for DataGraphPipelineCompilerControlCreateInfoARM<'_> {}
 
     impl Default for DataGraphPipelineCompilerControlCreateInfoARM<'_> {
         fn default() -> Self {
@@ -421,10 +403,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn resource_infos(
-            mut self,
-            resource_infos: &'a [DataGraphPipelineResourceInfoARM<'_>],
-        ) -> Self {
+        pub fn resource_infos(mut self, resource_infos: &'a [DataGraphPipelineResourceInfoARM<'_>]) -> Self {
             self.resource_info_count = resource_infos.len().try_into().unwrap();
             self.p_resource_infos = resource_infos.as_ptr() as _;
             self
@@ -462,14 +441,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DataGraphPipelineShaderModuleCreateInfoARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DATA_GRAPH_PIPELINE_SHADER_MODULE_CREATE_INFO_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::DATA_GRAPH_PIPELINE_SHADER_MODULE_CREATE_INFO_ARM;
     }
 
-    unsafe impl Extends<DataGraphPipelineCreateInfoARM<'_>>
-        for DataGraphPipelineShaderModuleCreateInfoARM<'_>
-    {
-    }
+    unsafe impl Extends<DataGraphPipelineCreateInfoARM<'_>> for DataGraphPipelineShaderModuleCreateInfoARM<'_> {}
 
     impl Default for DataGraphPipelineShaderModuleCreateInfoARM<'_> {
         fn default() -> Self {
@@ -500,10 +475,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn specialization_info(
-            mut self,
-            specialization_info: &'a SpecializationInfo<'a>,
-        ) -> Self {
+        pub fn specialization_info(mut self, specialization_info: &'a SpecializationInfo<'a>) -> Self {
             self.p_specialization_info = specialization_info;
             self
         }
@@ -541,8 +513,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DataGraphPipelineSessionCreateInfoARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DATA_GRAPH_PIPELINE_SESSION_CREATE_INFO_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::DATA_GRAPH_PIPELINE_SESSION_CREATE_INFO_ARM;
     }
 
     impl Default for DataGraphPipelineSessionCreateInfoARM<'_> {
@@ -644,8 +615,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DataGraphPipelineSessionBindPointRequirementARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DATA_GRAPH_PIPELINE_SESSION_BIND_POINT_REQUIREMENT_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::DATA_GRAPH_PIPELINE_SESSION_BIND_POINT_REQUIREMENT_ARM;
     }
 
     impl Default for DataGraphPipelineSessionBindPointRequirementARM<'_> {
@@ -669,10 +639,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn bind_point_type(
-            mut self,
-            bind_point_type: DataGraphPipelineSessionBindPointTypeARM,
-        ) -> Self {
+        pub fn bind_point_type(mut self, bind_point_type: DataGraphPipelineSessionBindPointTypeARM) -> Self {
             self.bind_point_type = bind_point_type;
             self
         }
@@ -711,8 +678,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DataGraphPipelineSessionMemoryRequirementsInfoARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DATA_GRAPH_PIPELINE_SESSION_MEMORY_REQUIREMENTS_INFO_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::DATA_GRAPH_PIPELINE_SESSION_MEMORY_REQUIREMENTS_INFO_ARM;
     }
 
     impl Default for DataGraphPipelineSessionMemoryRequirementsInfoARM<'_> {
@@ -779,8 +745,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for BindDataGraphPipelineSessionMemoryInfoARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::BIND_DATA_GRAPH_PIPELINE_SESSION_MEMORY_INFO_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::BIND_DATA_GRAPH_PIPELINE_SESSION_MEMORY_INFO_ARM;
     }
 
     impl Default for BindDataGraphPipelineSessionMemoryInfoARM<'_> {
@@ -904,8 +869,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DataGraphPipelinePropertyQueryResultARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DATA_GRAPH_PIPELINE_PROPERTY_QUERY_RESULT_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::DATA_GRAPH_PIPELINE_PROPERTY_QUERY_RESULT_ARM;
     }
 
     impl Default for DataGraphPipelinePropertyQueryResultARM<'_> {
@@ -968,14 +932,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DataGraphPipelineIdentifierCreateInfoARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DATA_GRAPH_PIPELINE_IDENTIFIER_CREATE_INFO_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::DATA_GRAPH_PIPELINE_IDENTIFIER_CREATE_INFO_ARM;
     }
 
-    unsafe impl Extends<DataGraphPipelineCreateInfoARM<'_>>
-        for DataGraphPipelineIdentifierCreateInfoARM<'_>
-    {
-    }
+    unsafe impl Extends<DataGraphPipelineCreateInfoARM<'_>> for DataGraphPipelineIdentifierCreateInfoARM<'_> {}
 
     impl Default for DataGraphPipelineIdentifierCreateInfoARM<'_> {
         fn default() -> Self {
@@ -1073,8 +1033,7 @@ pub(super) mod defs {
     #[must_use]
     pub struct PhysicalDeviceDataGraphOperationSupportARM {
         pub operation_type: PhysicalDeviceDataGraphOperationTypeARM,
-        pub name:
-            ArrayCStr<{ MAX_PHYSICAL_DEVICE_DATA_GRAPH_OPERATION_SET_NAME_SIZE_ARM as usize }>,
+        pub name: ArrayCStr<{ MAX_PHYSICAL_DEVICE_DATA_GRAPH_OPERATION_SET_NAME_SIZE_ARM as usize }>,
         pub version: u32,
     }
 
@@ -1101,19 +1060,13 @@ pub(super) mod defs {
 
     impl PhysicalDeviceDataGraphOperationSupportARM {
         #[inline]
-        pub fn operation_type(
-            mut self,
-            operation_type: PhysicalDeviceDataGraphOperationTypeARM,
-        ) -> Self {
+        pub fn operation_type(mut self, operation_type: PhysicalDeviceDataGraphOperationTypeARM) -> Self {
             self.operation_type = operation_type;
             self
         }
 
         #[inline]
-        pub fn name(
-            mut self,
-            name: &CStr,
-        ) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
+        pub fn name(mut self, name: &CStr) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
             self.name.write_c_str(name)?;
             Ok(self)
         }
@@ -1203,9 +1156,7 @@ pub(super) mod defs {
         }
     }
 
-    unsafe impl<'a> TaggedStructure<'a>
-        for PhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM<'a>
-    {
+    unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM<'a> {
         const STRUCTURE_TYPE: StructureType =
             StructureType::PHYSICAL_DEVICE_QUEUE_FAMILY_DATA_GRAPH_PROCESSING_ENGINE_INFO_ARM;
     }
@@ -1230,10 +1181,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn engine_type(
-            mut self,
-            engine_type: PhysicalDeviceDataGraphProcessingEngineTypeARM,
-        ) -> Self {
+        pub fn engine_type(mut self, engine_type: PhysicalDeviceDataGraphProcessingEngineTypeARM) -> Self {
             self.engine_type = engine_type;
             self
         }
@@ -1257,21 +1205,14 @@ pub(super) mod defs {
             f.debug_struct("QueueFamilyDataGraphProcessingEnginePropertiesARM")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "foreign_semaphore_handle_types",
-                    &self.foreign_semaphore_handle_types,
-                )
-                .field(
-                    "foreign_memory_handle_types",
-                    &self.foreign_memory_handle_types,
-                )
+                .field("foreign_semaphore_handle_types", &self.foreign_semaphore_handle_types)
+                .field("foreign_memory_handle_types", &self.foreign_memory_handle_types)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for QueueFamilyDataGraphProcessingEnginePropertiesARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::QUEUE_FAMILY_DATA_GRAPH_PROCESSING_ENGINE_PROPERTIES_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::QUEUE_FAMILY_DATA_GRAPH_PROCESSING_ENGINE_PROPERTIES_ARM;
     }
 
     impl Default for QueueFamilyDataGraphProcessingEnginePropertiesARM<'_> {
@@ -1331,14 +1272,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DataGraphProcessingEngineCreateInfoARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DATA_GRAPH_PROCESSING_ENGINE_CREATE_INFO_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::DATA_GRAPH_PROCESSING_ENGINE_CREATE_INFO_ARM;
     }
 
-    unsafe impl Extends<DataGraphPipelineCreateInfoARM<'_>>
-        for DataGraphProcessingEngineCreateInfoARM<'_>
-    {
-    }
+    unsafe impl Extends<DataGraphPipelineCreateInfoARM<'_>> for DataGraphProcessingEngineCreateInfoARM<'_> {}
     unsafe impl Extends<DescriptorPoolCreateInfo<'_>> for DataGraphProcessingEngineCreateInfoARM<'_> {}
     unsafe impl Extends<CommandPoolCreateInfo<'_>> for DataGraphProcessingEngineCreateInfoARM<'_> {}
 
@@ -1394,9 +1331,7 @@ pub(super) mod defs {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             let name = match *self {
                 Self::TRANSIENT_ARM => Some("TRANSIENT_ARM"),
-                Self::NEURAL_ACCELERATOR_STATISTICS_ARM => {
-                    Some("NEURAL_ACCELERATOR_STATISTICS_ARM")
-                }
+                Self::NEURAL_ACCELERATOR_STATISTICS_ARM => Some("NEURAL_ACCELERATOR_STATISTICS_ARM"),
                 Self::OPTICAL_FLOW_CACHE_ARM => Some("OPTICAL_FLOW_CACHE_ARM"),
                 _ => None,
             };
@@ -1468,12 +1403,8 @@ pub(super) mod defs {
             let name = match *self {
                 Self::CREATION_LOG_ARM => Some("CREATION_LOG_ARM"),
                 Self::IDENTIFIER_ARM => Some("IDENTIFIER_ARM"),
-                Self::NEURAL_ACCELERATOR_DEBUG_DATABASE_ARM => {
-                    Some("NEURAL_ACCELERATOR_DEBUG_DATABASE_ARM")
-                }
-                Self::NEURAL_ACCELERATOR_STATISTICS_INFO_ARM => {
-                    Some("NEURAL_ACCELERATOR_STATISTICS_INFO_ARM")
-                }
+                Self::NEURAL_ACCELERATOR_DEBUG_DATABASE_ARM => Some("NEURAL_ACCELERATOR_DEBUG_DATABASE_ARM"),
+                Self::NEURAL_ACCELERATOR_STATISTICS_INFO_ARM => Some("NEURAL_ACCELERATOR_STATISTICS_INFO_ARM"),
                 _ => None,
             };
             if let Some(name) = name {
@@ -1550,9 +1481,7 @@ pub(super) mod defs {
     impl fmt::Debug for PhysicalDeviceDataGraphOperationTypeARM {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             let name = match *self {
-                Self::SPIRV_EXTENDED_INSTRUCTION_SET_ARM => {
-                    Some("SPIRV_EXTENDED_INSTRUCTION_SET_ARM")
-                }
+                Self::SPIRV_EXTENDED_INSTRUCTION_SET_ARM => Some("SPIRV_EXTENDED_INSTRUCTION_SET_ARM"),
                 Self::OPTICAL_FLOW_ARM => Some("OPTICAL_FLOW_ARM"),
                 Self::NEURAL_MODEL_QCOM => Some("NEURAL_MODEL_QCOM"),
                 Self::BUILTIN_MODEL_QCOM => Some("BUILTIN_MODEL_QCOM"),
@@ -1673,13 +1602,12 @@ pub(super) mod defs {
         p_session: *mut DataGraphPipelineSessionARM,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetDataGraphPipelineSessionBindPointRequirementsARM.html>
-    pub type PFN_vkGetDataGraphPipelineSessionBindPointRequirementsARM =
-        unsafe extern "system" fn(
-            device: Device,
-            p_info: *const DataGraphPipelineSessionBindPointRequirementsInfoARM<'_>,
-            p_bind_point_requirement_count: *mut u32,
-            p_bind_point_requirements: *mut DataGraphPipelineSessionBindPointRequirementARM<'_>,
-        ) -> vk::Result;
+    pub type PFN_vkGetDataGraphPipelineSessionBindPointRequirementsARM = unsafe extern "system" fn(
+        device: Device,
+        p_info: *const DataGraphPipelineSessionBindPointRequirementsInfoARM<'_>,
+        p_bind_point_requirement_count: *mut u32,
+        p_bind_point_requirements: *mut DataGraphPipelineSessionBindPointRequirementARM<'_>,
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetDataGraphPipelineSessionMemoryRequirementsARM.html>
     pub type PFN_vkGetDataGraphPipelineSessionMemoryRequirementsARM = unsafe extern "system" fn(
         device: Device,
@@ -1691,8 +1619,7 @@ pub(super) mod defs {
         device: Device,
         bind_info_count: u32,
         p_bind_infos: *const BindDataGraphPipelineSessionMemoryInfoARM<'_>,
-    )
-        -> vk::Result;
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkDestroyDataGraphPipelineSessionARM.html>
     pub type PFN_vkDestroyDataGraphPipelineSessionARM = unsafe extern "system" fn(
         device: Device,
@@ -1706,13 +1633,12 @@ pub(super) mod defs {
         p_info: *const DataGraphPipelineDispatchInfoARM<'_>,
     );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetDataGraphPipelineAvailablePropertiesARM.html>
-    pub type PFN_vkGetDataGraphPipelineAvailablePropertiesARM =
-        unsafe extern "system" fn(
-            device: Device,
-            p_pipeline_info: *const DataGraphPipelineInfoARM<'_>,
-            p_properties_count: *mut u32,
-            p_properties: *mut DataGraphPipelinePropertyARM,
-        ) -> vk::Result;
+    pub type PFN_vkGetDataGraphPipelineAvailablePropertiesARM = unsafe extern "system" fn(
+        device: Device,
+        p_pipeline_info: *const DataGraphPipelineInfoARM<'_>,
+        p_properties_count: *mut u32,
+        p_properties: *mut DataGraphPipelinePropertyARM,
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetDataGraphPipelinePropertiesARM.html>
     pub type PFN_vkGetDataGraphPipelinePropertiesARM = unsafe extern "system" fn(
         device: Device,
@@ -1721,13 +1647,12 @@ pub(super) mod defs {
         p_properties: *mut DataGraphPipelinePropertyQueryResultARM<'_>,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM.html>
-    pub type PFN_vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM =
-        unsafe extern "system" fn(
-            physical_device: PhysicalDevice,
-            queue_family_index: u32,
-            p_queue_family_data_graph_property_count: *mut u32,
-            p_queue_family_data_graph_properties: *mut QueueFamilyDataGraphPropertiesARM<'_>,
-        ) -> vk::Result;
+    pub type PFN_vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM = unsafe extern "system" fn(
+        physical_device: PhysicalDevice,
+        queue_family_index: u32,
+        p_queue_family_data_graph_property_count: *mut u32,
+        p_queue_family_data_graph_properties: *mut QueueFamilyDataGraphPropertiesARM<'_>,
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceQueueFamilyDataGraphProcessingEnginePropertiesARM.html>
     pub type PFN_vkGetPhysicalDeviceQueueFamilyDataGraphProcessingEnginePropertiesARM = unsafe extern "system" fn(
     physical_device: PhysicalDevice,
@@ -1747,47 +1672,36 @@ pub(super) mod ffi {
         DataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM<'static>;
     pub type VkDataGraphPipelineConstantARM = DataGraphPipelineConstantARM<'static>;
     pub type VkDataGraphPipelineResourceInfoARM = DataGraphPipelineResourceInfoARM<'static>;
-    pub type VkDataGraphPipelineCompilerControlCreateInfoARM =
-        DataGraphPipelineCompilerControlCreateInfoARM<'static>;
+    pub type VkDataGraphPipelineCompilerControlCreateInfoARM = DataGraphPipelineCompilerControlCreateInfoARM<'static>;
     pub type VkDataGraphPipelineCreateInfoARM = DataGraphPipelineCreateInfoARM<'static>;
-    pub type VkDataGraphPipelineShaderModuleCreateInfoARM =
-        DataGraphPipelineShaderModuleCreateInfoARM<'static>;
-    pub type VkDataGraphPipelineSessionCreateInfoARM =
-        DataGraphPipelineSessionCreateInfoARM<'static>;
+    pub type VkDataGraphPipelineShaderModuleCreateInfoARM = DataGraphPipelineShaderModuleCreateInfoARM<'static>;
+    pub type VkDataGraphPipelineSessionCreateInfoARM = DataGraphPipelineSessionCreateInfoARM<'static>;
     pub type VkDataGraphPipelineSessionBindPointRequirementsInfoARM =
         DataGraphPipelineSessionBindPointRequirementsInfoARM<'static>;
     pub type VkDataGraphPipelineSessionBindPointRequirementARM =
         DataGraphPipelineSessionBindPointRequirementARM<'static>;
     pub type VkDataGraphPipelineSessionMemoryRequirementsInfoARM =
         DataGraphPipelineSessionMemoryRequirementsInfoARM<'static>;
-    pub type VkBindDataGraphPipelineSessionMemoryInfoARM =
-        BindDataGraphPipelineSessionMemoryInfoARM<'static>;
+    pub type VkBindDataGraphPipelineSessionMemoryInfoARM = BindDataGraphPipelineSessionMemoryInfoARM<'static>;
     pub type VkDataGraphPipelineInfoARM = DataGraphPipelineInfoARM<'static>;
-    pub type VkDataGraphPipelinePropertyQueryResultARM =
-        DataGraphPipelinePropertyQueryResultARM<'static>;
-    pub type VkDataGraphPipelineIdentifierCreateInfoARM =
-        DataGraphPipelineIdentifierCreateInfoARM<'static>;
+    pub type VkDataGraphPipelinePropertyQueryResultARM = DataGraphPipelinePropertyQueryResultARM<'static>;
+    pub type VkDataGraphPipelineIdentifierCreateInfoARM = DataGraphPipelineIdentifierCreateInfoARM<'static>;
     pub type VkDataGraphPipelineDispatchInfoARM = DataGraphPipelineDispatchInfoARM<'static>;
-    pub type VkPhysicalDeviceDataGraphProcessingEngineARM =
-        PhysicalDeviceDataGraphProcessingEngineARM;
-    pub type VkPhysicalDeviceDataGraphOperationSupportARM =
-        PhysicalDeviceDataGraphOperationSupportARM;
+    pub type VkPhysicalDeviceDataGraphProcessingEngineARM = PhysicalDeviceDataGraphProcessingEngineARM;
+    pub type VkPhysicalDeviceDataGraphOperationSupportARM = PhysicalDeviceDataGraphOperationSupportARM;
     pub type VkQueueFamilyDataGraphPropertiesARM = QueueFamilyDataGraphPropertiesARM<'static>;
     pub type VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM =
         PhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM<'static>;
     pub type VkQueueFamilyDataGraphProcessingEnginePropertiesARM =
         QueueFamilyDataGraphProcessingEnginePropertiesARM<'static>;
-    pub type VkDataGraphProcessingEngineCreateInfoARM =
-        DataGraphProcessingEngineCreateInfoARM<'static>;
+    pub type VkDataGraphProcessingEngineCreateInfoARM = DataGraphProcessingEngineCreateInfoARM<'static>;
     pub type VkDataGraphPipelineSessionBindPointARM = DataGraphPipelineSessionBindPointARM;
     pub type VkDataGraphPipelineSessionBindPointTypeARM = DataGraphPipelineSessionBindPointTypeARM;
     pub type VkDataGraphPipelinePropertyARM = DataGraphPipelinePropertyARM;
-    pub type VkPhysicalDeviceDataGraphProcessingEngineTypeARM =
-        PhysicalDeviceDataGraphProcessingEngineTypeARM;
+    pub type VkPhysicalDeviceDataGraphProcessingEngineTypeARM = PhysicalDeviceDataGraphProcessingEngineTypeARM;
     pub type VkPhysicalDeviceDataGraphOperationTypeARM = PhysicalDeviceDataGraphOperationTypeARM;
     pub type VkDataGraphPipelineSessionCreateFlagsARM = DataGraphPipelineSessionCreateFlagsARM;
-    pub type VkDataGraphPipelineSessionCreateFlagBitsARM =
-        DataGraphPipelineSessionCreateFlagBitsARM;
+    pub type VkDataGraphPipelineSessionCreateFlagBitsARM = DataGraphPipelineSessionCreateFlagBitsARM;
     pub type VkDataGraphPipelineDispatchFlagsARM = DataGraphPipelineDispatchFlagsARM;
     pub type VkDataGraphPipelineDispatchFlagBitsARM = DataGraphPipelineDispatchFlagBitsARM;
     impl PhysicalDeviceDataGraphFeaturesARM<'_> {
@@ -1798,9 +1712,7 @@ pub(super) mod ffi {
     }
     impl DataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkDataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkDataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -1818,9 +1730,7 @@ pub(super) mod ffi {
     }
     impl DataGraphPipelineCompilerControlCreateInfoARM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkDataGraphPipelineCompilerControlCreateInfoARM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkDataGraphPipelineCompilerControlCreateInfoARM {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -1832,9 +1742,7 @@ pub(super) mod ffi {
     }
     impl DataGraphPipelineShaderModuleCreateInfoARM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkDataGraphPipelineShaderModuleCreateInfoARM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkDataGraphPipelineShaderModuleCreateInfoARM {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -1846,25 +1754,19 @@ pub(super) mod ffi {
     }
     impl DataGraphPipelineSessionBindPointRequirementsInfoARM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkDataGraphPipelineSessionBindPointRequirementsInfoARM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkDataGraphPipelineSessionBindPointRequirementsInfoARM {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl DataGraphPipelineSessionBindPointRequirementARM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkDataGraphPipelineSessionBindPointRequirementARM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkDataGraphPipelineSessionBindPointRequirementARM {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl DataGraphPipelineSessionMemoryRequirementsInfoARM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkDataGraphPipelineSessionMemoryRequirementsInfoARM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkDataGraphPipelineSessionMemoryRequirementsInfoARM {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -1906,17 +1808,13 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl QueueFamilyDataGraphProcessingEnginePropertiesARM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkQueueFamilyDataGraphProcessingEnginePropertiesARM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkQueueFamilyDataGraphProcessingEnginePropertiesARM {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -1929,8 +1827,7 @@ pub(super) mod ffi {
 }
 
 pub struct InstanceFn {
-    get_physical_device_queue_family_data_graph_properties:
-        PFN_vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM,
+    get_physical_device_queue_family_data_graph_properties: PFN_vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM,
     get_physical_device_queue_family_data_graph_processing_engine_properties:
         PFN_vkGetPhysicalDeviceQueueFamilyDataGraphProcessingEnginePropertiesARM,
 }
@@ -1942,8 +1839,7 @@ impl LoadInstanceFn for InstanceFn {
         unsafe {
             Ok(Self {
                 get_physical_device_queue_family_data_graph_properties: transmute(
-                    load(c"vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM").ok_or(MissingEntryPointError)?,
                 ),
                 get_physical_device_queue_family_data_graph_processing_engine_properties: transmute(
                     load(c"vkGetPhysicalDeviceQueueFamilyDataGraphProcessingEnginePropertiesARM")
@@ -1961,13 +1857,10 @@ impl InstanceFn {
         &self,
         physical_device: PhysicalDevice,
         queue_family_index: u32,
-        mut queue_family_data_graph_properties: impl EnumerateInto<
-            QueueFamilyDataGraphPropertiesARM<'a>,
-        >,
+        mut queue_family_data_graph_properties: impl EnumerateInto<QueueFamilyDataGraphPropertiesARM<'a>>,
     ) -> crate::Result<()> {
         unsafe {
-            let call = |queue_family_data_graph_property_count,
-                        queue_family_data_graph_properties| {
+            let call = |queue_family_data_graph_property_count, queue_family_data_graph_properties| {
                 let result = (self.get_physical_device_queue_family_data_graph_properties)(
                     physical_device,
                     queue_family_index,
@@ -1984,16 +1877,9 @@ impl InstanceFn {
             let mut len = 0;
             call(&mut len, std::ptr::null_mut())?;
             let capacity = len.try_into().expect("failed to convert `N` to usize");
-            let queue_family_data_graph_properties_buf =
-                queue_family_data_graph_properties.reserve(capacity);
-            len = queue_family_data_graph_properties_buf
-                .len()
-                .try_into()
-                .unwrap();
-            let result = call(
-                &mut len,
-                queue_family_data_graph_properties_buf.as_mut_ptr() as *mut _,
-            )?;
+            let queue_family_data_graph_properties_buf = queue_family_data_graph_properties.reserve(capacity);
+            len = queue_family_data_graph_properties_buf.len().try_into().unwrap();
+            let result = call(&mut len, queue_family_data_graph_properties_buf.as_mut_ptr() as *mut _)?;
             queue_family_data_graph_properties.set_len(len.try_into().unwrap());
             Ok(result)
         }
@@ -2005,7 +1891,9 @@ impl InstanceFn {
         &self,
         physical_device: PhysicalDevice,
         queue_family_data_graph_processing_engine_info: &PhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM<'_>,
-        queue_family_data_graph_processing_engine_properties: &mut QueueFamilyDataGraphProcessingEnginePropertiesARM<'_>,
+        queue_family_data_graph_processing_engine_properties: &mut QueueFamilyDataGraphProcessingEnginePropertiesARM<
+            '_,
+        >,
     ) {
         unsafe {
             (self.get_physical_device_queue_family_data_graph_processing_engine_properties)(
@@ -2020,10 +1908,8 @@ impl InstanceFn {
 pub struct DeviceFn {
     create_data_graph_pipelines: PFN_vkCreateDataGraphPipelinesARM,
     create_data_graph_pipeline_session: PFN_vkCreateDataGraphPipelineSessionARM,
-    get_data_graph_pipeline_session_bind_point_requirements:
-        PFN_vkGetDataGraphPipelineSessionBindPointRequirementsARM,
-    get_data_graph_pipeline_session_memory_requirements:
-        PFN_vkGetDataGraphPipelineSessionMemoryRequirementsARM,
+    get_data_graph_pipeline_session_bind_point_requirements: PFN_vkGetDataGraphPipelineSessionBindPointRequirementsARM,
+    get_data_graph_pipeline_session_memory_requirements: PFN_vkGetDataGraphPipelineSessionMemoryRequirementsARM,
     bind_data_graph_pipeline_session_memory: PFN_vkBindDataGraphPipelineSessionMemoryARM,
     destroy_data_graph_pipeline_session: PFN_vkDestroyDataGraphPipelineSessionARM,
     cmd_dispatch_data_graph: PFN_vkCmdDispatchDataGraphARM,
@@ -2044,26 +1930,20 @@ impl LoadDeviceFn for DeviceFn {
                     load(c"vkCreateDataGraphPipelineSessionARM").ok_or(MissingEntryPointError)?,
                 ),
                 get_data_graph_pipeline_session_bind_point_requirements: transmute(
-                    load(c"vkGetDataGraphPipelineSessionBindPointRequirementsARM")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetDataGraphPipelineSessionBindPointRequirementsARM").ok_or(MissingEntryPointError)?,
                 ),
                 get_data_graph_pipeline_session_memory_requirements: transmute(
-                    load(c"vkGetDataGraphPipelineSessionMemoryRequirementsARM")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetDataGraphPipelineSessionMemoryRequirementsARM").ok_or(MissingEntryPointError)?,
                 ),
                 bind_data_graph_pipeline_session_memory: transmute(
-                    load(c"vkBindDataGraphPipelineSessionMemoryARM")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkBindDataGraphPipelineSessionMemoryARM").ok_or(MissingEntryPointError)?,
                 ),
                 destroy_data_graph_pipeline_session: transmute(
                     load(c"vkDestroyDataGraphPipelineSessionARM").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_dispatch_data_graph: transmute(
-                    load(c"vkCmdDispatchDataGraphARM").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_dispatch_data_graph: transmute(load(c"vkCmdDispatchDataGraphARM").ok_or(MissingEntryPointError)?),
                 get_data_graph_pipeline_available_properties: transmute(
-                    load(c"vkGetDataGraphPipelineAvailablePropertiesARM")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetDataGraphPipelineAvailablePropertiesARM").ok_or(MissingEntryPointError)?,
                 ),
                 get_data_graph_pipeline_properties: transmute(
                     load(c"vkGetDataGraphPipelinePropertiesARM").ok_or(MissingEntryPointError)?,
@@ -2134,9 +2014,7 @@ impl DeviceFn {
         &self,
         device: Device,
         info: &DataGraphPipelineSessionBindPointRequirementsInfoARM<'a>,
-        mut bind_point_requirements: impl EnumerateInto<
-            DataGraphPipelineSessionBindPointRequirementARM<'a>,
-        >,
+        mut bind_point_requirements: impl EnumerateInto<DataGraphPipelineSessionBindPointRequirementARM<'a>>,
     ) -> crate::Result<()> {
         unsafe {
             let call = |bind_point_requirement_count, bind_point_requirements| {
@@ -2172,13 +2050,7 @@ impl DeviceFn {
         info: &DataGraphPipelineSessionMemoryRequirementsInfoARM<'_>,
         memory_requirements: &mut MemoryRequirements2<'_>,
     ) {
-        unsafe {
-            (self.get_data_graph_pipeline_session_memory_requirements)(
-                device,
-                info,
-                memory_requirements,
-            )
-        }
+        unsafe { (self.get_data_graph_pipeline_session_memory_requirements)(device, info, memory_requirements) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkBindDataGraphPipelineSessionMemoryARM.html>
@@ -2210,9 +2082,7 @@ impl DeviceFn {
         session: DataGraphPipelineSessionARM,
         allocator: Option<&AllocationCallbacks<'_>>,
     ) {
-        unsafe {
-            (self.destroy_data_graph_pipeline_session)(device, session, allocator.to_raw_ptr())
-        }
+        unsafe { (self.destroy_data_graph_pipeline_session)(device, session, allocator.to_raw_ptr()) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdDispatchDataGraphARM.html>

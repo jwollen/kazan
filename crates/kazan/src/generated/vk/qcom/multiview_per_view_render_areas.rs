@@ -32,10 +32,7 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "multiview_per_view_render_areas",
-                    &self.multiview_per_view_render_areas,
-                )
+                .field("multiview_per_view_render_areas", &self.multiview_per_view_render_areas)
                 .finish()
         }
     }
@@ -45,14 +42,8 @@ pub(super) mod defs {
             StructureType::PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_RENDER_AREAS_FEATURES_QCOM;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM<'_> {}
 
     impl Default for PhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM<'_> {
         fn default() -> Self {
@@ -67,10 +58,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM<'a> {
         #[inline]
-        pub fn multiview_per_view_render_areas(
-            mut self,
-            multiview_per_view_render_areas: bool,
-        ) -> Self {
+        pub fn multiview_per_view_render_areas(mut self, multiview_per_view_render_areas: bool) -> Self {
             self.multiview_per_view_render_areas = multiview_per_view_render_areas.into();
             self
         }
@@ -94,10 +82,7 @@ pub(super) mod defs {
             f.debug_struct("MultiviewPerViewRenderAreasRenderPassBeginInfoQCOM")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "per_view_render_area_count",
-                    &self.per_view_render_area_count,
-                )
+                .field("per_view_render_area_count", &self.per_view_render_area_count)
                 .field("p_per_view_render_areas", &self.p_per_view_render_areas)
                 .finish()
         }
@@ -108,10 +93,7 @@ pub(super) mod defs {
             StructureType::MULTIVIEW_PER_VIEW_RENDER_AREAS_RENDER_PASS_BEGIN_INFO_QCOM;
     }
 
-    unsafe impl Extends<RenderPassBeginInfo<'_>>
-        for MultiviewPerViewRenderAreasRenderPassBeginInfoQCOM<'_>
-    {
-    }
+    unsafe impl Extends<RenderPassBeginInfo<'_>> for MultiviewPerViewRenderAreasRenderPassBeginInfoQCOM<'_> {}
     unsafe impl Extends<RenderingInfo<'_>> for MultiviewPerViewRenderAreasRenderPassBeginInfoQCOM<'_> {}
 
     impl Default for MultiviewPerViewRenderAreasRenderPassBeginInfoQCOM<'_> {
@@ -147,17 +129,13 @@ pub(super) mod ffi {
         MultiviewPerViewRenderAreasRenderPassBeginInfoQCOM<'static>;
     impl PhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl MultiviewPerViewRenderAreasRenderPassBeginInfoQCOM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM {
             unsafe { core::mem::transmute(self) }
         }
     }

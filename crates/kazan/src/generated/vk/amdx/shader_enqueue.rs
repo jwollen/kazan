@@ -62,23 +62,16 @@ pub(super) mod defs {
                     "max_execution_graph_workgroup_count",
                     &self.max_execution_graph_workgroup_count,
                 )
-                .field(
-                    "max_execution_graph_workgroups",
-                    &self.max_execution_graph_workgroups,
-                )
+                .field("max_execution_graph_workgroups", &self.max_execution_graph_workgroups)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderEnqueuePropertiesAMDX<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_ENQUEUE_PROPERTIES_AMDX;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_ENQUEUE_PROPERTIES_AMDX;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceShaderEnqueuePropertiesAMDX<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceShaderEnqueuePropertiesAMDX<'_> {}
 
     impl Default for PhysicalDeviceShaderEnqueuePropertiesAMDX<'_> {
         fn default() -> Self {
@@ -105,19 +98,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn max_execution_graph_shader_output_nodes(
-            mut self,
-            max_execution_graph_shader_output_nodes: u32,
-        ) -> Self {
+        pub fn max_execution_graph_shader_output_nodes(mut self, max_execution_graph_shader_output_nodes: u32) -> Self {
             self.max_execution_graph_shader_output_nodes = max_execution_graph_shader_output_nodes;
             self
         }
 
         #[inline]
-        pub fn max_execution_graph_shader_payload_size(
-            mut self,
-            max_execution_graph_shader_payload_size: u32,
-        ) -> Self {
+        pub fn max_execution_graph_shader_payload_size(mut self, max_execution_graph_shader_payload_size: u32) -> Self {
             self.max_execution_graph_shader_payload_size = max_execution_graph_shader_payload_size;
             self
         }
@@ -127,8 +114,7 @@ pub(super) mod defs {
             mut self,
             max_execution_graph_shader_payload_count: u32,
         ) -> Self {
-            self.max_execution_graph_shader_payload_count =
-                max_execution_graph_shader_payload_count;
+            self.max_execution_graph_shader_payload_count = max_execution_graph_shader_payload_count;
             self
         }
 
@@ -137,25 +123,18 @@ pub(super) mod defs {
             mut self,
             execution_graph_dispatch_address_alignment: u32,
         ) -> Self {
-            self.execution_graph_dispatch_address_alignment =
-                execution_graph_dispatch_address_alignment;
+            self.execution_graph_dispatch_address_alignment = execution_graph_dispatch_address_alignment;
             self
         }
 
         #[inline]
-        pub fn max_execution_graph_workgroup_count(
-            mut self,
-            max_execution_graph_workgroup_count: [u32; 3],
-        ) -> Self {
+        pub fn max_execution_graph_workgroup_count(mut self, max_execution_graph_workgroup_count: [u32; 3]) -> Self {
             self.max_execution_graph_workgroup_count = max_execution_graph_workgroup_count;
             self
         }
 
         #[inline]
-        pub fn max_execution_graph_workgroups(
-            mut self,
-            max_execution_graph_workgroups: u32,
-        ) -> Self {
+        pub fn max_execution_graph_workgroups(mut self, max_execution_graph_workgroups: u32) -> Self {
             self.max_execution_graph_workgroups = max_execution_graph_workgroups;
             self
         }
@@ -186,8 +165,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderEnqueueFeaturesAMDX<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_ENQUEUE_FEATURES_AMDX;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_ENQUEUE_FEATURES_AMDX;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceShaderEnqueueFeaturesAMDX<'_> {}
@@ -254,8 +232,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for ExecutionGraphPipelineCreateInfoAMDX<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::EXECUTION_GRAPH_PIPELINE_CREATE_INFO_AMDX;
+        const STRUCTURE_TYPE: StructureType = StructureType::EXECUTION_GRAPH_PIPELINE_CREATE_INFO_AMDX;
     }
 
     unsafe impl Extends<PipelineCreateInfoKHR<'_>> for ExecutionGraphPipelineCreateInfoAMDX<'_> {}
@@ -341,14 +318,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PipelineShaderStageNodeCreateInfoAMDX<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PIPELINE_SHADER_STAGE_NODE_CREATE_INFO_AMDX;
+        const STRUCTURE_TYPE: StructureType = StructureType::PIPELINE_SHADER_STAGE_NODE_CREATE_INFO_AMDX;
     }
 
-    unsafe impl Extends<PipelineShaderStageCreateInfo<'_>>
-        for PipelineShaderStageNodeCreateInfoAMDX<'_>
-    {
-    }
+    unsafe impl Extends<PipelineShaderStageCreateInfo<'_>> for PipelineShaderStageNodeCreateInfoAMDX<'_> {}
 
     impl Default for PipelineShaderStageNodeCreateInfoAMDX<'_> {
         fn default() -> Self {
@@ -403,8 +376,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for ExecutionGraphPipelineScratchSizeAMDX<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::EXECUTION_GRAPH_PIPELINE_SCRATCH_SIZE_AMDX;
+        const STRUCTURE_TYPE: StructureType = StructureType::EXECUTION_GRAPH_PIPELINE_SCRATCH_SIZE_AMDX;
     }
 
     impl Default for ExecutionGraphPipelineScratchSizeAMDX<'_> {
@@ -578,20 +550,18 @@ pub(super) mod defs {
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetExecutionGraphPipelineScratchSizeAMDX.html>
-    pub type PFN_vkGetExecutionGraphPipelineScratchSizeAMDX =
-        unsafe extern "system" fn(
-            device: Device,
-            execution_graph: Pipeline,
-            p_size_info: *mut ExecutionGraphPipelineScratchSizeAMDX<'_>,
-        ) -> vk::Result;
+    pub type PFN_vkGetExecutionGraphPipelineScratchSizeAMDX = unsafe extern "system" fn(
+        device: Device,
+        execution_graph: Pipeline,
+        p_size_info: *mut ExecutionGraphPipelineScratchSizeAMDX<'_>,
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetExecutionGraphPipelineNodeIndexAMDX.html>
     pub type PFN_vkGetExecutionGraphPipelineNodeIndexAMDX = unsafe extern "system" fn(
         device: Device,
         execution_graph: Pipeline,
         p_node_info: *const PipelineShaderStageNodeCreateInfoAMDX<'_>,
         p_node_index: *mut u32,
-    )
-        -> vk::Result;
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCreateExecutionGraphPipelinesAMDX.html>
     pub type PFN_vkCreateExecutionGraphPipelinesAMDX = unsafe extern "system" fn(
         device: Device,
@@ -636,15 +606,11 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceShaderEnqueuePropertiesAMDX =
-        PhysicalDeviceShaderEnqueuePropertiesAMDX<'static>;
-    pub type VkPhysicalDeviceShaderEnqueueFeaturesAMDX =
-        PhysicalDeviceShaderEnqueueFeaturesAMDX<'static>;
+    pub type VkPhysicalDeviceShaderEnqueuePropertiesAMDX = PhysicalDeviceShaderEnqueuePropertiesAMDX<'static>;
+    pub type VkPhysicalDeviceShaderEnqueueFeaturesAMDX = PhysicalDeviceShaderEnqueueFeaturesAMDX<'static>;
     pub type VkExecutionGraphPipelineCreateInfoAMDX = ExecutionGraphPipelineCreateInfoAMDX<'static>;
-    pub type VkPipelineShaderStageNodeCreateInfoAMDX =
-        PipelineShaderStageNodeCreateInfoAMDX<'static>;
-    pub type VkExecutionGraphPipelineScratchSizeAMDX =
-        ExecutionGraphPipelineScratchSizeAMDX<'static>;
+    pub type VkPipelineShaderStageNodeCreateInfoAMDX = PipelineShaderStageNodeCreateInfoAMDX<'static>;
+    pub type VkExecutionGraphPipelineScratchSizeAMDX = ExecutionGraphPipelineScratchSizeAMDX<'static>;
     pub type VkDispatchGraphInfoAMDX = DispatchGraphInfoAMDX<'static>;
     pub type VkDispatchGraphCountInfoAMDX = DispatchGraphCountInfoAMDX<'static>;
     pub type VkDeviceOrHostAddressConstAMDX = DeviceOrHostAddressConstAMDX<'static>;
@@ -718,19 +684,15 @@ impl LoadDeviceFn for DeviceFn {
                     load(c"vkCreateExecutionGraphPipelinesAMDX").ok_or(MissingEntryPointError)?,
                 ),
                 get_execution_graph_pipeline_scratch_size: transmute(
-                    load(c"vkGetExecutionGraphPipelineScratchSizeAMDX")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetExecutionGraphPipelineScratchSizeAMDX").ok_or(MissingEntryPointError)?,
                 ),
                 get_execution_graph_pipeline_node_index: transmute(
-                    load(c"vkGetExecutionGraphPipelineNodeIndexAMDX")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetExecutionGraphPipelineNodeIndexAMDX").ok_or(MissingEntryPointError)?,
                 ),
                 cmd_initialize_graph_scratch_memory: transmute(
                     load(c"vkCmdInitializeGraphScratchMemoryAMDX").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_dispatch_graph: transmute(
-                    load(c"vkCmdDispatchGraphAMDX").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_dispatch_graph: transmute(load(c"vkCmdDispatchGraphAMDX").ok_or(MissingEntryPointError)?),
                 cmd_dispatch_graph_indirect: transmute(
                     load(c"vkCmdDispatchGraphIndirectAMDX").ok_or(MissingEntryPointError)?,
                 ),
@@ -780,11 +742,7 @@ impl DeviceFn {
         size_info: &mut ExecutionGraphPipelineScratchSizeAMDX<'_>,
     ) -> crate::Result<()> {
         unsafe {
-            let result = (self.get_execution_graph_pipeline_scratch_size)(
-                device,
-                execution_graph,
-                size_info,
-            );
+            let result = (self.get_execution_graph_pipeline_scratch_size)(device, execution_graph, size_info);
 
             match result {
                 VkResult::SUCCESS => Ok(()),
@@ -826,14 +784,7 @@ impl DeviceFn {
         scratch: DeviceAddress,
         scratch_size: DeviceSize,
     ) {
-        unsafe {
-            (self.cmd_initialize_graph_scratch_memory)(
-                command_buffer,
-                execution_graph,
-                scratch,
-                scratch_size,
-            )
-        }
+        unsafe { (self.cmd_initialize_graph_scratch_memory)(command_buffer, execution_graph, scratch, scratch_size) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdDispatchGraphAMDX.html>
@@ -857,9 +808,7 @@ impl DeviceFn {
         scratch_size: DeviceSize,
         count_info: &DispatchGraphCountInfoAMDX<'_>,
     ) {
-        unsafe {
-            (self.cmd_dispatch_graph_indirect)(command_buffer, scratch, scratch_size, count_info)
-        }
+        unsafe { (self.cmd_dispatch_graph_indirect)(command_buffer, scratch, scratch_size, count_info) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdDispatchGraphIndirectCountAMDX.html>
@@ -871,13 +820,6 @@ impl DeviceFn {
         scratch_size: DeviceSize,
         count_info: DeviceAddress,
     ) {
-        unsafe {
-            (self.cmd_dispatch_graph_indirect_count)(
-                command_buffer,
-                scratch,
-                scratch_size,
-                count_info,
-            )
-        }
+        unsafe { (self.cmd_dispatch_graph_indirect_count)(command_buffer, scratch, scratch_size, count_info) }
     }
 }

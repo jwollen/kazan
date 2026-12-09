@@ -32,6 +32,5 @@ pub(super) mod ffi {
     pub type VkPhysicalDeviceSeparateDepthStencilLayoutsFeaturesKHR =
         PhysicalDeviceSeparateDepthStencilLayoutsFeaturesKHR<'static>;
     pub type VkAttachmentReferenceStencilLayoutKHR = AttachmentReferenceStencilLayoutKHR<'static>;
-    pub type VkAttachmentDescriptionStencilLayoutKHR =
-        AttachmentDescriptionStencilLayoutKHR<'static>;
+    pub type VkAttachmentDescriptionStencilLayoutKHR = AttachmentDescriptionStencilLayoutKHR<'static>;
 }

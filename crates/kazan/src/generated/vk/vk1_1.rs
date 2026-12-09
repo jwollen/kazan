@@ -32,8 +32,7 @@ pub(super) mod defs {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceVariablePointerFeatures.html>
     pub type PhysicalDeviceVariablePointerFeatures<'a> = PhysicalDeviceVariablePointersFeatures<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceShaderDrawParameterFeatures.html>
-    pub type PhysicalDeviceShaderDrawParameterFeatures<'a> =
-        PhysicalDeviceShaderDrawParametersFeatures<'a>;
+    pub type PhysicalDeviceShaderDrawParameterFeatures<'a> = PhysicalDeviceShaderDrawParametersFeatures<'a>;
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceFeatures2.html>
     #[repr(C)]
@@ -211,10 +210,7 @@ pub(super) mod defs {
 
     impl<'a> ImageFormatProperties2<'a> {
         #[inline]
-        pub fn image_format_properties(
-            mut self,
-            image_format_properties: ImageFormatProperties,
-        ) -> Self {
+        pub fn image_format_properties(mut self, image_format_properties: ImageFormatProperties) -> Self {
             self.image_format_properties = image_format_properties;
             self
         }
@@ -340,10 +336,7 @@ pub(super) mod defs {
 
     impl<'a> QueueFamilyProperties2<'a> {
         #[inline]
-        pub fn queue_family_properties(
-            mut self,
-            queue_family_properties: QueueFamilyProperties,
-        ) -> Self {
+        pub fn queue_family_properties(mut self, queue_family_properties: QueueFamilyProperties) -> Self {
             self.queue_family_properties = queue_family_properties;
             self
         }
@@ -388,10 +381,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceMemoryProperties2<'a> {
         #[inline]
-        pub fn memory_properties(
-            mut self,
-            memory_properties: PhysicalDeviceMemoryProperties,
-        ) -> Self {
+        pub fn memory_properties(mut self, memory_properties: PhysicalDeviceMemoryProperties) -> Self {
             self.memory_properties = memory_properties;
             self
         }
@@ -473,8 +463,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceSparseImageFormatInfo2<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SPARSE_IMAGE_FORMAT_INFO_2;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SPARSE_IMAGE_FORMAT_INFO_2;
     }
 
     impl Default for PhysicalDeviceSparseImageFormatInfo2<'_> {
@@ -552,8 +541,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceVariablePointersFeatures<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceVariablePointersFeatures<'_> {}
@@ -573,10 +561,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceVariablePointersFeatures<'a> {
         #[inline]
-        pub fn variable_pointers_storage_buffer(
-            mut self,
-            variable_pointers_storage_buffer: bool,
-        ) -> Self {
+        pub fn variable_pointers_storage_buffer(mut self, variable_pointers_storage_buffer: bool) -> Self {
             self.variable_pointers_storage_buffer = variable_pointers_storage_buffer.into();
             self
         }
@@ -601,10 +586,7 @@ pub(super) mod defs {
 
     impl ExternalMemoryProperties {
         #[inline]
-        pub fn external_memory_features(
-            mut self,
-            external_memory_features: ExternalMemoryFeatureFlags,
-        ) -> Self {
+        pub fn external_memory_features(mut self, external_memory_features: ExternalMemoryFeatureFlags) -> Self {
             self.external_memory_features = external_memory_features;
             self
         }
@@ -619,10 +601,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn compatible_handle_types(
-            mut self,
-            compatible_handle_types: ExternalMemoryHandleTypeFlags,
-        ) -> Self {
+        pub fn compatible_handle_types(mut self, compatible_handle_types: ExternalMemoryHandleTypeFlags) -> Self {
             self.compatible_handle_types = compatible_handle_types;
             self
         }
@@ -651,14 +630,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceExternalImageFormatInfo<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_EXTERNAL_IMAGE_FORMAT_INFO;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_EXTERNAL_IMAGE_FORMAT_INFO;
     }
 
-    unsafe impl Extends<PhysicalDeviceImageFormatInfo2<'_>>
-        for PhysicalDeviceExternalImageFormatInfo<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceImageFormatInfo2<'_>> for PhysicalDeviceExternalImageFormatInfo<'_> {}
 
     impl Default for PhysicalDeviceExternalImageFormatInfo<'_> {
         fn default() -> Self {
@@ -696,10 +671,7 @@ pub(super) mod defs {
             f.debug_struct("ExternalImageFormatProperties")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "external_memory_properties",
-                    &self.external_memory_properties,
-                )
+                .field("external_memory_properties", &self.external_memory_properties)
                 .finish()
         }
     }
@@ -723,10 +695,7 @@ pub(super) mod defs {
 
     impl<'a> ExternalImageFormatProperties<'a> {
         #[inline]
-        pub fn external_memory_properties(
-            mut self,
-            external_memory_properties: ExternalMemoryProperties,
-        ) -> Self {
+        pub fn external_memory_properties(mut self, external_memory_properties: ExternalMemoryProperties) -> Self {
             self.external_memory_properties = external_memory_properties;
             self
         }
@@ -812,10 +781,7 @@ pub(super) mod defs {
             f.debug_struct("ExternalBufferProperties")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "external_memory_properties",
-                    &self.external_memory_properties,
-                )
+                .field("external_memory_properties", &self.external_memory_properties)
                 .finish()
         }
     }
@@ -837,10 +803,7 @@ pub(super) mod defs {
 
     impl<'a> ExternalBufferProperties<'a> {
         #[inline]
-        pub fn external_memory_properties(
-            mut self,
-            external_memory_properties: ExternalMemoryProperties,
-        ) -> Self {
+        pub fn external_memory_properties(mut self, external_memory_properties: ExternalMemoryProperties) -> Self {
             self.external_memory_properties = external_memory_properties;
             self
         }
@@ -1093,8 +1056,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceExternalSemaphoreInfo<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_INFO;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_INFO;
     }
 
     impl Default for PhysicalDeviceExternalSemaphoreInfo<'_> {
@@ -1140,10 +1102,7 @@ pub(super) mod defs {
                     &self.export_from_imported_handle_types,
                 )
                 .field("compatible_handle_types", &self.compatible_handle_types)
-                .field(
-                    "external_semaphore_features",
-                    &self.external_semaphore_features,
-                )
+                .field("external_semaphore_features", &self.external_semaphore_features)
                 .finish()
         }
     }
@@ -1176,10 +1135,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn compatible_handle_types(
-            mut self,
-            compatible_handle_types: ExternalSemaphoreHandleTypeFlags,
-        ) -> Self {
+        pub fn compatible_handle_types(mut self, compatible_handle_types: ExternalSemaphoreHandleTypeFlags) -> Self {
             self.compatible_handle_types = compatible_handle_types;
             self
         }
@@ -1343,19 +1299,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn compatible_handle_types(
-            mut self,
-            compatible_handle_types: ExternalFenceHandleTypeFlags,
-        ) -> Self {
+        pub fn compatible_handle_types(mut self, compatible_handle_types: ExternalFenceHandleTypeFlags) -> Self {
             self.compatible_handle_types = compatible_handle_types;
             self
         }
 
         #[inline]
-        pub fn external_fence_features(
-            mut self,
-            external_fence_features: ExternalFenceFeatureFlags,
-        ) -> Self {
+        pub fn external_fence_features(mut self, external_fence_features: ExternalFenceFeatureFlags) -> Self {
             self.external_fence_features = external_fence_features;
             self
         }
@@ -1429,10 +1379,7 @@ pub(super) mod defs {
                 .field("p_next", &self.p_next)
                 .field("multiview", &self.multiview)
                 .field("multiview_geometry_shader", &self.multiview_geometry_shader)
-                .field(
-                    "multiview_tessellation_shader",
-                    &self.multiview_tessellation_shader,
-                )
+                .field("multiview_tessellation_shader", &self.multiview_tessellation_shader)
                 .finish()
         }
     }
@@ -1471,10 +1418,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn multiview_tessellation_shader(
-            mut self,
-            multiview_tessellation_shader: bool,
-        ) -> Self {
+        pub fn multiview_tessellation_shader(mut self, multiview_tessellation_shader: bool) -> Self {
             self.multiview_tessellation_shader = multiview_tessellation_shader.into();
             self
         }
@@ -1499,10 +1443,7 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("max_multiview_view_count", &self.max_multiview_view_count)
-                .field(
-                    "max_multiview_instance_index",
-                    &self.max_multiview_instance_index,
-                )
+                .field("max_multiview_instance_index", &self.max_multiview_instance_index)
                 .finish()
         }
     }
@@ -1933,10 +1874,7 @@ pub(super) mod defs {
                     "split_instance_bind_region_count",
                     &self.split_instance_bind_region_count,
                 )
-                .field(
-                    "p_split_instance_bind_regions",
-                    &self.p_split_instance_bind_regions,
-                )
+                .field("p_split_instance_bind_regions", &self.p_split_instance_bind_regions)
                 .finish()
         }
     }
@@ -1970,12 +1908,8 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn split_instance_bind_regions(
-            mut self,
-            split_instance_bind_regions: &'a [Rect2D],
-        ) -> Self {
-            self.split_instance_bind_region_count =
-                split_instance_bind_regions.len().try_into().unwrap();
+        pub fn split_instance_bind_regions(mut self, split_instance_bind_regions: &'a [Rect2D]) -> Self {
+            self.split_instance_bind_region_count = split_instance_bind_regions.len().try_into().unwrap();
             self.p_split_instance_bind_regions = split_instance_bind_regions.as_ptr() as _;
             self
         }
@@ -2112,15 +2046,9 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("wait_semaphore_count", &self.wait_semaphore_count)
-                .field(
-                    "p_wait_semaphore_device_indices",
-                    &self.p_wait_semaphore_device_indices,
-                )
+                .field("p_wait_semaphore_device_indices", &self.p_wait_semaphore_device_indices)
                 .field("command_buffer_count", &self.command_buffer_count)
-                .field(
-                    "p_command_buffer_device_masks",
-                    &self.p_command_buffer_device_masks,
-                )
+                .field("p_command_buffer_device_masks", &self.p_command_buffer_device_masks)
                 .field("signal_semaphore_count", &self.signal_semaphore_count)
                 .field(
                     "p_signal_semaphore_device_indices",
@@ -2154,30 +2082,21 @@ pub(super) mod defs {
 
     impl<'a> DeviceGroupSubmitInfo<'a> {
         #[inline]
-        pub fn wait_semaphore_device_indices(
-            mut self,
-            wait_semaphore_device_indices: &'a [u32],
-        ) -> Self {
+        pub fn wait_semaphore_device_indices(mut self, wait_semaphore_device_indices: &'a [u32]) -> Self {
             self.wait_semaphore_count = wait_semaphore_device_indices.len().try_into().unwrap();
             self.p_wait_semaphore_device_indices = wait_semaphore_device_indices.as_ptr() as _;
             self
         }
 
         #[inline]
-        pub fn command_buffer_device_masks(
-            mut self,
-            command_buffer_device_masks: &'a [u32],
-        ) -> Self {
+        pub fn command_buffer_device_masks(mut self, command_buffer_device_masks: &'a [u32]) -> Self {
             self.command_buffer_count = command_buffer_device_masks.len().try_into().unwrap();
             self.p_command_buffer_device_masks = command_buffer_device_masks.as_ptr() as _;
             self
         }
 
         #[inline]
-        pub fn signal_semaphore_device_indices(
-            mut self,
-            signal_semaphore_device_indices: &'a [u32],
-        ) -> Self {
+        pub fn signal_semaphore_device_indices(mut self, signal_semaphore_device_indices: &'a [u32]) -> Self {
             self.signal_semaphore_count = signal_semaphore_device_indices.len().try_into().unwrap();
             self.p_signal_semaphore_device_indices = signal_semaphore_device_indices.as_ptr() as _;
             self
@@ -2368,14 +2287,8 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("flags", &self.flags)
-                .field(
-                    "descriptor_update_entry_count",
-                    &self.descriptor_update_entry_count,
-                )
-                .field(
-                    "p_descriptor_update_entries",
-                    &self.p_descriptor_update_entries,
-                )
+                .field("descriptor_update_entry_count", &self.descriptor_update_entry_count)
+                .field("p_descriptor_update_entries", &self.p_descriptor_update_entries)
                 .field("template_type", &self.template_type)
                 .field("descriptor_set_layout", &self.descriptor_set_layout)
                 .field("pipeline_bind_point", &self.pipeline_bind_point)
@@ -2419,8 +2332,7 @@ pub(super) mod defs {
             mut self,
             descriptor_update_entries: &'a [DescriptorUpdateTemplateEntry],
         ) -> Self {
-            self.descriptor_update_entry_count =
-                descriptor_update_entries.len().try_into().unwrap();
+            self.descriptor_update_entry_count = descriptor_update_entries.len().try_into().unwrap();
             self.p_descriptor_update_entries = descriptor_update_entries.as_ptr() as _;
             self
         }
@@ -2512,8 +2424,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for RenderPassInputAttachmentAspectCreateInfo<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::RENDER_PASS_INPUT_ATTACHMENT_ASPECT_CREATE_INFO;
+        const STRUCTURE_TYPE: StructureType = StructureType::RENDER_PASS_INPUT_ATTACHMENT_ASPECT_CREATE_INFO;
     }
 
     unsafe impl Extends<RenderPassCreateInfo<'_>> for RenderPassInputAttachmentAspectCreateInfo<'_> {}
@@ -2532,10 +2443,7 @@ pub(super) mod defs {
 
     impl<'a> RenderPassInputAttachmentAspectCreateInfo<'a> {
         #[inline]
-        pub fn aspect_references(
-            mut self,
-            aspect_references: &'a [InputAttachmentAspectReference],
-        ) -> Self {
+        pub fn aspect_references(mut self, aspect_references: &'a [InputAttachmentAspectReference]) -> Self {
             self.aspect_reference_count = aspect_references.len().try_into().unwrap();
             self.p_aspect_references = aspect_references.as_ptr() as _;
             self
@@ -2562,10 +2470,7 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDevice16BitStorageFeatures")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "storage_buffer16_bit_access",
-                    &self.storage_buffer16_bit_access,
-                )
+                .field("storage_buffer16_bit_access", &self.storage_buffer16_bit_access)
                 .field(
                     "uniform_and_storage_buffer16_bit_access",
                     &self.uniform_and_storage_buffer16_bit_access,
@@ -2609,8 +2514,7 @@ pub(super) mod defs {
             mut self,
             uniform_and_storage_buffer16_bit_access: bool,
         ) -> Self {
-            self.uniform_and_storage_buffer16_bit_access =
-                uniform_and_storage_buffer16_bit_access.into();
+            self.uniform_and_storage_buffer16_bit_access = uniform_and_storage_buffer16_bit_access.into();
             self
         }
 
@@ -2650,10 +2554,7 @@ pub(super) mod defs {
                 .field("subgroup_size", &self.subgroup_size)
                 .field("supported_stages", &self.supported_stages)
                 .field("supported_operations", &self.supported_operations)
-                .field(
-                    "quad_operations_in_all_stages",
-                    &self.quad_operations_in_all_stages,
-                )
+                .field("quad_operations_in_all_stages", &self.quad_operations_in_all_stages)
                 .finish()
         }
     }
@@ -2698,10 +2599,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn quad_operations_in_all_stages(
-            mut self,
-            quad_operations_in_all_stages: bool,
-        ) -> Self {
+        pub fn quad_operations_in_all_stages(mut self, quad_operations_in_all_stages: bool) -> Self {
             self.quad_operations_in_all_stages = quad_operations_in_all_stages.into();
             self
         }
@@ -2820,8 +2718,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for ImageSparseMemoryRequirementsInfo2<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::IMAGE_SPARSE_MEMORY_REQUIREMENTS_INFO_2;
+        const STRUCTURE_TYPE: StructureType = StructureType::IMAGE_SPARSE_MEMORY_REQUIREMENTS_INFO_2;
     }
 
     impl Default for ImageSparseMemoryRequirementsInfo2<'_> {
@@ -2927,10 +2824,7 @@ pub(super) mod defs {
 
     impl<'a> SparseImageMemoryRequirements2<'a> {
         #[inline]
-        pub fn memory_requirements(
-            mut self,
-            memory_requirements: SparseImageMemoryRequirements,
-        ) -> Self {
+        pub fn memory_requirements(mut self, memory_requirements: SparseImageMemoryRequirements) -> Self {
             self.memory_requirements = memory_requirements;
             self
         }
@@ -2959,8 +2853,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDevicePointClippingProperties<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_POINT_CLIPPING_PROPERTIES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_POINT_CLIPPING_PROPERTIES;
     }
 
     unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDevicePointClippingProperties<'_> {}
@@ -2978,10 +2871,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDevicePointClippingProperties<'a> {
         #[inline]
-        pub fn point_clipping_behavior(
-            mut self,
-            point_clipping_behavior: PointClippingBehavior,
-        ) -> Self {
+        pub fn point_clipping_behavior(mut self, point_clipping_behavior: PointClippingBehavior) -> Self {
             self.point_clipping_behavior = point_clipping_behavior;
             self
         }
@@ -3005,14 +2895,8 @@ pub(super) mod defs {
             f.debug_struct("MemoryDedicatedRequirements")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "prefers_dedicated_allocation",
-                    &self.prefers_dedicated_allocation,
-                )
-                .field(
-                    "requires_dedicated_allocation",
-                    &self.requires_dedicated_allocation,
-                )
+                .field("prefers_dedicated_allocation", &self.prefers_dedicated_allocation)
+                .field("requires_dedicated_allocation", &self.requires_dedicated_allocation)
                 .finish()
         }
     }
@@ -3043,10 +2927,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn requires_dedicated_allocation(
-            mut self,
-            requires_dedicated_allocation: bool,
-        ) -> Self {
+        pub fn requires_dedicated_allocation(mut self, requires_dedicated_allocation: bool) -> Self {
             self.requires_dedicated_allocation = requires_dedicated_allocation.into();
             self
         }
@@ -3178,14 +3059,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PipelineTessellationDomainOriginStateCreateInfo<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PIPELINE_TESSELLATION_DOMAIN_ORIGIN_STATE_CREATE_INFO;
+        const STRUCTURE_TYPE: StructureType = StructureType::PIPELINE_TESSELLATION_DOMAIN_ORIGIN_STATE_CREATE_INFO;
     }
 
-    unsafe impl Extends<PipelineTessellationStateCreateInfo<'_>>
-        for PipelineTessellationDomainOriginStateCreateInfo<'_>
-    {
-    }
+    unsafe impl Extends<PipelineTessellationStateCreateInfo<'_>> for PipelineTessellationDomainOriginStateCreateInfo<'_> {}
 
     impl Default for PipelineTessellationDomainOriginStateCreateInfo<'_> {
         fn default() -> Self {
@@ -3285,10 +3162,7 @@ pub(super) mod defs {
                 .field("x_chroma_offset", &self.x_chroma_offset)
                 .field("y_chroma_offset", &self.y_chroma_offset)
                 .field("chroma_filter", &self.chroma_filter)
-                .field(
-                    "force_explicit_reconstruction",
-                    &self.force_explicit_reconstruction,
-                )
+                .field("force_explicit_reconstruction", &self.force_explicit_reconstruction)
                 .finish()
         }
     }
@@ -3359,10 +3233,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn force_explicit_reconstruction(
-            mut self,
-            force_explicit_reconstruction: bool,
-        ) -> Self {
+        pub fn force_explicit_reconstruction(mut self, force_explicit_reconstruction: bool) -> Self {
             self.force_explicit_reconstruction = force_explicit_reconstruction.into();
             self
         }
@@ -3485,14 +3356,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceSamplerYcbcrConversionFeatures<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SAMPLER_YCBCR_CONVERSION_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SAMPLER_YCBCR_CONVERSION_FEATURES;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceSamplerYcbcrConversionFeatures<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceSamplerYcbcrConversionFeatures<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceSamplerYcbcrConversionFeatures<'_> {}
 
     impl Default for PhysicalDeviceSamplerYcbcrConversionFeatures<'_> {
@@ -3540,14 +3407,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for SamplerYcbcrConversionImageFormatProperties<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::SAMPLER_YCBCR_CONVERSION_IMAGE_FORMAT_PROPERTIES;
+        const STRUCTURE_TYPE: StructureType = StructureType::SAMPLER_YCBCR_CONVERSION_IMAGE_FORMAT_PROPERTIES;
     }
 
-    unsafe impl Extends<ImageFormatProperties2<'_>>
-        for SamplerYcbcrConversionImageFormatProperties<'_>
-    {
-    }
+    unsafe impl Extends<ImageFormatProperties2<'_>> for SamplerYcbcrConversionImageFormatProperties<'_> {}
 
     impl Default for SamplerYcbcrConversionImageFormatProperties<'_> {
         fn default() -> Self {
@@ -3562,10 +3425,7 @@ pub(super) mod defs {
 
     impl<'a> SamplerYcbcrConversionImageFormatProperties<'a> {
         #[inline]
-        pub fn combined_image_sampler_descriptor_count(
-            mut self,
-            combined_image_sampler_descriptor_count: u32,
-        ) -> Self {
+        pub fn combined_image_sampler_descriptor_count(mut self, combined_image_sampler_descriptor_count: u32) -> Self {
             self.combined_image_sampler_descriptor_count = combined_image_sampler_descriptor_count;
             self
         }
@@ -3641,8 +3501,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceProtectedMemoryFeatures<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_PROTECTED_MEMORY_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_PROTECTED_MEMORY_FEATURES;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceProtectedMemoryFeatures<'_> {}
@@ -3690,8 +3549,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceProtectedMemoryProperties<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_PROTECTED_MEMORY_PROPERTIES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_PROTECTED_MEMORY_PROPERTIES;
     }
 
     unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceProtectedMemoryProperties<'_> {}
@@ -3797,17 +3655,13 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("max_per_set_descriptors", &self.max_per_set_descriptors)
-                .field(
-                    "max_memory_allocation_size",
-                    &self.max_memory_allocation_size,
-                )
+                .field("max_memory_allocation_size", &self.max_memory_allocation_size)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceMaintenance3Properties<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_MAINTENANCE_3_PROPERTIES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_MAINTENANCE_3_PROPERTIES;
     }
 
     unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceMaintenance3Properties<'_> {}
@@ -3832,10 +3686,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn max_memory_allocation_size(
-            mut self,
-            max_memory_allocation_size: DeviceSize,
-        ) -> Self {
+        pub fn max_memory_allocation_size(mut self, max_memory_allocation_size: DeviceSize) -> Self {
             self.max_memory_allocation_size = max_memory_allocation_size;
             self
         }
@@ -3909,14 +3760,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderDrawParametersFeatures<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_DRAW_PARAMETERS_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_DRAW_PARAMETERS_FEATURES;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceShaderDrawParametersFeatures<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceShaderDrawParametersFeatures<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceShaderDrawParametersFeatures<'_> {}
 
     impl Default for PhysicalDeviceShaderDrawParametersFeatures<'_> {
@@ -4198,21 +4045,12 @@ pub(super) mod defs {
                 (SubgroupFeatureFlagBits::ARITHMETIC.0, "ARITHMETIC"),
                 (SubgroupFeatureFlagBits::BALLOT.0, "BALLOT"),
                 (SubgroupFeatureFlagBits::SHUFFLE.0, "SHUFFLE"),
-                (
-                    SubgroupFeatureFlagBits::SHUFFLE_RELATIVE.0,
-                    "SHUFFLE_RELATIVE",
-                ),
+                (SubgroupFeatureFlagBits::SHUFFLE_RELATIVE.0, "SHUFFLE_RELATIVE"),
                 (SubgroupFeatureFlagBits::CLUSTERED.0, "CLUSTERED"),
                 (SubgroupFeatureFlagBits::QUAD.0, "QUAD"),
-                (
-                    SubgroupFeatureFlagBits::PARTITIONED_EXT.0,
-                    "PARTITIONED_EXT",
-                ),
+                (SubgroupFeatureFlagBits::PARTITIONED_EXT.0, "PARTITIONED_EXT"),
                 (SubgroupFeatureFlagBits::ROTATE.0, "ROTATE"),
-                (
-                    SubgroupFeatureFlagBits::ROTATE_CLUSTERED.0,
-                    "ROTATE_CLUSTERED",
-                ),
+                (SubgroupFeatureFlagBits::ROTATE_CLUSTERED.0, "ROTATE_CLUSTERED"),
             ];
             debug_flags(f, KNOWN, self.0)
         }
@@ -4357,10 +4195,7 @@ pub(super) mod defs {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
                 (MemoryAllocateFlagBits::DEVICE_MASK.0, "DEVICE_MASK"),
-                (
-                    MemoryAllocateFlagBits::ZERO_INITIALIZE_EXT.0,
-                    "ZERO_INITIALIZE_EXT",
-                ),
+                (MemoryAllocateFlagBits::ZERO_INITIALIZE_EXT.0, "ZERO_INITIALIZE_EXT"),
                 (MemoryAllocateFlagBits::DEVICE_ADDRESS.0, "DEVICE_ADDRESS"),
                 (
                     MemoryAllocateFlagBits::DEVICE_ADDRESS_CAPTURE_REPLAY.0,
@@ -4427,45 +4262,26 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct ExternalMemoryHandleTypeFlags(Flags);
-    vk_bitflags_wrapped!(
-        ExternalMemoryHandleTypeFlags,
-        Flags,
-        ExternalMemoryHandleTypeFlagBits
-    );
+    vk_bitflags_wrapped!(ExternalMemoryHandleTypeFlags, Flags, ExternalMemoryHandleTypeFlagBits);
 
     impl fmt::Debug for ExternalMemoryHandleTypeFlags {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
                 (ExternalMemoryHandleTypeFlagBits::OPAQUE_FD.0, "OPAQUE_FD"),
-                (
-                    ExternalMemoryHandleTypeFlagBits::OPAQUE_WIN32.0,
-                    "OPAQUE_WIN32",
-                ),
-                (
-                    ExternalMemoryHandleTypeFlagBits::OPAQUE_WIN32_KMT.0,
-                    "OPAQUE_WIN32_KMT",
-                ),
-                (
-                    ExternalMemoryHandleTypeFlagBits::D3D11_TEXTURE.0,
-                    "D3D11_TEXTURE",
-                ),
+                (ExternalMemoryHandleTypeFlagBits::OPAQUE_WIN32.0, "OPAQUE_WIN32"),
+                (ExternalMemoryHandleTypeFlagBits::OPAQUE_WIN32_KMT.0, "OPAQUE_WIN32_KMT"),
+                (ExternalMemoryHandleTypeFlagBits::D3D11_TEXTURE.0, "D3D11_TEXTURE"),
                 (
                     ExternalMemoryHandleTypeFlagBits::D3D11_TEXTURE_KMT.0,
                     "D3D11_TEXTURE_KMT",
                 ),
                 (ExternalMemoryHandleTypeFlagBits::D3D12_HEAP.0, "D3D12_HEAP"),
-                (
-                    ExternalMemoryHandleTypeFlagBits::D3D12_RESOURCE.0,
-                    "D3D12_RESOURCE",
-                ),
+                (ExternalMemoryHandleTypeFlagBits::D3D12_RESOURCE.0, "D3D12_RESOURCE"),
                 (
                     ExternalMemoryHandleTypeFlagBits::ANDROID_HARDWARE_BUFFER_ANDROID.0,
                     "ANDROID_HARDWARE_BUFFER_ANDROID",
                 ),
-                (
-                    ExternalMemoryHandleTypeFlagBits::DMA_BUF_EXT.0,
-                    "DMA_BUF_EXT",
-                ),
+                (ExternalMemoryHandleTypeFlagBits::DMA_BUF_EXT.0, "DMA_BUF_EXT"),
                 (
                     ExternalMemoryHandleTypeFlagBits::HOST_ALLOCATION_EXT.0,
                     "HOST_ALLOCATION_EXT",
@@ -4474,26 +4290,14 @@ pub(super) mod defs {
                     ExternalMemoryHandleTypeFlagBits::HOST_MAPPED_FOREIGN_MEMORY_EXT.0,
                     "HOST_MAPPED_FOREIGN_MEMORY_EXT",
                 ),
-                (
-                    ExternalMemoryHandleTypeFlagBits::MTLBUFFER_EXT.0,
-                    "MTLBUFFER_EXT",
-                ),
-                (
-                    ExternalMemoryHandleTypeFlagBits::MTLTEXTURE_EXT.0,
-                    "MTLTEXTURE_EXT",
-                ),
-                (
-                    ExternalMemoryHandleTypeFlagBits::MTLHEAP_EXT.0,
-                    "MTLHEAP_EXT",
-                ),
+                (ExternalMemoryHandleTypeFlagBits::MTLBUFFER_EXT.0, "MTLBUFFER_EXT"),
+                (ExternalMemoryHandleTypeFlagBits::MTLTEXTURE_EXT.0, "MTLTEXTURE_EXT"),
+                (ExternalMemoryHandleTypeFlagBits::MTLHEAP_EXT.0, "MTLHEAP_EXT"),
                 (
                     ExternalMemoryHandleTypeFlagBits::ZIRCON_VMO_FUCHSIA.0,
                     "ZIRCON_VMO_FUCHSIA",
                 ),
-                (
-                    ExternalMemoryHandleTypeFlagBits::RDMA_ADDRESS_NV.0,
-                    "RDMA_ADDRESS_NV",
-                ),
+                (ExternalMemoryHandleTypeFlagBits::RDMA_ADDRESS_NV.0, "RDMA_ADDRESS_NV"),
                 (
                     ExternalMemoryHandleTypeFlagBits::OH_NATIVE_BUFFER_OHOS.0,
                     "OH_NATIVE_BUFFER_OHOS",
@@ -4592,19 +4396,12 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct ExternalMemoryFeatureFlags(Flags);
-    vk_bitflags_wrapped!(
-        ExternalMemoryFeatureFlags,
-        Flags,
-        ExternalMemoryFeatureFlagBits
-    );
+    vk_bitflags_wrapped!(ExternalMemoryFeatureFlags, Flags, ExternalMemoryFeatureFlagBits);
 
     impl fmt::Debug for ExternalMemoryFeatureFlags {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
-                (
-                    ExternalMemoryFeatureFlagBits::DEDICATED_ONLY.0,
-                    "DEDICATED_ONLY",
-                ),
+                (ExternalMemoryFeatureFlagBits::DEDICATED_ONLY.0, "DEDICATED_ONLY"),
                 (ExternalMemoryFeatureFlagBits::EXPORTABLE.0, "EXPORTABLE"),
                 (ExternalMemoryFeatureFlagBits::IMPORTABLE.0, "IMPORTABLE"),
             ];
@@ -4656,22 +4453,13 @@ pub(super) mod defs {
     impl fmt::Debug for ExternalSemaphoreHandleTypeFlags {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
-                (
-                    ExternalSemaphoreHandleTypeFlagBits::OPAQUE_FD.0,
-                    "OPAQUE_FD",
-                ),
-                (
-                    ExternalSemaphoreHandleTypeFlagBits::OPAQUE_WIN32.0,
-                    "OPAQUE_WIN32",
-                ),
+                (ExternalSemaphoreHandleTypeFlagBits::OPAQUE_FD.0, "OPAQUE_FD"),
+                (ExternalSemaphoreHandleTypeFlagBits::OPAQUE_WIN32.0, "OPAQUE_WIN32"),
                 (
                     ExternalSemaphoreHandleTypeFlagBits::OPAQUE_WIN32_KMT.0,
                     "OPAQUE_WIN32_KMT",
                 ),
-                (
-                    ExternalSemaphoreHandleTypeFlagBits::D3D12_FENCE.0,
-                    "D3D12_FENCE",
-                ),
+                (ExternalSemaphoreHandleTypeFlagBits::D3D12_FENCE.0, "D3D12_FENCE"),
                 (ExternalSemaphoreHandleTypeFlagBits::SYNC_FD.0, "SYNC_FD"),
                 (
                     ExternalSemaphoreHandleTypeFlagBits::ZIRCON_EVENT_FUCHSIA.0,
@@ -4728,11 +4516,7 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct ExternalSemaphoreFeatureFlags(Flags);
-    vk_bitflags_wrapped!(
-        ExternalSemaphoreFeatureFlags,
-        Flags,
-        ExternalSemaphoreFeatureFlagBits
-    );
+    vk_bitflags_wrapped!(ExternalSemaphoreFeatureFlags, Flags, ExternalSemaphoreFeatureFlagBits);
 
     impl fmt::Debug for ExternalSemaphoreFeatureFlags {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -4814,24 +4598,14 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct ExternalFenceHandleTypeFlags(Flags);
-    vk_bitflags_wrapped!(
-        ExternalFenceHandleTypeFlags,
-        Flags,
-        ExternalFenceHandleTypeFlagBits
-    );
+    vk_bitflags_wrapped!(ExternalFenceHandleTypeFlags, Flags, ExternalFenceHandleTypeFlagBits);
 
     impl fmt::Debug for ExternalFenceHandleTypeFlags {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
                 (ExternalFenceHandleTypeFlagBits::OPAQUE_FD.0, "OPAQUE_FD"),
-                (
-                    ExternalFenceHandleTypeFlagBits::OPAQUE_WIN32.0,
-                    "OPAQUE_WIN32",
-                ),
-                (
-                    ExternalFenceHandleTypeFlagBits::OPAQUE_WIN32_KMT.0,
-                    "OPAQUE_WIN32_KMT",
-                ),
+                (ExternalFenceHandleTypeFlagBits::OPAQUE_WIN32.0, "OPAQUE_WIN32"),
+                (ExternalFenceHandleTypeFlagBits::OPAQUE_WIN32_KMT.0, "OPAQUE_WIN32_KMT"),
                 (ExternalFenceHandleTypeFlagBits::SYNC_FD.0, "SYNC_FD"),
             ];
             debug_flags(f, KNOWN, self.0)
@@ -4876,11 +4650,7 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct ExternalFenceFeatureFlags(Flags);
-    vk_bitflags_wrapped!(
-        ExternalFenceFeatureFlags,
-        Flags,
-        ExternalFenceFeatureFlagBits
-    );
+    vk_bitflags_wrapped!(ExternalFenceFeatureFlags, Flags, ExternalFenceFeatureFlagBits);
 
     impl fmt::Debug for ExternalFenceFeatureFlags {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -4959,18 +4729,13 @@ pub(super) mod defs {
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkEnumerateInstanceVersion.html>
-    pub type PFN_vkEnumerateInstanceVersion =
-        unsafe extern "system" fn(p_api_version: *mut u32) -> vk::Result;
+    pub type PFN_vkEnumerateInstanceVersion = unsafe extern "system" fn(p_api_version: *mut u32) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceFeatures2.html>
-    pub type PFN_vkGetPhysicalDeviceFeatures2 = unsafe extern "system" fn(
-        physical_device: PhysicalDevice,
-        p_features: *mut PhysicalDeviceFeatures2<'_>,
-    );
+    pub type PFN_vkGetPhysicalDeviceFeatures2 =
+        unsafe extern "system" fn(physical_device: PhysicalDevice, p_features: *mut PhysicalDeviceFeatures2<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceProperties2.html>
-    pub type PFN_vkGetPhysicalDeviceProperties2 = unsafe extern "system" fn(
-        physical_device: PhysicalDevice,
-        p_properties: *mut PhysicalDeviceProperties2<'_>,
-    );
+    pub type PFN_vkGetPhysicalDeviceProperties2 =
+        unsafe extern "system" fn(physical_device: PhysicalDevice, p_properties: *mut PhysicalDeviceProperties2<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceFormatProperties2.html>
     pub type PFN_vkGetPhysicalDeviceFormatProperties2 = unsafe extern "system" fn(
         physical_device: PhysicalDevice,
@@ -4978,12 +4743,11 @@ pub(super) mod defs {
         p_format_properties: *mut FormatProperties2<'_>,
     );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceImageFormatProperties2.html>
-    pub type PFN_vkGetPhysicalDeviceImageFormatProperties2 =
-        unsafe extern "system" fn(
-            physical_device: PhysicalDevice,
-            p_image_format_info: *const PhysicalDeviceImageFormatInfo2<'_>,
-            p_image_format_properties: *mut ImageFormatProperties2<'_>,
-        ) -> vk::Result;
+    pub type PFN_vkGetPhysicalDeviceImageFormatProperties2 = unsafe extern "system" fn(
+        physical_device: PhysicalDevice,
+        p_image_format_info: *const PhysicalDeviceImageFormatInfo2<'_>,
+        p_image_format_properties: *mut ImageFormatProperties2<'_>,
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceQueueFamilyProperties2.html>
     pub type PFN_vkGetPhysicalDeviceQueueFamilyProperties2 = unsafe extern "system" fn(
         physical_device: PhysicalDevice,
@@ -5003,11 +4767,8 @@ pub(super) mod defs {
         p_properties: *mut SparseImageFormatProperties2<'_>,
     );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkTrimCommandPool.html>
-    pub type PFN_vkTrimCommandPool = unsafe extern "system" fn(
-        device: Device,
-        command_pool: CommandPool,
-        flags: CommandPoolTrimFlags,
-    );
+    pub type PFN_vkTrimCommandPool =
+        unsafe extern "system" fn(device: Device, command_pool: CommandPool, flags: CommandPoolTrimFlags);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceExternalBufferProperties.html>
     pub type PFN_vkGetPhysicalDeviceExternalBufferProperties = unsafe extern "system" fn(
         physical_device: PhysicalDevice,
@@ -5053,8 +4814,7 @@ pub(super) mod defs {
         p_bind_infos: *const BindImageMemoryInfo<'_>,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetDeviceMask.html>
-    pub type PFN_vkCmdSetDeviceMask =
-        unsafe extern "system" fn(command_buffer: CommandBuffer, device_mask: u32);
+    pub type PFN_vkCmdSetDeviceMask = unsafe extern "system" fn(command_buffer: CommandBuffer, device_mask: u32);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdDispatchBase.html>
     pub type PFN_vkCmdDispatchBase = unsafe extern "system" fn(
         command_buffer: CommandBuffer,
@@ -5118,11 +4878,8 @@ pub(super) mod defs {
         p_allocator: *const AllocationCallbacks<'_>,
     );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetDeviceQueue2.html>
-    pub type PFN_vkGetDeviceQueue2 = unsafe extern "system" fn(
-        device: Device,
-        p_queue_info: *const DeviceQueueInfo2<'_>,
-        p_queue: *mut Queue,
-    );
+    pub type PFN_vkGetDeviceQueue2 =
+        unsafe extern "system" fn(device: Device, p_queue_info: *const DeviceQueueInfo2<'_>, p_queue: *mut Queue);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetDescriptorSetLayoutSupport.html>
     pub type PFN_vkGetDescriptorSetLayoutSupport = unsafe extern "system" fn(
         device: Device,
@@ -5147,11 +4904,9 @@ pub(super) mod ffi {
     pub type VkPhysicalDeviceMemoryProperties2 = PhysicalDeviceMemoryProperties2<'static>;
     pub type VkSparseImageFormatProperties2 = SparseImageFormatProperties2<'static>;
     pub type VkPhysicalDeviceSparseImageFormatInfo2 = PhysicalDeviceSparseImageFormatInfo2<'static>;
-    pub type VkPhysicalDeviceVariablePointersFeatures =
-        PhysicalDeviceVariablePointersFeatures<'static>;
+    pub type VkPhysicalDeviceVariablePointersFeatures = PhysicalDeviceVariablePointersFeatures<'static>;
     pub type VkExternalMemoryProperties = ExternalMemoryProperties;
-    pub type VkPhysicalDeviceExternalImageFormatInfo =
-        PhysicalDeviceExternalImageFormatInfo<'static>;
+    pub type VkPhysicalDeviceExternalImageFormatInfo = PhysicalDeviceExternalImageFormatInfo<'static>;
     pub type VkExternalImageFormatProperties = ExternalImageFormatProperties<'static>;
     pub type VkPhysicalDeviceExternalBufferInfo = PhysicalDeviceExternalBufferInfo<'static>;
     pub type VkExternalBufferProperties = ExternalBufferProperties<'static>;
@@ -5182,8 +4937,7 @@ pub(super) mod ffi {
     pub type VkDescriptorUpdateTemplateEntry = DescriptorUpdateTemplateEntry;
     pub type VkDescriptorUpdateTemplateCreateInfo = DescriptorUpdateTemplateCreateInfo<'static>;
     pub type VkInputAttachmentAspectReference = InputAttachmentAspectReference;
-    pub type VkRenderPassInputAttachmentAspectCreateInfo =
-        RenderPassInputAttachmentAspectCreateInfo<'static>;
+    pub type VkRenderPassInputAttachmentAspectCreateInfo = RenderPassInputAttachmentAspectCreateInfo<'static>;
     pub type VkPhysicalDevice16BitStorageFeatures = PhysicalDevice16BitStorageFeatures<'static>;
     pub type VkPhysicalDeviceSubgroupProperties = PhysicalDeviceSubgroupProperties<'static>;
     pub type VkBufferMemoryRequirementsInfo2 = BufferMemoryRequirementsInfo2<'static>;
@@ -5191,8 +4945,7 @@ pub(super) mod ffi {
     pub type VkImageSparseMemoryRequirementsInfo2 = ImageSparseMemoryRequirementsInfo2<'static>;
     pub type VkMemoryRequirements2 = MemoryRequirements2<'static>;
     pub type VkSparseImageMemoryRequirements2 = SparseImageMemoryRequirements2<'static>;
-    pub type VkPhysicalDevicePointClippingProperties =
-        PhysicalDevicePointClippingProperties<'static>;
+    pub type VkPhysicalDevicePointClippingProperties = PhysicalDevicePointClippingProperties<'static>;
     pub type VkMemoryDedicatedRequirements = MemoryDedicatedRequirements<'static>;
     pub type VkMemoryDedicatedAllocateInfo = MemoryDedicatedAllocateInfo<'static>;
     pub type VkImageViewUsageCreateInfo = ImageViewUsageCreateInfo<'static>;
@@ -5202,20 +4955,15 @@ pub(super) mod ffi {
     pub type VkSamplerYcbcrConversionCreateInfo = SamplerYcbcrConversionCreateInfo<'static>;
     pub type VkBindImagePlaneMemoryInfo = BindImagePlaneMemoryInfo<'static>;
     pub type VkImagePlaneMemoryRequirementsInfo = ImagePlaneMemoryRequirementsInfo<'static>;
-    pub type VkPhysicalDeviceSamplerYcbcrConversionFeatures =
-        PhysicalDeviceSamplerYcbcrConversionFeatures<'static>;
-    pub type VkSamplerYcbcrConversionImageFormatProperties =
-        SamplerYcbcrConversionImageFormatProperties<'static>;
+    pub type VkPhysicalDeviceSamplerYcbcrConversionFeatures = PhysicalDeviceSamplerYcbcrConversionFeatures<'static>;
+    pub type VkSamplerYcbcrConversionImageFormatProperties = SamplerYcbcrConversionImageFormatProperties<'static>;
     pub type VkProtectedSubmitInfo = ProtectedSubmitInfo<'static>;
-    pub type VkPhysicalDeviceProtectedMemoryFeatures =
-        PhysicalDeviceProtectedMemoryFeatures<'static>;
-    pub type VkPhysicalDeviceProtectedMemoryProperties =
-        PhysicalDeviceProtectedMemoryProperties<'static>;
+    pub type VkPhysicalDeviceProtectedMemoryFeatures = PhysicalDeviceProtectedMemoryFeatures<'static>;
+    pub type VkPhysicalDeviceProtectedMemoryProperties = PhysicalDeviceProtectedMemoryProperties<'static>;
     pub type VkDeviceQueueInfo2 = DeviceQueueInfo2<'static>;
     pub type VkPhysicalDeviceMaintenance3Properties = PhysicalDeviceMaintenance3Properties<'static>;
     pub type VkDescriptorSetLayoutSupport = DescriptorSetLayoutSupport<'static>;
-    pub type VkPhysicalDeviceShaderDrawParametersFeatures =
-        PhysicalDeviceShaderDrawParametersFeatures<'static>;
+    pub type VkPhysicalDeviceShaderDrawParametersFeatures = PhysicalDeviceShaderDrawParametersFeatures<'static>;
     pub type VkDescriptorUpdateTemplateType = DescriptorUpdateTemplateType;
     pub type VkPointClippingBehavior = PointClippingBehavior;
     pub type VkTessellationDomainOrigin = TessellationDomainOrigin;
@@ -5246,10 +4994,8 @@ pub(super) mod ffi {
     pub type VkExternalFenceFeatureFlagBits = ExternalFenceFeatureFlagBits;
     pub type VkFenceImportFlags = FenceImportFlags;
     pub type VkFenceImportFlagBits = FenceImportFlagBits;
-    pub type VkPhysicalDeviceVariablePointerFeatures =
-        PhysicalDeviceVariablePointerFeatures<'static>;
-    pub type VkPhysicalDeviceShaderDrawParameterFeatures =
-        PhysicalDeviceShaderDrawParameterFeatures<'static>;
+    pub type VkPhysicalDeviceVariablePointerFeatures = PhysicalDeviceVariablePointerFeatures<'static>;
+    pub type VkPhysicalDeviceShaderDrawParameterFeatures = PhysicalDeviceShaderDrawParameterFeatures<'static>;
     impl PhysicalDeviceFeatures2<'_> {
         #[inline]
         pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceFeatures2 {
@@ -5558,9 +5304,7 @@ pub(super) mod ffi {
     }
     impl PipelineTessellationDomainOriginStateCreateInfo<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPipelineTessellationDomainOriginStateCreateInfo {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPipelineTessellationDomainOriginStateCreateInfo {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -5590,17 +5334,13 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceSamplerYcbcrConversionFeatures<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceSamplerYcbcrConversionFeatures {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceSamplerYcbcrConversionFeatures {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl SamplerYcbcrConversionImageFormatProperties<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkSamplerYcbcrConversionImageFormatProperties {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkSamplerYcbcrConversionImageFormatProperties {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -5642,9 +5382,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceShaderDrawParametersFeatures<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceShaderDrawParametersFeatures {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceShaderDrawParametersFeatures {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -5692,12 +5430,10 @@ pub struct InstanceFn {
     get_physical_device_image_format_properties2: PFN_vkGetPhysicalDeviceImageFormatProperties2,
     get_physical_device_queue_family_properties2: PFN_vkGetPhysicalDeviceQueueFamilyProperties2,
     get_physical_device_memory_properties2: PFN_vkGetPhysicalDeviceMemoryProperties2,
-    get_physical_device_sparse_image_format_properties2:
-        PFN_vkGetPhysicalDeviceSparseImageFormatProperties2,
+    get_physical_device_sparse_image_format_properties2: PFN_vkGetPhysicalDeviceSparseImageFormatProperties2,
     get_physical_device_external_buffer_properties: PFN_vkGetPhysicalDeviceExternalBufferProperties,
     get_physical_device_external_fence_properties: PFN_vkGetPhysicalDeviceExternalFenceProperties,
-    get_physical_device_external_semaphore_properties:
-        PFN_vkGetPhysicalDeviceExternalSemaphoreProperties,
+    get_physical_device_external_semaphore_properties: PFN_vkGetPhysicalDeviceExternalSemaphoreProperties,
 }
 
 impl LoadInstanceFn for InstanceFn {
@@ -5719,31 +5455,25 @@ impl LoadInstanceFn for InstanceFn {
                     load(c"vkGetPhysicalDeviceFormatProperties2").ok_or(MissingEntryPointError)?,
                 ),
                 get_physical_device_image_format_properties2: transmute(
-                    load(c"vkGetPhysicalDeviceImageFormatProperties2")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceImageFormatProperties2").ok_or(MissingEntryPointError)?,
                 ),
                 get_physical_device_queue_family_properties2: transmute(
-                    load(c"vkGetPhysicalDeviceQueueFamilyProperties2")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceQueueFamilyProperties2").ok_or(MissingEntryPointError)?,
                 ),
                 get_physical_device_memory_properties2: transmute(
                     load(c"vkGetPhysicalDeviceMemoryProperties2").ok_or(MissingEntryPointError)?,
                 ),
                 get_physical_device_sparse_image_format_properties2: transmute(
-                    load(c"vkGetPhysicalDeviceSparseImageFormatProperties2")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceSparseImageFormatProperties2").ok_or(MissingEntryPointError)?,
                 ),
                 get_physical_device_external_buffer_properties: transmute(
-                    load(c"vkGetPhysicalDeviceExternalBufferProperties")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceExternalBufferProperties").ok_or(MissingEntryPointError)?,
                 ),
                 get_physical_device_external_fence_properties: transmute(
-                    load(c"vkGetPhysicalDeviceExternalFenceProperties")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceExternalFenceProperties").ok_or(MissingEntryPointError)?,
                 ),
                 get_physical_device_external_semaphore_properties: transmute(
-                    load(c"vkGetPhysicalDeviceExternalSemaphoreProperties")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceExternalSemaphoreProperties").ok_or(MissingEntryPointError)?,
                 ),
             })
         }
@@ -5775,16 +5505,9 @@ impl InstanceFn {
             let mut len = 0;
             call(&mut len, std::ptr::null_mut())?;
             let capacity = len.try_into().expect("failed to convert `N` to usize");
-            let physical_device_group_properties_buf =
-                physical_device_group_properties.reserve(capacity);
-            len = physical_device_group_properties_buf
-                .len()
-                .try_into()
-                .unwrap();
-            let result = call(
-                &mut len,
-                physical_device_group_properties_buf.as_mut_ptr() as *mut _,
-            )?;
+            let physical_device_group_properties_buf = physical_device_group_properties.reserve(capacity);
+            len = physical_device_group_properties_buf.len().try_into().unwrap();
+            let result = call(&mut len, physical_device_group_properties_buf.as_mut_ptr() as *mut _)?;
             physical_device_group_properties.set_len(len.try_into().unwrap());
             Ok(result)
         }
@@ -5818,13 +5541,7 @@ impl InstanceFn {
         format: Format,
         format_properties: &mut FormatProperties2<'_>,
     ) {
-        unsafe {
-            (self.get_physical_device_format_properties2)(
-                physical_device,
-                format,
-                format_properties,
-            )
-        }
+        unsafe { (self.get_physical_device_format_properties2)(physical_device, format, format_properties) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceImageFormatProperties2.html>
@@ -5988,18 +5705,12 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                bind_buffer_memory2: transmute(
-                    load(c"vkBindBufferMemory2").ok_or(MissingEntryPointError)?,
-                ),
-                bind_image_memory2: transmute(
-                    load(c"vkBindImageMemory2").ok_or(MissingEntryPointError)?,
-                ),
+                bind_buffer_memory2: transmute(load(c"vkBindBufferMemory2").ok_or(MissingEntryPointError)?),
+                bind_image_memory2: transmute(load(c"vkBindImageMemory2").ok_or(MissingEntryPointError)?),
                 get_device_group_peer_memory_features: transmute(
                     load(c"vkGetDeviceGroupPeerMemoryFeatures").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_set_device_mask: transmute(
-                    load(c"vkCmdSetDeviceMask").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_set_device_mask: transmute(load(c"vkCmdSetDeviceMask").ok_or(MissingEntryPointError)?),
                 get_image_memory_requirements2: transmute(
                     load(c"vkGetImageMemoryRequirements2").ok_or(MissingEntryPointError)?,
                 ),
@@ -6009,15 +5720,9 @@ impl LoadDeviceFn for DeviceFn {
                 get_image_sparse_memory_requirements2: transmute(
                     load(c"vkGetImageSparseMemoryRequirements2").ok_or(MissingEntryPointError)?,
                 ),
-                trim_command_pool: transmute(
-                    load(c"vkTrimCommandPool").ok_or(MissingEntryPointError)?,
-                ),
-                get_device_queue2: transmute(
-                    load(c"vkGetDeviceQueue2").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_dispatch_base: transmute(
-                    load(c"vkCmdDispatchBase").ok_or(MissingEntryPointError)?,
-                ),
+                trim_command_pool: transmute(load(c"vkTrimCommandPool").ok_or(MissingEntryPointError)?),
+                get_device_queue2: transmute(load(c"vkGetDeviceQueue2").ok_or(MissingEntryPointError)?),
+                cmd_dispatch_base: transmute(load(c"vkCmdDispatchBase").ok_or(MissingEntryPointError)?),
                 create_descriptor_update_template: transmute(
                     load(c"vkCreateDescriptorUpdateTemplate").ok_or(MissingEntryPointError)?,
                 ),
@@ -6050,11 +5755,8 @@ impl DeviceFn {
         bind_infos: &[BindBufferMemoryInfo<'_>],
     ) -> crate::Result<()> {
         unsafe {
-            let result = (self.bind_buffer_memory2)(
-                device,
-                bind_infos.len().try_into().unwrap(),
-                bind_infos.as_ptr() as _,
-            );
+            let result =
+                (self.bind_buffer_memory2)(device, bind_infos.len().try_into().unwrap(), bind_infos.as_ptr() as _);
 
             match result {
                 VkResult::SUCCESS => Ok(()),
@@ -6071,11 +5773,8 @@ impl DeviceFn {
         bind_infos: &[BindImageMemoryInfo<'_>],
     ) -> crate::Result<()> {
         unsafe {
-            let result = (self.bind_image_memory2)(
-                device,
-                bind_infos.len().try_into().unwrap(),
-                bind_infos.as_ptr() as _,
-            );
+            let result =
+                (self.bind_image_memory2)(device, bind_infos.len().try_into().unwrap(), bind_infos.as_ptr() as _);
 
             match result {
                 VkResult::SUCCESS => Ok(()),
@@ -6156,32 +5855,20 @@ impl DeviceFn {
             let capacity = len.try_into().expect("failed to convert `N` to usize");
             let sparse_memory_requirements_buf = sparse_memory_requirements.reserve(capacity);
             len = sparse_memory_requirements_buf.len().try_into().unwrap();
-            call(
-                &mut len,
-                sparse_memory_requirements_buf.as_mut_ptr() as *mut _,
-            );
+            call(&mut len, sparse_memory_requirements_buf.as_mut_ptr() as *mut _);
             sparse_memory_requirements.set_len(len.try_into().unwrap());
         }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkTrimCommandPool.html>
     #[inline]
-    pub unsafe fn trim_command_pool(
-        &self,
-        device: Device,
-        command_pool: CommandPool,
-        flags: CommandPoolTrimFlags,
-    ) {
+    pub unsafe fn trim_command_pool(&self, device: Device, command_pool: CommandPool, flags: CommandPoolTrimFlags) {
         unsafe { (self.trim_command_pool)(device, command_pool, flags) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetDeviceQueue2.html>
     #[inline]
-    pub unsafe fn get_device_queue2(
-        &self,
-        device: Device,
-        queue_info: &DeviceQueueInfo2<'_>,
-    ) -> Queue {
+    pub unsafe fn get_device_queue2(&self, device: Device, queue_info: &DeviceQueueInfo2<'_>) -> Queue {
         unsafe {
             let mut queue = core::mem::MaybeUninit::uninit();
             (self.get_device_queue2)(device, queue_info, queue.as_mut_ptr());
@@ -6246,13 +5933,7 @@ impl DeviceFn {
         descriptor_update_template: DescriptorUpdateTemplate,
         allocator: Option<&AllocationCallbacks<'_>>,
     ) {
-        unsafe {
-            (self.destroy_descriptor_update_template)(
-                device,
-                descriptor_update_template,
-                allocator.to_raw_ptr(),
-            )
-        }
+        unsafe { (self.destroy_descriptor_update_template)(device, descriptor_update_template, allocator.to_raw_ptr()) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkUpdateDescriptorSetWithTemplate.html>
@@ -6264,14 +5945,7 @@ impl DeviceFn {
         descriptor_update_template: DescriptorUpdateTemplate,
         data: *const c_void,
     ) {
-        unsafe {
-            (self.update_descriptor_set_with_template)(
-                device,
-                descriptor_set,
-                descriptor_update_template,
-                data,
-            )
-        }
+        unsafe { (self.update_descriptor_set_with_template)(device, descriptor_set, descriptor_update_template, data) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetDescriptorSetLayoutSupport.html>
@@ -6317,12 +5991,6 @@ impl DeviceFn {
         ycbcr_conversion: SamplerYcbcrConversion,
         allocator: Option<&AllocationCallbacks<'_>>,
     ) {
-        unsafe {
-            (self.destroy_sampler_ycbcr_conversion)(
-                device,
-                ycbcr_conversion,
-                allocator.to_raw_ptr(),
-            )
-        }
+        unsafe { (self.destroy_sampler_ycbcr_conversion)(device, ycbcr_conversion, allocator.to_raw_ptr()) }
     }
 }

@@ -24,8 +24,7 @@ pub(super) mod defs {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkDeviceFaultVendorInfoEXT.html>
     pub type DeviceFaultVendorInfoEXT = DeviceFaultVendorInfoKHR;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkDeviceFaultVendorBinaryHeaderVersionOneEXT.html>
-    pub type DeviceFaultVendorBinaryHeaderVersionOneEXT =
-        DeviceFaultVendorBinaryHeaderVersionOneKHR;
+    pub type DeviceFaultVendorBinaryHeaderVersionOneEXT = DeviceFaultVendorBinaryHeaderVersionOneKHR;
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceFaultFeaturesEXT.html>
     #[repr(C)]
@@ -46,10 +45,7 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("device_fault", &self.device_fault)
-                .field(
-                    "device_fault_vendor_binary",
-                    &self.device_fault_vendor_binary,
-                )
+                .field("device_fault_vendor_binary", &self.device_fault_vendor_binary)
                 .finish()
         }
     }
@@ -198,10 +194,7 @@ pub(super) mod defs {
 
     impl<'a> DeviceFaultInfoEXT<'a> {
         #[inline]
-        pub fn description(
-            mut self,
-            description: &CStr,
-        ) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
+        pub fn description(mut self, description: &CStr) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
             self.description.write_c_str(description)?;
             Ok(self)
         }
@@ -245,8 +238,7 @@ pub(super) mod ffi {
     pub type VkDeviceFaultAddressTypeEXT = DeviceFaultAddressTypeEXT;
     pub type VkDeviceFaultAddressInfoEXT = DeviceFaultAddressInfoEXT;
     pub type VkDeviceFaultVendorInfoEXT = DeviceFaultVendorInfoEXT;
-    pub type VkDeviceFaultVendorBinaryHeaderVersionOneEXT =
-        DeviceFaultVendorBinaryHeaderVersionOneEXT;
+    pub type VkDeviceFaultVendorBinaryHeaderVersionOneEXT = DeviceFaultVendorBinaryHeaderVersionOneEXT;
     impl PhysicalDeviceFaultFeaturesEXT<'_> {
         #[inline]
         pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceFaultFeaturesEXT {
@@ -277,9 +269,7 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                get_device_fault_info: transmute(
-                    load(c"vkGetDeviceFaultInfoEXT").ok_or(MissingEntryPointError)?,
-                ),
+                get_device_fault_info: transmute(load(c"vkGetDeviceFaultInfoEXT").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -295,8 +285,7 @@ impl DeviceFn {
         fault_info: Option<&mut DeviceFaultInfoEXT<'_>>,
     ) -> crate::Result<()> {
         unsafe {
-            let result =
-                (self.get_device_fault_info)(device, fault_counts, fault_info.to_raw_mut_ptr());
+            let result = (self.get_device_fault_info)(device, fault_counts, fault_info.to_raw_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(()),

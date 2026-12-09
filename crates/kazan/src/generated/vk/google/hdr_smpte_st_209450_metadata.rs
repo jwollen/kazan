@@ -69,10 +69,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn power_preference(
-            mut self,
-            power_preference: HdrSmpteSt209450PowerPreferenceGOOGLE,
-        ) -> Self {
+        pub fn power_preference(mut self, power_preference: HdrSmpteSt209450PowerPreferenceGOOGLE) -> Self {
             self.power_preference = power_preference;
             self
         }
@@ -95,17 +92,13 @@ pub(super) mod defs {
             f.debug_struct("SurfaceCapabilitiesHdrSmpteSt209450GOOGLE")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "hdr_smpte_st209450_supported",
-                    &self.hdr_smpte_st209450_supported,
-                )
+                .field("hdr_smpte_st209450_supported", &self.hdr_smpte_st209450_supported)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for SurfaceCapabilitiesHdrSmpteSt209450GOOGLE<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::SURFACE_CAPABILITIES_HDR_SMPTE_ST_209450_GOOGLE;
+        const STRUCTURE_TYPE: StructureType = StructureType::SURFACE_CAPABILITIES_HDR_SMPTE_ST_209450_GOOGLE;
     }
 
     unsafe impl Extends<SurfaceCapabilities2KHR<'_>> for SurfaceCapabilitiesHdrSmpteSt209450GOOGLE<'_> {}
@@ -152,14 +145,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE<'_> {}
 
     impl Default for PhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE<'_> {
@@ -222,10 +211,8 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkHdrSmpteSt209450GOOGLE = HdrSmpteSt209450GOOGLE<'static>;
-    pub type VkSurfaceCapabilitiesHdrSmpteSt209450GOOGLE =
-        SurfaceCapabilitiesHdrSmpteSt209450GOOGLE<'static>;
-    pub type VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE =
-        PhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE<'static>;
+    pub type VkSurfaceCapabilitiesHdrSmpteSt209450GOOGLE = SurfaceCapabilitiesHdrSmpteSt209450GOOGLE<'static>;
+    pub type VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE = PhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE<'static>;
     pub type VkHdrSmpteSt209450PowerPreferenceGOOGLE = HdrSmpteSt209450PowerPreferenceGOOGLE;
     impl HdrSmpteSt209450GOOGLE<'_> {
         #[inline]
@@ -241,9 +228,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE {
             unsafe { core::mem::transmute(self) }
         }
     }

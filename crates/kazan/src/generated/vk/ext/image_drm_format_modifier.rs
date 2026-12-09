@@ -43,8 +43,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DrmFormatModifierPropertiesListEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DRM_FORMAT_MODIFIER_PROPERTIES_LIST_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::DRM_FORMAT_MODIFIER_PROPERTIES_LIST_EXT;
     }
 
     unsafe impl Extends<FormatProperties2<'_>> for DrmFormatModifierPropertiesListEXT<'_> {}
@@ -67,10 +66,8 @@ pub(super) mod defs {
             mut self,
             drm_format_modifier_properties: &'a mut [DrmFormatModifierPropertiesEXT],
         ) -> Self {
-            self.drm_format_modifier_count =
-                drm_format_modifier_properties.len().try_into().unwrap();
-            self.p_drm_format_modifier_properties =
-                drm_format_modifier_properties.as_mut_ptr() as _;
+            self.drm_format_modifier_count = drm_format_modifier_properties.len().try_into().unwrap();
+            self.p_drm_format_modifier_properties = drm_format_modifier_properties.as_mut_ptr() as _;
             self
         }
     }
@@ -94,10 +91,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn drm_format_modifier_plane_count(
-            mut self,
-            drm_format_modifier_plane_count: u32,
-        ) -> Self {
+        pub fn drm_format_modifier_plane_count(mut self, drm_format_modifier_plane_count: u32) -> Self {
             self.drm_format_modifier_plane_count = drm_format_modifier_plane_count;
             self
         }
@@ -141,14 +135,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceImageDrmFormatModifierInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_IMAGE_DRM_FORMAT_MODIFIER_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_IMAGE_DRM_FORMAT_MODIFIER_INFO_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceImageFormatInfo2<'_>>
-        for PhysicalDeviceImageDrmFormatModifierInfoEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceImageFormatInfo2<'_>> for PhysicalDeviceImageDrmFormatModifierInfoEXT<'_> {}
 
     impl Default for PhysicalDeviceImageDrmFormatModifierInfoEXT<'_> {
         fn default() -> Self {
@@ -210,8 +200,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for ImageDrmFormatModifierListCreateInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::IMAGE_DRM_FORMAT_MODIFIER_LIST_CREATE_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::IMAGE_DRM_FORMAT_MODIFIER_LIST_CREATE_INFO_EXT;
     }
 
     unsafe impl Extends<ImageCreateInfo<'_>> for ImageDrmFormatModifierListCreateInfoEXT<'_> {}
@@ -257,18 +246,14 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("drm_format_modifier", &self.drm_format_modifier)
-                .field(
-                    "drm_format_modifier_plane_count",
-                    &self.drm_format_modifier_plane_count,
-                )
+                .field("drm_format_modifier_plane_count", &self.drm_format_modifier_plane_count)
                 .field("p_plane_layouts", &self.p_plane_layouts)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for ImageDrmFormatModifierExplicitCreateInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::IMAGE_DRM_FORMAT_MODIFIER_EXPLICIT_CREATE_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::IMAGE_DRM_FORMAT_MODIFIER_EXPLICIT_CREATE_INFO_EXT;
     }
 
     unsafe impl Extends<ImageCreateInfo<'_>> for ImageDrmFormatModifierExplicitCreateInfoEXT<'_> {}
@@ -324,8 +309,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for ImageDrmFormatModifierPropertiesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::IMAGE_DRM_FORMAT_MODIFIER_PROPERTIES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::IMAGE_DRM_FORMAT_MODIFIER_PROPERTIES_EXT;
     }
 
     impl Default for ImageDrmFormatModifierPropertiesEXT<'_> {
@@ -375,8 +359,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DrmFormatModifierPropertiesList2EXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DRM_FORMAT_MODIFIER_PROPERTIES_LIST_2_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::DRM_FORMAT_MODIFIER_PROPERTIES_LIST_2_EXT;
     }
 
     unsafe impl Extends<FormatProperties2<'_>> for DrmFormatModifierPropertiesList2EXT<'_> {}
@@ -399,10 +382,8 @@ pub(super) mod defs {
             mut self,
             drm_format_modifier_properties: &'a mut [DrmFormatModifierProperties2EXT],
         ) -> Self {
-            self.drm_format_modifier_count =
-                drm_format_modifier_properties.len().try_into().unwrap();
-            self.p_drm_format_modifier_properties =
-                drm_format_modifier_properties.as_mut_ptr() as _;
+            self.drm_format_modifier_count = drm_format_modifier_properties.len().try_into().unwrap();
+            self.p_drm_format_modifier_properties = drm_format_modifier_properties.as_mut_ptr() as _;
             self
         }
     }
@@ -426,10 +407,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn drm_format_modifier_plane_count(
-            mut self,
-            drm_format_modifier_plane_count: u32,
-        ) -> Self {
+        pub fn drm_format_modifier_plane_count(mut self, drm_format_modifier_plane_count: u32) -> Self {
             self.drm_format_modifier_plane_count = drm_format_modifier_plane_count;
             self
         }
@@ -449,8 +427,7 @@ pub(super) mod defs {
         device: Device,
         image: Image,
         p_properties: *mut ImageDrmFormatModifierPropertiesEXT<'_>,
-    )
-        -> vk::Result;
+    ) -> vk::Result;
 }
 
 #[cfg(feature = "ffi")]
@@ -460,12 +437,9 @@ pub(super) mod ffi {
 
     pub type VkDrmFormatModifierPropertiesListEXT = DrmFormatModifierPropertiesListEXT<'static>;
     pub type VkDrmFormatModifierPropertiesEXT = DrmFormatModifierPropertiesEXT;
-    pub type VkPhysicalDeviceImageDrmFormatModifierInfoEXT =
-        PhysicalDeviceImageDrmFormatModifierInfoEXT<'static>;
-    pub type VkImageDrmFormatModifierListCreateInfoEXT =
-        ImageDrmFormatModifierListCreateInfoEXT<'static>;
-    pub type VkImageDrmFormatModifierExplicitCreateInfoEXT =
-        ImageDrmFormatModifierExplicitCreateInfoEXT<'static>;
+    pub type VkPhysicalDeviceImageDrmFormatModifierInfoEXT = PhysicalDeviceImageDrmFormatModifierInfoEXT<'static>;
+    pub type VkImageDrmFormatModifierListCreateInfoEXT = ImageDrmFormatModifierListCreateInfoEXT<'static>;
+    pub type VkImageDrmFormatModifierExplicitCreateInfoEXT = ImageDrmFormatModifierExplicitCreateInfoEXT<'static>;
     pub type VkImageDrmFormatModifierPropertiesEXT = ImageDrmFormatModifierPropertiesEXT<'static>;
     pub type VkDrmFormatModifierPropertiesList2EXT = DrmFormatModifierPropertiesList2EXT<'static>;
     pub type VkDrmFormatModifierProperties2EXT = DrmFormatModifierProperties2EXT;
@@ -477,9 +451,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceImageDrmFormatModifierInfoEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceImageDrmFormatModifierInfoEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceImageDrmFormatModifierInfoEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -491,9 +463,7 @@ pub(super) mod ffi {
     }
     impl ImageDrmFormatModifierExplicitCreateInfoEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkImageDrmFormatModifierExplicitCreateInfoEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkImageDrmFormatModifierExplicitCreateInfoEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -522,8 +492,7 @@ impl LoadDeviceFn for DeviceFn {
         unsafe {
             Ok(Self {
                 get_image_drm_format_modifier_properties: transmute(
-                    load(c"vkGetImageDrmFormatModifierPropertiesEXT")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetImageDrmFormatModifierPropertiesEXT").ok_or(MissingEntryPointError)?,
                 ),
             })
         }

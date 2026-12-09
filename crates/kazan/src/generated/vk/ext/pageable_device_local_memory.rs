@@ -32,27 +32,17 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDevicePageableDeviceLocalMemoryFeaturesEXT")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "pageable_device_local_memory",
-                    &self.pageable_device_local_memory,
-                )
+                .field("pageable_device_local_memory", &self.pageable_device_local_memory)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDevicePageableDeviceLocalMemoryFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_PAGEABLE_DEVICE_LOCAL_MEMORY_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_PAGEABLE_DEVICE_LOCAL_MEMORY_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDevicePageableDeviceLocalMemoryFeaturesEXT<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDevicePageableDeviceLocalMemoryFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDevicePageableDeviceLocalMemoryFeaturesEXT<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDevicePageableDeviceLocalMemoryFeaturesEXT<'_> {}
 
     impl Default for PhysicalDevicePageableDeviceLocalMemoryFeaturesEXT<'_> {
         fn default() -> Self {
@@ -87,9 +77,7 @@ pub(super) mod ffi {
         PhysicalDevicePageableDeviceLocalMemoryFeaturesEXT<'static>;
     impl PhysicalDevicePageableDeviceLocalMemoryFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDevicePageableDeviceLocalMemoryFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDevicePageableDeviceLocalMemoryFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -116,12 +104,7 @@ impl LoadDeviceFn for DeviceFn {
 impl DeviceFn {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkSetDeviceMemoryPriorityEXT.html>
     #[inline]
-    pub unsafe fn set_device_memory_priority(
-        &self,
-        device: Device,
-        memory: DeviceMemory,
-        priority: f32,
-    ) {
+    pub unsafe fn set_device_memory_priority(&self, device: Device, memory: DeviceMemory, priority: f32) {
         unsafe { (self.set_device_memory_priority)(device, memory, priority) }
     }
 }

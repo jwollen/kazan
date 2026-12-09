@@ -42,14 +42,8 @@ pub(super) mod defs {
             StructureType::PHYSICAL_DEVICE_PIPELINE_EXECUTABLE_PROPERTIES_FEATURES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDevicePipelineExecutablePropertiesFeaturesKHR<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDevicePipelineExecutablePropertiesFeaturesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDevicePipelineExecutablePropertiesFeaturesKHR<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDevicePipelineExecutablePropertiesFeaturesKHR<'_> {}
 
     impl Default for PhysicalDevicePipelineExecutablePropertiesFeaturesKHR<'_> {
         fn default() -> Self {
@@ -169,19 +163,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn name(
-            mut self,
-            name: &CStr,
-        ) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
+        pub fn name(mut self, name: &CStr) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
             self.name.write_c_str(name)?;
             Ok(self)
         }
 
         #[inline]
-        pub fn description(
-            mut self,
-            description: &CStr,
-        ) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
+        pub fn description(mut self, description: &CStr) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
             self.description.write_c_str(description)?;
             Ok(self)
         }
@@ -295,19 +283,13 @@ pub(super) mod defs {
 
     impl<'a> PipelineExecutableStatisticKHR<'a> {
         #[inline]
-        pub fn name(
-            mut self,
-            name: &CStr,
-        ) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
+        pub fn name(mut self, name: &CStr) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
             self.name.write_c_str(name)?;
             Ok(self)
         }
 
         #[inline]
-        pub fn description(
-            mut self,
-            description: &CStr,
-        ) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
+        pub fn description(mut self, description: &CStr) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
             self.description.write_c_str(description)?;
             Ok(self)
         }
@@ -356,8 +338,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PipelineExecutableInternalRepresentationKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PIPELINE_EXECUTABLE_INTERNAL_REPRESENTATION_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PIPELINE_EXECUTABLE_INTERNAL_REPRESENTATION_KHR;
     }
 
     impl Default for PipelineExecutableInternalRepresentationKHR<'_> {
@@ -377,19 +358,13 @@ pub(super) mod defs {
 
     impl<'a> PipelineExecutableInternalRepresentationKHR<'a> {
         #[inline]
-        pub fn name(
-            mut self,
-            name: &CStr,
-        ) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
+        pub fn name(mut self, name: &CStr) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
             self.name.write_c_str(name)?;
             Ok(self)
         }
 
         #[inline]
-        pub fn description(
-            mut self,
-            description: &CStr,
-        ) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
+        pub fn description(mut self, description: &CStr) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
             self.description.write_c_str(description)?;
             Ok(self)
         }
@@ -421,8 +396,7 @@ pub(super) mod defs {
     #[cfg(feature = "debug")]
     impl fmt::Debug for PipelineExecutableStatisticValueKHR {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-            f.debug_struct("PipelineExecutableStatisticValueKHR")
-                .finish()
+            f.debug_struct("PipelineExecutableStatisticValueKHR").finish()
         }
     }
 
@@ -476,24 +450,21 @@ pub(super) mod defs {
         p_pipeline_info: *const PipelineInfoKHR<'_>,
         p_executable_count: *mut u32,
         p_properties: *mut PipelineExecutablePropertiesKHR<'_>,
-    )
-        -> vk::Result;
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPipelineExecutableStatisticsKHR.html>
     pub type PFN_vkGetPipelineExecutableStatisticsKHR = unsafe extern "system" fn(
         device: Device,
         p_executable_info: *const PipelineExecutableInfoKHR<'_>,
         p_statistic_count: *mut u32,
         p_statistics: *mut PipelineExecutableStatisticKHR<'_>,
-    )
-        -> vk::Result;
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPipelineExecutableInternalRepresentationsKHR.html>
-    pub type PFN_vkGetPipelineExecutableInternalRepresentationsKHR =
-        unsafe extern "system" fn(
-            device: Device,
-            p_executable_info: *const PipelineExecutableInfoKHR<'_>,
-            p_internal_representation_count: *mut u32,
-            p_internal_representations: *mut PipelineExecutableInternalRepresentationKHR<'_>,
-        ) -> vk::Result;
+    pub type PFN_vkGetPipelineExecutableInternalRepresentationsKHR = unsafe extern "system" fn(
+        device: Device,
+        p_executable_info: *const PipelineExecutableInfoKHR<'_>,
+        p_internal_representation_count: *mut u32,
+        p_internal_representations: *mut PipelineExecutableInternalRepresentationKHR<'_>,
+    ) -> vk::Result;
 }
 
 #[cfg(feature = "ffi")]
@@ -507,15 +478,12 @@ pub(super) mod ffi {
     pub type VkPipelineExecutablePropertiesKHR = PipelineExecutablePropertiesKHR<'static>;
     pub type VkPipelineExecutableInfoKHR = PipelineExecutableInfoKHR<'static>;
     pub type VkPipelineExecutableStatisticKHR = PipelineExecutableStatisticKHR<'static>;
-    pub type VkPipelineExecutableInternalRepresentationKHR =
-        PipelineExecutableInternalRepresentationKHR<'static>;
+    pub type VkPipelineExecutableInternalRepresentationKHR = PipelineExecutableInternalRepresentationKHR<'static>;
     pub type VkPipelineExecutableStatisticValueKHR = PipelineExecutableStatisticValueKHR;
     pub type VkPipelineExecutableStatisticFormatKHR = PipelineExecutableStatisticFormatKHR;
     impl PhysicalDevicePipelineExecutablePropertiesFeaturesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDevicePipelineExecutablePropertiesFeaturesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDevicePipelineExecutablePropertiesFeaturesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -545,9 +513,7 @@ pub(super) mod ffi {
     }
     impl PipelineExecutableInternalRepresentationKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPipelineExecutableInternalRepresentationKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPipelineExecutableInternalRepresentationKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -556,8 +522,7 @@ pub(super) mod ffi {
 pub struct DeviceFn {
     get_pipeline_executable_properties: PFN_vkGetPipelineExecutablePropertiesKHR,
     get_pipeline_executable_statistics: PFN_vkGetPipelineExecutableStatisticsKHR,
-    get_pipeline_executable_internal_representations:
-        PFN_vkGetPipelineExecutableInternalRepresentationsKHR,
+    get_pipeline_executable_internal_representations: PFN_vkGetPipelineExecutableInternalRepresentationsKHR,
 }
 
 impl LoadDeviceFn for DeviceFn {
@@ -573,8 +538,7 @@ impl LoadDeviceFn for DeviceFn {
                     load(c"vkGetPipelineExecutableStatisticsKHR").ok_or(MissingEntryPointError)?,
                 ),
                 get_pipeline_executable_internal_representations: transmute(
-                    load(c"vkGetPipelineExecutableInternalRepresentationsKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPipelineExecutableInternalRepresentationsKHR").ok_or(MissingEntryPointError)?,
                 ),
             })
         }
@@ -592,12 +556,8 @@ impl DeviceFn {
     ) -> crate::Result<()> {
         unsafe {
             let call = |executable_count, properties| {
-                let result = (self.get_pipeline_executable_properties)(
-                    device,
-                    pipeline_info,
-                    executable_count,
-                    properties as _,
-                );
+                let result =
+                    (self.get_pipeline_executable_properties)(device, pipeline_info, executable_count, properties as _);
 
                 match result {
                     VkResult::SUCCESS => Ok(()),
@@ -656,9 +616,7 @@ impl DeviceFn {
         &self,
         device: Device,
         executable_info: &PipelineExecutableInfoKHR<'a>,
-        mut internal_representations: impl EnumerateInto<
-            PipelineExecutableInternalRepresentationKHR<'a>,
-        >,
+        mut internal_representations: impl EnumerateInto<PipelineExecutableInternalRepresentationKHR<'a>>,
     ) -> crate::Result<()> {
         unsafe {
             let call = |internal_representation_count, internal_representations| {
@@ -680,10 +638,7 @@ impl DeviceFn {
             let capacity = len.try_into().expect("failed to convert `N` to usize");
             let internal_representations_buf = internal_representations.reserve(capacity);
             len = internal_representations_buf.len().try_into().unwrap();
-            let result = call(
-                &mut len,
-                internal_representations_buf.as_mut_ptr() as *mut _,
-            )?;
+            let result = call(&mut len, internal_representations_buf.as_mut_ptr() as *mut _)?;
             internal_representations.set_len(len.try_into().unwrap());
             Ok(result)
         }

@@ -38,14 +38,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceInvocationMaskFeaturesHUAWEI<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_INVOCATION_MASK_FEATURES_HUAWEI;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_INVOCATION_MASK_FEATURES_HUAWEI;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceInvocationMaskFeaturesHUAWEI<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceInvocationMaskFeaturesHUAWEI<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceInvocationMaskFeaturesHUAWEI<'_> {}
 
     impl Default for PhysicalDeviceInvocationMaskFeaturesHUAWEI<'_> {
@@ -68,11 +64,8 @@ pub(super) mod defs {
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdBindInvocationMaskHUAWEI.html>
-    pub type PFN_vkCmdBindInvocationMaskHUAWEI = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        image_view: ImageView,
-        image_layout: ImageLayout,
-    );
+    pub type PFN_vkCmdBindInvocationMaskHUAWEI =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, image_view: ImageView, image_layout: ImageLayout);
 }
 
 #[cfg(feature = "ffi")]
@@ -80,13 +73,10 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceInvocationMaskFeaturesHUAWEI =
-        PhysicalDeviceInvocationMaskFeaturesHUAWEI<'static>;
+    pub type VkPhysicalDeviceInvocationMaskFeaturesHUAWEI = PhysicalDeviceInvocationMaskFeaturesHUAWEI<'static>;
     impl PhysicalDeviceInvocationMaskFeaturesHUAWEI<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceInvocationMaskFeaturesHUAWEI {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceInvocationMaskFeaturesHUAWEI {
             unsafe { core::mem::transmute(self) }
         }
     }

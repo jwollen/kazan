@@ -46,14 +46,8 @@ pub(super) mod defs {
                     "cooperative_matrix_flexible_dimensions",
                     &self.cooperative_matrix_flexible_dimensions,
                 )
-                .field(
-                    "cooperative_matrix_reductions",
-                    &self.cooperative_matrix_reductions,
-                )
-                .field(
-                    "cooperative_matrix_conversions",
-                    &self.cooperative_matrix_conversions,
-                )
+                .field("cooperative_matrix_reductions", &self.cooperative_matrix_reductions)
+                .field("cooperative_matrix_conversions", &self.cooperative_matrix_conversions)
                 .field(
                     "cooperative_matrix_per_element_operations",
                     &self.cooperative_matrix_per_element_operations,
@@ -62,23 +56,16 @@ pub(super) mod defs {
                     "cooperative_matrix_tensor_addressing",
                     &self.cooperative_matrix_tensor_addressing,
                 )
-                .field(
-                    "cooperative_matrix_block_loads",
-                    &self.cooperative_matrix_block_loads,
-                )
+                .field("cooperative_matrix_block_loads", &self.cooperative_matrix_block_loads)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceCooperativeMatrix2FeaturesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_2_FEATURES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_2_FEATURES_NV;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceCooperativeMatrix2FeaturesNV<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceCooperativeMatrix2FeaturesNV<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceCooperativeMatrix2FeaturesNV<'_> {}
 
     impl Default for PhysicalDeviceCooperativeMatrix2FeaturesNV<'_> {
@@ -100,38 +87,25 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceCooperativeMatrix2FeaturesNV<'a> {
         #[inline]
-        pub fn cooperative_matrix_workgroup_scope(
-            mut self,
-            cooperative_matrix_workgroup_scope: bool,
-        ) -> Self {
+        pub fn cooperative_matrix_workgroup_scope(mut self, cooperative_matrix_workgroup_scope: bool) -> Self {
             self.cooperative_matrix_workgroup_scope = cooperative_matrix_workgroup_scope.into();
             self
         }
 
         #[inline]
-        pub fn cooperative_matrix_flexible_dimensions(
-            mut self,
-            cooperative_matrix_flexible_dimensions: bool,
-        ) -> Self {
-            self.cooperative_matrix_flexible_dimensions =
-                cooperative_matrix_flexible_dimensions.into();
+        pub fn cooperative_matrix_flexible_dimensions(mut self, cooperative_matrix_flexible_dimensions: bool) -> Self {
+            self.cooperative_matrix_flexible_dimensions = cooperative_matrix_flexible_dimensions.into();
             self
         }
 
         #[inline]
-        pub fn cooperative_matrix_reductions(
-            mut self,
-            cooperative_matrix_reductions: bool,
-        ) -> Self {
+        pub fn cooperative_matrix_reductions(mut self, cooperative_matrix_reductions: bool) -> Self {
             self.cooperative_matrix_reductions = cooperative_matrix_reductions.into();
             self
         }
 
         #[inline]
-        pub fn cooperative_matrix_conversions(
-            mut self,
-            cooperative_matrix_conversions: bool,
-        ) -> Self {
+        pub fn cooperative_matrix_conversions(mut self, cooperative_matrix_conversions: bool) -> Self {
             self.cooperative_matrix_conversions = cooperative_matrix_conversions.into();
             self
         }
@@ -141,25 +115,18 @@ pub(super) mod defs {
             mut self,
             cooperative_matrix_per_element_operations: bool,
         ) -> Self {
-            self.cooperative_matrix_per_element_operations =
-                cooperative_matrix_per_element_operations.into();
+            self.cooperative_matrix_per_element_operations = cooperative_matrix_per_element_operations.into();
             self
         }
 
         #[inline]
-        pub fn cooperative_matrix_tensor_addressing(
-            mut self,
-            cooperative_matrix_tensor_addressing: bool,
-        ) -> Self {
+        pub fn cooperative_matrix_tensor_addressing(mut self, cooperative_matrix_tensor_addressing: bool) -> Self {
             self.cooperative_matrix_tensor_addressing = cooperative_matrix_tensor_addressing.into();
             self
         }
 
         #[inline]
-        pub fn cooperative_matrix_block_loads(
-            mut self,
-            cooperative_matrix_block_loads: bool,
-        ) -> Self {
+        pub fn cooperative_matrix_block_loads(mut self, cooperative_matrix_block_loads: bool) -> Self {
             self.cooperative_matrix_block_loads = cooperative_matrix_block_loads.into();
             self
         }
@@ -201,14 +168,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceCooperativeMatrix2PropertiesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_2_PROPERTIES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_2_PROPERTIES_NV;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceCooperativeMatrix2PropertiesNV<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceCooperativeMatrix2PropertiesNV<'_> {}
 
     impl Default for PhysicalDeviceCooperativeMatrix2PropertiesNV<'_> {
         fn default() -> Self {
@@ -296,8 +259,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for CooperativeMatrixFlexibleDimensionsPropertiesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::COOPERATIVE_MATRIX_FLEXIBLE_DIMENSIONS_PROPERTIES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::COOPERATIVE_MATRIX_FLEXIBLE_DIMENSIONS_PROPERTIES_NV;
     }
 
     impl Default for CooperativeMatrixFlexibleDimensionsPropertiesNV<'_> {
@@ -396,33 +358,25 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceCooperativeMatrix2FeaturesNV =
-        PhysicalDeviceCooperativeMatrix2FeaturesNV<'static>;
-    pub type VkPhysicalDeviceCooperativeMatrix2PropertiesNV =
-        PhysicalDeviceCooperativeMatrix2PropertiesNV<'static>;
+    pub type VkPhysicalDeviceCooperativeMatrix2FeaturesNV = PhysicalDeviceCooperativeMatrix2FeaturesNV<'static>;
+    pub type VkPhysicalDeviceCooperativeMatrix2PropertiesNV = PhysicalDeviceCooperativeMatrix2PropertiesNV<'static>;
     pub type VkCooperativeMatrixFlexibleDimensionsPropertiesNV =
         CooperativeMatrixFlexibleDimensionsPropertiesNV<'static>;
     impl PhysicalDeviceCooperativeMatrix2FeaturesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceCooperativeMatrix2FeaturesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceCooperativeMatrix2FeaturesNV {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceCooperativeMatrix2PropertiesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceCooperativeMatrix2PropertiesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceCooperativeMatrix2PropertiesNV {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl CooperativeMatrixFlexibleDimensionsPropertiesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkCooperativeMatrixFlexibleDimensionsPropertiesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkCooperativeMatrixFlexibleDimensionsPropertiesNV {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -458,8 +412,7 @@ impl InstanceFn {
     ) -> crate::Result<()> {
         unsafe {
             let call = |property_count, properties| {
-                let result = (self
-                    .get_physical_device_cooperative_matrix_flexible_dimensions_properties)(
+                let result = (self.get_physical_device_cooperative_matrix_flexible_dimensions_properties)(
                     physical_device,
                     property_count,
                     properties as _,

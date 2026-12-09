@@ -45,10 +45,7 @@ pub enum SetterKind {
         assignment: ValueAssignment,
     },
     /// Array setter: sets both len field and pointer field(s).
-    Array {
-        len_field: usize,
-        params: Vec<SetterParam>,
-    },
+    Array { len_field: usize, params: Vec<SetterParam> },
     /// Bitfield setter: pack bits into a backing integer field.
     Bitfield {
         backing_field: usize,
@@ -110,13 +107,8 @@ pub enum ArrayAssignment {
 /// A trait impl to generate for the struct.
 #[derive(Debug, Clone)]
 pub enum TraitImpl {
-    TaggedStructure {
-        stype_suffix: &'static str,
-    },
-    Extends {
-        target: &'static str,
-        provisional: bool,
-    },
+    TaggedStructure { stype_suffix: &'static str },
+    Extends { target: &'static str, provisional: bool },
 }
 
 /// The Default impl for the struct.

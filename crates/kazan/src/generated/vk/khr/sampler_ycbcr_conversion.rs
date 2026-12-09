@@ -32,11 +32,9 @@ pub(super) mod defs {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkImagePlaneMemoryRequirementsInfoKHR.html>
     pub type ImagePlaneMemoryRequirementsInfoKHR<'a> = ImagePlaneMemoryRequirementsInfo<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceSamplerYcbcrConversionFeaturesKHR.html>
-    pub type PhysicalDeviceSamplerYcbcrConversionFeaturesKHR<'a> =
-        PhysicalDeviceSamplerYcbcrConversionFeatures<'a>;
+    pub type PhysicalDeviceSamplerYcbcrConversionFeaturesKHR<'a> = PhysicalDeviceSamplerYcbcrConversionFeatures<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkSamplerYcbcrConversionImageFormatPropertiesKHR.html>
-    pub type SamplerYcbcrConversionImageFormatPropertiesKHR<'a> =
-        SamplerYcbcrConversionImageFormatProperties<'a>;
+    pub type SamplerYcbcrConversionImageFormatPropertiesKHR<'a> = SamplerYcbcrConversionImageFormatProperties<'a>;
     pub type PFN_vkCreateSamplerYcbcrConversionKHR = PFN_vkCreateSamplerYcbcrConversion;
     pub type PFN_vkDestroySamplerYcbcrConversionKHR = PFN_vkDestroySamplerYcbcrConversion;
 }
@@ -56,8 +54,7 @@ pub(super) mod ffi {
     pub type VkImagePlaneMemoryRequirementsInfoKHR = ImagePlaneMemoryRequirementsInfoKHR<'static>;
     pub type VkPhysicalDeviceSamplerYcbcrConversionFeaturesKHR =
         PhysicalDeviceSamplerYcbcrConversionFeaturesKHR<'static>;
-    pub type VkSamplerYcbcrConversionImageFormatPropertiesKHR =
-        SamplerYcbcrConversionImageFormatPropertiesKHR<'static>;
+    pub type VkSamplerYcbcrConversionImageFormatPropertiesKHR = SamplerYcbcrConversionImageFormatPropertiesKHR<'static>;
 }
 
 pub struct DeviceFn {
@@ -115,12 +112,6 @@ impl DeviceFn {
         ycbcr_conversion: SamplerYcbcrConversion,
         allocator: Option<&AllocationCallbacks<'_>>,
     ) {
-        unsafe {
-            (self.destroy_sampler_ycbcr_conversion)(
-                device,
-                ycbcr_conversion,
-                allocator.to_raw_ptr(),
-            )
-        }
+        unsafe { (self.destroy_sampler_ycbcr_conversion)(device, ycbcr_conversion, allocator.to_raw_ptr()) }
     }
 }

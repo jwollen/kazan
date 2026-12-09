@@ -38,8 +38,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DeviceMemoryOverallocationCreateInfoAMD<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DEVICE_MEMORY_OVERALLOCATION_CREATE_INFO_AMD;
+        const STRUCTURE_TYPE: StructureType = StructureType::DEVICE_MEMORY_OVERALLOCATION_CREATE_INFO_AMD;
     }
 
     unsafe impl Extends<DeviceCreateInfo<'_>> for DeviceMemoryOverallocationCreateInfoAMD<'_> {}
@@ -57,10 +56,7 @@ pub(super) mod defs {
 
     impl<'a> DeviceMemoryOverallocationCreateInfoAMD<'a> {
         #[inline]
-        pub fn overallocation_behavior(
-            mut self,
-            overallocation_behavior: MemoryOverallocationBehaviorAMD,
-        ) -> Self {
+        pub fn overallocation_behavior(mut self, overallocation_behavior: MemoryOverallocationBehaviorAMD) -> Self {
             self.overallocation_behavior = overallocation_behavior;
             self
         }
@@ -108,8 +104,7 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkDeviceMemoryOverallocationCreateInfoAMD =
-        DeviceMemoryOverallocationCreateInfoAMD<'static>;
+    pub type VkDeviceMemoryOverallocationCreateInfoAMD = DeviceMemoryOverallocationCreateInfoAMD<'static>;
     pub type VkMemoryOverallocationBehaviorAMD = MemoryOverallocationBehaviorAMD;
     impl DeviceMemoryOverallocationCreateInfoAMD<'_> {
         #[inline]

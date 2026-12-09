@@ -38,14 +38,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceImageAlignmentControlFeaturesMESA<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_IMAGE_ALIGNMENT_CONTROL_FEATURES_MESA;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_IMAGE_ALIGNMENT_CONTROL_FEATURES_MESA;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceImageAlignmentControlFeaturesMESA<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceImageAlignmentControlFeaturesMESA<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceImageAlignmentControlFeaturesMESA<'_> {}
 
     impl Default for PhysicalDeviceImageAlignmentControlFeaturesMESA<'_> {
@@ -84,23 +80,16 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceImageAlignmentControlPropertiesMESA")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "supported_image_alignment_mask",
-                    &self.supported_image_alignment_mask,
-                )
+                .field("supported_image_alignment_mask", &self.supported_image_alignment_mask)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceImageAlignmentControlPropertiesMESA<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_IMAGE_ALIGNMENT_CONTROL_PROPERTIES_MESA;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_IMAGE_ALIGNMENT_CONTROL_PROPERTIES_MESA;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceImageAlignmentControlPropertiesMESA<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceImageAlignmentControlPropertiesMESA<'_> {}
 
     impl Default for PhysicalDeviceImageAlignmentControlPropertiesMESA<'_> {
         fn default() -> Self {
@@ -115,10 +104,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceImageAlignmentControlPropertiesMESA<'a> {
         #[inline]
-        pub fn supported_image_alignment_mask(
-            mut self,
-            supported_image_alignment_mask: u32,
-        ) -> Self {
+        pub fn supported_image_alignment_mask(mut self, supported_image_alignment_mask: u32) -> Self {
             self.supported_image_alignment_mask = supported_image_alignment_mask;
             self
         }
@@ -141,17 +127,13 @@ pub(super) mod defs {
             f.debug_struct("ImageAlignmentControlCreateInfoMESA")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "maximum_requested_alignment",
-                    &self.maximum_requested_alignment,
-                )
+                .field("maximum_requested_alignment", &self.maximum_requested_alignment)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for ImageAlignmentControlCreateInfoMESA<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::IMAGE_ALIGNMENT_CONTROL_CREATE_INFO_MESA;
+        const STRUCTURE_TYPE: StructureType = StructureType::IMAGE_ALIGNMENT_CONTROL_CREATE_INFO_MESA;
     }
 
     unsafe impl Extends<ImageCreateInfo<'_>> for ImageAlignmentControlCreateInfoMESA<'_> {}
@@ -188,17 +170,13 @@ pub(super) mod ffi {
     pub type VkImageAlignmentControlCreateInfoMESA = ImageAlignmentControlCreateInfoMESA<'static>;
     impl PhysicalDeviceImageAlignmentControlFeaturesMESA<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceImageAlignmentControlFeaturesMESA {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceImageAlignmentControlFeaturesMESA {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceImageAlignmentControlPropertiesMESA<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceImageAlignmentControlPropertiesMESA {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceImageAlignmentControlPropertiesMESA {
             unsafe { core::mem::transmute(self) }
         }
     }

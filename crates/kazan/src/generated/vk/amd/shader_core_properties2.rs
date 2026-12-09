@@ -40,8 +40,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderCoreProperties2AMD<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_CORE_PROPERTIES_2_AMD;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_CORE_PROPERTIES_2_AMD;
     }
 
     unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceShaderCoreProperties2AMD<'_> {}
@@ -60,10 +59,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceShaderCoreProperties2AMD<'a> {
         #[inline]
-        pub fn shader_core_features(
-            mut self,
-            shader_core_features: ShaderCorePropertiesFlagsAMD,
-        ) -> Self {
+        pub fn shader_core_features(mut self, shader_core_features: ShaderCorePropertiesFlagsAMD) -> Self {
             self.shader_core_features = shader_core_features;
             self
         }
@@ -79,11 +75,7 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct ShaderCorePropertiesFlagsAMD(Flags);
-    vk_bitflags_wrapped!(
-        ShaderCorePropertiesFlagsAMD,
-        Flags,
-        ShaderCorePropertiesFlagBitsAMD
-    );
+    vk_bitflags_wrapped!(ShaderCorePropertiesFlagsAMD, Flags, ShaderCorePropertiesFlagBitsAMD);
 
     impl fmt::Debug for ShaderCorePropertiesFlagsAMD {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -118,8 +110,7 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceShaderCoreProperties2AMD =
-        PhysicalDeviceShaderCoreProperties2AMD<'static>;
+    pub type VkPhysicalDeviceShaderCoreProperties2AMD = PhysicalDeviceShaderCoreProperties2AMD<'static>;
     pub type VkShaderCorePropertiesFlagsAMD = ShaderCorePropertiesFlagsAMD;
     pub type VkShaderCorePropertiesFlagBitsAMD = ShaderCorePropertiesFlagBitsAMD;
     impl PhysicalDeviceShaderCoreProperties2AMD<'_> {

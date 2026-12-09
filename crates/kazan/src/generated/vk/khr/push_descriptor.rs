@@ -16,8 +16,7 @@ pub(super) mod defs {
     use core::ptr;
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDevicePushDescriptorPropertiesKHR.html>
-    pub type PhysicalDevicePushDescriptorPropertiesKHR<'a> =
-        PhysicalDevicePushDescriptorProperties<'a>;
+    pub type PhysicalDevicePushDescriptorPropertiesKHR<'a> = PhysicalDevicePushDescriptorProperties<'a>;
     pub type PFN_vkCmdPushDescriptorSetKHR = PFN_vkCmdPushDescriptorSet;
     pub type PFN_vkCmdPushDescriptorSetWithTemplateKHR = PFN_vkCmdPushDescriptorSetWithTemplate;
 }
@@ -27,8 +26,7 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDevicePushDescriptorPropertiesKHR =
-        PhysicalDevicePushDescriptorPropertiesKHR<'static>;
+    pub type VkPhysicalDevicePushDescriptorPropertiesKHR = PhysicalDevicePushDescriptorPropertiesKHR<'static>;
 }
 
 pub struct DeviceFn {
@@ -42,12 +40,8 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                cmd_push_descriptor_set: transmute(
-                    load(c"vkCmdPushDescriptorSetKHR").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_push_descriptor_set_with_template: transmute(load(
-                    c"vkCmdPushDescriptorSetWithTemplateKHR",
-                )),
+                cmd_push_descriptor_set: transmute(load(c"vkCmdPushDescriptorSetKHR").ok_or(MissingEntryPointError)?),
+                cmd_push_descriptor_set_with_template: transmute(load(c"vkCmdPushDescriptorSetWithTemplateKHR")),
             })
         }
     }

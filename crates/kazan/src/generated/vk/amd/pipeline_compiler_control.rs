@@ -38,17 +38,13 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PipelineCompilerControlCreateInfoAMD<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PIPELINE_COMPILER_CONTROL_CREATE_INFO_AMD;
+        const STRUCTURE_TYPE: StructureType = StructureType::PIPELINE_COMPILER_CONTROL_CREATE_INFO_AMD;
     }
 
     unsafe impl Extends<GraphicsPipelineCreateInfo<'_>> for PipelineCompilerControlCreateInfoAMD<'_> {}
     unsafe impl Extends<ComputePipelineCreateInfo<'_>> for PipelineCompilerControlCreateInfoAMD<'_> {}
     #[cfg(feature = "provisional")]
-    unsafe impl Extends<ExecutionGraphPipelineCreateInfoAMDX<'_>>
-        for PipelineCompilerControlCreateInfoAMD<'_>
-    {
-    }
+    unsafe impl Extends<ExecutionGraphPipelineCreateInfoAMDX<'_>> for PipelineCompilerControlCreateInfoAMD<'_> {}
 
     impl Default for PipelineCompilerControlCreateInfoAMD<'_> {
         fn default() -> Self {
@@ -63,10 +59,7 @@ pub(super) mod defs {
 
     impl<'a> PipelineCompilerControlCreateInfoAMD<'a> {
         #[inline]
-        pub fn compiler_control_flags(
-            mut self,
-            compiler_control_flags: PipelineCompilerControlFlagsAMD,
-        ) -> Self {
+        pub fn compiler_control_flags(mut self, compiler_control_flags: PipelineCompilerControlFlagsAMD) -> Self {
             self.compiler_control_flags = compiler_control_flags;
             self
         }

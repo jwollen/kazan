@@ -32,27 +32,17 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceDescriptorSetHostMappingFeaturesVALVE")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "descriptor_set_host_mapping",
-                    &self.descriptor_set_host_mapping,
-                )
+                .field("descriptor_set_host_mapping", &self.descriptor_set_host_mapping)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceDescriptorSetHostMappingFeaturesVALVE<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_DESCRIPTOR_SET_HOST_MAPPING_FEATURES_VALVE;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_DESCRIPTOR_SET_HOST_MAPPING_FEATURES_VALVE;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceDescriptorSetHostMappingFeaturesVALVE<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceDescriptorSetHostMappingFeaturesVALVE<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceDescriptorSetHostMappingFeaturesVALVE<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceDescriptorSetHostMappingFeaturesVALVE<'_> {}
 
     impl Default for PhysicalDeviceDescriptorSetHostMappingFeaturesVALVE<'_> {
         fn default() -> Self {
@@ -152,8 +142,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DescriptorSetLayoutHostMappingInfoVALVE<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DESCRIPTOR_SET_LAYOUT_HOST_MAPPING_INFO_VALVE;
+        const STRUCTURE_TYPE: StructureType = StructureType::DESCRIPTOR_SET_LAYOUT_HOST_MAPPING_INFO_VALVE;
     }
 
     impl Default for DescriptorSetLayoutHostMappingInfoVALVE<'_> {
@@ -189,11 +178,8 @@ pub(super) mod defs {
         p_host_mapping: *mut DescriptorSetLayoutHostMappingInfoVALVE<'_>,
     );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetDescriptorSetHostMappingVALVE.html>
-    pub type PFN_vkGetDescriptorSetHostMappingVALVE = unsafe extern "system" fn(
-        device: Device,
-        descriptor_set: DescriptorSet,
-        pp_data: *mut *mut c_void,
-    );
+    pub type PFN_vkGetDescriptorSetHostMappingVALVE =
+        unsafe extern "system" fn(device: Device, descriptor_set: DescriptorSet, pp_data: *mut *mut c_void);
 }
 
 #[cfg(feature = "ffi")]
@@ -204,13 +190,10 @@ pub(super) mod ffi {
     pub type VkPhysicalDeviceDescriptorSetHostMappingFeaturesVALVE =
         PhysicalDeviceDescriptorSetHostMappingFeaturesVALVE<'static>;
     pub type VkDescriptorSetBindingReferenceVALVE = DescriptorSetBindingReferenceVALVE<'static>;
-    pub type VkDescriptorSetLayoutHostMappingInfoVALVE =
-        DescriptorSetLayoutHostMappingInfoVALVE<'static>;
+    pub type VkDescriptorSetLayoutHostMappingInfoVALVE = DescriptorSetLayoutHostMappingInfoVALVE<'static>;
     impl PhysicalDeviceDescriptorSetHostMappingFeaturesVALVE<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceDescriptorSetHostMappingFeaturesVALVE {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceDescriptorSetHostMappingFeaturesVALVE {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -240,8 +223,7 @@ impl LoadDeviceFn for DeviceFn {
         unsafe {
             Ok(Self {
                 get_descriptor_set_layout_host_mapping_info: transmute(
-                    load(c"vkGetDescriptorSetLayoutHostMappingInfoVALVE")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetDescriptorSetLayoutHostMappingInfoVALVE").ok_or(MissingEntryPointError)?,
                 ),
                 get_descriptor_set_host_mapping: transmute(
                     load(c"vkGetDescriptorSetHostMappingVALVE").ok_or(MissingEntryPointError)?,
@@ -260,22 +242,12 @@ impl DeviceFn {
         binding_reference: &DescriptorSetBindingReferenceVALVE<'_>,
         host_mapping: &mut DescriptorSetLayoutHostMappingInfoVALVE<'_>,
     ) {
-        unsafe {
-            (self.get_descriptor_set_layout_host_mapping_info)(
-                device,
-                binding_reference,
-                host_mapping,
-            )
-        }
+        unsafe { (self.get_descriptor_set_layout_host_mapping_info)(device, binding_reference, host_mapping) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetDescriptorSetHostMappingVALVE.html>
     #[inline]
-    pub unsafe fn get_descriptor_set_host_mapping(
-        &self,
-        device: Device,
-        descriptor_set: DescriptorSet,
-    ) -> *mut c_void {
+    pub unsafe fn get_descriptor_set_host_mapping(&self, device: Device, descriptor_set: DescriptorSet) -> *mut c_void {
         unsafe {
             let mut data = core::mem::MaybeUninit::uninit();
             (self.get_descriptor_set_host_mapping)(device, descriptor_set, data.as_mut_ptr());

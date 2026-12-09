@@ -33,31 +33,18 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceComputeShaderDerivativesFeaturesKHR")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "compute_derivative_group_quads",
-                    &self.compute_derivative_group_quads,
-                )
-                .field(
-                    "compute_derivative_group_linear",
-                    &self.compute_derivative_group_linear,
-                )
+                .field("compute_derivative_group_quads", &self.compute_derivative_group_quads)
+                .field("compute_derivative_group_linear", &self.compute_derivative_group_linear)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceComputeShaderDerivativesFeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_COMPUTE_SHADER_DERIVATIVES_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_COMPUTE_SHADER_DERIVATIVES_FEATURES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceComputeShaderDerivativesFeaturesKHR<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceComputeShaderDerivativesFeaturesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceComputeShaderDerivativesFeaturesKHR<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceComputeShaderDerivativesFeaturesKHR<'_> {}
 
     impl Default for PhysicalDeviceComputeShaderDerivativesFeaturesKHR<'_> {
         fn default() -> Self {
@@ -73,19 +60,13 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceComputeShaderDerivativesFeaturesKHR<'a> {
         #[inline]
-        pub fn compute_derivative_group_quads(
-            mut self,
-            compute_derivative_group_quads: bool,
-        ) -> Self {
+        pub fn compute_derivative_group_quads(mut self, compute_derivative_group_quads: bool) -> Self {
             self.compute_derivative_group_quads = compute_derivative_group_quads.into();
             self
         }
 
         #[inline]
-        pub fn compute_derivative_group_linear(
-            mut self,
-            compute_derivative_group_linear: bool,
-        ) -> Self {
+        pub fn compute_derivative_group_linear(mut self, compute_derivative_group_linear: bool) -> Self {
             self.compute_derivative_group_linear = compute_derivative_group_linear.into();
             self
         }
@@ -117,14 +98,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceComputeShaderDerivativesPropertiesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_COMPUTE_SHADER_DERIVATIVES_PROPERTIES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_COMPUTE_SHADER_DERIVATIVES_PROPERTIES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceComputeShaderDerivativesPropertiesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceComputeShaderDerivativesPropertiesKHR<'_> {}
 
     impl Default for PhysicalDeviceComputeShaderDerivativesPropertiesKHR<'_> {
         fn default() -> Self {
@@ -139,10 +116,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceComputeShaderDerivativesPropertiesKHR<'a> {
         #[inline]
-        pub fn mesh_and_task_shader_derivatives(
-            mut self,
-            mesh_and_task_shader_derivatives: bool,
-        ) -> Self {
+        pub fn mesh_and_task_shader_derivatives(mut self, mesh_and_task_shader_derivatives: bool) -> Self {
             self.mesh_and_task_shader_derivatives = mesh_and_task_shader_derivatives.into();
             self
         }
@@ -160,17 +134,13 @@ pub(super) mod ffi {
         PhysicalDeviceComputeShaderDerivativesPropertiesKHR<'static>;
     impl PhysicalDeviceComputeShaderDerivativesFeaturesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceComputeShaderDerivativesPropertiesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceComputeShaderDerivativesPropertiesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceComputeShaderDerivativesPropertiesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }

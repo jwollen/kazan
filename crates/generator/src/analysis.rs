@@ -97,13 +97,7 @@ impl Analysis {
                     .filter(|(_, ty)| *ty == CType::VOID)
                     .map(|(name, _)| *name),
             )
-            .chain(
-                registry
-                    .basetypes
-                    .iter()
-                    .filter(|bt| bt.ty.is_none())
-                    .map(|bt| bt.name),
-            )
+            .chain(registry.basetypes.iter().filter(|bt| bt.ty.is_none()).map(|bt| bt.name))
             .collect();
 
         Self {
@@ -302,32 +296,16 @@ impl<'a> Types<'a> {
         match *self.type_refs.get(name)? {
             TypeKindRef::Struct(index) => Some(TypeKind::Struct(&self.registry.structs[index])),
             TypeKindRef::Union(index) => Some(TypeKind::Union(&self.registry.unions[index])),
-            TypeKindRef::EnumType(index) => {
-                Some(TypeKind::EnumType(&self.registry.enum_types[index]))
-            }
-            TypeKindRef::BitmaskType(index) => {
-                Some(TypeKind::BitmaskType(&self.registry.bitmask_types[index]))
-            }
+            TypeKindRef::EnumType(index) => Some(TypeKind::EnumType(&self.registry.enum_types[index])),
+            TypeKindRef::BitmaskType(index) => Some(TypeKind::BitmaskType(&self.registry.bitmask_types[index])),
             TypeKindRef::Handle(index) => Some(TypeKind::Handle(&self.registry.handles[index])),
-            TypeKindRef::BaseType(index) => {
-                Some(TypeKind::BaseType(&self.registry.basetypes[index]))
-            }
-            TypeKindRef::FuncPointer(index) => {
-                Some(TypeKind::FuncPointer(&self.registry.funcpointers[index]))
-            }
-            TypeKindRef::StructAlias(index) => {
-                Some(TypeKind::Alias(&self.registry.struct_aliases[index]))
-            }
+            TypeKindRef::BaseType(index) => Some(TypeKind::BaseType(&self.registry.basetypes[index])),
+            TypeKindRef::FuncPointer(index) => Some(TypeKind::FuncPointer(&self.registry.funcpointers[index])),
+            TypeKindRef::StructAlias(index) => Some(TypeKind::Alias(&self.registry.struct_aliases[index])),
             //TypeKindRef::UnionAlias(index) => Some(TypeKind::Alias(&self.registry.union_aliases[index])),
-            TypeKindRef::EnumTypeAlias(index) => {
-                Some(TypeKind::Alias(&self.registry.enum_aliases[index]))
-            }
-            TypeKindRef::BitmaskAlias(index) => {
-                Some(TypeKind::Alias(&self.registry.bitmask_aliases[index]))
-            }
-            TypeKindRef::HandleAlias(index) => {
-                Some(TypeKind::Alias(&self.registry.handle_aliases[index]))
-            }
+            TypeKindRef::EnumTypeAlias(index) => Some(TypeKind::Alias(&self.registry.enum_aliases[index])),
+            TypeKindRef::BitmaskAlias(index) => Some(TypeKind::Alias(&self.registry.bitmask_aliases[index])),
+            TypeKindRef::HandleAlias(index) => Some(TypeKind::Alias(&self.registry.handle_aliases[index])),
             TypeKindRef::Primitive(primitive) => Some(TypeKind::Primitive(primitive)),
             TypeKindRef::Custom(index) => Some(TypeKind::Custom(&self.custom_types[index].1)),
         }
@@ -440,10 +418,7 @@ fn build_type_refs(registry: &xml::Registry, custom_types: &CustomTypes) -> Type
         ("char", TypeKindRef::Primitive(PrimitiveType::Char)),
         ("int", TypeKindRef::Primitive(PrimitiveType::Int)),
         ("unsigned int", TypeKindRef::Primitive(PrimitiveType::Uint)),
-        (
-            "unsigned long",
-            TypeKindRef::Primitive(PrimitiveType::Ulong),
-        ),
+        ("unsigned long", TypeKindRef::Primitive(PrimitiveType::Ulong)),
     ]);
 
     types
@@ -520,11 +495,7 @@ impl TypeInfo {
     }
 }
 
-fn compute_type_infos(
-    registry: &xml::Registry,
-    custom_types: &CustomTypes,
-    type_refs: &TypeRefs,
-) -> TypeInfos {
+fn compute_type_infos(registry: &xml::Registry, custom_types: &CustomTypes, type_refs: &TypeRefs) -> TypeInfos {
     let types = Types {
         registry,
         custom_types,
@@ -566,11 +537,10 @@ fn compute_type_infos(
                     let member_ty = &member.c_decl.ty;
 
                     // No TypeInfo means this is a circular type. Introduce a lifetime.
-                    let member_ty_info =
-                        get_type_info(&types, &type_infos, member_ty).unwrap_or(TypeInfo {
-                            lifetime_param: true,
-                            ..TypeInfo::POINTER
-                        });
+                    let member_ty_info = get_type_info(&types, &type_infos, member_ty).unwrap_or(TypeInfo {
+                        lifetime_param: true,
+                        ..TypeInfo::POINTER
+                    });
 
                     type_info.merge(&member_ty_info);
                 }
@@ -796,36 +766,16 @@ fn compute_module_items(registry: &xml::Registry) -> Vec<ModuleItems<'_>> {
 
             ModuleItems {
                 api_constants,
-                structs: registry
-                    .structs
-                    .iter()
-                    .filter(|ty| owned.contains(ty.name))
-                    .collect(),
-                unions: registry
-                    .unions
-                    .iter()
-                    .filter(|ty| owned.contains(ty.name))
-                    .collect(),
-                enums: registry
-                    .enums
-                    .iter()
-                    .filter(|ty| owned.contains(ty.name))
-                    .collect(),
+                structs: registry.structs.iter().filter(|ty| owned.contains(ty.name)).collect(),
+                unions: registry.unions.iter().filter(|ty| owned.contains(ty.name)).collect(),
+                enums: registry.enums.iter().filter(|ty| owned.contains(ty.name)).collect(),
                 bitmask_types: registry
                     .bitmask_types
                     .iter()
                     .filter(|ty| owned.contains(ty.name))
                     .collect(),
-                handles: registry
-                    .handles
-                    .iter()
-                    .filter(|ty| owned.contains(ty.name))
-                    .collect(),
-                basetypes: registry
-                    .basetypes
-                    .iter()
-                    .filter(|ty| owned.contains(ty.name))
-                    .collect(),
+                handles: registry.handles.iter().filter(|ty| owned.contains(ty.name)).collect(),
+                basetypes: registry.basetypes.iter().filter(|ty| owned.contains(ty.name)).collect(),
                 funcpointers: registry
                     .funcpointers
                     .iter()
@@ -927,11 +877,7 @@ pub struct ReqEnumData {
 }
 
 impl ReqEnumData {
-    fn contributions(
-        &mut self,
-        extends: &'static str,
-        module: &str,
-    ) -> &mut ModuleEnumContributions {
+    fn contributions(&mut self, extends: &'static str, module: &str) -> &mut ModuleEnumContributions {
         self.map
             .entry(extends)
             .or_default()
@@ -971,12 +917,10 @@ impl ReqEnumData {
                 }
                 for alias in &req.enum_aliases {
                     if let Some(extends) = alias.extends {
-                        data.contributions(extends, &module_name)
-                            .aliases
-                            .push(ContribAlias {
-                                name: alias.name,
-                                target: alias.alias,
-                            });
+                        data.contributions(extends, &module_name).aliases.push(ContribAlias {
+                            name: alias.name,
+                            target: alias.alias,
+                        });
                     }
                 }
                 for value in &req.enum_values {

@@ -60,14 +60,8 @@ pub(super) mod defs {
             StructureType::PHYSICAL_DEVICE_SHADER_MIXED_FLOAT_DOT_PRODUCT_FEATURES_VALVE;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE<'_> {}
 
     impl Default for PhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE<'_> {
         fn default() -> Self {
@@ -109,8 +103,7 @@ pub(super) mod defs {
             mut self,
             shader_mixed_float_dot_product_b_float16_acc: bool,
         ) -> Self {
-            self.shader_mixed_float_dot_product_b_float16_acc =
-                shader_mixed_float_dot_product_b_float16_acc.into();
+            self.shader_mixed_float_dot_product_b_float16_acc = shader_mixed_float_dot_product_b_float16_acc.into();
             self
         }
 
@@ -135,9 +128,7 @@ pub(super) mod ffi {
         PhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE<'static>;
     impl PhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE {
             unsafe { core::mem::transmute(self) }
         }
     }

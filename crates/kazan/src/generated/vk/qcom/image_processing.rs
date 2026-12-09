@@ -42,8 +42,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for ImageViewSampleWeightCreateInfoQCOM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::IMAGE_VIEW_SAMPLE_WEIGHT_CREATE_INFO_QCOM;
+        const STRUCTURE_TYPE: StructureType = StructureType::IMAGE_VIEW_SAMPLE_WEIGHT_CREATE_INFO_QCOM;
     }
 
     unsafe impl Extends<ImageViewCreateInfo<'_>> for ImageViewSampleWeightCreateInfoQCOM<'_> {}
@@ -108,8 +107,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceImageProcessingFeaturesQCOM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_IMAGE_PROCESSING_FEATURES_QCOM;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_IMAGE_PROCESSING_FEATURES_QCOM;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceImageProcessingFeaturesQCOM<'_> {}
@@ -169,10 +167,7 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("max_weight_filter_phases", &self.max_weight_filter_phases)
-                .field(
-                    "max_weight_filter_dimension",
-                    &self.max_weight_filter_dimension,
-                )
+                .field("max_weight_filter_dimension", &self.max_weight_filter_dimension)
                 .field("max_block_match_region", &self.max_block_match_region)
                 .field("max_box_filter_block_size", &self.max_box_filter_block_size)
                 .finish()
@@ -180,14 +175,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceImageProcessingPropertiesQCOM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_IMAGE_PROCESSING_PROPERTIES_QCOM;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_IMAGE_PROCESSING_PROPERTIES_QCOM;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceImageProcessingPropertiesQCOM<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceImageProcessingPropertiesQCOM<'_> {}
 
     impl Default for PhysicalDeviceImageProcessingPropertiesQCOM<'_> {
         fn default() -> Self {
@@ -211,10 +202,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn max_weight_filter_dimension(
-            mut self,
-            max_weight_filter_dimension: Extent2D,
-        ) -> Self {
+        pub fn max_weight_filter_dimension(mut self, max_weight_filter_dimension: Extent2D) -> Self {
             self.max_weight_filter_dimension = max_weight_filter_dimension;
             self
         }
@@ -239,10 +227,8 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkImageViewSampleWeightCreateInfoQCOM = ImageViewSampleWeightCreateInfoQCOM<'static>;
-    pub type VkPhysicalDeviceImageProcessingFeaturesQCOM =
-        PhysicalDeviceImageProcessingFeaturesQCOM<'static>;
-    pub type VkPhysicalDeviceImageProcessingPropertiesQCOM =
-        PhysicalDeviceImageProcessingPropertiesQCOM<'static>;
+    pub type VkPhysicalDeviceImageProcessingFeaturesQCOM = PhysicalDeviceImageProcessingFeaturesQCOM<'static>;
+    pub type VkPhysicalDeviceImageProcessingPropertiesQCOM = PhysicalDeviceImageProcessingPropertiesQCOM<'static>;
     impl ImageViewSampleWeightCreateInfoQCOM<'_> {
         #[inline]
         pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkImageViewSampleWeightCreateInfoQCOM {
@@ -257,9 +243,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceImageProcessingPropertiesQCOM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceImageProcessingPropertiesQCOM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceImageProcessingPropertiesQCOM {
             unsafe { core::mem::transmute(self) }
         }
     }

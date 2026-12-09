@@ -542,19 +542,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn device_name(
-            mut self,
-            device_name: &CStr,
-        ) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
+        pub fn device_name(mut self, device_name: &CStr) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
             self.device_name.write_c_str(device_name)?;
             Ok(self)
         }
 
         #[inline]
-        pub fn pipeline_cache_uuid(
-            mut self,
-            pipeline_cache_uuid: [u8; UUID_SIZE as usize],
-        ) -> Self {
+        pub fn pipeline_cache_uuid(mut self, pipeline_cache_uuid: [u8; UUID_SIZE as usize]) -> Self {
             self.pipeline_cache_uuid = pipeline_cache_uuid;
             self
         }
@@ -566,10 +560,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn sparse_properties(
-            mut self,
-            sparse_properties: PhysicalDeviceSparseProperties,
-        ) -> Self {
+        pub fn sparse_properties(mut self, sparse_properties: PhysicalDeviceSparseProperties) -> Self {
             self.sparse_properties = sparse_properties;
             self
         }
@@ -656,10 +647,7 @@ pub(super) mod defs {
 
     impl LayerProperties {
         #[inline]
-        pub fn layer_name(
-            mut self,
-            layer_name: &CStr,
-        ) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
+        pub fn layer_name(mut self, layer_name: &CStr) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
             self.layer_name.write_c_str(layer_name)?;
             Ok(self)
         }
@@ -677,10 +665,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn description(
-            mut self,
-            description: &CStr,
-        ) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
+        pub fn description(mut self, description: &CStr) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
             self.description.write_c_str(description)?;
             Ok(self)
         }
@@ -707,9 +692,7 @@ pub(super) mod defs {
             f.debug_struct("ApplicationInfo")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field("p_application_name", &unsafe {
-                    as_c_str(self.p_application_name)
-                })
+                .field("p_application_name", &unsafe { as_c_str(self.p_application_name) })
                 .field("application_version", &self.application_version)
                 .field("p_engine_name", &unsafe { as_c_str(self.p_engine_name) })
                 .field("engine_version", &self.engine_version)
@@ -788,23 +771,14 @@ pub(super) mod defs {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             f.debug_struct("AllocationCallbacks")
                 .field("p_user_data", &self.p_user_data)
-                .field(
-                    "pfn_allocation",
-                    &self.pfn_allocation.map(|f| f as *const ()),
-                )
-                .field(
-                    "pfn_reallocation",
-                    &self.pfn_reallocation.map(|f| f as *const ()),
-                )
+                .field("pfn_allocation", &self.pfn_allocation.map(|f| f as *const ()))
+                .field("pfn_reallocation", &self.pfn_reallocation.map(|f| f as *const ()))
                 .field("pfn_free", &self.pfn_free.map(|f| f as *const ()))
                 .field(
                     "pfn_internal_allocation",
                     &self.pfn_internal_allocation.map(|f| f as *const ()),
                 )
-                .field(
-                    "pfn_internal_free",
-                    &self.pfn_internal_free.map(|f| f as *const ()),
-                )
+                .field("pfn_internal_free", &self.pfn_internal_free.map(|f| f as *const ()))
                 .finish()
         }
     }
@@ -858,10 +832,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn pfn_internal_free(
-            mut self,
-            pfn_internal_free: PFN_vkInternalFreeNotification,
-        ) -> Self {
+        pub fn pfn_internal_free(mut self, pfn_internal_free: PFN_vkInternalFreeNotification) -> Self {
             self.pfn_internal_free = Some(pfn_internal_free);
             self
         }
@@ -964,10 +935,7 @@ pub(super) mod defs {
                 .field("enabled_layer_count", &self.enabled_layer_count)
                 .field("pp_enabled_layer_names", &self.pp_enabled_layer_names)
                 .field("enabled_extension_count", &self.enabled_extension_count)
-                .field(
-                    "pp_enabled_extension_names",
-                    &self.pp_enabled_extension_names,
-                )
+                .field("pp_enabled_extension_names", &self.pp_enabled_extension_names)
                 .field("p_enabled_features", &self.p_enabled_features)
                 .finish()
         }
@@ -1003,10 +971,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn queue_create_infos(
-            mut self,
-            queue_create_infos: &'a [DeviceQueueCreateInfo<'_>],
-        ) -> Self {
+        pub fn queue_create_infos(mut self, queue_create_infos: &'a [DeviceQueueCreateInfo<'_>]) -> Self {
             self.queue_create_info_count = queue_create_infos.len().try_into().unwrap();
             self.p_queue_create_infos = queue_create_infos.as_ptr() as _;
             self
@@ -1020,10 +985,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn enabled_extension_names(
-            mut self,
-            enabled_extension_names: &'a [*const c_char],
-        ) -> Self {
+        pub fn enabled_extension_names(mut self, enabled_extension_names: &'a [*const c_char]) -> Self {
             self.enabled_extension_count = enabled_extension_names.len().try_into().unwrap();
             self.pp_enabled_extension_names = enabled_extension_names.as_ptr() as _;
             self
@@ -1063,10 +1025,7 @@ pub(super) mod defs {
                 .field("enabled_layer_count", &self.enabled_layer_count)
                 .field("pp_enabled_layer_names", &self.pp_enabled_layer_names)
                 .field("enabled_extension_count", &self.enabled_extension_count)
-                .field(
-                    "pp_enabled_extension_names",
-                    &self.pp_enabled_extension_names,
-                )
+                .field("pp_enabled_extension_names", &self.pp_enabled_extension_names)
                 .finish()
         }
     }
@@ -1112,10 +1071,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn enabled_extension_names(
-            mut self,
-            enabled_extension_names: &'a [*const c_char],
-        ) -> Self {
+        pub fn enabled_extension_names(mut self, enabled_extension_names: &'a [*const c_char]) -> Self {
             self.enabled_extension_count = enabled_extension_names.len().try_into().unwrap();
             self.pp_enabled_extension_names = enabled_extension_names.as_ptr() as _;
             self
@@ -1154,10 +1110,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn min_image_transfer_granularity(
-            mut self,
-            min_image_transfer_granularity: Extent3D,
-        ) -> Self {
+        pub fn min_image_transfer_granularity(mut self, min_image_transfer_granularity: Extent3D) -> Self {
             self.min_image_transfer_granularity = min_image_transfer_granularity;
             self
         }
@@ -1487,19 +1440,13 @@ pub(super) mod defs {
 
     impl FormatProperties {
         #[inline]
-        pub fn linear_tiling_features(
-            mut self,
-            linear_tiling_features: FormatFeatureFlags,
-        ) -> Self {
+        pub fn linear_tiling_features(mut self, linear_tiling_features: FormatFeatureFlags) -> Self {
             self.linear_tiling_features = linear_tiling_features;
             self
         }
 
         #[inline]
-        pub fn optimal_tiling_features(
-            mut self,
-            optimal_tiling_features: FormatFeatureFlags,
-        ) -> Self {
+        pub fn optimal_tiling_features(mut self, optimal_tiling_features: FormatFeatureFlags) -> Self {
             self.optimal_tiling_features = optimal_tiling_features;
             self
         }
@@ -3003,10 +2950,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn image_opaque_binds(
-            mut self,
-            image_opaque_binds: &'a [SparseImageOpaqueMemoryBindInfo<'_>],
-        ) -> Self {
+        pub fn image_opaque_binds(mut self, image_opaque_binds: &'a [SparseImageOpaqueMemoryBindInfo<'_>]) -> Self {
             self.image_opaque_bind_count = image_opaque_binds.len().try_into().unwrap();
             self.p_image_opaque_binds = image_opaque_binds.as_ptr() as _;
             self
@@ -3709,10 +3653,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn specialization_info(
-            mut self,
-            specialization_info: &'a SpecializationInfo<'a>,
-        ) -> Self {
+        pub fn specialization_info(mut self, specialization_info: &'a SpecializationInfo<'a>) -> Self {
             self.p_specialization_info = specialization_info;
             self
         }
@@ -3896,25 +3837,18 @@ pub(super) mod defs {
                     "vertex_binding_description_count",
                     &self.vertex_binding_description_count,
                 )
-                .field(
-                    "p_vertex_binding_descriptions",
-                    &self.p_vertex_binding_descriptions,
-                )
+                .field("p_vertex_binding_descriptions", &self.p_vertex_binding_descriptions)
                 .field(
                     "vertex_attribute_description_count",
                     &self.vertex_attribute_description_count,
                 )
-                .field(
-                    "p_vertex_attribute_descriptions",
-                    &self.p_vertex_attribute_descriptions,
-                )
+                .field("p_vertex_attribute_descriptions", &self.p_vertex_attribute_descriptions)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PipelineVertexInputStateCreateInfo<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO;
+        const STRUCTURE_TYPE: StructureType = StructureType::PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO;
     }
 
     impl Default for PipelineVertexInputStateCreateInfo<'_> {
@@ -3944,8 +3878,7 @@ pub(super) mod defs {
             mut self,
             vertex_binding_descriptions: &'a [VertexInputBindingDescription],
         ) -> Self {
-            self.vertex_binding_description_count =
-                vertex_binding_descriptions.len().try_into().unwrap();
+            self.vertex_binding_description_count = vertex_binding_descriptions.len().try_into().unwrap();
             self.p_vertex_binding_descriptions = vertex_binding_descriptions.as_ptr() as _;
             self
         }
@@ -3955,8 +3888,7 @@ pub(super) mod defs {
             mut self,
             vertex_attribute_descriptions: &'a [VertexInputAttributeDescription],
         ) -> Self {
-            self.vertex_attribute_description_count =
-                vertex_attribute_descriptions.len().try_into().unwrap();
+            self.vertex_attribute_description_count = vertex_attribute_descriptions.len().try_into().unwrap();
             self.p_vertex_attribute_descriptions = vertex_attribute_descriptions.as_ptr() as _;
             self
         }
@@ -3989,8 +3921,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PipelineInputAssemblyStateCreateInfo<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO;
+        const STRUCTURE_TYPE: StructureType = StructureType::PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO;
     }
 
     impl Default for PipelineInputAssemblyStateCreateInfo<'_> {
@@ -4051,8 +3982,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PipelineTessellationStateCreateInfo<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PIPELINE_TESSELLATION_STATE_CREATE_INFO;
+        const STRUCTURE_TYPE: StructureType = StructureType::PIPELINE_TESSELLATION_STATE_CREATE_INFO;
     }
 
     impl Default for PipelineTessellationStateCreateInfo<'_> {
@@ -4186,10 +4116,7 @@ pub(super) mod defs {
                 .field("cull_mode", &self.cull_mode)
                 .field("front_face", &self.front_face)
                 .field("depth_bias_enable", &self.depth_bias_enable)
-                .field(
-                    "depth_bias_constant_factor",
-                    &self.depth_bias_constant_factor,
-                )
+                .field("depth_bias_constant_factor", &self.depth_bias_constant_factor)
                 .field("depth_bias_clamp", &self.depth_bias_clamp)
                 .field("depth_bias_slope_factor", &self.depth_bias_slope_factor)
                 .field("line_width", &self.line_width)
@@ -4198,8 +4125,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PipelineRasterizationStateCreateInfo<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PIPELINE_RASTERIZATION_STATE_CREATE_INFO;
+        const STRUCTURE_TYPE: StructureType = StructureType::PIPELINE_RASTERIZATION_STATE_CREATE_INFO;
     }
 
     impl Default for PipelineRasterizationStateCreateInfo<'_> {
@@ -4693,8 +4619,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PipelineDepthStencilStateCreateInfo<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PIPELINE_DEPTH_STENCIL_STATE_CREATE_INFO;
+        const STRUCTURE_TYPE: StructureType = StructureType::PIPELINE_DEPTH_STENCIL_STATE_CREATE_INFO;
     }
 
     impl Default for PipelineDepthStencilStateCreateInfo<'_> {
@@ -4881,10 +4806,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn vertex_input_state(
-            mut self,
-            vertex_input_state: &'a PipelineVertexInputStateCreateInfo<'a>,
-        ) -> Self {
+        pub fn vertex_input_state(mut self, vertex_input_state: &'a PipelineVertexInputStateCreateInfo<'a>) -> Self {
             self.p_vertex_input_state = vertex_input_state;
             self
         }
@@ -4899,19 +4821,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn tessellation_state(
-            mut self,
-            tessellation_state: &'a PipelineTessellationStateCreateInfo<'a>,
-        ) -> Self {
+        pub fn tessellation_state(mut self, tessellation_state: &'a PipelineTessellationStateCreateInfo<'a>) -> Self {
             self.p_tessellation_state = tessellation_state;
             self
         }
 
         #[inline]
-        pub fn viewport_state(
-            mut self,
-            viewport_state: &'a PipelineViewportStateCreateInfo<'a>,
-        ) -> Self {
+        pub fn viewport_state(mut self, viewport_state: &'a PipelineViewportStateCreateInfo<'a>) -> Self {
             self.p_viewport_state = viewport_state;
             self
         }
@@ -4926,37 +4842,25 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn multisample_state(
-            mut self,
-            multisample_state: &'a PipelineMultisampleStateCreateInfo<'a>,
-        ) -> Self {
+        pub fn multisample_state(mut self, multisample_state: &'a PipelineMultisampleStateCreateInfo<'a>) -> Self {
             self.p_multisample_state = multisample_state;
             self
         }
 
         #[inline]
-        pub fn depth_stencil_state(
-            mut self,
-            depth_stencil_state: &'a PipelineDepthStencilStateCreateInfo<'a>,
-        ) -> Self {
+        pub fn depth_stencil_state(mut self, depth_stencil_state: &'a PipelineDepthStencilStateCreateInfo<'a>) -> Self {
             self.p_depth_stencil_state = depth_stencil_state;
             self
         }
 
         #[inline]
-        pub fn color_blend_state(
-            mut self,
-            color_blend_state: &'a PipelineColorBlendStateCreateInfo<'a>,
-        ) -> Self {
+        pub fn color_blend_state(mut self, color_blend_state: &'a PipelineColorBlendStateCreateInfo<'a>) -> Self {
             self.p_color_blend_state = color_blend_state;
             self
         }
 
         #[inline]
-        pub fn dynamic_state(
-            mut self,
-            dynamic_state: &'a PipelineDynamicStateCreateInfo<'a>,
-        ) -> Self {
+        pub fn dynamic_state(mut self, dynamic_state: &'a PipelineDynamicStateCreateInfo<'a>) -> Self {
             self.p_dynamic_state = dynamic_state;
             self
         }
@@ -5101,10 +5005,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn pipeline_cache_uuid(
-            mut self,
-            pipeline_cache_uuid: [u8; UUID_SIZE as usize],
-        ) -> Self {
+        pub fn pipeline_cache_uuid(mut self, pipeline_cache_uuid: [u8; UUID_SIZE as usize]) -> Self {
             self.pipeline_cache_uuid = pipeline_cache_uuid;
             self
         }
@@ -5180,10 +5081,7 @@ pub(super) mod defs {
     unsafe impl Extends<PushDescriptorSetInfo<'_>> for PipelineLayoutCreateInfo<'_> {}
     unsafe impl Extends<PushDescriptorSetWithTemplateInfo<'_>> for PipelineLayoutCreateInfo<'_> {}
     unsafe impl Extends<SetDescriptorBufferOffsetsInfoEXT<'_>> for PipelineLayoutCreateInfo<'_> {}
-    unsafe impl Extends<BindDescriptorBufferEmbeddedSamplersInfoEXT<'_>>
-        for PipelineLayoutCreateInfo<'_>
-    {
-    }
+    unsafe impl Extends<BindDescriptorBufferEmbeddedSamplersInfoEXT<'_>> for PipelineLayoutCreateInfo<'_> {}
     unsafe impl Extends<IndirectCommandsLayoutCreateInfoEXT<'_>> for PipelineLayoutCreateInfo<'_> {}
 
     impl Default for PipelineLayoutCreateInfo<'_> {
@@ -5216,10 +5114,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn push_constant_ranges(
-            mut self,
-            push_constant_ranges: &'a [PushConstantRange],
-        ) -> Self {
+        pub fn push_constant_ranges(mut self, push_constant_ranges: &'a [PushConstantRange]) -> Self {
             self.push_constant_range_count = push_constant_ranges.len().try_into().unwrap();
             self.p_push_constant_ranges = push_constant_ranges.as_ptr() as _;
             self
@@ -5607,10 +5502,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn pipeline_statistics(
-            mut self,
-            pipeline_statistics: QueryPipelineStatisticFlags,
-        ) -> Self {
+        pub fn pipeline_statistics(mut self, pipeline_statistics: QueryPipelineStatisticFlags) -> Self {
             self.pipeline_statistics = pipeline_statistics;
             self
         }
@@ -5664,10 +5556,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn inheritance_info(
-            mut self,
-            inheritance_info: &'a CommandBufferInheritanceInfo<'a>,
-        ) -> Self {
+        pub fn inheritance_info(mut self, inheritance_info: &'a CommandBufferInheritanceInfo<'a>) -> Self {
             self.p_inheritance_info = inheritance_info;
             self
         }
@@ -5940,10 +5829,7 @@ pub(super) mod defs {
                 .field("color_attachment_count", &self.color_attachment_count)
                 .field("p_color_attachments", &self.p_color_attachments)
                 .field("p_resolve_attachments", &self.p_resolve_attachments)
-                .field(
-                    "p_depth_stencil_attachment",
-                    &self.p_depth_stencil_attachment,
-                )
+                .field("p_depth_stencil_attachment", &self.p_depth_stencil_attachment)
                 .field("preserve_attachment_count", &self.preserve_attachment_count)
                 .field("p_preserve_attachments", &self.p_preserve_attachments)
                 .finish()
@@ -5999,16 +5885,12 @@ pub(super) mod defs {
                 assert_eq!(s.len(), self.color_attachment_count as usize);
             }
             self.p_color_attachments = color_attachments.as_ptr() as _;
-            self.p_resolve_attachments =
-                resolve_attachments.map_or(ptr::null(), |s| s.as_ptr() as _);
+            self.p_resolve_attachments = resolve_attachments.map_or(ptr::null(), |s| s.as_ptr() as _);
             self
         }
 
         #[inline]
-        pub fn depth_stencil_attachment(
-            mut self,
-            depth_stencil_attachment: &'a AttachmentReference,
-        ) -> Self {
+        pub fn depth_stencil_attachment(mut self, depth_stencil_attachment: &'a AttachmentReference) -> Self {
             self.p_depth_stencil_attachment = depth_stencil_attachment;
             self
         }
@@ -6469,10 +6351,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn vertex_pipeline_stores_and_atomics(
-            mut self,
-            vertex_pipeline_stores_and_atomics: bool,
-        ) -> Self {
+        pub fn vertex_pipeline_stores_and_atomics(mut self, vertex_pipeline_stores_and_atomics: bool) -> Self {
             self.vertex_pipeline_stores_and_atomics = vertex_pipeline_stores_and_atomics.into();
             self
         }
@@ -6488,8 +6367,7 @@ pub(super) mod defs {
             mut self,
             shader_tessellation_and_geometry_point_size: bool,
         ) -> Self {
-            self.shader_tessellation_and_geometry_point_size =
-                shader_tessellation_and_geometry_point_size.into();
+            self.shader_tessellation_and_geometry_point_size = shader_tessellation_and_geometry_point_size.into();
             self
         }
 
@@ -6500,20 +6378,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn shader_storage_image_extended_formats(
-            mut self,
-            shader_storage_image_extended_formats: bool,
-        ) -> Self {
-            self.shader_storage_image_extended_formats =
-                shader_storage_image_extended_formats.into();
+        pub fn shader_storage_image_extended_formats(mut self, shader_storage_image_extended_formats: bool) -> Self {
+            self.shader_storage_image_extended_formats = shader_storage_image_extended_formats.into();
             self
         }
 
         #[inline]
-        pub fn shader_storage_image_multisample(
-            mut self,
-            shader_storage_image_multisample: bool,
-        ) -> Self {
+        pub fn shader_storage_image_multisample(mut self, shader_storage_image_multisample: bool) -> Self {
             self.shader_storage_image_multisample = shader_storage_image_multisample.into();
             self
         }
@@ -6523,8 +6394,7 @@ pub(super) mod defs {
             mut self,
             shader_storage_image_read_without_format: bool,
         ) -> Self {
-            self.shader_storage_image_read_without_format =
-                shader_storage_image_read_without_format.into();
+            self.shader_storage_image_read_without_format = shader_storage_image_read_without_format.into();
             self
         }
 
@@ -6533,8 +6403,7 @@ pub(super) mod defs {
             mut self,
             shader_storage_image_write_without_format: bool,
         ) -> Self {
-            self.shader_storage_image_write_without_format =
-                shader_storage_image_write_without_format.into();
+            self.shader_storage_image_write_without_format = shader_storage_image_write_without_format.into();
             self
         }
 
@@ -6543,8 +6412,7 @@ pub(super) mod defs {
             mut self,
             shader_uniform_buffer_array_dynamic_indexing: bool,
         ) -> Self {
-            self.shader_uniform_buffer_array_dynamic_indexing =
-                shader_uniform_buffer_array_dynamic_indexing.into();
+            self.shader_uniform_buffer_array_dynamic_indexing = shader_uniform_buffer_array_dynamic_indexing.into();
             self
         }
 
@@ -6553,8 +6421,7 @@ pub(super) mod defs {
             mut self,
             shader_sampled_image_array_dynamic_indexing: bool,
         ) -> Self {
-            self.shader_sampled_image_array_dynamic_indexing =
-                shader_sampled_image_array_dynamic_indexing.into();
+            self.shader_sampled_image_array_dynamic_indexing = shader_sampled_image_array_dynamic_indexing.into();
             self
         }
 
@@ -6563,8 +6430,7 @@ pub(super) mod defs {
             mut self,
             shader_storage_buffer_array_dynamic_indexing: bool,
         ) -> Self {
-            self.shader_storage_buffer_array_dynamic_indexing =
-                shader_storage_buffer_array_dynamic_indexing.into();
+            self.shader_storage_buffer_array_dynamic_indexing = shader_storage_buffer_array_dynamic_indexing.into();
             self
         }
 
@@ -6573,8 +6439,7 @@ pub(super) mod defs {
             mut self,
             shader_storage_image_array_dynamic_indexing: bool,
         ) -> Self {
-            self.shader_storage_image_array_dynamic_indexing =
-                shader_storage_image_array_dynamic_indexing.into();
+            self.shader_storage_image_array_dynamic_indexing = shader_storage_image_array_dynamic_indexing.into();
             self
         }
 
@@ -6702,10 +6567,7 @@ pub(super) mod defs {
 
     impl PhysicalDeviceSparseProperties {
         #[inline]
-        pub fn residency_standard2_d_block_shape(
-            mut self,
-            residency_standard2_d_block_shape: bool,
-        ) -> Self {
+        pub fn residency_standard2_d_block_shape(mut self, residency_standard2_d_block_shape: bool) -> Self {
             self.residency_standard2_d_block_shape = residency_standard2_d_block_shape.into();
             self
         }
@@ -6715,16 +6577,12 @@ pub(super) mod defs {
             mut self,
             residency_standard2_d_multisample_block_shape: bool,
         ) -> Self {
-            self.residency_standard2_d_multisample_block_shape =
-                residency_standard2_d_multisample_block_shape.into();
+            self.residency_standard2_d_multisample_block_shape = residency_standard2_d_multisample_block_shape.into();
             self
         }
 
         #[inline]
-        pub fn residency_standard3_d_block_shape(
-            mut self,
-            residency_standard3_d_block_shape: bool,
-        ) -> Self {
+        pub fn residency_standard3_d_block_shape(mut self, residency_standard3_d_block_shape: bool) -> Self {
             self.residency_standard3_d_block_shape = residency_standard3_d_block_shape.into();
             self
         }
@@ -6736,10 +6594,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn residency_non_resident_strict(
-            mut self,
-            residency_non_resident_strict: bool,
-        ) -> Self {
+        pub fn residency_non_resident_strict(mut self, residency_non_resident_strict: bool) -> Self {
             self.residency_non_resident_strict = residency_non_resident_strict.into();
             self
         }
@@ -7058,10 +6913,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn max_per_stage_descriptor_samplers(
-            mut self,
-            max_per_stage_descriptor_samplers: u32,
-        ) -> Self {
+        pub fn max_per_stage_descriptor_samplers(mut self, max_per_stage_descriptor_samplers: u32) -> Self {
             self.max_per_stage_descriptor_samplers = max_per_stage_descriptor_samplers;
             self
         }
@@ -7071,8 +6923,7 @@ pub(super) mod defs {
             mut self,
             max_per_stage_descriptor_uniform_buffers: u32,
         ) -> Self {
-            self.max_per_stage_descriptor_uniform_buffers =
-                max_per_stage_descriptor_uniform_buffers;
+            self.max_per_stage_descriptor_uniform_buffers = max_per_stage_descriptor_uniform_buffers;
             self
         }
 
@@ -7081,25 +6932,18 @@ pub(super) mod defs {
             mut self,
             max_per_stage_descriptor_storage_buffers: u32,
         ) -> Self {
-            self.max_per_stage_descriptor_storage_buffers =
-                max_per_stage_descriptor_storage_buffers;
+            self.max_per_stage_descriptor_storage_buffers = max_per_stage_descriptor_storage_buffers;
             self
         }
 
         #[inline]
-        pub fn max_per_stage_descriptor_sampled_images(
-            mut self,
-            max_per_stage_descriptor_sampled_images: u32,
-        ) -> Self {
+        pub fn max_per_stage_descriptor_sampled_images(mut self, max_per_stage_descriptor_sampled_images: u32) -> Self {
             self.max_per_stage_descriptor_sampled_images = max_per_stage_descriptor_sampled_images;
             self
         }
 
         #[inline]
-        pub fn max_per_stage_descriptor_storage_images(
-            mut self,
-            max_per_stage_descriptor_storage_images: u32,
-        ) -> Self {
+        pub fn max_per_stage_descriptor_storage_images(mut self, max_per_stage_descriptor_storage_images: u32) -> Self {
             self.max_per_stage_descriptor_storage_images = max_per_stage_descriptor_storage_images;
             self
         }
@@ -7109,8 +6953,7 @@ pub(super) mod defs {
             mut self,
             max_per_stage_descriptor_input_attachments: u32,
         ) -> Self {
-            self.max_per_stage_descriptor_input_attachments =
-                max_per_stage_descriptor_input_attachments;
+            self.max_per_stage_descriptor_input_attachments = max_per_stage_descriptor_input_attachments;
             self
         }
 
@@ -7127,10 +6970,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn max_descriptor_set_uniform_buffers(
-            mut self,
-            max_descriptor_set_uniform_buffers: u32,
-        ) -> Self {
+        pub fn max_descriptor_set_uniform_buffers(mut self, max_descriptor_set_uniform_buffers: u32) -> Self {
             self.max_descriptor_set_uniform_buffers = max_descriptor_set_uniform_buffers;
             self
         }
@@ -7140,16 +6980,12 @@ pub(super) mod defs {
             mut self,
             max_descriptor_set_uniform_buffers_dynamic: u32,
         ) -> Self {
-            self.max_descriptor_set_uniform_buffers_dynamic =
-                max_descriptor_set_uniform_buffers_dynamic;
+            self.max_descriptor_set_uniform_buffers_dynamic = max_descriptor_set_uniform_buffers_dynamic;
             self
         }
 
         #[inline]
-        pub fn max_descriptor_set_storage_buffers(
-            mut self,
-            max_descriptor_set_storage_buffers: u32,
-        ) -> Self {
+        pub fn max_descriptor_set_storage_buffers(mut self, max_descriptor_set_storage_buffers: u32) -> Self {
             self.max_descriptor_set_storage_buffers = max_descriptor_set_storage_buffers;
             self
         }
@@ -7159,34 +6995,24 @@ pub(super) mod defs {
             mut self,
             max_descriptor_set_storage_buffers_dynamic: u32,
         ) -> Self {
-            self.max_descriptor_set_storage_buffers_dynamic =
-                max_descriptor_set_storage_buffers_dynamic;
+            self.max_descriptor_set_storage_buffers_dynamic = max_descriptor_set_storage_buffers_dynamic;
             self
         }
 
         #[inline]
-        pub fn max_descriptor_set_sampled_images(
-            mut self,
-            max_descriptor_set_sampled_images: u32,
-        ) -> Self {
+        pub fn max_descriptor_set_sampled_images(mut self, max_descriptor_set_sampled_images: u32) -> Self {
             self.max_descriptor_set_sampled_images = max_descriptor_set_sampled_images;
             self
         }
 
         #[inline]
-        pub fn max_descriptor_set_storage_images(
-            mut self,
-            max_descriptor_set_storage_images: u32,
-        ) -> Self {
+        pub fn max_descriptor_set_storage_images(mut self, max_descriptor_set_storage_images: u32) -> Self {
             self.max_descriptor_set_storage_images = max_descriptor_set_storage_images;
             self
         }
 
         #[inline]
-        pub fn max_descriptor_set_input_attachments(
-            mut self,
-            max_descriptor_set_input_attachments: u32,
-        ) -> Self {
+        pub fn max_descriptor_set_input_attachments(mut self, max_descriptor_set_input_attachments: u32) -> Self {
             self.max_descriptor_set_input_attachments = max_descriptor_set_input_attachments;
             self
         }
@@ -7204,19 +7030,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn max_vertex_input_attribute_offset(
-            mut self,
-            max_vertex_input_attribute_offset: u32,
-        ) -> Self {
+        pub fn max_vertex_input_attribute_offset(mut self, max_vertex_input_attribute_offset: u32) -> Self {
             self.max_vertex_input_attribute_offset = max_vertex_input_attribute_offset;
             self
         }
 
         #[inline]
-        pub fn max_vertex_input_binding_stride(
-            mut self,
-            max_vertex_input_binding_stride: u32,
-        ) -> Self {
+        pub fn max_vertex_input_binding_stride(mut self, max_vertex_input_binding_stride: u32) -> Self {
             self.max_vertex_input_binding_stride = max_vertex_input_binding_stride;
             self
         }
@@ -7228,10 +7048,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn max_tessellation_generation_level(
-            mut self,
-            max_tessellation_generation_level: u32,
-        ) -> Self {
+        pub fn max_tessellation_generation_level(mut self, max_tessellation_generation_level: u32) -> Self {
             self.max_tessellation_generation_level = max_tessellation_generation_level;
             self
         }
@@ -7277,8 +7094,7 @@ pub(super) mod defs {
             mut self,
             max_tessellation_control_total_output_components: u32,
         ) -> Self {
-            self.max_tessellation_control_total_output_components =
-                max_tessellation_control_total_output_components;
+            self.max_tessellation_control_total_output_components = max_tessellation_control_total_output_components;
             self
         }
 
@@ -7287,8 +7103,7 @@ pub(super) mod defs {
             mut self,
             max_tessellation_evaluation_input_components: u32,
         ) -> Self {
-            self.max_tessellation_evaluation_input_components =
-                max_tessellation_evaluation_input_components;
+            self.max_tessellation_evaluation_input_components = max_tessellation_evaluation_input_components;
             self
         }
 
@@ -7297,16 +7112,12 @@ pub(super) mod defs {
             mut self,
             max_tessellation_evaluation_output_components: u32,
         ) -> Self {
-            self.max_tessellation_evaluation_output_components =
-                max_tessellation_evaluation_output_components;
+            self.max_tessellation_evaluation_output_components = max_tessellation_evaluation_output_components;
             self
         }
 
         #[inline]
-        pub fn max_geometry_shader_invocations(
-            mut self,
-            max_geometry_shader_invocations: u32,
-        ) -> Self {
+        pub fn max_geometry_shader_invocations(mut self, max_geometry_shader_invocations: u32) -> Self {
             self.max_geometry_shader_invocations = max_geometry_shader_invocations;
             self
         }
@@ -7318,10 +7129,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn max_geometry_output_components(
-            mut self,
-            max_geometry_output_components: u32,
-        ) -> Self {
+        pub fn max_geometry_output_components(mut self, max_geometry_output_components: u32) -> Self {
             self.max_geometry_output_components = max_geometry_output_components;
             self
         }
@@ -7333,10 +7141,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn max_geometry_total_output_components(
-            mut self,
-            max_geometry_total_output_components: u32,
-        ) -> Self {
+        pub fn max_geometry_total_output_components(mut self, max_geometry_total_output_components: u32) -> Self {
             self.max_geometry_total_output_components = max_geometry_total_output_components;
             self
         }
@@ -7348,64 +7153,43 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn max_fragment_output_attachments(
-            mut self,
-            max_fragment_output_attachments: u32,
-        ) -> Self {
+        pub fn max_fragment_output_attachments(mut self, max_fragment_output_attachments: u32) -> Self {
             self.max_fragment_output_attachments = max_fragment_output_attachments;
             self
         }
 
         #[inline]
-        pub fn max_fragment_dual_src_attachments(
-            mut self,
-            max_fragment_dual_src_attachments: u32,
-        ) -> Self {
+        pub fn max_fragment_dual_src_attachments(mut self, max_fragment_dual_src_attachments: u32) -> Self {
             self.max_fragment_dual_src_attachments = max_fragment_dual_src_attachments;
             self
         }
 
         #[inline]
-        pub fn max_fragment_combined_output_resources(
-            mut self,
-            max_fragment_combined_output_resources: u32,
-        ) -> Self {
+        pub fn max_fragment_combined_output_resources(mut self, max_fragment_combined_output_resources: u32) -> Self {
             self.max_fragment_combined_output_resources = max_fragment_combined_output_resources;
             self
         }
 
         #[inline]
-        pub fn max_compute_shared_memory_size(
-            mut self,
-            max_compute_shared_memory_size: u32,
-        ) -> Self {
+        pub fn max_compute_shared_memory_size(mut self, max_compute_shared_memory_size: u32) -> Self {
             self.max_compute_shared_memory_size = max_compute_shared_memory_size;
             self
         }
 
         #[inline]
-        pub fn max_compute_work_group_count(
-            mut self,
-            max_compute_work_group_count: [u32; 3],
-        ) -> Self {
+        pub fn max_compute_work_group_count(mut self, max_compute_work_group_count: [u32; 3]) -> Self {
             self.max_compute_work_group_count = max_compute_work_group_count;
             self
         }
 
         #[inline]
-        pub fn max_compute_work_group_invocations(
-            mut self,
-            max_compute_work_group_invocations: u32,
-        ) -> Self {
+        pub fn max_compute_work_group_invocations(mut self, max_compute_work_group_invocations: u32) -> Self {
             self.max_compute_work_group_invocations = max_compute_work_group_invocations;
             self
         }
 
         #[inline]
-        pub fn max_compute_work_group_size(
-            mut self,
-            max_compute_work_group_size: [u32; 3],
-        ) -> Self {
+        pub fn max_compute_work_group_size(mut self, max_compute_work_group_size: [u32; 3]) -> Self {
             self.max_compute_work_group_size = max_compute_work_group_size;
             self
         }
@@ -7483,28 +7267,19 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn min_texel_buffer_offset_alignment(
-            mut self,
-            min_texel_buffer_offset_alignment: DeviceSize,
-        ) -> Self {
+        pub fn min_texel_buffer_offset_alignment(mut self, min_texel_buffer_offset_alignment: DeviceSize) -> Self {
             self.min_texel_buffer_offset_alignment = min_texel_buffer_offset_alignment;
             self
         }
 
         #[inline]
-        pub fn min_uniform_buffer_offset_alignment(
-            mut self,
-            min_uniform_buffer_offset_alignment: DeviceSize,
-        ) -> Self {
+        pub fn min_uniform_buffer_offset_alignment(mut self, min_uniform_buffer_offset_alignment: DeviceSize) -> Self {
             self.min_uniform_buffer_offset_alignment = min_uniform_buffer_offset_alignment;
             self
         }
 
         #[inline]
-        pub fn min_storage_buffer_offset_alignment(
-            mut self,
-            min_storage_buffer_offset_alignment: DeviceSize,
-        ) -> Self {
+        pub fn min_storage_buffer_offset_alignment(mut self, min_storage_buffer_offset_alignment: DeviceSize) -> Self {
             self.min_storage_buffer_offset_alignment = min_storage_buffer_offset_alignment;
             self
         }
@@ -7546,10 +7321,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn sub_pixel_interpolation_offset_bits(
-            mut self,
-            sub_pixel_interpolation_offset_bits: u32,
-        ) -> Self {
+        pub fn sub_pixel_interpolation_offset_bits(mut self, sub_pixel_interpolation_offset_bits: u32) -> Self {
             self.sub_pixel_interpolation_offset_bits = sub_pixel_interpolation_offset_bits;
             self
         }
@@ -7573,19 +7345,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn framebuffer_color_sample_counts(
-            mut self,
-            framebuffer_color_sample_counts: SampleCountFlags,
-        ) -> Self {
+        pub fn framebuffer_color_sample_counts(mut self, framebuffer_color_sample_counts: SampleCountFlags) -> Self {
             self.framebuffer_color_sample_counts = framebuffer_color_sample_counts;
             self
         }
 
         #[inline]
-        pub fn framebuffer_depth_sample_counts(
-            mut self,
-            framebuffer_depth_sample_counts: SampleCountFlags,
-        ) -> Self {
+        pub fn framebuffer_depth_sample_counts(mut self, framebuffer_depth_sample_counts: SampleCountFlags) -> Self {
             self.framebuffer_depth_sample_counts = framebuffer_depth_sample_counts;
             self
         }
@@ -7604,8 +7370,7 @@ pub(super) mod defs {
             mut self,
             framebuffer_no_attachments_sample_counts: SampleCountFlags,
         ) -> Self {
-            self.framebuffer_no_attachments_sample_counts =
-                framebuffer_no_attachments_sample_counts;
+            self.framebuffer_no_attachments_sample_counts = framebuffer_no_attachments_sample_counts;
             self
         }
 
@@ -7652,10 +7417,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn storage_image_sample_counts(
-            mut self,
-            storage_image_sample_counts: SampleCountFlags,
-        ) -> Self {
+        pub fn storage_image_sample_counts(mut self, storage_image_sample_counts: SampleCountFlags) -> Self {
             self.storage_image_sample_counts = storage_image_sample_counts;
             self
         }
@@ -7667,10 +7429,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn timestamp_compute_and_graphics(
-            mut self,
-            timestamp_compute_and_graphics: bool,
-        ) -> Self {
+        pub fn timestamp_compute_and_graphics(mut self, timestamp_compute_and_graphics: bool) -> Self {
             self.timestamp_compute_and_graphics = timestamp_compute_and_graphics.into();
             self
         }
@@ -7694,10 +7453,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn max_combined_clip_and_cull_distances(
-            mut self,
-            max_combined_clip_and_cull_distances: u32,
-        ) -> Self {
+        pub fn max_combined_clip_and_cull_distances(mut self, max_combined_clip_and_cull_distances: u32) -> Self {
             self.max_combined_clip_and_cull_distances = max_combined_clip_and_cull_distances;
             self
         }
@@ -7880,10 +7636,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn pipeline_statistics(
-            mut self,
-            pipeline_statistics: QueryPipelineStatisticFlags,
-        ) -> Self {
+        pub fn pipeline_statistics(mut self, pipeline_statistics: QueryPipelineStatisticFlags) -> Self {
             self.pipeline_statistics = pipeline_statistics;
             self
         }
@@ -8160,10 +7913,7 @@ pub(super) mod defs {
             wait_dst_stage_mask: &'a [PipelineStageFlags],
         ) -> Self {
             self.wait_semaphore_count = wait_semaphores.len().try_into().unwrap();
-            assert_eq!(
-                wait_dst_stage_mask.len(),
-                self.wait_semaphore_count as usize
-            );
+            assert_eq!(wait_dst_stage_mask.len(), self.wait_semaphore_count as usize);
             self.p_wait_semaphores = wait_semaphores.as_ptr() as _;
             self.p_wait_dst_stage_mask = wait_dst_stage_mask.as_ptr() as _;
             self
@@ -8315,8 +8065,7 @@ pub(super) mod defs {
         pub const VIDEO_ENCODE_DPB_KHR: Self = Self(1000299002);
 
         // VK_NV_shading_rate_image
-        pub const SHADING_RATE_OPTIMAL_NV: Self =
-            Self::FRAGMENT_SHADING_RATE_ATTACHMENT_OPTIMAL_KHR;
+        pub const SHADING_RATE_OPTIMAL_NV: Self = Self::FRAGMENT_SHADING_RATE_ATTACHMENT_OPTIMAL_KHR;
 
         // VK_VERSION_1_1
         pub const DEPTH_READ_ONLY_STENCIL_ATTACHMENT_OPTIMAL: Self = Self(1000117000);
@@ -8349,9 +8098,7 @@ pub(super) mod defs {
                 Self::TRANSFER_DST_OPTIMAL => Some("TRANSFER_DST_OPTIMAL"),
                 Self::PREINITIALIZED => Some("PREINITIALIZED"),
                 Self::TENSOR_ALIASING_ARM => Some("TENSOR_ALIASING_ARM"),
-                Self::ATTACHMENT_FEEDBACK_LOOP_OPTIMAL_EXT => {
-                    Some("ATTACHMENT_FEEDBACK_LOOP_OPTIMAL_EXT")
-                }
+                Self::ATTACHMENT_FEEDBACK_LOOP_OPTIMAL_EXT => Some("ATTACHMENT_FEEDBACK_LOOP_OPTIMAL_EXT"),
                 Self::FRAGMENT_DENSITY_MAP_OPTIMAL_EXT => Some("FRAGMENT_DENSITY_MAP_OPTIMAL_EXT"),
                 Self::ZERO_INITIALIZED_EXT => Some("ZERO_INITIALIZED_EXT"),
                 Self::FRAGMENT_SHADING_RATE_ATTACHMENT_OPTIMAL_KHR => {
@@ -8362,18 +8109,12 @@ pub(super) mod defs {
                 Self::VIDEO_DECODE_DST_KHR => Some("VIDEO_DECODE_DST_KHR"),
                 Self::VIDEO_DECODE_SRC_KHR => Some("VIDEO_DECODE_SRC_KHR"),
                 Self::VIDEO_DECODE_DPB_KHR => Some("VIDEO_DECODE_DPB_KHR"),
-                Self::VIDEO_ENCODE_QUANTIZATION_MAP_KHR => {
-                    Some("VIDEO_ENCODE_QUANTIZATION_MAP_KHR")
-                }
+                Self::VIDEO_ENCODE_QUANTIZATION_MAP_KHR => Some("VIDEO_ENCODE_QUANTIZATION_MAP_KHR"),
                 Self::VIDEO_ENCODE_DST_KHR => Some("VIDEO_ENCODE_DST_KHR"),
                 Self::VIDEO_ENCODE_SRC_KHR => Some("VIDEO_ENCODE_SRC_KHR"),
                 Self::VIDEO_ENCODE_DPB_KHR => Some("VIDEO_ENCODE_DPB_KHR"),
-                Self::DEPTH_READ_ONLY_STENCIL_ATTACHMENT_OPTIMAL => {
-                    Some("DEPTH_READ_ONLY_STENCIL_ATTACHMENT_OPTIMAL")
-                }
-                Self::DEPTH_ATTACHMENT_STENCIL_READ_ONLY_OPTIMAL => {
-                    Some("DEPTH_ATTACHMENT_STENCIL_READ_ONLY_OPTIMAL")
-                }
+                Self::DEPTH_READ_ONLY_STENCIL_ATTACHMENT_OPTIMAL => Some("DEPTH_READ_ONLY_STENCIL_ATTACHMENT_OPTIMAL"),
+                Self::DEPTH_ATTACHMENT_STENCIL_READ_ONLY_OPTIMAL => Some("DEPTH_ATTACHMENT_STENCIL_READ_ONLY_OPTIMAL"),
                 Self::DEPTH_ATTACHMENT_OPTIMAL => Some("DEPTH_ATTACHMENT_OPTIMAL"),
                 Self::DEPTH_READ_ONLY_OPTIMAL => Some("DEPTH_READ_ONLY_OPTIMAL"),
                 Self::STENCIL_ATTACHMENT_OPTIMAL => Some("STENCIL_ATTACHMENT_OPTIMAL"),
@@ -8753,9 +8494,7 @@ pub(super) mod defs {
                 Self::TENSOR_ARM => Some("TENSOR_ARM"),
                 Self::MUTABLE_EXT => Some("MUTABLE_EXT"),
                 Self::ACCELERATION_STRUCTURE_KHR => Some("ACCELERATION_STRUCTURE_KHR"),
-                Self::PARTITIONED_ACCELERATION_STRUCTURE_NV => {
-                    Some("PARTITIONED_ACCELERATION_STRUCTURE_NV")
-                }
+                Self::PARTITIONED_ACCELERATION_STRUCTURE_NV => Some("PARTITIONED_ACCELERATION_STRUCTURE_NV"),
                 Self::ACCELERATION_STRUCTURE_NV => Some("ACCELERATION_STRUCTURE_NV"),
                 Self::SAMPLE_WEIGHT_IMAGE_QCOM => Some("SAMPLE_WEIGHT_IMAGE_QCOM"),
                 Self::BLOCK_MATCH_IMAGE_QCOM => Some("BLOCK_MATCH_IMAGE_QCOM"),
@@ -8813,8 +8552,7 @@ pub(super) mod defs {
         pub const PERFORMANCE_QUERY_KHR: Self = Self(1000116000);
 
         // VK_KHR_ray_tracing_maintenance1
-        pub const ACCELERATION_STRUCTURE_SERIALIZATION_BOTTOM_LEVEL_POINTERS_KHR: Self =
-            Self(1000386000);
+        pub const ACCELERATION_STRUCTURE_SERIALIZATION_BOTTOM_LEVEL_POINTERS_KHR: Self = Self(1000386000);
         pub const ACCELERATION_STRUCTURE_SIZE_KHR: Self = Self(1000386001);
 
         // VK_KHR_video_encode_queue
@@ -8842,9 +8580,7 @@ pub(super) mod defs {
                 Self::PRIMITIVES_GENERATED_EXT => Some("PRIMITIVES_GENERATED_EXT"),
                 Self::TRANSFORM_FEEDBACK_STREAM_EXT => Some("TRANSFORM_FEEDBACK_STREAM_EXT"),
                 Self::PERFORMANCE_QUERY_INTEL => Some("PERFORMANCE_QUERY_INTEL"),
-                Self::ACCELERATION_STRUCTURE_COMPACTED_SIZE_KHR => {
-                    Some("ACCELERATION_STRUCTURE_COMPACTED_SIZE_KHR")
-                }
+                Self::ACCELERATION_STRUCTURE_COMPACTED_SIZE_KHR => Some("ACCELERATION_STRUCTURE_COMPACTED_SIZE_KHR"),
                 Self::ACCELERATION_STRUCTURE_SERIALIZATION_SIZE_KHR => {
                     Some("ACCELERATION_STRUCTURE_SERIALIZATION_SIZE_KHR")
                 }
@@ -8855,9 +8591,7 @@ pub(super) mod defs {
                 Self::ACCELERATION_STRUCTURE_SIZE_KHR => Some("ACCELERATION_STRUCTURE_SIZE_KHR"),
                 Self::VIDEO_ENCODE_FEEDBACK_KHR => Some("VIDEO_ENCODE_FEEDBACK_KHR"),
                 Self::RESULT_STATUS_ONLY_KHR => Some("RESULT_STATUS_ONLY_KHR"),
-                Self::ACCELERATION_STRUCTURE_COMPACTED_SIZE_NV => {
-                    Some("ACCELERATION_STRUCTURE_COMPACTED_SIZE_NV")
-                }
+                Self::ACCELERATION_STRUCTURE_COMPACTED_SIZE_NV => Some("ACCELERATION_STRUCTURE_COMPACTED_SIZE_NV"),
                 Self::TIME_ELAPSED_QCOM => Some("TIME_ELAPSED_QCOM"),
                 _ => None,
             };
@@ -10118,10 +9852,8 @@ pub(super) mod defs {
 
         // VK_EXT_ycbcr_2plane_444_formats
         pub const G8_B8R8_2PLANE_444_UNORM_EXT: Self = Self::G8_B8R8_2PLANE_444_UNORM;
-        pub const G10X6_B10X6R10X6_2PLANE_444_UNORM_3PACK16_EXT: Self =
-            Self::G10X6_B10X6R10X6_2PLANE_444_UNORM_3PACK16;
-        pub const G12X4_B12X4R12X4_2PLANE_444_UNORM_3PACK16_EXT: Self =
-            Self::G12X4_B12X4R12X4_2PLANE_444_UNORM_3PACK16;
+        pub const G10X6_B10X6R10X6_2PLANE_444_UNORM_3PACK16_EXT: Self = Self::G10X6_B10X6R10X6_2PLANE_444_UNORM_3PACK16;
+        pub const G12X4_B12X4R12X4_2PLANE_444_UNORM_3PACK16_EXT: Self = Self::G12X4_B12X4R12X4_2PLANE_444_UNORM_3PACK16;
         pub const G16_B16R16_2PLANE_444_UNORM_EXT: Self = Self::G16_B16R16_2PLANE_444_UNORM;
 
         // VK_IMG_format_pvrtc
@@ -10148,38 +9880,28 @@ pub(super) mod defs {
         pub const G8_B8_R8_3PLANE_444_UNORM_KHR: Self = Self::G8_B8_R8_3PLANE_444_UNORM;
         pub const R10X6_UNORM_PACK16_KHR: Self = Self::R10X6_UNORM_PACK16;
         pub const R10X6G10X6_UNORM_2PACK16_KHR: Self = Self::R10X6G10X6_UNORM_2PACK16;
-        pub const R10X6G10X6B10X6A10X6_UNORM_4PACK16_KHR: Self =
-            Self::R10X6G10X6B10X6A10X6_UNORM_4PACK16;
-        pub const G10X6B10X6G10X6R10X6_422_UNORM_4PACK16_KHR: Self =
-            Self::G10X6B10X6G10X6R10X6_422_UNORM_4PACK16;
-        pub const B10X6G10X6R10X6G10X6_422_UNORM_4PACK16_KHR: Self =
-            Self::B10X6G10X6R10X6G10X6_422_UNORM_4PACK16;
+        pub const R10X6G10X6B10X6A10X6_UNORM_4PACK16_KHR: Self = Self::R10X6G10X6B10X6A10X6_UNORM_4PACK16;
+        pub const G10X6B10X6G10X6R10X6_422_UNORM_4PACK16_KHR: Self = Self::G10X6B10X6G10X6R10X6_422_UNORM_4PACK16;
+        pub const B10X6G10X6R10X6G10X6_422_UNORM_4PACK16_KHR: Self = Self::B10X6G10X6R10X6G10X6_422_UNORM_4PACK16;
         pub const G10X6_B10X6_R10X6_3PLANE_420_UNORM_3PACK16_KHR: Self =
             Self::G10X6_B10X6_R10X6_3PLANE_420_UNORM_3PACK16;
-        pub const G10X6_B10X6R10X6_2PLANE_420_UNORM_3PACK16_KHR: Self =
-            Self::G10X6_B10X6R10X6_2PLANE_420_UNORM_3PACK16;
+        pub const G10X6_B10X6R10X6_2PLANE_420_UNORM_3PACK16_KHR: Self = Self::G10X6_B10X6R10X6_2PLANE_420_UNORM_3PACK16;
         pub const G10X6_B10X6_R10X6_3PLANE_422_UNORM_3PACK16_KHR: Self =
             Self::G10X6_B10X6_R10X6_3PLANE_422_UNORM_3PACK16;
-        pub const G10X6_B10X6R10X6_2PLANE_422_UNORM_3PACK16_KHR: Self =
-            Self::G10X6_B10X6R10X6_2PLANE_422_UNORM_3PACK16;
+        pub const G10X6_B10X6R10X6_2PLANE_422_UNORM_3PACK16_KHR: Self = Self::G10X6_B10X6R10X6_2PLANE_422_UNORM_3PACK16;
         pub const G10X6_B10X6_R10X6_3PLANE_444_UNORM_3PACK16_KHR: Self =
             Self::G10X6_B10X6_R10X6_3PLANE_444_UNORM_3PACK16;
         pub const R12X4_UNORM_PACK16_KHR: Self = Self::R12X4_UNORM_PACK16;
         pub const R12X4G12X4_UNORM_2PACK16_KHR: Self = Self::R12X4G12X4_UNORM_2PACK16;
-        pub const R12X4G12X4B12X4A12X4_UNORM_4PACK16_KHR: Self =
-            Self::R12X4G12X4B12X4A12X4_UNORM_4PACK16;
-        pub const G12X4B12X4G12X4R12X4_422_UNORM_4PACK16_KHR: Self =
-            Self::G12X4B12X4G12X4R12X4_422_UNORM_4PACK16;
-        pub const B12X4G12X4R12X4G12X4_422_UNORM_4PACK16_KHR: Self =
-            Self::B12X4G12X4R12X4G12X4_422_UNORM_4PACK16;
+        pub const R12X4G12X4B12X4A12X4_UNORM_4PACK16_KHR: Self = Self::R12X4G12X4B12X4A12X4_UNORM_4PACK16;
+        pub const G12X4B12X4G12X4R12X4_422_UNORM_4PACK16_KHR: Self = Self::G12X4B12X4G12X4R12X4_422_UNORM_4PACK16;
+        pub const B12X4G12X4R12X4G12X4_422_UNORM_4PACK16_KHR: Self = Self::B12X4G12X4R12X4G12X4_422_UNORM_4PACK16;
         pub const G12X4_B12X4_R12X4_3PLANE_420_UNORM_3PACK16_KHR: Self =
             Self::G12X4_B12X4_R12X4_3PLANE_420_UNORM_3PACK16;
-        pub const G12X4_B12X4R12X4_2PLANE_420_UNORM_3PACK16_KHR: Self =
-            Self::G12X4_B12X4R12X4_2PLANE_420_UNORM_3PACK16;
+        pub const G12X4_B12X4R12X4_2PLANE_420_UNORM_3PACK16_KHR: Self = Self::G12X4_B12X4R12X4_2PLANE_420_UNORM_3PACK16;
         pub const G12X4_B12X4_R12X4_3PLANE_422_UNORM_3PACK16_KHR: Self =
             Self::G12X4_B12X4_R12X4_3PLANE_422_UNORM_3PACK16;
-        pub const G12X4_B12X4R12X4_2PLANE_422_UNORM_3PACK16_KHR: Self =
-            Self::G12X4_B12X4R12X4_2PLANE_422_UNORM_3PACK16;
+        pub const G12X4_B12X4R12X4_2PLANE_422_UNORM_3PACK16_KHR: Self = Self::G12X4_B12X4R12X4_2PLANE_422_UNORM_3PACK16;
         pub const G12X4_B12X4_R12X4_3PLANE_444_UNORM_3PACK16_KHR: Self =
             Self::G12X4_B12X4_R12X4_3PLANE_444_UNORM_3PACK16;
         pub const G16B16G16R16_422_UNORM_KHR: Self = Self::G16B16G16R16_422_UNORM;
@@ -10447,24 +10169,16 @@ pub(super) mod defs {
                 Self::ASTC_12X12_SRGB_BLOCK => Some("ASTC_12X12_SRGB_BLOCK"),
                 Self::R10X6_UINT_PACK16_ARM => Some("R10X6_UINT_PACK16_ARM"),
                 Self::R10X6G10X6_UINT_2PACK16_ARM => Some("R10X6G10X6_UINT_2PACK16_ARM"),
-                Self::R10X6G10X6B10X6A10X6_UINT_4PACK16_ARM => {
-                    Some("R10X6G10X6B10X6A10X6_UINT_4PACK16_ARM")
-                }
+                Self::R10X6G10X6B10X6A10X6_UINT_4PACK16_ARM => Some("R10X6G10X6B10X6A10X6_UINT_4PACK16_ARM"),
                 Self::R12X4_UINT_PACK16_ARM => Some("R12X4_UINT_PACK16_ARM"),
                 Self::R12X4G12X4_UINT_2PACK16_ARM => Some("R12X4G12X4_UINT_2PACK16_ARM"),
-                Self::R12X4G12X4B12X4A12X4_UINT_4PACK16_ARM => {
-                    Some("R12X4G12X4B12X4A12X4_UINT_4PACK16_ARM")
-                }
+                Self::R12X4G12X4B12X4A12X4_UINT_4PACK16_ARM => Some("R12X4G12X4B12X4A12X4_UINT_4PACK16_ARM"),
                 Self::R14X2_UINT_PACK16_ARM => Some("R14X2_UINT_PACK16_ARM"),
                 Self::R14X2G14X2_UINT_2PACK16_ARM => Some("R14X2G14X2_UINT_2PACK16_ARM"),
-                Self::R14X2G14X2B14X2A14X2_UINT_4PACK16_ARM => {
-                    Some("R14X2G14X2B14X2A14X2_UINT_4PACK16_ARM")
-                }
+                Self::R14X2G14X2B14X2A14X2_UINT_4PACK16_ARM => Some("R14X2G14X2B14X2A14X2_UINT_4PACK16_ARM"),
                 Self::R14X2_UNORM_PACK16_ARM => Some("R14X2_UNORM_PACK16_ARM"),
                 Self::R14X2G14X2_UNORM_2PACK16_ARM => Some("R14X2G14X2_UNORM_2PACK16_ARM"),
-                Self::R14X2G14X2B14X2A14X2_UNORM_4PACK16_ARM => {
-                    Some("R14X2G14X2B14X2A14X2_UNORM_4PACK16_ARM")
-                }
+                Self::R14X2G14X2B14X2A14X2_UNORM_4PACK16_ARM => Some("R14X2G14X2B14X2A14X2_UNORM_4PACK16_ARM"),
                 Self::G14X2_B14X2R14X2_2PLANE_420_UNORM_3PACK16_ARM => {
                     Some("G14X2_B14X2R14X2_2PLANE_420_UNORM_3PACK16_ARM")
                 }
@@ -10472,15 +10186,9 @@ pub(super) mod defs {
                     Some("G14X2_B14X2R14X2_2PLANE_422_UNORM_3PACK16_ARM")
                 }
                 Self::R8_BOOL_ARM => Some("R8_BOOL_ARM"),
-                Self::R16_SFLOAT_FPENCODING_BFLOAT16_ARM => {
-                    Some("R16_SFLOAT_FPENCODING_BFLOAT16_ARM")
-                }
-                Self::R8_SFLOAT_FPENCODING_FLOAT8E4M3_ARM => {
-                    Some("R8_SFLOAT_FPENCODING_FLOAT8E4M3_ARM")
-                }
-                Self::R8_SFLOAT_FPENCODING_FLOAT8E5M2_ARM => {
-                    Some("R8_SFLOAT_FPENCODING_FLOAT8E5M2_ARM")
-                }
+                Self::R16_SFLOAT_FPENCODING_BFLOAT16_ARM => Some("R16_SFLOAT_FPENCODING_BFLOAT16_ARM"),
+                Self::R8_SFLOAT_FPENCODING_FLOAT8E4M3_ARM => Some("R8_SFLOAT_FPENCODING_FLOAT8E4M3_ARM"),
+                Self::R8_SFLOAT_FPENCODING_FLOAT8E5M2_ARM => Some("R8_SFLOAT_FPENCODING_FLOAT8E5M2_ARM"),
                 Self::ASTC_3X3X3_UNORM_BLOCK_EXT => Some("ASTC_3X3X3_UNORM_BLOCK_EXT"),
                 Self::ASTC_3X3X3_SRGB_BLOCK_EXT => Some("ASTC_3X3X3_SRGB_BLOCK_EXT"),
                 Self::ASTC_3X3X3_SFLOAT_BLOCK_EXT => Some("ASTC_3X3X3_SFLOAT_BLOCK_EXT"),
@@ -10529,56 +10237,24 @@ pub(super) mod defs {
                 Self::G8_B8_R8_3PLANE_444_UNORM => Some("G8_B8_R8_3PLANE_444_UNORM"),
                 Self::R10X6_UNORM_PACK16 => Some("R10X6_UNORM_PACK16"),
                 Self::R10X6G10X6_UNORM_2PACK16 => Some("R10X6G10X6_UNORM_2PACK16"),
-                Self::R10X6G10X6B10X6A10X6_UNORM_4PACK16 => {
-                    Some("R10X6G10X6B10X6A10X6_UNORM_4PACK16")
-                }
-                Self::G10X6B10X6G10X6R10X6_422_UNORM_4PACK16 => {
-                    Some("G10X6B10X6G10X6R10X6_422_UNORM_4PACK16")
-                }
-                Self::B10X6G10X6R10X6G10X6_422_UNORM_4PACK16 => {
-                    Some("B10X6G10X6R10X6G10X6_422_UNORM_4PACK16")
-                }
-                Self::G10X6_B10X6_R10X6_3PLANE_420_UNORM_3PACK16 => {
-                    Some("G10X6_B10X6_R10X6_3PLANE_420_UNORM_3PACK16")
-                }
-                Self::G10X6_B10X6R10X6_2PLANE_420_UNORM_3PACK16 => {
-                    Some("G10X6_B10X6R10X6_2PLANE_420_UNORM_3PACK16")
-                }
-                Self::G10X6_B10X6_R10X6_3PLANE_422_UNORM_3PACK16 => {
-                    Some("G10X6_B10X6_R10X6_3PLANE_422_UNORM_3PACK16")
-                }
-                Self::G10X6_B10X6R10X6_2PLANE_422_UNORM_3PACK16 => {
-                    Some("G10X6_B10X6R10X6_2PLANE_422_UNORM_3PACK16")
-                }
-                Self::G10X6_B10X6_R10X6_3PLANE_444_UNORM_3PACK16 => {
-                    Some("G10X6_B10X6_R10X6_3PLANE_444_UNORM_3PACK16")
-                }
+                Self::R10X6G10X6B10X6A10X6_UNORM_4PACK16 => Some("R10X6G10X6B10X6A10X6_UNORM_4PACK16"),
+                Self::G10X6B10X6G10X6R10X6_422_UNORM_4PACK16 => Some("G10X6B10X6G10X6R10X6_422_UNORM_4PACK16"),
+                Self::B10X6G10X6R10X6G10X6_422_UNORM_4PACK16 => Some("B10X6G10X6R10X6G10X6_422_UNORM_4PACK16"),
+                Self::G10X6_B10X6_R10X6_3PLANE_420_UNORM_3PACK16 => Some("G10X6_B10X6_R10X6_3PLANE_420_UNORM_3PACK16"),
+                Self::G10X6_B10X6R10X6_2PLANE_420_UNORM_3PACK16 => Some("G10X6_B10X6R10X6_2PLANE_420_UNORM_3PACK16"),
+                Self::G10X6_B10X6_R10X6_3PLANE_422_UNORM_3PACK16 => Some("G10X6_B10X6_R10X6_3PLANE_422_UNORM_3PACK16"),
+                Self::G10X6_B10X6R10X6_2PLANE_422_UNORM_3PACK16 => Some("G10X6_B10X6R10X6_2PLANE_422_UNORM_3PACK16"),
+                Self::G10X6_B10X6_R10X6_3PLANE_444_UNORM_3PACK16 => Some("G10X6_B10X6_R10X6_3PLANE_444_UNORM_3PACK16"),
                 Self::R12X4_UNORM_PACK16 => Some("R12X4_UNORM_PACK16"),
                 Self::R12X4G12X4_UNORM_2PACK16 => Some("R12X4G12X4_UNORM_2PACK16"),
-                Self::R12X4G12X4B12X4A12X4_UNORM_4PACK16 => {
-                    Some("R12X4G12X4B12X4A12X4_UNORM_4PACK16")
-                }
-                Self::G12X4B12X4G12X4R12X4_422_UNORM_4PACK16 => {
-                    Some("G12X4B12X4G12X4R12X4_422_UNORM_4PACK16")
-                }
-                Self::B12X4G12X4R12X4G12X4_422_UNORM_4PACK16 => {
-                    Some("B12X4G12X4R12X4G12X4_422_UNORM_4PACK16")
-                }
-                Self::G12X4_B12X4_R12X4_3PLANE_420_UNORM_3PACK16 => {
-                    Some("G12X4_B12X4_R12X4_3PLANE_420_UNORM_3PACK16")
-                }
-                Self::G12X4_B12X4R12X4_2PLANE_420_UNORM_3PACK16 => {
-                    Some("G12X4_B12X4R12X4_2PLANE_420_UNORM_3PACK16")
-                }
-                Self::G12X4_B12X4_R12X4_3PLANE_422_UNORM_3PACK16 => {
-                    Some("G12X4_B12X4_R12X4_3PLANE_422_UNORM_3PACK16")
-                }
-                Self::G12X4_B12X4R12X4_2PLANE_422_UNORM_3PACK16 => {
-                    Some("G12X4_B12X4R12X4_2PLANE_422_UNORM_3PACK16")
-                }
-                Self::G12X4_B12X4_R12X4_3PLANE_444_UNORM_3PACK16 => {
-                    Some("G12X4_B12X4_R12X4_3PLANE_444_UNORM_3PACK16")
-                }
+                Self::R12X4G12X4B12X4A12X4_UNORM_4PACK16 => Some("R12X4G12X4B12X4A12X4_UNORM_4PACK16"),
+                Self::G12X4B12X4G12X4R12X4_422_UNORM_4PACK16 => Some("G12X4B12X4G12X4R12X4_422_UNORM_4PACK16"),
+                Self::B12X4G12X4R12X4G12X4_422_UNORM_4PACK16 => Some("B12X4G12X4R12X4G12X4_422_UNORM_4PACK16"),
+                Self::G12X4_B12X4_R12X4_3PLANE_420_UNORM_3PACK16 => Some("G12X4_B12X4_R12X4_3PLANE_420_UNORM_3PACK16"),
+                Self::G12X4_B12X4R12X4_2PLANE_420_UNORM_3PACK16 => Some("G12X4_B12X4R12X4_2PLANE_420_UNORM_3PACK16"),
+                Self::G12X4_B12X4_R12X4_3PLANE_422_UNORM_3PACK16 => Some("G12X4_B12X4_R12X4_3PLANE_422_UNORM_3PACK16"),
+                Self::G12X4_B12X4R12X4_2PLANE_422_UNORM_3PACK16 => Some("G12X4_B12X4R12X4_2PLANE_422_UNORM_3PACK16"),
+                Self::G12X4_B12X4_R12X4_3PLANE_444_UNORM_3PACK16 => Some("G12X4_B12X4_R12X4_3PLANE_444_UNORM_3PACK16"),
                 Self::G16B16G16R16_422_UNORM => Some("G16B16G16R16_422_UNORM"),
                 Self::B16G16R16G16_422_UNORM => Some("B16G16R16G16_422_UNORM"),
                 Self::G16_B16_R16_3PLANE_420_UNORM => Some("G16_B16_R16_3PLANE_420_UNORM"),
@@ -10587,12 +10263,8 @@ pub(super) mod defs {
                 Self::G16_B16R16_2PLANE_422_UNORM => Some("G16_B16R16_2PLANE_422_UNORM"),
                 Self::G16_B16_R16_3PLANE_444_UNORM => Some("G16_B16_R16_3PLANE_444_UNORM"),
                 Self::G8_B8R8_2PLANE_444_UNORM => Some("G8_B8R8_2PLANE_444_UNORM"),
-                Self::G10X6_B10X6R10X6_2PLANE_444_UNORM_3PACK16 => {
-                    Some("G10X6_B10X6R10X6_2PLANE_444_UNORM_3PACK16")
-                }
-                Self::G12X4_B12X4R12X4_2PLANE_444_UNORM_3PACK16 => {
-                    Some("G12X4_B12X4R12X4_2PLANE_444_UNORM_3PACK16")
-                }
+                Self::G10X6_B10X6R10X6_2PLANE_444_UNORM_3PACK16 => Some("G10X6_B10X6R10X6_2PLANE_444_UNORM_3PACK16"),
+                Self::G12X4_B12X4R12X4_2PLANE_444_UNORM_3PACK16 => Some("G12X4_B12X4R12X4_2PLANE_444_UNORM_3PACK16"),
                 Self::G16_B16R16_2PLANE_444_UNORM => Some("G16_B16R16_2PLANE_444_UNORM"),
                 Self::A4R4G4B4_UNORM_PACK16 => Some("A4R4G4B4_UNORM_PACK16"),
                 Self::A4B4G4R4_UNORM_PACK16 => Some("A4B4G4R4_UNORM_PACK16"),
@@ -10693,8 +10365,7 @@ pub(super) mod defs {
         #[cfg(feature = "provisional")]
         pub const PHYSICAL_DEVICE_DENSE_GEOMETRY_FORMAT_FEATURES_AMDX: Self = Self(1000478000);
         #[cfg(feature = "provisional")]
-        pub const ACCELERATION_STRUCTURE_DENSE_GEOMETRY_FORMAT_TRIANGLES_DATA_AMDX: Self =
-            Self(1000478001);
+        pub const ACCELERATION_STRUCTURE_DENSE_GEOMETRY_FORMAT_TRIANGLES_DATA_AMDX: Self = Self(1000478001);
 
         // VK_AMDX_shader_enqueue
         #[cfg(feature = "provisional")]
@@ -10748,18 +10419,15 @@ pub(super) mod defs {
         pub const PHYSICAL_DEVICE_SHADER_CORE_PROPERTIES_2_AMD: Self = Self(1000227000);
 
         // VK_AMD_shader_early_and_late_fragment_tests
-        pub const PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_AMD: Self =
-            Self(1000321000);
+        pub const PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_AMD: Self = Self(1000321000);
 
         // VK_AMD_texture_gather_bias_lod
         pub const TEXTURE_LOD_GATHER_FORMAT_PROPERTIES_AMD: Self = Self(1000041000);
 
         // VK_ANDROID_external_format_resolve
         pub const PHYSICAL_DEVICE_EXTERNAL_FORMAT_RESOLVE_FEATURES_ANDROID: Self = Self(1000468000);
-        pub const PHYSICAL_DEVICE_EXTERNAL_FORMAT_RESOLVE_PROPERTIES_ANDROID: Self =
-            Self(1000468001);
-        pub const ANDROID_HARDWARE_BUFFER_FORMAT_RESOLVE_PROPERTIES_ANDROID: Self =
-            Self(1000468002);
+        pub const PHYSICAL_DEVICE_EXTERNAL_FORMAT_RESOLVE_PROPERTIES_ANDROID: Self = Self(1000468001);
+        pub const ANDROID_HARDWARE_BUFFER_FORMAT_RESOLVE_PROPERTIES_ANDROID: Self = Self(1000468002);
 
         // VK_ANDROID_external_memory_android_hardware_buffer
         pub const ANDROID_HARDWARE_BUFFER_USAGE_ANDROID: Self = Self(1000129000);
@@ -10785,28 +10453,23 @@ pub(super) mod defs {
         pub const DATA_GRAPH_PIPELINE_PROPERTY_QUERY_RESULT_ARM: Self = Self(1000507008);
         pub const DATA_GRAPH_PIPELINE_INFO_ARM: Self = Self(1000507009);
         pub const DATA_GRAPH_PIPELINE_COMPILER_CONTROL_CREATE_INFO_ARM: Self = Self(1000507010);
-        pub const DATA_GRAPH_PIPELINE_SESSION_BIND_POINT_REQUIREMENTS_INFO_ARM: Self =
-            Self(1000507011);
+        pub const DATA_GRAPH_PIPELINE_SESSION_BIND_POINT_REQUIREMENTS_INFO_ARM: Self = Self(1000507011);
         pub const DATA_GRAPH_PIPELINE_SESSION_BIND_POINT_REQUIREMENT_ARM: Self = Self(1000507012);
         pub const DATA_GRAPH_PIPELINE_IDENTIFIER_CREATE_INFO_ARM: Self = Self(1000507013);
         pub const DATA_GRAPH_PIPELINE_DISPATCH_INFO_ARM: Self = Self(1000507014);
         pub const DATA_GRAPH_PROCESSING_ENGINE_CREATE_INFO_ARM: Self = Self(1000507016);
         pub const QUEUE_FAMILY_DATA_GRAPH_PROCESSING_ENGINE_PROPERTIES_ARM: Self = Self(1000507017);
         pub const QUEUE_FAMILY_DATA_GRAPH_PROPERTIES_ARM: Self = Self(1000507018);
-        pub const PHYSICAL_DEVICE_QUEUE_FAMILY_DATA_GRAPH_PROCESSING_ENGINE_INFO_ARM: Self =
-            Self(1000507019);
-        pub const DATA_GRAPH_PIPELINE_CONSTANT_TENSOR_SEMI_STRUCTURED_SPARSITY_INFO_ARM: Self =
-            Self(1000507015);
+        pub const PHYSICAL_DEVICE_QUEUE_FAMILY_DATA_GRAPH_PROCESSING_ENGINE_INFO_ARM: Self = Self(1000507019);
+        pub const DATA_GRAPH_PIPELINE_CONSTANT_TENSOR_SEMI_STRUCTURED_SPARSITY_INFO_ARM: Self = Self(1000507015);
 
         // VK_ARM_data_graph_instruction_set_tosa
         pub const QUEUE_FAMILY_DATA_GRAPH_TOSA_PROPERTIES_ARM: Self = Self(1000508000);
 
         // VK_ARM_data_graph_neural_accelerator_statistics
         pub const DATA_GRAPH_PIPELINE_NEURAL_STATISTICS_CREATE_INFO_ARM: Self = Self(1000676000);
-        pub const DATA_GRAPH_PIPELINE_SESSION_NEURAL_STATISTICS_CREATE_INFO_ARM: Self =
-            Self(1000676001);
-        pub const PHYSICAL_DEVICE_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_FEATURES_ARM: Self =
-            Self(1000676002);
+        pub const DATA_GRAPH_PIPELINE_SESSION_NEURAL_STATISTICS_CREATE_INFO_ARM: Self = Self(1000676001);
+        pub const PHYSICAL_DEVICE_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_FEATURES_ARM: Self = Self(1000676002);
 
         // VK_ARM_data_graph_optical_flow
         pub const PHYSICAL_DEVICE_DATA_GRAPH_OPTICAL_FLOW_FEATURES_ARM: Self = Self(1000631000);
@@ -10823,14 +10486,11 @@ pub(super) mod defs {
         pub const PHYSICAL_DEVICE_FORMAT_PACK_FEATURES_ARM: Self = Self(1000609000);
 
         // VK_ARM_performance_counters_by_region
-        pub const PHYSICAL_DEVICE_PERFORMANCE_COUNTERS_BY_REGION_FEATURES_ARM: Self =
-            Self(1000605000);
-        pub const PHYSICAL_DEVICE_PERFORMANCE_COUNTERS_BY_REGION_PROPERTIES_ARM: Self =
-            Self(1000605001);
+        pub const PHYSICAL_DEVICE_PERFORMANCE_COUNTERS_BY_REGION_FEATURES_ARM: Self = Self(1000605000);
+        pub const PHYSICAL_DEVICE_PERFORMANCE_COUNTERS_BY_REGION_PROPERTIES_ARM: Self = Self(1000605001);
         pub const PERFORMANCE_COUNTER_ARM: Self = Self(1000605002);
         pub const PERFORMANCE_COUNTER_DESCRIPTION_ARM: Self = Self(1000605003);
-        pub const RENDER_PASS_PERFORMANCE_COUNTERS_BY_REGION_BEGIN_INFO_ARM: Self =
-            Self(1000605004);
+        pub const RENDER_PASS_PERFORMANCE_COUNTERS_BY_REGION_BEGIN_INFO_ARM: Self = Self(1000605004);
 
         // VK_ARM_pipeline_opacity_micromap
         pub const PHYSICAL_DEVICE_PIPELINE_OPACITY_MICROMAP_FEATURES_ARM: Self = Self(1000596000);
@@ -10851,8 +10511,7 @@ pub(super) mod defs {
         pub const PHYSICAL_DEVICE_SCHEDULING_CONTROLS_FEATURES_ARM: Self = Self(1000417001);
         pub const PHYSICAL_DEVICE_SCHEDULING_CONTROLS_PROPERTIES_ARM: Self = Self(1000417002);
         pub const DISPATCH_PARAMETERS_ARM: Self = Self(1000417003);
-        pub const PHYSICAL_DEVICE_SCHEDULING_CONTROLS_DISPATCH_PARAMETERS_PROPERTIES_ARM: Self =
-            Self(1000417004);
+        pub const PHYSICAL_DEVICE_SCHEDULING_CONTROLS_DISPATCH_PARAMETERS_PROPERTIES_ARM: Self = Self(1000417004);
 
         // VK_ARM_shader_core_builtins
         pub const PHYSICAL_DEVICE_SHADER_CORE_BUILTINS_FEATURES_ARM: Self = Self(1000497000);
@@ -10905,12 +10564,10 @@ pub(super) mod defs {
         pub const PHYSICAL_DEVICE_ASTC_DECODE_FEATURES_EXT: Self = Self(1000067001);
 
         // VK_EXT_attachment_feedback_loop_dynamic_state
-        pub const PHYSICAL_DEVICE_ATTACHMENT_FEEDBACK_LOOP_DYNAMIC_STATE_FEATURES_EXT: Self =
-            Self(1000524000);
+        pub const PHYSICAL_DEVICE_ATTACHMENT_FEEDBACK_LOOP_DYNAMIC_STATE_FEATURES_EXT: Self = Self(1000524000);
 
         // VK_EXT_attachment_feedback_loop_layout
-        pub const PHYSICAL_DEVICE_ATTACHMENT_FEEDBACK_LOOP_LAYOUT_FEATURES_EXT: Self =
-            Self(1000339000);
+        pub const PHYSICAL_DEVICE_ATTACHMENT_FEEDBACK_LOOP_LAYOUT_FEATURES_EXT: Self = Self(1000339000);
 
         // VK_EXT_blend_operation_advanced
         pub const PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_FEATURES_EXT: Self = Self(1000148000);
@@ -10936,20 +10593,16 @@ pub(super) mod defs {
         pub const PIPELINE_COLOR_WRITE_CREATE_INFO_EXT: Self = Self(1000381001);
 
         // VK_EXT_conditional_rendering
-        pub const COMMAND_BUFFER_INHERITANCE_CONDITIONAL_RENDERING_INFO_EXT: Self =
-            Self(1000081000);
+        pub const COMMAND_BUFFER_INHERITANCE_CONDITIONAL_RENDERING_INFO_EXT: Self = Self(1000081000);
         pub const PHYSICAL_DEVICE_CONDITIONAL_RENDERING_FEATURES_EXT: Self = Self(1000081001);
         pub const CONDITIONAL_RENDERING_BEGIN_INFO_EXT: Self = Self(1000081002);
 
         // VK_EXT_conservative_rasterization
-        pub const PHYSICAL_DEVICE_CONSERVATIVE_RASTERIZATION_PROPERTIES_EXT: Self =
-            Self(1000101000);
-        pub const PIPELINE_RASTERIZATION_CONSERVATIVE_STATE_CREATE_INFO_EXT: Self =
-            Self(1000101001);
+        pub const PHYSICAL_DEVICE_CONSERVATIVE_RASTERIZATION_PROPERTIES_EXT: Self = Self(1000101000);
+        pub const PIPELINE_RASTERIZATION_CONSERVATIVE_STATE_CREATE_INFO_EXT: Self = Self(1000101001);
 
         // VK_EXT_cooperative_matrix_maintenance1
-        pub const PHYSICAL_DEVICE_COOPERATIVE_MATRIX_MAINTENANCE_1_FEATURES_EXT: Self =
-            Self(1000659000);
+        pub const PHYSICAL_DEVICE_COOPERATIVE_MATRIX_MAINTENANCE_1_FEATURES_EXT: Self = Self(1000659000);
         pub const PHYSICAL_DEVICE_COOPERATIVE_MATRIX_INFO_2_EXT: Self = Self(1000659001);
         pub const COOPERATIVE_MATRIX_PROPERTIES_2_EXT: Self = Self(1000659002);
 
@@ -11002,8 +10655,7 @@ pub(super) mod defs {
 
         // VK_EXT_descriptor_buffer
         pub const PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_PROPERTIES_EXT: Self = Self(1000316000);
-        pub const PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_DENSITY_MAP_PROPERTIES_EXT: Self =
-            Self(1000316001);
+        pub const PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_DENSITY_MAP_PROPERTIES_EXT: Self = Self(1000316001);
         pub const PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_FEATURES_EXT: Self = Self(1000316002);
         pub const DESCRIPTOR_ADDRESS_INFO_EXT: Self = Self(1000316003);
         pub const DESCRIPTOR_GET_INFO_EXT: Self = Self(1000316004);
@@ -11013,8 +10665,7 @@ pub(super) mod defs {
         pub const SAMPLER_CAPTURE_DESCRIPTOR_DATA_INFO_EXT: Self = Self(1000316008);
         pub const OPAQUE_CAPTURE_DESCRIPTOR_DATA_CREATE_INFO_EXT: Self = Self(1000316010);
         pub const DESCRIPTOR_BUFFER_BINDING_INFO_EXT: Self = Self(1000316011);
-        pub const DESCRIPTOR_BUFFER_BINDING_PUSH_DESCRIPTOR_BUFFER_HANDLE_EXT: Self =
-            Self(1000316012);
+        pub const DESCRIPTOR_BUFFER_BINDING_PUSH_DESCRIPTOR_BUFFER_HANDLE_EXT: Self = Self(1000316012);
         pub const ACCELERATION_STRUCTURE_CAPTURE_DESCRIPTOR_DATA_INFO_EXT: Self = Self(1000316009);
 
         // VK_EXT_descriptor_heap
@@ -11094,8 +10745,7 @@ pub(super) mod defs {
         pub const SURFACE_CAPABILITIES2_EXT: Self = Self::SURFACE_CAPABILITIES_2_EXT;
 
         // VK_EXT_dynamic_rendering_unused_attachments
-        pub const PHYSICAL_DEVICE_DYNAMIC_RENDERING_UNUSED_ATTACHMENTS_FEATURES_EXT: Self =
-            Self(1000499000);
+        pub const PHYSICAL_DEVICE_DYNAMIC_RENDERING_UNUSED_ATTACHMENTS_FEATURES_EXT: Self = Self(1000499000);
 
         // VK_EXT_extended_dynamic_state
         pub const PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_FEATURES_EXT: Self = Self(1000267000);
@@ -11136,8 +10786,7 @@ pub(super) mod defs {
 
         // VK_EXT_fragment_density_map_offset
         pub const PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_OFFSET_FEATURES_EXT: Self = Self(1000425000);
-        pub const PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_OFFSET_PROPERTIES_EXT: Self =
-            Self(1000425001);
+        pub const PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_OFFSET_PROPERTIES_EXT: Self = Self(1000425001);
         pub const RENDER_PASS_FRAGMENT_DENSITY_MAP_OFFSET_END_INFO_EXT: Self = Self(1000425002);
         pub const RENDERING_END_INFO_EXT: Self = Self::RENDERING_END_INFO_KHR;
 
@@ -11154,14 +10803,12 @@ pub(super) mod defs {
         pub const SURFACE_FULL_SCREEN_EXCLUSIVE_WIN32_INFO_EXT: Self = Self(1000255001);
 
         // VK_EXT_global_priority
-        pub const DEVICE_QUEUE_GLOBAL_PRIORITY_CREATE_INFO_EXT: Self =
-            Self::DEVICE_QUEUE_GLOBAL_PRIORITY_CREATE_INFO;
+        pub const DEVICE_QUEUE_GLOBAL_PRIORITY_CREATE_INFO_EXT: Self = Self::DEVICE_QUEUE_GLOBAL_PRIORITY_CREATE_INFO;
 
         // VK_EXT_global_priority_query
         pub const PHYSICAL_DEVICE_GLOBAL_PRIORITY_QUERY_FEATURES_EXT: Self =
             Self::PHYSICAL_DEVICE_GLOBAL_PRIORITY_QUERY_FEATURES;
-        pub const QUEUE_FAMILY_GLOBAL_PRIORITY_PROPERTIES_EXT: Self =
-            Self::QUEUE_FAMILY_GLOBAL_PRIORITY_PROPERTIES;
+        pub const QUEUE_FAMILY_GLOBAL_PRIORITY_PROPERTIES_EXT: Self = Self::QUEUE_FAMILY_GLOBAL_PRIORITY_PROPERTIES;
 
         // VK_EXT_graphics_pipeline_library
         pub const PHYSICAL_DEVICE_GRAPHICS_PIPELINE_LIBRARY_FEATURES_EXT: Self = Self(1000320000);
@@ -11175,24 +10822,20 @@ pub(super) mod defs {
         pub const HEADLESS_SURFACE_CREATE_INFO_EXT: Self = Self(1000256000);
 
         // VK_EXT_host_image_copy
-        pub const PHYSICAL_DEVICE_HOST_IMAGE_COPY_FEATURES_EXT: Self =
-            Self::PHYSICAL_DEVICE_HOST_IMAGE_COPY_FEATURES;
+        pub const PHYSICAL_DEVICE_HOST_IMAGE_COPY_FEATURES_EXT: Self = Self::PHYSICAL_DEVICE_HOST_IMAGE_COPY_FEATURES;
         pub const PHYSICAL_DEVICE_HOST_IMAGE_COPY_PROPERTIES_EXT: Self =
             Self::PHYSICAL_DEVICE_HOST_IMAGE_COPY_PROPERTIES;
         pub const MEMORY_TO_IMAGE_COPY_EXT: Self = Self::MEMORY_TO_IMAGE_COPY;
         pub const IMAGE_TO_MEMORY_COPY_EXT: Self = Self::IMAGE_TO_MEMORY_COPY;
         pub const COPY_IMAGE_TO_MEMORY_INFO_EXT: Self = Self::COPY_IMAGE_TO_MEMORY_INFO;
         pub const COPY_MEMORY_TO_IMAGE_INFO_EXT: Self = Self::COPY_MEMORY_TO_IMAGE_INFO;
-        pub const HOST_IMAGE_LAYOUT_TRANSITION_INFO_EXT: Self =
-            Self::HOST_IMAGE_LAYOUT_TRANSITION_INFO;
+        pub const HOST_IMAGE_LAYOUT_TRANSITION_INFO_EXT: Self = Self::HOST_IMAGE_LAYOUT_TRANSITION_INFO;
         pub const COPY_IMAGE_TO_IMAGE_INFO_EXT: Self = Self::COPY_IMAGE_TO_IMAGE_INFO;
         pub const SUBRESOURCE_HOST_MEMCPY_SIZE_EXT: Self = Self::SUBRESOURCE_HOST_MEMCPY_SIZE;
-        pub const HOST_IMAGE_COPY_DEVICE_PERFORMANCE_QUERY_EXT: Self =
-            Self::HOST_IMAGE_COPY_DEVICE_PERFORMANCE_QUERY;
+        pub const HOST_IMAGE_COPY_DEVICE_PERFORMANCE_QUERY_EXT: Self = Self::HOST_IMAGE_COPY_DEVICE_PERFORMANCE_QUERY;
 
         // VK_EXT_host_query_reset
-        pub const PHYSICAL_DEVICE_HOST_QUERY_RESET_FEATURES_EXT: Self =
-            Self::PHYSICAL_DEVICE_HOST_QUERY_RESET_FEATURES;
+        pub const PHYSICAL_DEVICE_HOST_QUERY_RESET_FEATURES_EXT: Self = Self::PHYSICAL_DEVICE_HOST_QUERY_RESET_FEATURES;
 
         // VK_EXT_image_2d_view_of_3d
         pub const PHYSICAL_DEVICE_IMAGE_2D_VIEW_OF_3D_FEATURES_EXT: Self = Self(1000393000);
@@ -11205,8 +10848,7 @@ pub(super) mod defs {
         pub const IMAGE_SUBRESOURCE_2_EXT: Self = Self::IMAGE_SUBRESOURCE_2;
 
         // VK_EXT_image_compression_control_swapchain
-        pub const PHYSICAL_DEVICE_IMAGE_COMPRESSION_CONTROL_SWAPCHAIN_FEATURES_EXT: Self =
-            Self(1000437000);
+        pub const PHYSICAL_DEVICE_IMAGE_COMPRESSION_CONTROL_SWAPCHAIN_FEATURES_EXT: Self = Self(1000437000);
 
         // VK_EXT_image_drm_format_modifier
         pub const DRM_FORMAT_MODIFIER_PROPERTIES_LIST_EXT: Self = Self(1000158000);
@@ -11217,8 +10859,7 @@ pub(super) mod defs {
         pub const DRM_FORMAT_MODIFIER_PROPERTIES_LIST_2_EXT: Self = Self(1000158006);
 
         // VK_EXT_image_robustness
-        pub const PHYSICAL_DEVICE_IMAGE_ROBUSTNESS_FEATURES_EXT: Self =
-            Self::PHYSICAL_DEVICE_IMAGE_ROBUSTNESS_FEATURES;
+        pub const PHYSICAL_DEVICE_IMAGE_ROBUSTNESS_FEATURES_EXT: Self = Self::PHYSICAL_DEVICE_IMAGE_ROBUSTNESS_FEATURES;
 
         // VK_EXT_image_sliced_view_of_3d
         pub const PHYSICAL_DEVICE_IMAGE_SLICED_VIEW_OF_3D_FEATURES_EXT: Self = Self(1000418000);
@@ -11233,16 +10874,14 @@ pub(super) mod defs {
         pub const IMAGE_VIEW_MIN_LOD_CREATE_INFO_EXT: Self = Self(1000391001);
 
         // VK_EXT_index_type_uint8
-        pub const PHYSICAL_DEVICE_INDEX_TYPE_UINT8_FEATURES_EXT: Self =
-            Self::PHYSICAL_DEVICE_INDEX_TYPE_UINT8_FEATURES;
+        pub const PHYSICAL_DEVICE_INDEX_TYPE_UINT8_FEATURES_EXT: Self = Self::PHYSICAL_DEVICE_INDEX_TYPE_UINT8_FEATURES;
 
         // VK_EXT_inline_uniform_block
         pub const PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_FEATURES_EXT: Self =
             Self::PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_FEATURES;
         pub const PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_PROPERTIES_EXT: Self =
             Self::PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_PROPERTIES;
-        pub const WRITE_DESCRIPTOR_SET_INLINE_UNIFORM_BLOCK_EXT: Self =
-            Self::WRITE_DESCRIPTOR_SET_INLINE_UNIFORM_BLOCK;
+        pub const WRITE_DESCRIPTOR_SET_INLINE_UNIFORM_BLOCK_EXT: Self = Self::WRITE_DESCRIPTOR_SET_INLINE_UNIFORM_BLOCK;
         pub const DESCRIPTOR_POOL_INLINE_UNIFORM_BLOCK_CREATE_INFO_EXT: Self =
             Self::DESCRIPTOR_POOL_INLINE_UNIFORM_BLOCK_CREATE_INFO;
 
@@ -11307,14 +10946,12 @@ pub(super) mod defs {
         pub const PHYSICAL_DEVICE_MULTI_DRAW_PROPERTIES_EXT: Self = Self(1000392001);
 
         // VK_EXT_multisampled_render_to_single_sampled
-        pub const PHYSICAL_DEVICE_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_FEATURES_EXT: Self =
-            Self(1000376000);
+        pub const PHYSICAL_DEVICE_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_FEATURES_EXT: Self = Self(1000376000);
         pub const SUBPASS_RESOLVE_PERFORMANCE_QUERY_EXT: Self = Self(1000376001);
         pub const MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_INFO_EXT: Self = Self(1000376002);
 
         // VK_EXT_multisampled_render_to_swapchain
-        pub const PHYSICAL_DEVICE_MULTISAMPLED_RENDER_TO_SWAPCHAIN_FEATURES_EXT: Self =
-            Self(1000616000);
+        pub const PHYSICAL_DEVICE_MULTISAMPLED_RENDER_TO_SWAPCHAIN_FEATURES_EXT: Self = Self(1000616000);
         pub const SWAPCHAIN_FLAGS_SURFACE_CAPABILITIES_EXT: Self = Self(1000616001);
 
         // VK_EXT_mutable_descriptor_type
@@ -11341,8 +10978,7 @@ pub(super) mod defs {
         pub const ACCELERATION_STRUCTURE_TRIANGLES_OPACITY_MICROMAP_EXT: Self = Self(1000396009);
 
         // VK_EXT_pageable_device_local_memory
-        pub const PHYSICAL_DEVICE_PAGEABLE_DEVICE_LOCAL_MEMORY_FEATURES_EXT: Self =
-            Self(1000412000);
+        pub const PHYSICAL_DEVICE_PAGEABLE_DEVICE_LOCAL_MEMORY_FEATURES_EXT: Self = Self(1000412000);
 
         // VK_EXT_pci_bus_info
         pub const PHYSICAL_DEVICE_PCI_BUS_INFO_PROPERTIES_EXT: Self = Self(1000212000);
@@ -11355,8 +10991,7 @@ pub(super) mod defs {
             Self::PHYSICAL_DEVICE_PIPELINE_CREATION_CACHE_CONTROL_FEATURES;
 
         // VK_EXT_pipeline_creation_feedback
-        pub const PIPELINE_CREATION_FEEDBACK_CREATE_INFO_EXT: Self =
-            Self::PIPELINE_CREATION_FEEDBACK_CREATE_INFO;
+        pub const PIPELINE_CREATION_FEEDBACK_CREATE_INFO_EXT: Self = Self::PIPELINE_CREATION_FEEDBACK_CREATE_INFO;
 
         // VK_EXT_pipeline_library_group_handles
         pub const PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_EXT: Self =
@@ -11398,42 +11033,34 @@ pub(super) mod defs {
         pub const PHYSICAL_DEVICE_PRIMITIVE_RESTART_INDEX_FEATURES_EXT: Self = Self(1000678000);
 
         // VK_EXT_primitive_topology_list_restart
-        pub const PHYSICAL_DEVICE_PRIMITIVE_TOPOLOGY_LIST_RESTART_FEATURES_EXT: Self =
-            Self(1000356000);
+        pub const PHYSICAL_DEVICE_PRIMITIVE_TOPOLOGY_LIST_RESTART_FEATURES_EXT: Self = Self(1000356000);
 
         // VK_EXT_primitives_generated_query
         pub const PHYSICAL_DEVICE_PRIMITIVES_GENERATED_QUERY_FEATURES_EXT: Self = Self(1000382000);
 
         // VK_EXT_private_data
-        pub const PHYSICAL_DEVICE_PRIVATE_DATA_FEATURES_EXT: Self =
-            Self::PHYSICAL_DEVICE_PRIVATE_DATA_FEATURES;
+        pub const PHYSICAL_DEVICE_PRIVATE_DATA_FEATURES_EXT: Self = Self::PHYSICAL_DEVICE_PRIVATE_DATA_FEATURES;
         pub const DEVICE_PRIVATE_DATA_CREATE_INFO_EXT: Self = Self::DEVICE_PRIVATE_DATA_CREATE_INFO;
         pub const PRIVATE_DATA_SLOT_CREATE_INFO_EXT: Self = Self::PRIVATE_DATA_SLOT_CREATE_INFO;
 
         // VK_EXT_provoking_vertex
         pub const PHYSICAL_DEVICE_PROVOKING_VERTEX_FEATURES_EXT: Self = Self(1000254000);
-        pub const PIPELINE_RASTERIZATION_PROVOKING_VERTEX_STATE_CREATE_INFO_EXT: Self =
-            Self(1000254001);
+        pub const PIPELINE_RASTERIZATION_PROVOKING_VERTEX_STATE_CREATE_INFO_EXT: Self = Self(1000254001);
         pub const PHYSICAL_DEVICE_PROVOKING_VERTEX_PROPERTIES_EXT: Self = Self(1000254002);
 
         // VK_EXT_rasterization_order_attachment_access
-        pub const PHYSICAL_DEVICE_RASTERIZATION_ORDER_ATTACHMENT_ACCESS_FEATURES_EXT: Self =
-            Self(1000342000);
+        pub const PHYSICAL_DEVICE_RASTERIZATION_ORDER_ATTACHMENT_ACCESS_FEATURES_EXT: Self = Self(1000342000);
 
         // VK_EXT_ray_tracing_invocation_reorder
-        pub const PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_FEATURES_EXT: Self =
-            Self(1000581000);
-        pub const PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_PROPERTIES_EXT: Self =
-            Self(1000581001);
+        pub const PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_FEATURES_EXT: Self = Self(1000581000);
+        pub const PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_PROPERTIES_EXT: Self = Self(1000581001);
 
         // VK_EXT_rgba10x6_formats
         pub const PHYSICAL_DEVICE_RGBA10X6_FORMATS_FEATURES_EXT: Self = Self(1000344000);
 
         // VK_EXT_robustness2
-        pub const PHYSICAL_DEVICE_ROBUSTNESS_2_FEATURES_EXT: Self =
-            Self::PHYSICAL_DEVICE_ROBUSTNESS_2_FEATURES_KHR;
-        pub const PHYSICAL_DEVICE_ROBUSTNESS_2_PROPERTIES_EXT: Self =
-            Self::PHYSICAL_DEVICE_ROBUSTNESS_2_PROPERTIES_KHR;
+        pub const PHYSICAL_DEVICE_ROBUSTNESS_2_FEATURES_EXT: Self = Self::PHYSICAL_DEVICE_ROBUSTNESS_2_FEATURES_KHR;
+        pub const PHYSICAL_DEVICE_ROBUSTNESS_2_PROPERTIES_EXT: Self = Self::PHYSICAL_DEVICE_ROBUSTNESS_2_PROPERTIES_KHR;
 
         // VK_EXT_sample_locations
         pub const SAMPLE_LOCATIONS_INFO_EXT: Self = Self(1000143000);
@@ -11445,8 +11072,7 @@ pub(super) mod defs {
         // VK_EXT_sampler_filter_minmax
         pub const PHYSICAL_DEVICE_SAMPLER_FILTER_MINMAX_PROPERTIES_EXT: Self =
             Self::PHYSICAL_DEVICE_SAMPLER_FILTER_MINMAX_PROPERTIES;
-        pub const SAMPLER_REDUCTION_MODE_CREATE_INFO_EXT: Self =
-            Self::SAMPLER_REDUCTION_MODE_CREATE_INFO;
+        pub const SAMPLER_REDUCTION_MODE_CREATE_INFO_EXT: Self = Self::SAMPLER_REDUCTION_MODE_CREATE_INFO;
 
         // VK_EXT_scalar_block_layout
         pub const PHYSICAL_DEVICE_SCALAR_BLOCK_LAYOUT_FEATURES_EXT: Self =
@@ -11494,12 +11120,10 @@ pub(super) mod defs {
             Self::PIPELINE_SHADER_STAGE_REQUIRED_SUBGROUP_SIZE_CREATE_INFO;
 
         // VK_EXT_shader_ocp_microscaling_types
-        pub const PHYSICAL_DEVICE_SHADER_OCP_MICROSCALING_TYPES_FEATURES_EXT: Self =
-            Self(1000672000);
+        pub const PHYSICAL_DEVICE_SHADER_OCP_MICROSCALING_TYPES_FEATURES_EXT: Self = Self(1000672000);
 
         // VK_EXT_shader_replicated_composites
-        pub const PHYSICAL_DEVICE_SHADER_REPLICATED_COMPOSITES_FEATURES_EXT: Self =
-            Self(1000564000);
+        pub const PHYSICAL_DEVICE_SHADER_REPLICATED_COMPOSITES_FEATURES_EXT: Self = Self(1000564000);
 
         // VK_EXT_shader_split_barrier
         pub const PHYSICAL_DEVICE_SHADER_SPLIT_BARRIER_FEATURES_EXT: Self = Self(1000305000);
@@ -11513,8 +11137,7 @@ pub(super) mod defs {
         pub const PHYSICAL_DEVICE_SHADER_TILE_IMAGE_PROPERTIES_EXT: Self = Self(1000395001);
 
         // VK_EXT_shader_uniform_buffer_unsized_array
-        pub const PHYSICAL_DEVICE_SHADER_UNIFORM_BUFFER_UNSIZED_ARRAY_FEATURES_EXT: Self =
-            Self(1000642000);
+        pub const PHYSICAL_DEVICE_SHADER_UNIFORM_BUFFER_UNSIZED_ARRAY_FEATURES_EXT: Self = Self(1000642000);
 
         // VK_EXT_subgroup_size_control
         pub const PHYSICAL_DEVICE_SUBGROUP_SIZE_CONTROL_PROPERTIES_EXT: Self =
@@ -11532,20 +11155,16 @@ pub(super) mod defs {
 
         // VK_EXT_surface_maintenance1
         pub const SURFACE_PRESENT_MODE_EXT: Self = Self::SURFACE_PRESENT_MODE_KHR;
-        pub const SURFACE_PRESENT_SCALING_CAPABILITIES_EXT: Self =
-            Self::SURFACE_PRESENT_SCALING_CAPABILITIES_KHR;
-        pub const SURFACE_PRESENT_MODE_COMPATIBILITY_EXT: Self =
-            Self::SURFACE_PRESENT_MODE_COMPATIBILITY_KHR;
+        pub const SURFACE_PRESENT_SCALING_CAPABILITIES_EXT: Self = Self::SURFACE_PRESENT_SCALING_CAPABILITIES_KHR;
+        pub const SURFACE_PRESENT_MODE_COMPATIBILITY_EXT: Self = Self::SURFACE_PRESENT_MODE_COMPATIBILITY_KHR;
 
         // VK_EXT_swapchain_maintenance1
         pub const PHYSICAL_DEVICE_SWAPCHAIN_MAINTENANCE_1_FEATURES_EXT: Self =
             Self::PHYSICAL_DEVICE_SWAPCHAIN_MAINTENANCE_1_FEATURES_KHR;
         pub const SWAPCHAIN_PRESENT_FENCE_INFO_EXT: Self = Self::SWAPCHAIN_PRESENT_FENCE_INFO_KHR;
-        pub const SWAPCHAIN_PRESENT_MODES_CREATE_INFO_EXT: Self =
-            Self::SWAPCHAIN_PRESENT_MODES_CREATE_INFO_KHR;
+        pub const SWAPCHAIN_PRESENT_MODES_CREATE_INFO_EXT: Self = Self::SWAPCHAIN_PRESENT_MODES_CREATE_INFO_KHR;
         pub const SWAPCHAIN_PRESENT_MODE_INFO_EXT: Self = Self::SWAPCHAIN_PRESENT_MODE_INFO_KHR;
-        pub const SWAPCHAIN_PRESENT_SCALING_CREATE_INFO_EXT: Self =
-            Self::SWAPCHAIN_PRESENT_SCALING_CREATE_INFO_KHR;
+        pub const SWAPCHAIN_PRESENT_SCALING_CREATE_INFO_EXT: Self = Self::SWAPCHAIN_PRESENT_SCALING_CREATE_INFO_KHR;
         pub const RELEASE_SWAPCHAIN_IMAGES_INFO_EXT: Self = Self::RELEASE_SWAPCHAIN_IMAGES_INFO_KHR;
 
         // VK_EXT_texel_buffer_alignment
@@ -11579,8 +11198,7 @@ pub(super) mod defs {
         pub const VALIDATION_FLAGS_EXT: Self = Self(1000061000);
 
         // VK_EXT_vertex_address_binding_unrestricted
-        pub const PHYSICAL_DEVICE_VERTEX_ADDRESS_BINDING_UNRESTRICTED_FEATURES_EXT: Self =
-            Self(1000679000);
+        pub const PHYSICAL_DEVICE_VERTEX_ADDRESS_BINDING_UNRESTRICTED_FEATURES_EXT: Self = Self(1000679000);
 
         // VK_EXT_vertex_attribute_divisor
         pub const PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_PROPERTIES_EXT: Self = Self(1000190000);
@@ -11602,8 +11220,7 @@ pub(super) mod defs {
         pub const PHYSICAL_DEVICE_YCBCR_IMAGE_ARRAYS_FEATURES_EXT: Self = Self(1000252000);
 
         // VK_EXT_zero_initialize_device_memory
-        pub const PHYSICAL_DEVICE_ZERO_INITIALIZE_DEVICE_MEMORY_FEATURES_EXT: Self =
-            Self(1000620000);
+        pub const PHYSICAL_DEVICE_ZERO_INITIALIZE_DEVICE_MEMORY_FEATURES_EXT: Self = Self(1000620000);
 
         // VK_FUCHSIA_buffer_collection
         pub const BUFFER_COLLECTION_CREATE_INFO_FUCHSIA: Self = Self(1000366000);
@@ -11646,8 +11263,7 @@ pub(super) mod defs {
         // VK_HUAWEI_cluster_culling_shader
         pub const PHYSICAL_DEVICE_CLUSTER_CULLING_SHADER_FEATURES_HUAWEI: Self = Self(1000404000);
         pub const PHYSICAL_DEVICE_CLUSTER_CULLING_SHADER_PROPERTIES_HUAWEI: Self = Self(1000404001);
-        pub const PHYSICAL_DEVICE_CLUSTER_CULLING_SHADER_VRS_FEATURES_HUAWEI: Self =
-            Self(1000404002);
+        pub const PHYSICAL_DEVICE_CLUSTER_CULLING_SHADER_VRS_FEATURES_HUAWEI: Self = Self(1000404002);
 
         // VK_HUAWEI_hdr_vivid
         pub const PHYSICAL_DEVICE_HDR_VIVID_FEATURES_HUAWEI: Self = Self(1000590000);
@@ -11674,20 +11290,16 @@ pub(super) mod defs {
         pub const PERFORMANCE_STREAM_MARKER_INFO_INTEL: Self = Self(1000210003);
         pub const PERFORMANCE_OVERRIDE_INFO_INTEL: Self = Self(1000210004);
         pub const PERFORMANCE_CONFIGURATION_ACQUIRE_INFO_INTEL: Self = Self(1000210005);
-        pub const QUERY_POOL_CREATE_INFO_INTEL: Self =
-            Self::QUERY_POOL_PERFORMANCE_QUERY_CREATE_INFO_INTEL;
+        pub const QUERY_POOL_CREATE_INFO_INTEL: Self = Self::QUERY_POOL_PERFORMANCE_QUERY_CREATE_INFO_INTEL;
 
         // VK_INTEL_shader_integer_functions2
-        pub const PHYSICAL_DEVICE_SHADER_INTEGER_FUNCTIONS_2_FEATURES_INTEL: Self =
-            Self(1000209000);
+        pub const PHYSICAL_DEVICE_SHADER_INTEGER_FUNCTIONS_2_FEATURES_INTEL: Self = Self(1000209000);
 
         // VK_KHR_16bit_storage
-        pub const PHYSICAL_DEVICE_16BIT_STORAGE_FEATURES_KHR: Self =
-            Self::PHYSICAL_DEVICE_16BIT_STORAGE_FEATURES;
+        pub const PHYSICAL_DEVICE_16BIT_STORAGE_FEATURES_KHR: Self = Self::PHYSICAL_DEVICE_16BIT_STORAGE_FEATURES;
 
         // VK_KHR_8bit_storage
-        pub const PHYSICAL_DEVICE_8BIT_STORAGE_FEATURES_KHR: Self =
-            Self::PHYSICAL_DEVICE_8BIT_STORAGE_FEATURES;
+        pub const PHYSICAL_DEVICE_8BIT_STORAGE_FEATURES_KHR: Self = Self::PHYSICAL_DEVICE_8BIT_STORAGE_FEATURES;
 
         // VK_KHR_acceleration_structure
         pub const WRITE_DESCRIPTOR_SET_ACCELERATION_STRUCTURE_KHR: Self = Self(1000150007);
@@ -11717,20 +11329,17 @@ pub(super) mod defs {
         pub const PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES_KHR: Self =
             Self::PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES;
         pub const BUFFER_DEVICE_ADDRESS_INFO_KHR: Self = Self::BUFFER_DEVICE_ADDRESS_INFO;
-        pub const BUFFER_OPAQUE_CAPTURE_ADDRESS_CREATE_INFO_KHR: Self =
-            Self::BUFFER_OPAQUE_CAPTURE_ADDRESS_CREATE_INFO;
+        pub const BUFFER_OPAQUE_CAPTURE_ADDRESS_CREATE_INFO_KHR: Self = Self::BUFFER_OPAQUE_CAPTURE_ADDRESS_CREATE_INFO;
         pub const MEMORY_OPAQUE_CAPTURE_ADDRESS_ALLOCATE_INFO_KHR: Self =
             Self::MEMORY_OPAQUE_CAPTURE_ADDRESS_ALLOCATE_INFO;
-        pub const DEVICE_MEMORY_OPAQUE_CAPTURE_ADDRESS_INFO_KHR: Self =
-            Self::DEVICE_MEMORY_OPAQUE_CAPTURE_ADDRESS_INFO;
+        pub const DEVICE_MEMORY_OPAQUE_CAPTURE_ADDRESS_INFO_KHR: Self = Self::DEVICE_MEMORY_OPAQUE_CAPTURE_ADDRESS_INFO;
 
         // VK_KHR_calibrated_timestamps
         pub const CALIBRATED_TIMESTAMP_INFO_KHR: Self = Self(1000184000);
 
         // VK_KHR_compute_shader_derivatives
         pub const PHYSICAL_DEVICE_COMPUTE_SHADER_DERIVATIVES_FEATURES_KHR: Self = Self(1000201000);
-        pub const PHYSICAL_DEVICE_COMPUTE_SHADER_DERIVATIVES_PROPERTIES_KHR: Self =
-            Self(1000511000);
+        pub const PHYSICAL_DEVICE_COMPUTE_SHADER_DERIVATIVES_PROPERTIES_KHR: Self = Self(1000511000);
 
         // VK_KHR_cooperative_matrix
         pub const PHYSICAL_DEVICE_COOPERATIVE_MATRIX_FEATURES_KHR: Self = Self(1000506000);
@@ -11775,12 +11384,10 @@ pub(super) mod defs {
         // VK_KHR_depth_stencil_resolve
         pub const PHYSICAL_DEVICE_DEPTH_STENCIL_RESOLVE_PROPERTIES_KHR: Self =
             Self::PHYSICAL_DEVICE_DEPTH_STENCIL_RESOLVE_PROPERTIES;
-        pub const SUBPASS_DESCRIPTION_DEPTH_STENCIL_RESOLVE_KHR: Self =
-            Self::SUBPASS_DESCRIPTION_DEPTH_STENCIL_RESOLVE;
+        pub const SUBPASS_DESCRIPTION_DEPTH_STENCIL_RESOLVE_KHR: Self = Self::SUBPASS_DESCRIPTION_DEPTH_STENCIL_RESOLVE;
 
         // VK_KHR_descriptor_update_template
-        pub const DESCRIPTOR_UPDATE_TEMPLATE_CREATE_INFO_KHR: Self =
-            Self::DESCRIPTOR_UPDATE_TEMPLATE_CREATE_INFO;
+        pub const DESCRIPTOR_UPDATE_TEMPLATE_CREATE_INFO_KHR: Self = Self::DESCRIPTOR_UPDATE_TEMPLATE_CREATE_INFO;
 
         // VK_KHR_device_address_commands
         pub const DEVICE_MEMORY_COPY_KHR: Self = Self(1000318000);
@@ -11814,20 +11421,15 @@ pub(super) mod defs {
         pub const DEVICE_GROUP_PRESENT_INFO_KHR: Self = Self(1000060011);
         pub const DEVICE_GROUP_SWAPCHAIN_CREATE_INFO_KHR: Self = Self(1000060012);
         pub const MEMORY_ALLOCATE_FLAGS_INFO_KHR: Self = Self::MEMORY_ALLOCATE_FLAGS_INFO;
-        pub const DEVICE_GROUP_RENDER_PASS_BEGIN_INFO_KHR: Self =
-            Self::DEVICE_GROUP_RENDER_PASS_BEGIN_INFO;
-        pub const DEVICE_GROUP_COMMAND_BUFFER_BEGIN_INFO_KHR: Self =
-            Self::DEVICE_GROUP_COMMAND_BUFFER_BEGIN_INFO;
+        pub const DEVICE_GROUP_RENDER_PASS_BEGIN_INFO_KHR: Self = Self::DEVICE_GROUP_RENDER_PASS_BEGIN_INFO;
+        pub const DEVICE_GROUP_COMMAND_BUFFER_BEGIN_INFO_KHR: Self = Self::DEVICE_GROUP_COMMAND_BUFFER_BEGIN_INFO;
         pub const DEVICE_GROUP_SUBMIT_INFO_KHR: Self = Self::DEVICE_GROUP_SUBMIT_INFO;
         pub const DEVICE_GROUP_BIND_SPARSE_INFO_KHR: Self = Self::DEVICE_GROUP_BIND_SPARSE_INFO;
-        pub const BIND_BUFFER_MEMORY_DEVICE_GROUP_INFO_KHR: Self =
-            Self::BIND_BUFFER_MEMORY_DEVICE_GROUP_INFO;
-        pub const BIND_IMAGE_MEMORY_DEVICE_GROUP_INFO_KHR: Self =
-            Self::BIND_IMAGE_MEMORY_DEVICE_GROUP_INFO;
+        pub const BIND_BUFFER_MEMORY_DEVICE_GROUP_INFO_KHR: Self = Self::BIND_BUFFER_MEMORY_DEVICE_GROUP_INFO;
+        pub const BIND_IMAGE_MEMORY_DEVICE_GROUP_INFO_KHR: Self = Self::BIND_IMAGE_MEMORY_DEVICE_GROUP_INFO;
 
         // VK_KHR_device_group_creation
-        pub const PHYSICAL_DEVICE_GROUP_PROPERTIES_KHR: Self =
-            Self::PHYSICAL_DEVICE_GROUP_PROPERTIES;
+        pub const PHYSICAL_DEVICE_GROUP_PROPERTIES_KHR: Self = Self::PHYSICAL_DEVICE_GROUP_PROPERTIES;
         pub const DEVICE_GROUP_DEVICE_CREATE_INFO_KHR: Self = Self::DEVICE_GROUP_DEVICE_CREATE_INFO;
 
         // VK_KHR_display
@@ -11838,8 +11440,7 @@ pub(super) mod defs {
         pub const DISPLAY_PRESENT_INFO_KHR: Self = Self(1000003000);
 
         // VK_KHR_driver_properties
-        pub const PHYSICAL_DEVICE_DRIVER_PROPERTIES_KHR: Self =
-            Self::PHYSICAL_DEVICE_DRIVER_PROPERTIES;
+        pub const PHYSICAL_DEVICE_DRIVER_PROPERTIES_KHR: Self = Self::PHYSICAL_DEVICE_DRIVER_PROPERTIES;
 
         // VK_KHR_dynamic_rendering
         pub const RENDERING_INFO_KHR: Self = Self::RENDERING_INFO;
@@ -11847,16 +11448,13 @@ pub(super) mod defs {
         pub const PIPELINE_RENDERING_CREATE_INFO_KHR: Self = Self::PIPELINE_RENDERING_CREATE_INFO;
         pub const PHYSICAL_DEVICE_DYNAMIC_RENDERING_FEATURES_KHR: Self =
             Self::PHYSICAL_DEVICE_DYNAMIC_RENDERING_FEATURES;
-        pub const COMMAND_BUFFER_INHERITANCE_RENDERING_INFO_KHR: Self =
-            Self::COMMAND_BUFFER_INHERITANCE_RENDERING_INFO;
+        pub const COMMAND_BUFFER_INHERITANCE_RENDERING_INFO_KHR: Self = Self::COMMAND_BUFFER_INHERITANCE_RENDERING_INFO;
 
         // VK_KHR_dynamic_rendering_local_read
         pub const PHYSICAL_DEVICE_DYNAMIC_RENDERING_LOCAL_READ_FEATURES_KHR: Self =
             Self::PHYSICAL_DEVICE_DYNAMIC_RENDERING_LOCAL_READ_FEATURES;
-        pub const RENDERING_ATTACHMENT_LOCATION_INFO_KHR: Self =
-            Self::RENDERING_ATTACHMENT_LOCATION_INFO;
-        pub const RENDERING_INPUT_ATTACHMENT_INDEX_INFO_KHR: Self =
-            Self::RENDERING_INPUT_ATTACHMENT_INDEX_INFO;
+        pub const RENDERING_ATTACHMENT_LOCATION_INFO_KHR: Self = Self::RENDERING_ATTACHMENT_LOCATION_INFO;
+        pub const RENDERING_INPUT_ATTACHMENT_INDEX_INFO_KHR: Self = Self::RENDERING_INPUT_ATTACHMENT_INDEX_INFO;
 
         // VK_KHR_extended_flags
         pub const FORMAT_PROPERTIES_4_KHR: Self = Self(1000668000);
@@ -11866,17 +11464,14 @@ pub(super) mod defs {
         pub const PHYSICAL_DEVICE_EXTENDED_FLAGS_FEATURES_KHR: Self = Self(1000668004);
         pub const IMAGE_STENCIL_USAGE_2_CREATE_INFO_KHR: Self = Self(1000668005);
         pub const SHARED_PRESENT_SURFACE_CAPABILITIES_2_KHR: Self = Self(1000668006);
-        pub const PIPELINE_CREATE_FLAGS_2_CREATE_INFO_KHR: Self =
-            Self::PIPELINE_CREATE_FLAGS_2_CREATE_INFO;
-        pub const BUFFER_USAGE_FLAGS_2_CREATE_INFO_KHR: Self =
-            Self::BUFFER_USAGE_FLAGS_2_CREATE_INFO;
+        pub const PIPELINE_CREATE_FLAGS_2_CREATE_INFO_KHR: Self = Self::PIPELINE_CREATE_FLAGS_2_CREATE_INFO;
+        pub const BUFFER_USAGE_FLAGS_2_CREATE_INFO_KHR: Self = Self::BUFFER_USAGE_FLAGS_2_CREATE_INFO;
 
         // VK_KHR_external_fence
         pub const EXPORT_FENCE_CREATE_INFO_KHR: Self = Self::EXPORT_FENCE_CREATE_INFO;
 
         // VK_KHR_external_fence_capabilities
-        pub const PHYSICAL_DEVICE_EXTERNAL_FENCE_INFO_KHR: Self =
-            Self::PHYSICAL_DEVICE_EXTERNAL_FENCE_INFO;
+        pub const PHYSICAL_DEVICE_EXTERNAL_FENCE_INFO_KHR: Self = Self::PHYSICAL_DEVICE_EXTERNAL_FENCE_INFO;
         pub const EXTERNAL_FENCE_PROPERTIES_KHR: Self = Self::EXTERNAL_FENCE_PROPERTIES;
         pub const PHYSICAL_DEVICE_ID_PROPERTIES_KHR: Self = Self::PHYSICAL_DEVICE_ID_PROPERTIES;
 
@@ -11890,19 +11485,15 @@ pub(super) mod defs {
         pub const FENCE_GET_WIN32_HANDLE_INFO_KHR: Self = Self(1000114002);
 
         // VK_KHR_external_memory
-        pub const EXTERNAL_MEMORY_BUFFER_CREATE_INFO_KHR: Self =
-            Self::EXTERNAL_MEMORY_BUFFER_CREATE_INFO;
-        pub const EXTERNAL_MEMORY_IMAGE_CREATE_INFO_KHR: Self =
-            Self::EXTERNAL_MEMORY_IMAGE_CREATE_INFO;
+        pub const EXTERNAL_MEMORY_BUFFER_CREATE_INFO_KHR: Self = Self::EXTERNAL_MEMORY_BUFFER_CREATE_INFO;
+        pub const EXTERNAL_MEMORY_IMAGE_CREATE_INFO_KHR: Self = Self::EXTERNAL_MEMORY_IMAGE_CREATE_INFO;
         pub const EXPORT_MEMORY_ALLOCATE_INFO_KHR: Self = Self::EXPORT_MEMORY_ALLOCATE_INFO;
 
         // VK_KHR_external_memory_capabilities
         pub const PHYSICAL_DEVICE_EXTERNAL_IMAGE_FORMAT_INFO_KHR: Self =
             Self::PHYSICAL_DEVICE_EXTERNAL_IMAGE_FORMAT_INFO;
-        pub const EXTERNAL_IMAGE_FORMAT_PROPERTIES_KHR: Self =
-            Self::EXTERNAL_IMAGE_FORMAT_PROPERTIES;
-        pub const PHYSICAL_DEVICE_EXTERNAL_BUFFER_INFO_KHR: Self =
-            Self::PHYSICAL_DEVICE_EXTERNAL_BUFFER_INFO;
+        pub const EXTERNAL_IMAGE_FORMAT_PROPERTIES_KHR: Self = Self::EXTERNAL_IMAGE_FORMAT_PROPERTIES;
+        pub const PHYSICAL_DEVICE_EXTERNAL_BUFFER_INFO_KHR: Self = Self::PHYSICAL_DEVICE_EXTERNAL_BUFFER_INFO;
         pub const EXTERNAL_BUFFER_PROPERTIES_KHR: Self = Self::EXTERNAL_BUFFER_PROPERTIES;
 
         // VK_KHR_external_memory_fd
@@ -11920,8 +11511,7 @@ pub(super) mod defs {
         pub const EXPORT_SEMAPHORE_CREATE_INFO_KHR: Self = Self::EXPORT_SEMAPHORE_CREATE_INFO;
 
         // VK_KHR_external_semaphore_capabilities
-        pub const PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_INFO_KHR: Self =
-            Self::PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_INFO;
+        pub const PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_INFO_KHR: Self = Self::PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_INFO;
         pub const EXTERNAL_SEMAPHORE_PROPERTIES_KHR: Self = Self::EXTERNAL_SEMAPHORE_PROPERTIES;
 
         // VK_KHR_external_semaphore_fd
@@ -11939,8 +11529,7 @@ pub(super) mod defs {
 
         // VK_KHR_fragment_shader_barycentric
         pub const PHYSICAL_DEVICE_FRAGMENT_SHADER_BARYCENTRIC_FEATURES_KHR: Self = Self(1000203000);
-        pub const PHYSICAL_DEVICE_FRAGMENT_SHADER_BARYCENTRIC_PROPERTIES_KHR: Self =
-            Self(1000322000);
+        pub const PHYSICAL_DEVICE_FRAGMENT_SHADER_BARYCENTRIC_PROPERTIES_KHR: Self = Self(1000322000);
 
         // VK_KHR_fragment_shading_rate
         pub const FRAGMENT_SHADING_RATE_ATTACHMENT_INFO_KHR: Self = Self(1000226000);
@@ -11958,28 +11547,21 @@ pub(super) mod defs {
         pub const DISPLAY_PLANE_CAPABILITIES_2_KHR: Self = Self(1000121004);
 
         // VK_KHR_get_memory_requirements2
-        pub const BUFFER_MEMORY_REQUIREMENTS_INFO_2_KHR: Self =
-            Self::BUFFER_MEMORY_REQUIREMENTS_INFO_2;
-        pub const IMAGE_MEMORY_REQUIREMENTS_INFO_2_KHR: Self =
-            Self::IMAGE_MEMORY_REQUIREMENTS_INFO_2;
-        pub const IMAGE_SPARSE_MEMORY_REQUIREMENTS_INFO_2_KHR: Self =
-            Self::IMAGE_SPARSE_MEMORY_REQUIREMENTS_INFO_2;
+        pub const BUFFER_MEMORY_REQUIREMENTS_INFO_2_KHR: Self = Self::BUFFER_MEMORY_REQUIREMENTS_INFO_2;
+        pub const IMAGE_MEMORY_REQUIREMENTS_INFO_2_KHR: Self = Self::IMAGE_MEMORY_REQUIREMENTS_INFO_2;
+        pub const IMAGE_SPARSE_MEMORY_REQUIREMENTS_INFO_2_KHR: Self = Self::IMAGE_SPARSE_MEMORY_REQUIREMENTS_INFO_2;
         pub const MEMORY_REQUIREMENTS_2_KHR: Self = Self::MEMORY_REQUIREMENTS_2;
-        pub const SPARSE_IMAGE_MEMORY_REQUIREMENTS_2_KHR: Self =
-            Self::SPARSE_IMAGE_MEMORY_REQUIREMENTS_2;
+        pub const SPARSE_IMAGE_MEMORY_REQUIREMENTS_2_KHR: Self = Self::SPARSE_IMAGE_MEMORY_REQUIREMENTS_2;
 
         // VK_KHR_get_physical_device_properties2
         pub const PHYSICAL_DEVICE_FEATURES_2_KHR: Self = Self::PHYSICAL_DEVICE_FEATURES_2;
         pub const PHYSICAL_DEVICE_PROPERTIES_2_KHR: Self = Self::PHYSICAL_DEVICE_PROPERTIES_2;
         pub const FORMAT_PROPERTIES_2_KHR: Self = Self::FORMAT_PROPERTIES_2;
         pub const IMAGE_FORMAT_PROPERTIES_2_KHR: Self = Self::IMAGE_FORMAT_PROPERTIES_2;
-        pub const PHYSICAL_DEVICE_IMAGE_FORMAT_INFO_2_KHR: Self =
-            Self::PHYSICAL_DEVICE_IMAGE_FORMAT_INFO_2;
+        pub const PHYSICAL_DEVICE_IMAGE_FORMAT_INFO_2_KHR: Self = Self::PHYSICAL_DEVICE_IMAGE_FORMAT_INFO_2;
         pub const QUEUE_FAMILY_PROPERTIES_2_KHR: Self = Self::QUEUE_FAMILY_PROPERTIES_2;
-        pub const PHYSICAL_DEVICE_MEMORY_PROPERTIES_2_KHR: Self =
-            Self::PHYSICAL_DEVICE_MEMORY_PROPERTIES_2;
-        pub const SPARSE_IMAGE_FORMAT_PROPERTIES_2_KHR: Self =
-            Self::SPARSE_IMAGE_FORMAT_PROPERTIES_2;
+        pub const PHYSICAL_DEVICE_MEMORY_PROPERTIES_2_KHR: Self = Self::PHYSICAL_DEVICE_MEMORY_PROPERTIES_2;
+        pub const SPARSE_IMAGE_FORMAT_PROPERTIES_2_KHR: Self = Self::SPARSE_IMAGE_FORMAT_PROPERTIES_2;
         pub const PHYSICAL_DEVICE_SPARSE_IMAGE_FORMAT_INFO_2_KHR: Self =
             Self::PHYSICAL_DEVICE_SPARSE_IMAGE_FORMAT_INFO_2;
 
@@ -11989,12 +11571,10 @@ pub(super) mod defs {
         pub const SURFACE_FORMAT_2_KHR: Self = Self(1000119002);
 
         // VK_KHR_global_priority
-        pub const DEVICE_QUEUE_GLOBAL_PRIORITY_CREATE_INFO_KHR: Self =
-            Self::DEVICE_QUEUE_GLOBAL_PRIORITY_CREATE_INFO;
+        pub const DEVICE_QUEUE_GLOBAL_PRIORITY_CREATE_INFO_KHR: Self = Self::DEVICE_QUEUE_GLOBAL_PRIORITY_CREATE_INFO;
         pub const PHYSICAL_DEVICE_GLOBAL_PRIORITY_QUERY_FEATURES_KHR: Self =
             Self::PHYSICAL_DEVICE_GLOBAL_PRIORITY_QUERY_FEATURES;
-        pub const QUEUE_FAMILY_GLOBAL_PRIORITY_PROPERTIES_KHR: Self =
-            Self::QUEUE_FAMILY_GLOBAL_PRIORITY_PROPERTIES;
+        pub const QUEUE_FAMILY_GLOBAL_PRIORITY_PROPERTIES_KHR: Self = Self::QUEUE_FAMILY_GLOBAL_PRIORITY_PROPERTIES;
 
         // VK_KHR_image_format_list
         pub const IMAGE_FORMAT_LIST_CREATE_INFO_KHR: Self = Self::IMAGE_FORMAT_LIST_CREATE_INFO;
@@ -12002,23 +11582,18 @@ pub(super) mod defs {
         // VK_KHR_imageless_framebuffer
         pub const PHYSICAL_DEVICE_IMAGELESS_FRAMEBUFFER_FEATURES_KHR: Self =
             Self::PHYSICAL_DEVICE_IMAGELESS_FRAMEBUFFER_FEATURES;
-        pub const FRAMEBUFFER_ATTACHMENTS_CREATE_INFO_KHR: Self =
-            Self::FRAMEBUFFER_ATTACHMENTS_CREATE_INFO;
-        pub const FRAMEBUFFER_ATTACHMENT_IMAGE_INFO_KHR: Self =
-            Self::FRAMEBUFFER_ATTACHMENT_IMAGE_INFO;
-        pub const RENDER_PASS_ATTACHMENT_BEGIN_INFO_KHR: Self =
-            Self::RENDER_PASS_ATTACHMENT_BEGIN_INFO;
+        pub const FRAMEBUFFER_ATTACHMENTS_CREATE_INFO_KHR: Self = Self::FRAMEBUFFER_ATTACHMENTS_CREATE_INFO;
+        pub const FRAMEBUFFER_ATTACHMENT_IMAGE_INFO_KHR: Self = Self::FRAMEBUFFER_ATTACHMENT_IMAGE_INFO;
+        pub const RENDER_PASS_ATTACHMENT_BEGIN_INFO_KHR: Self = Self::RENDER_PASS_ATTACHMENT_BEGIN_INFO;
 
         // VK_KHR_incremental_present
         pub const PRESENT_REGIONS_KHR: Self = Self(1000084000);
 
         // VK_KHR_index_type_uint8
-        pub const PHYSICAL_DEVICE_INDEX_TYPE_UINT8_FEATURES_KHR: Self =
-            Self::PHYSICAL_DEVICE_INDEX_TYPE_UINT8_FEATURES;
+        pub const PHYSICAL_DEVICE_INDEX_TYPE_UINT8_FEATURES_KHR: Self = Self::PHYSICAL_DEVICE_INDEX_TYPE_UINT8_FEATURES;
 
         // VK_KHR_internally_synchronized_queues
-        pub const PHYSICAL_DEVICE_INTERNALLY_SYNCHRONIZED_QUEUES_FEATURES_KHR: Self =
-            Self(1000504000);
+        pub const PHYSICAL_DEVICE_INTERNALLY_SYNCHRONIZED_QUEUES_FEATURES_KHR: Self = Self(1000504000);
 
         // VK_KHR_line_rasterization
         pub const PHYSICAL_DEVICE_LINE_RASTERIZATION_FEATURES_KHR: Self =
@@ -12037,16 +11612,14 @@ pub(super) mod defs {
 
         // VK_KHR_maintenance11
         pub const PHYSICAL_DEVICE_MAINTENANCE_11_FEATURES_KHR: Self = Self(1000657000);
-        pub const QUEUE_FAMILY_OPTIMAL_IMAGE_TRANSFER_GRANULARITY_PROPERTIES_KHR: Self =
-            Self(1000657001);
+        pub const QUEUE_FAMILY_OPTIMAL_IMAGE_TRANSFER_GRANULARITY_PROPERTIES_KHR: Self = Self(1000657001);
 
         // VK_KHR_maintenance12
         pub const PHYSICAL_DEVICE_MAINTENANCE_12_FEATURES_KHR: Self = Self(1000680000);
         pub const PHYSICAL_DEVICE_MAINTENANCE_12_PROPERTIES_KHR: Self = Self(1000680001);
 
         // VK_KHR_maintenance2
-        pub const PHYSICAL_DEVICE_POINT_CLIPPING_PROPERTIES_KHR: Self =
-            Self::PHYSICAL_DEVICE_POINT_CLIPPING_PROPERTIES;
+        pub const PHYSICAL_DEVICE_POINT_CLIPPING_PROPERTIES_KHR: Self = Self::PHYSICAL_DEVICE_POINT_CLIPPING_PROPERTIES;
         pub const RENDER_PASS_INPUT_ATTACHMENT_ASPECT_CREATE_INFO_KHR: Self =
             Self::RENDER_PASS_INPUT_ATTACHMENT_ASPECT_CREATE_INFO;
         pub const IMAGE_VIEW_USAGE_CREATE_INFO_KHR: Self = Self::IMAGE_VIEW_USAGE_CREATE_INFO;
@@ -12054,25 +11627,18 @@ pub(super) mod defs {
             Self::PIPELINE_TESSELLATION_DOMAIN_ORIGIN_STATE_CREATE_INFO;
 
         // VK_KHR_maintenance3
-        pub const PHYSICAL_DEVICE_MAINTENANCE_3_PROPERTIES_KHR: Self =
-            Self::PHYSICAL_DEVICE_MAINTENANCE_3_PROPERTIES;
+        pub const PHYSICAL_DEVICE_MAINTENANCE_3_PROPERTIES_KHR: Self = Self::PHYSICAL_DEVICE_MAINTENANCE_3_PROPERTIES;
         pub const DESCRIPTOR_SET_LAYOUT_SUPPORT_KHR: Self = Self::DESCRIPTOR_SET_LAYOUT_SUPPORT;
 
         // VK_KHR_maintenance4
-        pub const PHYSICAL_DEVICE_MAINTENANCE_4_FEATURES_KHR: Self =
-            Self::PHYSICAL_DEVICE_MAINTENANCE_4_FEATURES;
-        pub const PHYSICAL_DEVICE_MAINTENANCE_4_PROPERTIES_KHR: Self =
-            Self::PHYSICAL_DEVICE_MAINTENANCE_4_PROPERTIES;
-        pub const DEVICE_BUFFER_MEMORY_REQUIREMENTS_KHR: Self =
-            Self::DEVICE_BUFFER_MEMORY_REQUIREMENTS;
-        pub const DEVICE_IMAGE_MEMORY_REQUIREMENTS_KHR: Self =
-            Self::DEVICE_IMAGE_MEMORY_REQUIREMENTS;
+        pub const PHYSICAL_DEVICE_MAINTENANCE_4_FEATURES_KHR: Self = Self::PHYSICAL_DEVICE_MAINTENANCE_4_FEATURES;
+        pub const PHYSICAL_DEVICE_MAINTENANCE_4_PROPERTIES_KHR: Self = Self::PHYSICAL_DEVICE_MAINTENANCE_4_PROPERTIES;
+        pub const DEVICE_BUFFER_MEMORY_REQUIREMENTS_KHR: Self = Self::DEVICE_BUFFER_MEMORY_REQUIREMENTS;
+        pub const DEVICE_IMAGE_MEMORY_REQUIREMENTS_KHR: Self = Self::DEVICE_IMAGE_MEMORY_REQUIREMENTS;
 
         // VK_KHR_maintenance5
-        pub const PHYSICAL_DEVICE_MAINTENANCE_5_FEATURES_KHR: Self =
-            Self::PHYSICAL_DEVICE_MAINTENANCE_5_FEATURES;
-        pub const PHYSICAL_DEVICE_MAINTENANCE_5_PROPERTIES_KHR: Self =
-            Self::PHYSICAL_DEVICE_MAINTENANCE_5_PROPERTIES;
+        pub const PHYSICAL_DEVICE_MAINTENANCE_5_FEATURES_KHR: Self = Self::PHYSICAL_DEVICE_MAINTENANCE_5_FEATURES;
+        pub const PHYSICAL_DEVICE_MAINTENANCE_5_PROPERTIES_KHR: Self = Self::PHYSICAL_DEVICE_MAINTENANCE_5_PROPERTIES;
         pub const RENDERING_AREA_INFO_KHR: Self = Self::RENDERING_AREA_INFO;
         pub const DEVICE_IMAGE_SUBRESOURCE_INFO_KHR: Self = Self::DEVICE_IMAGE_SUBRESOURCE_INFO;
         pub const SUBRESOURCE_LAYOUT_2_KHR: Self = Self::SUBRESOURCE_LAYOUT_2;
@@ -12081,16 +11647,13 @@ pub(super) mod defs {
         // VK_KHR_maintenance6
         pub const SET_DESCRIPTOR_BUFFER_OFFSETS_INFO_EXT: Self = Self(1000545007);
         pub const BIND_DESCRIPTOR_BUFFER_EMBEDDED_SAMPLERS_INFO_EXT: Self = Self(1000545008);
-        pub const PHYSICAL_DEVICE_MAINTENANCE_6_FEATURES_KHR: Self =
-            Self::PHYSICAL_DEVICE_MAINTENANCE_6_FEATURES;
-        pub const PHYSICAL_DEVICE_MAINTENANCE_6_PROPERTIES_KHR: Self =
-            Self::PHYSICAL_DEVICE_MAINTENANCE_6_PROPERTIES;
+        pub const PHYSICAL_DEVICE_MAINTENANCE_6_FEATURES_KHR: Self = Self::PHYSICAL_DEVICE_MAINTENANCE_6_FEATURES;
+        pub const PHYSICAL_DEVICE_MAINTENANCE_6_PROPERTIES_KHR: Self = Self::PHYSICAL_DEVICE_MAINTENANCE_6_PROPERTIES;
         pub const BIND_MEMORY_STATUS_KHR: Self = Self::BIND_MEMORY_STATUS;
         pub const BIND_DESCRIPTOR_SETS_INFO_KHR: Self = Self::BIND_DESCRIPTOR_SETS_INFO;
         pub const PUSH_CONSTANTS_INFO_KHR: Self = Self::PUSH_CONSTANTS_INFO;
         pub const PUSH_DESCRIPTOR_SET_INFO_KHR: Self = Self::PUSH_DESCRIPTOR_SET_INFO;
-        pub const PUSH_DESCRIPTOR_SET_WITH_TEMPLATE_INFO_KHR: Self =
-            Self::PUSH_DESCRIPTOR_SET_WITH_TEMPLATE_INFO;
+        pub const PUSH_DESCRIPTOR_SET_WITH_TEMPLATE_INFO_KHR: Self = Self::PUSH_DESCRIPTOR_SET_WITH_TEMPLATE_INFO;
 
         // VK_KHR_maintenance7
         pub const PHYSICAL_DEVICE_MAINTENANCE_7_FEATURES_KHR: Self = Self(1000562000);
@@ -12113,12 +11676,9 @@ pub(super) mod defs {
         pub const MEMORY_UNMAP_INFO_KHR: Self = Self::MEMORY_UNMAP_INFO;
 
         // VK_KHR_multiview
-        pub const RENDER_PASS_MULTIVIEW_CREATE_INFO_KHR: Self =
-            Self::RENDER_PASS_MULTIVIEW_CREATE_INFO;
-        pub const PHYSICAL_DEVICE_MULTIVIEW_FEATURES_KHR: Self =
-            Self::PHYSICAL_DEVICE_MULTIVIEW_FEATURES;
-        pub const PHYSICAL_DEVICE_MULTIVIEW_PROPERTIES_KHR: Self =
-            Self::PHYSICAL_DEVICE_MULTIVIEW_PROPERTIES;
+        pub const RENDER_PASS_MULTIVIEW_CREATE_INFO_KHR: Self = Self::RENDER_PASS_MULTIVIEW_CREATE_INFO;
+        pub const PHYSICAL_DEVICE_MULTIVIEW_FEATURES_KHR: Self = Self::PHYSICAL_DEVICE_MULTIVIEW_FEATURES;
+        pub const PHYSICAL_DEVICE_MULTIVIEW_PROPERTIES_KHR: Self = Self::PHYSICAL_DEVICE_MULTIVIEW_PROPERTIES;
 
         // VK_KHR_opacity_micromap
         pub const PHYSICAL_DEVICE_OPACITY_MICROMAP_FEATURES_KHR: Self = Self(1000623000);
@@ -12148,8 +11708,7 @@ pub(super) mod defs {
         pub const PIPELINE_BINARY_HANDLES_INFO_KHR: Self = Self(1000483009);
 
         // VK_KHR_pipeline_executable_properties
-        pub const PHYSICAL_DEVICE_PIPELINE_EXECUTABLE_PROPERTIES_FEATURES_KHR: Self =
-            Self(1000269000);
+        pub const PHYSICAL_DEVICE_PIPELINE_EXECUTABLE_PROPERTIES_FEATURES_KHR: Self = Self(1000269000);
         pub const PIPELINE_INFO_KHR: Self = Self(1000269001);
         pub const PIPELINE_EXECUTABLE_PROPERTIES_KHR: Self = Self(1000269002);
         pub const PIPELINE_EXECUTABLE_INFO_KHR: Self = Self(1000269003);
@@ -12160,8 +11719,7 @@ pub(super) mod defs {
         pub const PIPELINE_LIBRARY_CREATE_INFO_KHR: Self = Self(1000290000);
 
         // VK_KHR_pipeline_library_group_handles
-        pub const PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_KHR: Self =
-            Self(1000498000);
+        pub const PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_KHR: Self = Self(1000498000);
 
         // VK_KHR_portability_subset
         #[cfg(feature = "provisional")]
@@ -12179,8 +11737,7 @@ pub(super) mod defs {
         pub const PHYSICAL_DEVICE_PRESENT_ID_2_FEATURES_KHR: Self = Self(1000479002);
 
         // VK_KHR_present_mode_fifo_latest_ready
-        pub const PHYSICAL_DEVICE_PRESENT_MODE_FIFO_LATEST_READY_FEATURES_KHR: Self =
-            Self(1000361000);
+        pub const PHYSICAL_DEVICE_PRESENT_MODE_FIFO_LATEST_READY_FEATURES_KHR: Self = Self(1000361000);
 
         // VK_KHR_present_wait
         pub const PHYSICAL_DEVICE_PRESENT_WAIT_FEATURES_KHR: Self = Self(1000248000);
@@ -12215,12 +11772,10 @@ pub(super) mod defs {
         pub const PHYSICAL_DEVICE_ROBUSTNESS_2_PROPERTIES_KHR: Self = Self(1000286001);
 
         // VK_KHR_sampler_ycbcr_conversion
-        pub const SAMPLER_YCBCR_CONVERSION_CREATE_INFO_KHR: Self =
-            Self::SAMPLER_YCBCR_CONVERSION_CREATE_INFO;
+        pub const SAMPLER_YCBCR_CONVERSION_CREATE_INFO_KHR: Self = Self::SAMPLER_YCBCR_CONVERSION_CREATE_INFO;
         pub const SAMPLER_YCBCR_CONVERSION_INFO_KHR: Self = Self::SAMPLER_YCBCR_CONVERSION_INFO;
         pub const BIND_IMAGE_PLANE_MEMORY_INFO_KHR: Self = Self::BIND_IMAGE_PLANE_MEMORY_INFO;
-        pub const IMAGE_PLANE_MEMORY_REQUIREMENTS_INFO_KHR: Self =
-            Self::IMAGE_PLANE_MEMORY_REQUIREMENTS_INFO;
+        pub const IMAGE_PLANE_MEMORY_REQUIREMENTS_INFO_KHR: Self = Self::IMAGE_PLANE_MEMORY_REQUIREMENTS_INFO;
         pub const PHYSICAL_DEVICE_SAMPLER_YCBCR_CONVERSION_FEATURES_KHR: Self =
             Self::PHYSICAL_DEVICE_SAMPLER_YCBCR_CONVERSION_FEATURES;
         pub const SAMPLER_YCBCR_CONVERSION_IMAGE_FORMAT_PROPERTIES_KHR: Self =
@@ -12229,10 +11784,8 @@ pub(super) mod defs {
         // VK_KHR_separate_depth_stencil_layouts
         pub const PHYSICAL_DEVICE_SEPARATE_DEPTH_STENCIL_LAYOUTS_FEATURES_KHR: Self =
             Self::PHYSICAL_DEVICE_SEPARATE_DEPTH_STENCIL_LAYOUTS_FEATURES;
-        pub const ATTACHMENT_REFERENCE_STENCIL_LAYOUT_KHR: Self =
-            Self::ATTACHMENT_REFERENCE_STENCIL_LAYOUT;
-        pub const ATTACHMENT_DESCRIPTION_STENCIL_LAYOUT_KHR: Self =
-            Self::ATTACHMENT_DESCRIPTION_STENCIL_LAYOUT;
+        pub const ATTACHMENT_REFERENCE_STENCIL_LAYOUT_KHR: Self = Self::ATTACHMENT_REFERENCE_STENCIL_LAYOUT;
+        pub const ATTACHMENT_DESCRIPTION_STENCIL_LAYOUT_KHR: Self = Self::ATTACHMENT_DESCRIPTION_STENCIL_LAYOUT;
 
         // VK_KHR_shader_abort
         pub const PHYSICAL_DEVICE_SHADER_ABORT_FEATURES_KHR: Self = Self(1000233000);
@@ -12259,12 +11812,10 @@ pub(super) mod defs {
         // VK_KHR_shader_float16_int8
         pub const PHYSICAL_DEVICE_SHADER_FLOAT16_INT8_FEATURES_KHR: Self =
             Self::PHYSICAL_DEVICE_SHADER_FLOAT16_INT8_FEATURES;
-        pub const PHYSICAL_DEVICE_FLOAT16_INT8_FEATURES_KHR: Self =
-            Self::PHYSICAL_DEVICE_SHADER_FLOAT16_INT8_FEATURES;
+        pub const PHYSICAL_DEVICE_FLOAT16_INT8_FEATURES_KHR: Self = Self::PHYSICAL_DEVICE_SHADER_FLOAT16_INT8_FEATURES;
 
         // VK_KHR_shader_float_controls
-        pub const PHYSICAL_DEVICE_FLOAT_CONTROLS_PROPERTIES_KHR: Self =
-            Self::PHYSICAL_DEVICE_FLOAT_CONTROLS_PROPERTIES;
+        pub const PHYSICAL_DEVICE_FLOAT_CONTROLS_PROPERTIES_KHR: Self = Self::PHYSICAL_DEVICE_FLOAT_CONTROLS_PROPERTIES;
 
         // VK_KHR_shader_float_controls2
         pub const PHYSICAL_DEVICE_SHADER_FLOAT_CONTROLS_2_FEATURES_KHR: Self =
@@ -12280,15 +11831,13 @@ pub(super) mod defs {
             Self::PHYSICAL_DEVICE_SHADER_INTEGER_DOT_PRODUCT_PROPERTIES;
 
         // VK_KHR_shader_maximal_reconvergence
-        pub const PHYSICAL_DEVICE_SHADER_MAXIMAL_RECONVERGENCE_FEATURES_KHR: Self =
-            Self(1000434000);
+        pub const PHYSICAL_DEVICE_SHADER_MAXIMAL_RECONVERGENCE_FEATURES_KHR: Self = Self(1000434000);
 
         // VK_KHR_shader_quad_control
         pub const PHYSICAL_DEVICE_SHADER_QUAD_CONTROL_FEATURES_KHR: Self = Self(1000235000);
 
         // VK_KHR_shader_relaxed_extended_instruction
-        pub const PHYSICAL_DEVICE_SHADER_RELAXED_EXTENDED_INSTRUCTION_FEATURES_KHR: Self =
-            Self(1000558000);
+        pub const PHYSICAL_DEVICE_SHADER_RELAXED_EXTENDED_INSTRUCTION_FEATURES_KHR: Self = Self(1000558000);
 
         // VK_KHR_shader_subgroup_extended_types
         pub const PHYSICAL_DEVICE_SHADER_SUBGROUP_EXTENDED_TYPES_FEATURES_KHR: Self =
@@ -12299,8 +11848,7 @@ pub(super) mod defs {
             Self::PHYSICAL_DEVICE_SHADER_SUBGROUP_ROTATE_FEATURES;
 
         // VK_KHR_shader_subgroup_uniform_control_flow
-        pub const PHYSICAL_DEVICE_SHADER_SUBGROUP_UNIFORM_CONTROL_FLOW_FEATURES_KHR: Self =
-            Self(1000323000);
+        pub const PHYSICAL_DEVICE_SHADER_SUBGROUP_UNIFORM_CONTROL_FLOW_FEATURES_KHR: Self = Self(1000323000);
 
         // VK_KHR_shader_terminate_invocation
         pub const PHYSICAL_DEVICE_SHADER_TERMINATE_INVOCATION_FEATURES_KHR: Self =
@@ -12425,8 +11973,7 @@ pub(super) mod defs {
         // VK_KHR_video_encode_feedback2
         pub const PHYSICAL_DEVICE_VIDEO_ENCODE_FEEDBACK_2_FEATURES_KHR: Self = Self(1000598000);
         pub const VIDEO_ENCODE_FEEDBACK_2_CAPABILITIES_KHR: Self = Self(1000598001);
-        pub const QUERY_POOL_VIDEO_ENCODE_PER_PARTITION_FEEDBACK_CREATE_INFO_KHR: Self =
-            Self(1000598002);
+        pub const QUERY_POOL_VIDEO_ENCODE_PER_PARTITION_FEEDBACK_CREATE_INFO_KHR: Self = Self(1000598002);
 
         // VK_KHR_video_encode_h264
         pub const VIDEO_ENCODE_H264_CAPABILITIES_KHR: Self = Self(1000038000);
@@ -12471,10 +12018,8 @@ pub(super) mod defs {
         pub const VIDEO_ENCODE_QUANTIZATION_MAP_CAPABILITIES_KHR: Self = Self(1000553000);
         pub const VIDEO_FORMAT_QUANTIZATION_MAP_PROPERTIES_KHR: Self = Self(1000553001);
         pub const VIDEO_ENCODE_QUANTIZATION_MAP_INFO_KHR: Self = Self(1000553002);
-        pub const VIDEO_ENCODE_QUANTIZATION_MAP_SESSION_PARAMETERS_CREATE_INFO_KHR: Self =
-            Self(1000553005);
-        pub const PHYSICAL_DEVICE_VIDEO_ENCODE_QUANTIZATION_MAP_FEATURES_KHR: Self =
-            Self(1000553009);
+        pub const VIDEO_ENCODE_QUANTIZATION_MAP_SESSION_PARAMETERS_CREATE_INFO_KHR: Self = Self(1000553005);
+        pub const PHYSICAL_DEVICE_VIDEO_ENCODE_QUANTIZATION_MAP_FEATURES_KHR: Self = Self(1000553009);
         pub const VIDEO_ENCODE_H264_QUANTIZATION_MAP_CAPABILITIES_KHR: Self = Self(1000553003);
         pub const VIDEO_ENCODE_H265_QUANTIZATION_MAP_CAPABILITIES_KHR: Self = Self(1000553004);
         pub const VIDEO_FORMAT_H265_QUANTIZATION_MAP_PROPERTIES_KHR: Self = Self(1000553006);
@@ -12537,8 +12082,7 @@ pub(super) mod defs {
         pub const WIN32_SURFACE_CREATE_INFO_KHR: Self = Self(1000009000);
 
         // VK_KHR_workgroup_memory_explicit_layout
-        pub const PHYSICAL_DEVICE_WORKGROUP_MEMORY_EXPLICIT_LAYOUT_FEATURES_KHR: Self =
-            Self(1000336000);
+        pub const PHYSICAL_DEVICE_WORKGROUP_MEMORY_EXPLICIT_LAYOUT_FEATURES_KHR: Self = Self(1000336000);
 
         // VK_KHR_xcb_surface
         pub const XCB_SURFACE_CREATE_INFO_KHR: Self = Self(1000005000);
@@ -12582,26 +12126,21 @@ pub(super) mod defs {
         pub const IMAGE_VIEW_ADDRESS_PROPERTIES_NVX: Self = Self(1000030001);
 
         // VK_NVX_multiview_per_view_attributes
-        pub const PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_ATTRIBUTES_PROPERTIES_NVX: Self =
-            Self(1000097000);
+        pub const PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_ATTRIBUTES_PROPERTIES_NVX: Self = Self(1000097000);
         pub const MULTIVIEW_PER_VIEW_ATTRIBUTES_INFO_NVX: Self = Self(1000044009);
 
         // VK_NV_clip_space_w_scaling
         pub const PIPELINE_VIEWPORT_W_SCALING_STATE_CREATE_INFO_NV: Self = Self(1000087000);
 
         // VK_NV_cluster_acceleration_structure
-        pub const PHYSICAL_DEVICE_CLUSTER_ACCELERATION_STRUCTURE_FEATURES_NV: Self =
-            Self(1000569000);
-        pub const PHYSICAL_DEVICE_CLUSTER_ACCELERATION_STRUCTURE_PROPERTIES_NV: Self =
-            Self(1000569001);
-        pub const CLUSTER_ACCELERATION_STRUCTURE_CLUSTERS_BOTTOM_LEVEL_INPUT_NV: Self =
-            Self(1000569002);
+        pub const PHYSICAL_DEVICE_CLUSTER_ACCELERATION_STRUCTURE_FEATURES_NV: Self = Self(1000569000);
+        pub const PHYSICAL_DEVICE_CLUSTER_ACCELERATION_STRUCTURE_PROPERTIES_NV: Self = Self(1000569001);
+        pub const CLUSTER_ACCELERATION_STRUCTURE_CLUSTERS_BOTTOM_LEVEL_INPUT_NV: Self = Self(1000569002);
         pub const CLUSTER_ACCELERATION_STRUCTURE_TRIANGLE_CLUSTER_INPUT_NV: Self = Self(1000569003);
         pub const CLUSTER_ACCELERATION_STRUCTURE_MOVE_OBJECTS_INPUT_NV: Self = Self(1000569004);
         pub const CLUSTER_ACCELERATION_STRUCTURE_INPUT_INFO_NV: Self = Self(1000569005);
         pub const CLUSTER_ACCELERATION_STRUCTURE_COMMANDS_INFO_NV: Self = Self(1000569006);
-        pub const RAY_TRACING_PIPELINE_CLUSTER_ACCELERATION_STRUCTURE_CREATE_INFO_NV: Self =
-            Self(1000569007);
+        pub const RAY_TRACING_PIPELINE_CLUSTER_ACCELERATION_STRUCTURE_CREATE_INFO_NV: Self = Self(1000569007);
 
         // VK_NV_command_buffer_inheritance
         pub const PHYSICAL_DEVICE_COMMAND_BUFFER_INHERITANCE_FEATURES_NV: Self = Self(1000559000);
@@ -12625,8 +12164,7 @@ pub(super) mod defs {
         pub const PHYSICAL_DEVICE_COOPERATIVE_MATRIX_2_PROPERTIES_NV: Self = Self(1000593002);
 
         // VK_NV_cooperative_matrix_decode_vector
-        pub const PHYSICAL_DEVICE_COOPERATIVE_MATRIX_DECODE_VECTOR_FEATURES_NV: Self =
-            Self(1000689000);
+        pub const PHYSICAL_DEVICE_COOPERATIVE_MATRIX_DECODE_VECTOR_FEATURES_NV: Self = Self(1000689000);
 
         // VK_NV_cooperative_vector
         pub const PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV: Self = Self(1000491000);
@@ -12665,12 +12203,10 @@ pub(super) mod defs {
         pub const DEDICATED_ALLOCATION_MEMORY_ALLOCATE_INFO_NV: Self = Self(1000026002);
 
         // VK_NV_dedicated_allocation_image_aliasing
-        pub const PHYSICAL_DEVICE_DEDICATED_ALLOCATION_IMAGE_ALIASING_FEATURES_NV: Self =
-            Self(1000240000);
+        pub const PHYSICAL_DEVICE_DEDICATED_ALLOCATION_IMAGE_ALIASING_FEATURES_NV: Self = Self(1000240000);
 
         // VK_NV_descriptor_pool_overallocation
-        pub const PHYSICAL_DEVICE_DESCRIPTOR_POOL_OVERALLOCATION_FEATURES_NV: Self =
-            Self(1000546000);
+        pub const PHYSICAL_DEVICE_DESCRIPTOR_POOL_OVERALLOCATION_FEATURES_NV: Self = Self(1000546000);
 
         // VK_NV_device_diagnostic_checkpoints
         pub const CHECKPOINT_DATA_NV: Self = Self(1000206000);
@@ -12693,8 +12229,7 @@ pub(super) mod defs {
         pub const PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_FEATURES_NV: Self = Self(1000277007);
 
         // VK_NV_device_generated_commands_compute
-        pub const PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_COMPUTE_FEATURES_NV: Self =
-            Self(1000428000);
+        pub const PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_COMPUTE_FEATURES_NV: Self = Self(1000428000);
         pub const COMPUTE_PIPELINE_INDIRECT_BUFFER_INFO_NV: Self = Self(1000428001);
         pub const PIPELINE_INDIRECT_DEVICE_ADDRESS_INFO_NV: Self = Self(1000428002);
 
@@ -12704,18 +12239,15 @@ pub(super) mod defs {
         #[cfg(feature = "provisional")]
         pub const PHYSICAL_DEVICE_DISPLACEMENT_MICROMAP_PROPERTIES_NV: Self = Self(1000397001);
         #[cfg(feature = "provisional")]
-        pub const ACCELERATION_STRUCTURE_TRIANGLES_DISPLACEMENT_MICROMAP_NV: Self =
-            Self(1000397002);
+        pub const ACCELERATION_STRUCTURE_TRIANGLES_DISPLACEMENT_MICROMAP_NV: Self = Self(1000397002);
 
         // VK_NV_display_stereo
         pub const DISPLAY_SURFACE_STEREO_CREATE_INFO_NV: Self = Self(1000551000);
         pub const DISPLAY_MODE_STEREO_PROPERTIES_NV: Self = Self(1000551001);
 
         // VK_NV_extended_sparse_address_space
-        pub const PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_FEATURES_NV: Self =
-            Self(1000492000);
-        pub const PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_PROPERTIES_NV: Self =
-            Self(1000492001);
+        pub const PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_FEATURES_NV: Self = Self(1000492000);
+        pub const PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_PROPERTIES_NV: Self = Self(1000492001);
 
         // VK_NV_external_compute_queue
         pub const EXTERNAL_COMPUTE_QUEUE_DEVICE_CREATE_INFO_NV: Self = Self(1000556000);
@@ -12743,8 +12275,7 @@ pub(super) mod defs {
             Self::PHYSICAL_DEVICE_FRAGMENT_SHADER_BARYCENTRIC_FEATURES_KHR;
 
         // VK_NV_fragment_shading_rate_enums
-        pub const PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_ENUMS_PROPERTIES_NV: Self =
-            Self(1000326000);
+        pub const PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_ENUMS_PROPERTIES_NV: Self = Self(1000326000);
         pub const PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_ENUMS_FEATURES_NV: Self = Self(1000326001);
         pub const PIPELINE_FRAGMENT_SHADING_RATE_ENUM_STATE_CREATE_INFO_NV: Self = Self(1000326002);
 
@@ -12793,12 +12324,9 @@ pub(super) mod defs {
         pub const OPTICAL_FLOW_SESSION_CREATE_PRIVATE_DATA_INFO_NV: Self = Self(1000464010);
 
         // VK_NV_partitioned_acceleration_structure
-        pub const PHYSICAL_DEVICE_PARTITIONED_ACCELERATION_STRUCTURE_FEATURES_NV: Self =
-            Self(1000570000);
-        pub const PHYSICAL_DEVICE_PARTITIONED_ACCELERATION_STRUCTURE_PROPERTIES_NV: Self =
-            Self(1000570001);
-        pub const WRITE_DESCRIPTOR_SET_PARTITIONED_ACCELERATION_STRUCTURE_NV: Self =
-            Self(1000570002);
+        pub const PHYSICAL_DEVICE_PARTITIONED_ACCELERATION_STRUCTURE_FEATURES_NV: Self = Self(1000570000);
+        pub const PHYSICAL_DEVICE_PARTITIONED_ACCELERATION_STRUCTURE_PROPERTIES_NV: Self = Self(1000570001);
+        pub const WRITE_DESCRIPTOR_SET_PARTITIONED_ACCELERATION_STRUCTURE_NV: Self = Self(1000570002);
         pub const PARTITIONED_ACCELERATION_STRUCTURE_INSTANCES_INPUT_NV: Self = Self(1000570003);
         pub const BUILD_PARTITIONED_ACCELERATION_STRUCTURE_INFO_NV: Self = Self(1000570004);
         pub const PARTITIONED_ACCELERATION_STRUCTURE_FLAGS_NV: Self = Self(1000570005);
@@ -12840,16 +12368,12 @@ pub(super) mod defs {
         pub const ACCELERATION_STRUCTURE_INFO_NV: Self = Self(1000165012);
 
         // VK_NV_ray_tracing_invocation_reorder
-        pub const PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_FEATURES_NV: Self =
-            Self(1000490000);
-        pub const PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_PROPERTIES_NV: Self =
-            Self(1000490001);
+        pub const PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_FEATURES_NV: Self = Self(1000490000);
+        pub const PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_PROPERTIES_NV: Self = Self(1000490001);
 
         // VK_NV_ray_tracing_linear_swept_spheres
-        pub const PHYSICAL_DEVICE_RAY_TRACING_LINEAR_SWEPT_SPHERES_FEATURES_NV: Self =
-            Self(1000429008);
-        pub const ACCELERATION_STRUCTURE_GEOMETRY_LINEAR_SWEPT_SPHERES_DATA_NV: Self =
-            Self(1000429009);
+        pub const PHYSICAL_DEVICE_RAY_TRACING_LINEAR_SWEPT_SPHERES_FEATURES_NV: Self = Self(1000429008);
+        pub const ACCELERATION_STRUCTURE_GEOMETRY_LINEAR_SWEPT_SPHERES_DATA_NV: Self = Self(1000429009);
         pub const ACCELERATION_STRUCTURE_GEOMETRY_SPHERES_DATA_NV: Self = Self(1000429010);
 
         // VK_NV_ray_tracing_motion_blur
@@ -12862,8 +12386,7 @@ pub(super) mod defs {
 
         // VK_NV_representative_fragment_test
         pub const PHYSICAL_DEVICE_REPRESENTATIVE_FRAGMENT_TEST_FEATURES_NV: Self = Self(1000166000);
-        pub const PIPELINE_REPRESENTATIVE_FRAGMENT_TEST_STATE_CREATE_INFO_NV: Self =
-            Self(1000166001);
+        pub const PIPELINE_REPRESENTATIVE_FRAGMENT_TEST_STATE_CREATE_INFO_NV: Self = Self(1000166001);
 
         // VK_NV_scissor_exclusive
         pub const PIPELINE_VIEWPORT_EXCLUSIVE_SCISSOR_STATE_CREATE_INFO_NV: Self = Self(1000205000);
@@ -12880,12 +12403,10 @@ pub(super) mod defs {
         pub const PHYSICAL_DEVICE_SHADER_SM_BUILTINS_PROPERTIES_NV: Self = Self(1000154001);
 
         // VK_NV_shading_rate_image
-        pub const PIPELINE_VIEWPORT_SHADING_RATE_IMAGE_STATE_CREATE_INFO_NV: Self =
-            Self(1000164000);
+        pub const PIPELINE_VIEWPORT_SHADING_RATE_IMAGE_STATE_CREATE_INFO_NV: Self = Self(1000164000);
         pub const PHYSICAL_DEVICE_SHADING_RATE_IMAGE_FEATURES_NV: Self = Self(1000164001);
         pub const PHYSICAL_DEVICE_SHADING_RATE_IMAGE_PROPERTIES_NV: Self = Self(1000164002);
-        pub const PIPELINE_VIEWPORT_COARSE_SAMPLE_ORDER_STATE_CREATE_INFO_NV: Self =
-            Self(1000164005);
+        pub const PIPELINE_VIEWPORT_COARSE_SAMPLE_ORDER_STATE_CREATE_INFO_NV: Self = Self(1000164005);
 
         // VK_NV_viewport_swizzle
         pub const PIPELINE_VIEWPORT_SWIZZLE_STATE_CREATE_INFO_NV: Self = Self(1000098000);
@@ -12905,8 +12426,7 @@ pub(super) mod defs {
         pub const SURFACE_CREATE_INFO_OHOS: Self = Self(1000685000);
 
         // VK_QCOM_cooperative_matrix_conversion
-        pub const PHYSICAL_DEVICE_COOPERATIVE_MATRIX_CONVERSION_FEATURES_QCOM: Self =
-            Self(1000172000);
+        pub const PHYSICAL_DEVICE_COOPERATIVE_MATRIX_CONVERSION_FEATURES_QCOM: Self = Self(1000172000);
 
         // VK_QCOM_data_graph_model
         pub const PHYSICAL_DEVICE_DATA_GRAPH_MODEL_FEATURES_QCOM: Self = Self(1000629000);
@@ -12945,14 +12465,11 @@ pub(super) mod defs {
         pub const PHYSICAL_DEVICE_IMAGE_PROCESSING_3_FEATURES_QCOM: Self = Self(1000303000);
 
         // VK_QCOM_multiview_per_view_render_areas
-        pub const PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_RENDER_AREAS_FEATURES_QCOM: Self =
-            Self(1000510000);
-        pub const MULTIVIEW_PER_VIEW_RENDER_AREAS_RENDER_PASS_BEGIN_INFO_QCOM: Self =
-            Self(1000510001);
+        pub const PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_RENDER_AREAS_FEATURES_QCOM: Self = Self(1000510000);
+        pub const MULTIVIEW_PER_VIEW_RENDER_AREAS_RENDER_PASS_BEGIN_INFO_QCOM: Self = Self(1000510001);
 
         // VK_QCOM_multiview_per_view_viewports
-        pub const PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_VIEWPORTS_FEATURES_QCOM: Self =
-            Self(1000488000);
+        pub const PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_VIEWPORTS_FEATURES_QCOM: Self = Self(1000488000);
 
         // VK_QCOM_queue_perf_hint
         pub const PERF_HINT_INFO_QCOM: Self = Self(1000302000);
@@ -12960,18 +12477,15 @@ pub(super) mod defs {
         pub const PHYSICAL_DEVICE_QUEUE_PERF_HINT_PROPERTIES_QCOM: Self = Self(1000302002);
 
         // VK_QCOM_render_pass_transform
-        pub const COMMAND_BUFFER_INHERITANCE_RENDER_PASS_TRANSFORM_INFO_QCOM: Self =
-            Self(1000282000);
+        pub const COMMAND_BUFFER_INHERITANCE_RENDER_PASS_TRANSFORM_INFO_QCOM: Self = Self(1000282000);
         pub const RENDER_PASS_TRANSFORM_BEGIN_INFO_QCOM: Self = Self(1000282001);
 
         // VK_QCOM_rotated_copy_commands
         pub const COPY_COMMAND_TRANSFORM_INFO_QCOM: Self = Self(1000333000);
 
         // VK_QCOM_shader_multiple_wait_queues
-        pub const PHYSICAL_DEVICE_SHADER_MULTIPLE_WAIT_QUEUES_FEATURES_QCOM: Self =
-            Self(1000304000);
-        pub const PHYSICAL_DEVICE_SHADER_MULTIPLE_WAIT_QUEUES_PROPERTIES_QCOM: Self =
-            Self(1000304001);
+        pub const PHYSICAL_DEVICE_SHADER_MULTIPLE_WAIT_QUEUES_FEATURES_QCOM: Self = Self(1000304000);
+        pub const PHYSICAL_DEVICE_SHADER_MULTIPLE_WAIT_QUEUES_PROPERTIES_QCOM: Self = Self(1000304001);
 
         // VK_QCOM_tile_memory_heap
         pub const PHYSICAL_DEVICE_TILE_MEMORY_HEAP_FEATURES_QCOM: Self = Self(1000547000);
@@ -13001,8 +12515,7 @@ pub(super) mod defs {
         pub const SCREEN_BUFFER_FORMAT_PROPERTIES_QNX: Self = Self(1000529001);
         pub const IMPORT_SCREEN_BUFFER_INFO_QNX: Self = Self(1000529002);
         pub const EXTERNAL_FORMAT_QNX: Self = Self(1000529003);
-        pub const PHYSICAL_DEVICE_EXTERNAL_MEMORY_SCREEN_BUFFER_FEATURES_QNX: Self =
-            Self(1000529004);
+        pub const PHYSICAL_DEVICE_EXTERNAL_MEMORY_SCREEN_BUFFER_FEATURES_QNX: Self = Self(1000529004);
 
         // VK_QNX_screen_surface
         pub const SCREEN_SURFACE_CREATE_INFO_QNX: Self = Self(1000378000);
@@ -13012,8 +12525,7 @@ pub(super) mod defs {
         pub const AMIGO_PROFILING_SUBMIT_INFO_SEC: Self = Self(1000485001);
 
         // VK_SEC_pipeline_cache_incremental_mode
-        pub const PHYSICAL_DEVICE_PIPELINE_CACHE_INCREMENTAL_MODE_FEATURES_SEC: Self =
-            Self(1000637000);
+        pub const PHYSICAL_DEVICE_PIPELINE_CACHE_INCREMENTAL_MODE_FEATURES_SEC: Self = Self(1000637000);
 
         // VK_SEC_throttle_hint
         pub const PHYSICAL_DEVICE_THROTTLE_HINT_FEATURES_SEC: Self = Self(1000674000);
@@ -13023,38 +12535,30 @@ pub(super) mod defs {
         pub const UBM_SURFACE_CREATE_INFO_SEC: Self = Self(1000664000);
 
         // VK_VALVE_buffer_device_address_allocation_alignment
-        pub const PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_FEATURES_VALVE: Self =
-            Self(1000709000);
-        pub const PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_PROPERTIES_VALVE:
-            Self = Self(1000709001);
+        pub const PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_FEATURES_VALVE: Self = Self(1000709000);
+        pub const PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_PROPERTIES_VALVE: Self = Self(1000709001);
         pub const BUFFER_DEVICE_ADDRESS_ALIGNMENT_ALLOCATE_INFO_VALVE: Self = Self(1000709002);
 
         // VK_VALVE_descriptor_set_host_mapping
-        pub const PHYSICAL_DEVICE_DESCRIPTOR_SET_HOST_MAPPING_FEATURES_VALVE: Self =
-            Self(1000420000);
+        pub const PHYSICAL_DEVICE_DESCRIPTOR_SET_HOST_MAPPING_FEATURES_VALVE: Self = Self(1000420000);
         pub const DESCRIPTOR_SET_BINDING_REFERENCE_VALVE: Self = Self(1000420001);
         pub const DESCRIPTOR_SET_LAYOUT_HOST_MAPPING_INFO_VALVE: Self = Self(1000420002);
 
         // VK_VALVE_fragment_density_map_layered
-        pub const PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_LAYERED_FEATURES_VALVE: Self =
-            Self(1000611000);
-        pub const PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_LAYERED_PROPERTIES_VALVE: Self =
-            Self(1000611001);
+        pub const PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_LAYERED_FEATURES_VALVE: Self = Self(1000611000);
+        pub const PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_LAYERED_PROPERTIES_VALVE: Self = Self(1000611001);
         pub const PIPELINE_FRAGMENT_DENSITY_MAP_LAYERED_CREATE_INFO_VALVE: Self = Self(1000611002);
 
         // VK_VALVE_mutable_descriptor_type
         pub const PHYSICAL_DEVICE_MUTABLE_DESCRIPTOR_TYPE_FEATURES_VALVE: Self =
             Self::PHYSICAL_DEVICE_MUTABLE_DESCRIPTOR_TYPE_FEATURES_EXT;
-        pub const MUTABLE_DESCRIPTOR_TYPE_CREATE_INFO_VALVE: Self =
-            Self::MUTABLE_DESCRIPTOR_TYPE_CREATE_INFO_EXT;
+        pub const MUTABLE_DESCRIPTOR_TYPE_CREATE_INFO_VALVE: Self = Self::MUTABLE_DESCRIPTOR_TYPE_CREATE_INFO_EXT;
 
         // VK_VALVE_shader_mixed_float_dot_product
-        pub const PHYSICAL_DEVICE_SHADER_MIXED_FLOAT_DOT_PRODUCT_FEATURES_VALVE: Self =
-            Self(1000673000);
+        pub const PHYSICAL_DEVICE_SHADER_MIXED_FLOAT_DOT_PRODUCT_FEATURES_VALVE: Self = Self(1000673000);
 
         // VK_VALVE_video_encode_rgb_conversion
-        pub const PHYSICAL_DEVICE_VIDEO_ENCODE_RGB_CONVERSION_FEATURES_VALVE: Self =
-            Self(1000390000);
+        pub const PHYSICAL_DEVICE_VIDEO_ENCODE_RGB_CONVERSION_FEATURES_VALVE: Self = Self(1000390000);
         pub const VIDEO_ENCODE_RGB_CONVERSION_CAPABILITIES_VALVE: Self = Self(1000390001);
         pub const VIDEO_ENCODE_PROFILE_RGB_CONVERSION_INFO_VALVE: Self = Self(1000390002);
         pub const VIDEO_ENCODE_SESSION_RGB_CONVERSION_CREATE_INFO_VALVE: Self = Self(1000390003);
@@ -13125,8 +12629,7 @@ pub(super) mod defs {
         pub const PHYSICAL_DEVICE_MULTIVIEW_FEATURES: Self = Self(1000053001);
         pub const PHYSICAL_DEVICE_MULTIVIEW_PROPERTIES: Self = Self(1000053002);
         pub const PHYSICAL_DEVICE_SHADER_DRAW_PARAMETERS_FEATURES: Self = Self(1000063000);
-        pub const PHYSICAL_DEVICE_VARIABLE_POINTER_FEATURES: Self =
-            Self::PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES;
+        pub const PHYSICAL_DEVICE_VARIABLE_POINTER_FEATURES: Self = Self::PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES;
         pub const PHYSICAL_DEVICE_SHADER_DRAW_PARAMETER_FEATURES: Self =
             Self::PHYSICAL_DEVICE_SHADER_DRAW_PARAMETERS_FEATURES;
 
@@ -13210,11 +12713,9 @@ pub(super) mod defs {
         pub const DEVICE_IMAGE_MEMORY_REQUIREMENTS: Self = Self(1000413003);
         pub const PIPELINE_CREATION_FEEDBACK_CREATE_INFO: Self = Self(1000192000);
         pub const PHYSICAL_DEVICE_SHADER_TERMINATE_INVOCATION_FEATURES: Self = Self(1000215000);
-        pub const PHYSICAL_DEVICE_SHADER_DEMOTE_TO_HELPER_INVOCATION_FEATURES: Self =
-            Self(1000276000);
+        pub const PHYSICAL_DEVICE_SHADER_DEMOTE_TO_HELPER_INVOCATION_FEATURES: Self = Self(1000276000);
         pub const PHYSICAL_DEVICE_PIPELINE_CREATION_CACHE_CONTROL_FEATURES: Self = Self(1000297000);
-        pub const PHYSICAL_DEVICE_ZERO_INITIALIZE_WORKGROUP_MEMORY_FEATURES: Self =
-            Self(1000325000);
+        pub const PHYSICAL_DEVICE_ZERO_INITIALIZE_WORKGROUP_MEMORY_FEATURES: Self = Self(1000325000);
         pub const PHYSICAL_DEVICE_IMAGE_ROBUSTNESS_FEATURES: Self = Self(1000335000);
         pub const PHYSICAL_DEVICE_SUBGROUP_SIZE_CONTROL_PROPERTIES: Self = Self(1000225000);
         pub const PIPELINE_SHADER_STAGE_REQUIRED_SUBGROUP_SIZE_CREATE_INFO: Self = Self(1000225001);
@@ -13294,1292 +12795,2370 @@ pub(super) mod defs {
     impl fmt::Debug for StructureType {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             let name = match *self {
-Self::APPLICATION_INFO => Some("APPLICATION_INFO"),
-Self::INSTANCE_CREATE_INFO => Some("INSTANCE_CREATE_INFO"),
-Self::DEVICE_QUEUE_CREATE_INFO => Some("DEVICE_QUEUE_CREATE_INFO"),
-Self::DEVICE_CREATE_INFO => Some("DEVICE_CREATE_INFO"),
-Self::SUBMIT_INFO => Some("SUBMIT_INFO"),
-Self::MEMORY_ALLOCATE_INFO => Some("MEMORY_ALLOCATE_INFO"),
-Self::MAPPED_MEMORY_RANGE => Some("MAPPED_MEMORY_RANGE"),
-Self::BIND_SPARSE_INFO => Some("BIND_SPARSE_INFO"),
-Self::FENCE_CREATE_INFO => Some("FENCE_CREATE_INFO"),
-Self::SEMAPHORE_CREATE_INFO => Some("SEMAPHORE_CREATE_INFO"),
-Self::EVENT_CREATE_INFO => Some("EVENT_CREATE_INFO"),
-Self::QUERY_POOL_CREATE_INFO => Some("QUERY_POOL_CREATE_INFO"),
-Self::BUFFER_CREATE_INFO => Some("BUFFER_CREATE_INFO"),
-Self::BUFFER_VIEW_CREATE_INFO => Some("BUFFER_VIEW_CREATE_INFO"),
-Self::IMAGE_CREATE_INFO => Some("IMAGE_CREATE_INFO"),
-Self::IMAGE_VIEW_CREATE_INFO => Some("IMAGE_VIEW_CREATE_INFO"),
-Self::SHADER_MODULE_CREATE_INFO => Some("SHADER_MODULE_CREATE_INFO"),
-Self::PIPELINE_CACHE_CREATE_INFO => Some("PIPELINE_CACHE_CREATE_INFO"),
-Self::PIPELINE_SHADER_STAGE_CREATE_INFO => Some("PIPELINE_SHADER_STAGE_CREATE_INFO"),
-Self::PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO => Some("PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO"),
-Self::PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO => Some("PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO"),
-Self::PIPELINE_TESSELLATION_STATE_CREATE_INFO => Some("PIPELINE_TESSELLATION_STATE_CREATE_INFO"),
-Self::PIPELINE_VIEWPORT_STATE_CREATE_INFO => Some("PIPELINE_VIEWPORT_STATE_CREATE_INFO"),
-Self::PIPELINE_RASTERIZATION_STATE_CREATE_INFO => Some("PIPELINE_RASTERIZATION_STATE_CREATE_INFO"),
-Self::PIPELINE_MULTISAMPLE_STATE_CREATE_INFO => Some("PIPELINE_MULTISAMPLE_STATE_CREATE_INFO"),
-Self::PIPELINE_DEPTH_STENCIL_STATE_CREATE_INFO => Some("PIPELINE_DEPTH_STENCIL_STATE_CREATE_INFO"),
-Self::PIPELINE_COLOR_BLEND_STATE_CREATE_INFO => Some("PIPELINE_COLOR_BLEND_STATE_CREATE_INFO"),
-Self::PIPELINE_DYNAMIC_STATE_CREATE_INFO => Some("PIPELINE_DYNAMIC_STATE_CREATE_INFO"),
-Self::GRAPHICS_PIPELINE_CREATE_INFO => Some("GRAPHICS_PIPELINE_CREATE_INFO"),
-Self::COMPUTE_PIPELINE_CREATE_INFO => Some("COMPUTE_PIPELINE_CREATE_INFO"),
-Self::PIPELINE_LAYOUT_CREATE_INFO => Some("PIPELINE_LAYOUT_CREATE_INFO"),
-Self::SAMPLER_CREATE_INFO => Some("SAMPLER_CREATE_INFO"),
-Self::DESCRIPTOR_SET_LAYOUT_CREATE_INFO => Some("DESCRIPTOR_SET_LAYOUT_CREATE_INFO"),
-Self::DESCRIPTOR_POOL_CREATE_INFO => Some("DESCRIPTOR_POOL_CREATE_INFO"),
-Self::DESCRIPTOR_SET_ALLOCATE_INFO => Some("DESCRIPTOR_SET_ALLOCATE_INFO"),
-Self::WRITE_DESCRIPTOR_SET => Some("WRITE_DESCRIPTOR_SET"),
-Self::COPY_DESCRIPTOR_SET => Some("COPY_DESCRIPTOR_SET"),
-Self::FRAMEBUFFER_CREATE_INFO => Some("FRAMEBUFFER_CREATE_INFO"),
-Self::RENDER_PASS_CREATE_INFO => Some("RENDER_PASS_CREATE_INFO"),
-Self::COMMAND_POOL_CREATE_INFO => Some("COMMAND_POOL_CREATE_INFO"),
-Self::COMMAND_BUFFER_ALLOCATE_INFO => Some("COMMAND_BUFFER_ALLOCATE_INFO"),
-Self::COMMAND_BUFFER_INHERITANCE_INFO => Some("COMMAND_BUFFER_INHERITANCE_INFO"),
-Self::COMMAND_BUFFER_BEGIN_INFO => Some("COMMAND_BUFFER_BEGIN_INFO"),
-Self::RENDER_PASS_BEGIN_INFO => Some("RENDER_PASS_BEGIN_INFO"),
-Self::BUFFER_MEMORY_BARRIER => Some("BUFFER_MEMORY_BARRIER"),
-Self::IMAGE_MEMORY_BARRIER => Some("IMAGE_MEMORY_BARRIER"),
-Self::MEMORY_BARRIER => Some("MEMORY_BARRIER"),
-Self::LOADER_INSTANCE_CREATE_INFO => Some("LOADER_INSTANCE_CREATE_INFO"),
-Self::LOADER_DEVICE_CREATE_INFO => Some("LOADER_DEVICE_CREATE_INFO"),
-#[cfg(feature = "provisional")]
-Self::PHYSICAL_DEVICE_DENSE_GEOMETRY_FORMAT_FEATURES_AMDX => Some("PHYSICAL_DEVICE_DENSE_GEOMETRY_FORMAT_FEATURES_AMDX"),
-#[cfg(feature = "provisional")]
-Self::ACCELERATION_STRUCTURE_DENSE_GEOMETRY_FORMAT_TRIANGLES_DATA_AMDX => Some("ACCELERATION_STRUCTURE_DENSE_GEOMETRY_FORMAT_TRIANGLES_DATA_AMDX"),
-#[cfg(feature = "provisional")]
-Self::PHYSICAL_DEVICE_SHADER_ENQUEUE_FEATURES_AMDX => Some("PHYSICAL_DEVICE_SHADER_ENQUEUE_FEATURES_AMDX"),
-#[cfg(feature = "provisional")]
-Self::PHYSICAL_DEVICE_SHADER_ENQUEUE_PROPERTIES_AMDX => Some("PHYSICAL_DEVICE_SHADER_ENQUEUE_PROPERTIES_AMDX"),
-#[cfg(feature = "provisional")]
-Self::EXECUTION_GRAPH_PIPELINE_SCRATCH_SIZE_AMDX => Some("EXECUTION_GRAPH_PIPELINE_SCRATCH_SIZE_AMDX"),
-#[cfg(feature = "provisional")]
-Self::EXECUTION_GRAPH_PIPELINE_CREATE_INFO_AMDX => Some("EXECUTION_GRAPH_PIPELINE_CREATE_INFO_AMDX"),
-#[cfg(feature = "provisional")]
-Self::PIPELINE_SHADER_STAGE_NODE_CREATE_INFO_AMDX => Some("PIPELINE_SHADER_STAGE_NODE_CREATE_INFO_AMDX"),
-Self::PHYSICAL_DEVICE_ANTI_LAG_FEATURES_AMD => Some("PHYSICAL_DEVICE_ANTI_LAG_FEATURES_AMD"),
-Self::ANTI_LAG_DATA_AMD => Some("ANTI_LAG_DATA_AMD"),
-Self::ANTI_LAG_PRESENTATION_INFO_AMD => Some("ANTI_LAG_PRESENTATION_INFO_AMD"),
-Self::PHYSICAL_DEVICE_COHERENT_MEMORY_FEATURES_AMD => Some("PHYSICAL_DEVICE_COHERENT_MEMORY_FEATURES_AMD"),
-Self::DISPLAY_NATIVE_HDR_SURFACE_CAPABILITIES_AMD => Some("DISPLAY_NATIVE_HDR_SURFACE_CAPABILITIES_AMD"),
-Self::SWAPCHAIN_DISPLAY_NATIVE_HDR_CREATE_INFO_AMD => Some("SWAPCHAIN_DISPLAY_NATIVE_HDR_CREATE_INFO_AMD"),
-Self::PHYSICAL_DEVICE_GPA_FEATURES_AMD => Some("PHYSICAL_DEVICE_GPA_FEATURES_AMD"),
-Self::PHYSICAL_DEVICE_GPA_PROPERTIES_AMD => Some("PHYSICAL_DEVICE_GPA_PROPERTIES_AMD"),
-Self::GPA_SAMPLE_BEGIN_INFO_AMD => Some("GPA_SAMPLE_BEGIN_INFO_AMD"),
-Self::GPA_SESSION_CREATE_INFO_AMD => Some("GPA_SESSION_CREATE_INFO_AMD"),
-Self::GPA_DEVICE_CLOCK_MODE_INFO_AMD => Some("GPA_DEVICE_CLOCK_MODE_INFO_AMD"),
-Self::PHYSICAL_DEVICE_GPA_PROPERTIES_2_AMD => Some("PHYSICAL_DEVICE_GPA_PROPERTIES_2_AMD"),
-Self::GPA_DEVICE_GET_CLOCK_INFO_AMD => Some("GPA_DEVICE_GET_CLOCK_INFO_AMD"),
-Self::DEVICE_MEMORY_OVERALLOCATION_CREATE_INFO_AMD => Some("DEVICE_MEMORY_OVERALLOCATION_CREATE_INFO_AMD"),
-Self::ATTACHMENT_SAMPLE_COUNT_INFO_AMD => Some("ATTACHMENT_SAMPLE_COUNT_INFO_AMD"),
-Self::PIPELINE_COMPILER_CONTROL_CREATE_INFO_AMD => Some("PIPELINE_COMPILER_CONTROL_CREATE_INFO_AMD"),
-Self::PIPELINE_RASTERIZATION_STATE_RASTERIZATION_ORDER_AMD => Some("PIPELINE_RASTERIZATION_STATE_RASTERIZATION_ORDER_AMD"),
-Self::PHYSICAL_DEVICE_SHADER_CORE_PROPERTIES_AMD => Some("PHYSICAL_DEVICE_SHADER_CORE_PROPERTIES_AMD"),
-Self::PHYSICAL_DEVICE_SHADER_CORE_PROPERTIES_2_AMD => Some("PHYSICAL_DEVICE_SHADER_CORE_PROPERTIES_2_AMD"),
-Self::PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_AMD => Some("PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_AMD"),
-Self::TEXTURE_LOD_GATHER_FORMAT_PROPERTIES_AMD => Some("TEXTURE_LOD_GATHER_FORMAT_PROPERTIES_AMD"),
-Self::PHYSICAL_DEVICE_EXTERNAL_FORMAT_RESOLVE_FEATURES_ANDROID => Some("PHYSICAL_DEVICE_EXTERNAL_FORMAT_RESOLVE_FEATURES_ANDROID"),
-Self::PHYSICAL_DEVICE_EXTERNAL_FORMAT_RESOLVE_PROPERTIES_ANDROID => Some("PHYSICAL_DEVICE_EXTERNAL_FORMAT_RESOLVE_PROPERTIES_ANDROID"),
-Self::ANDROID_HARDWARE_BUFFER_FORMAT_RESOLVE_PROPERTIES_ANDROID => Some("ANDROID_HARDWARE_BUFFER_FORMAT_RESOLVE_PROPERTIES_ANDROID"),
-Self::ANDROID_HARDWARE_BUFFER_USAGE_ANDROID => Some("ANDROID_HARDWARE_BUFFER_USAGE_ANDROID"),
-Self::ANDROID_HARDWARE_BUFFER_PROPERTIES_ANDROID => Some("ANDROID_HARDWARE_BUFFER_PROPERTIES_ANDROID"),
-Self::ANDROID_HARDWARE_BUFFER_FORMAT_PROPERTIES_ANDROID => Some("ANDROID_HARDWARE_BUFFER_FORMAT_PROPERTIES_ANDROID"),
-Self::IMPORT_ANDROID_HARDWARE_BUFFER_INFO_ANDROID => Some("IMPORT_ANDROID_HARDWARE_BUFFER_INFO_ANDROID"),
-Self::MEMORY_GET_ANDROID_HARDWARE_BUFFER_INFO_ANDROID => Some("MEMORY_GET_ANDROID_HARDWARE_BUFFER_INFO_ANDROID"),
-Self::EXTERNAL_FORMAT_ANDROID => Some("EXTERNAL_FORMAT_ANDROID"),
-Self::ANDROID_HARDWARE_BUFFER_FORMAT_PROPERTIES_2_ANDROID => Some("ANDROID_HARDWARE_BUFFER_FORMAT_PROPERTIES_2_ANDROID"),
-Self::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_LAYOUTS_FEATURES_ARM => Some("PHYSICAL_DEVICE_COOPERATIVE_MATRIX_LAYOUTS_FEATURES_ARM"),
-Self::DATA_GRAPH_PIPELINE_CREATE_INFO_ARM => Some("DATA_GRAPH_PIPELINE_CREATE_INFO_ARM"),
-Self::DATA_GRAPH_PIPELINE_SESSION_CREATE_INFO_ARM => Some("DATA_GRAPH_PIPELINE_SESSION_CREATE_INFO_ARM"),
-Self::DATA_GRAPH_PIPELINE_RESOURCE_INFO_ARM => Some("DATA_GRAPH_PIPELINE_RESOURCE_INFO_ARM"),
-Self::DATA_GRAPH_PIPELINE_CONSTANT_ARM => Some("DATA_GRAPH_PIPELINE_CONSTANT_ARM"),
-Self::DATA_GRAPH_PIPELINE_SESSION_MEMORY_REQUIREMENTS_INFO_ARM => Some("DATA_GRAPH_PIPELINE_SESSION_MEMORY_REQUIREMENTS_INFO_ARM"),
-Self::BIND_DATA_GRAPH_PIPELINE_SESSION_MEMORY_INFO_ARM => Some("BIND_DATA_GRAPH_PIPELINE_SESSION_MEMORY_INFO_ARM"),
-Self::PHYSICAL_DEVICE_DATA_GRAPH_FEATURES_ARM => Some("PHYSICAL_DEVICE_DATA_GRAPH_FEATURES_ARM"),
-Self::DATA_GRAPH_PIPELINE_SHADER_MODULE_CREATE_INFO_ARM => Some("DATA_GRAPH_PIPELINE_SHADER_MODULE_CREATE_INFO_ARM"),
-Self::DATA_GRAPH_PIPELINE_PROPERTY_QUERY_RESULT_ARM => Some("DATA_GRAPH_PIPELINE_PROPERTY_QUERY_RESULT_ARM"),
-Self::DATA_GRAPH_PIPELINE_INFO_ARM => Some("DATA_GRAPH_PIPELINE_INFO_ARM"),
-Self::DATA_GRAPH_PIPELINE_COMPILER_CONTROL_CREATE_INFO_ARM => Some("DATA_GRAPH_PIPELINE_COMPILER_CONTROL_CREATE_INFO_ARM"),
-Self::DATA_GRAPH_PIPELINE_SESSION_BIND_POINT_REQUIREMENTS_INFO_ARM => Some("DATA_GRAPH_PIPELINE_SESSION_BIND_POINT_REQUIREMENTS_INFO_ARM"),
-Self::DATA_GRAPH_PIPELINE_SESSION_BIND_POINT_REQUIREMENT_ARM => Some("DATA_GRAPH_PIPELINE_SESSION_BIND_POINT_REQUIREMENT_ARM"),
-Self::DATA_GRAPH_PIPELINE_IDENTIFIER_CREATE_INFO_ARM => Some("DATA_GRAPH_PIPELINE_IDENTIFIER_CREATE_INFO_ARM"),
-Self::DATA_GRAPH_PIPELINE_DISPATCH_INFO_ARM => Some("DATA_GRAPH_PIPELINE_DISPATCH_INFO_ARM"),
-Self::DATA_GRAPH_PROCESSING_ENGINE_CREATE_INFO_ARM => Some("DATA_GRAPH_PROCESSING_ENGINE_CREATE_INFO_ARM"),
-Self::QUEUE_FAMILY_DATA_GRAPH_PROCESSING_ENGINE_PROPERTIES_ARM => Some("QUEUE_FAMILY_DATA_GRAPH_PROCESSING_ENGINE_PROPERTIES_ARM"),
-Self::QUEUE_FAMILY_DATA_GRAPH_PROPERTIES_ARM => Some("QUEUE_FAMILY_DATA_GRAPH_PROPERTIES_ARM"),
-Self::PHYSICAL_DEVICE_QUEUE_FAMILY_DATA_GRAPH_PROCESSING_ENGINE_INFO_ARM => Some("PHYSICAL_DEVICE_QUEUE_FAMILY_DATA_GRAPH_PROCESSING_ENGINE_INFO_ARM"),
-Self::DATA_GRAPH_PIPELINE_CONSTANT_TENSOR_SEMI_STRUCTURED_SPARSITY_INFO_ARM => Some("DATA_GRAPH_PIPELINE_CONSTANT_TENSOR_SEMI_STRUCTURED_SPARSITY_INFO_ARM"),
-Self::QUEUE_FAMILY_DATA_GRAPH_TOSA_PROPERTIES_ARM => Some("QUEUE_FAMILY_DATA_GRAPH_TOSA_PROPERTIES_ARM"),
-Self::DATA_GRAPH_PIPELINE_NEURAL_STATISTICS_CREATE_INFO_ARM => Some("DATA_GRAPH_PIPELINE_NEURAL_STATISTICS_CREATE_INFO_ARM"),
-Self::DATA_GRAPH_PIPELINE_SESSION_NEURAL_STATISTICS_CREATE_INFO_ARM => Some("DATA_GRAPH_PIPELINE_SESSION_NEURAL_STATISTICS_CREATE_INFO_ARM"),
-Self::PHYSICAL_DEVICE_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_FEATURES_ARM => Some("PHYSICAL_DEVICE_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_FEATURES_ARM"),
-Self::PHYSICAL_DEVICE_DATA_GRAPH_OPTICAL_FLOW_FEATURES_ARM => Some("PHYSICAL_DEVICE_DATA_GRAPH_OPTICAL_FLOW_FEATURES_ARM"),
-Self::QUEUE_FAMILY_DATA_GRAPH_OPTICAL_FLOW_PROPERTIES_ARM => Some("QUEUE_FAMILY_DATA_GRAPH_OPTICAL_FLOW_PROPERTIES_ARM"),
-Self::DATA_GRAPH_OPTICAL_FLOW_IMAGE_FORMAT_INFO_ARM => Some("DATA_GRAPH_OPTICAL_FLOW_IMAGE_FORMAT_INFO_ARM"),
-Self::DATA_GRAPH_OPTICAL_FLOW_IMAGE_FORMAT_PROPERTIES_ARM => Some("DATA_GRAPH_OPTICAL_FLOW_IMAGE_FORMAT_PROPERTIES_ARM"),
-Self::DATA_GRAPH_PIPELINE_OPTICAL_FLOW_DISPATCH_INFO_ARM => Some("DATA_GRAPH_PIPELINE_OPTICAL_FLOW_DISPATCH_INFO_ARM"),
-Self::DATA_GRAPH_PIPELINE_OPTICAL_FLOW_CREATE_INFO_ARM => Some("DATA_GRAPH_PIPELINE_OPTICAL_FLOW_CREATE_INFO_ARM"),
-Self::DATA_GRAPH_PIPELINE_RESOURCE_INFO_IMAGE_LAYOUT_ARM => Some("DATA_GRAPH_PIPELINE_RESOURCE_INFO_IMAGE_LAYOUT_ARM"),
-Self::DATA_GRAPH_PIPELINE_SINGLE_NODE_CREATE_INFO_ARM => Some("DATA_GRAPH_PIPELINE_SINGLE_NODE_CREATE_INFO_ARM"),
-Self::DATA_GRAPH_PIPELINE_SINGLE_NODE_CONNECTION_ARM => Some("DATA_GRAPH_PIPELINE_SINGLE_NODE_CONNECTION_ARM"),
-Self::PHYSICAL_DEVICE_FORMAT_PACK_FEATURES_ARM => Some("PHYSICAL_DEVICE_FORMAT_PACK_FEATURES_ARM"),
-Self::PHYSICAL_DEVICE_PERFORMANCE_COUNTERS_BY_REGION_FEATURES_ARM => Some("PHYSICAL_DEVICE_PERFORMANCE_COUNTERS_BY_REGION_FEATURES_ARM"),
-Self::PHYSICAL_DEVICE_PERFORMANCE_COUNTERS_BY_REGION_PROPERTIES_ARM => Some("PHYSICAL_DEVICE_PERFORMANCE_COUNTERS_BY_REGION_PROPERTIES_ARM"),
-Self::PERFORMANCE_COUNTER_ARM => Some("PERFORMANCE_COUNTER_ARM"),
-Self::PERFORMANCE_COUNTER_DESCRIPTION_ARM => Some("PERFORMANCE_COUNTER_DESCRIPTION_ARM"),
-Self::RENDER_PASS_PERFORMANCE_COUNTERS_BY_REGION_BEGIN_INFO_ARM => Some("RENDER_PASS_PERFORMANCE_COUNTERS_BY_REGION_BEGIN_INFO_ARM"),
-Self::PHYSICAL_DEVICE_PIPELINE_OPACITY_MICROMAP_FEATURES_ARM => Some("PHYSICAL_DEVICE_PIPELINE_OPACITY_MICROMAP_FEATURES_ARM"),
-Self::PHYSICAL_DEVICE_RENDER_PASS_STRIPED_FEATURES_ARM => Some("PHYSICAL_DEVICE_RENDER_PASS_STRIPED_FEATURES_ARM"),
-Self::PHYSICAL_DEVICE_RENDER_PASS_STRIPED_PROPERTIES_ARM => Some("PHYSICAL_DEVICE_RENDER_PASS_STRIPED_PROPERTIES_ARM"),
-Self::RENDER_PASS_STRIPE_BEGIN_INFO_ARM => Some("RENDER_PASS_STRIPE_BEGIN_INFO_ARM"),
-Self::RENDER_PASS_STRIPE_INFO_ARM => Some("RENDER_PASS_STRIPE_INFO_ARM"),
-Self::RENDER_PASS_STRIPE_SUBMIT_INFO_ARM => Some("RENDER_PASS_STRIPE_SUBMIT_INFO_ARM"),
-Self::DEVICE_QUEUE_SHADER_CORE_CONTROL_CREATE_INFO_ARM => Some("DEVICE_QUEUE_SHADER_CORE_CONTROL_CREATE_INFO_ARM"),
-Self::PHYSICAL_DEVICE_SCHEDULING_CONTROLS_FEATURES_ARM => Some("PHYSICAL_DEVICE_SCHEDULING_CONTROLS_FEATURES_ARM"),
-Self::PHYSICAL_DEVICE_SCHEDULING_CONTROLS_PROPERTIES_ARM => Some("PHYSICAL_DEVICE_SCHEDULING_CONTROLS_PROPERTIES_ARM"),
-Self::DISPATCH_PARAMETERS_ARM => Some("DISPATCH_PARAMETERS_ARM"),
-Self::PHYSICAL_DEVICE_SCHEDULING_CONTROLS_DISPATCH_PARAMETERS_PROPERTIES_ARM => Some("PHYSICAL_DEVICE_SCHEDULING_CONTROLS_DISPATCH_PARAMETERS_PROPERTIES_ARM"),
-Self::PHYSICAL_DEVICE_SHADER_CORE_BUILTINS_FEATURES_ARM => Some("PHYSICAL_DEVICE_SHADER_CORE_BUILTINS_FEATURES_ARM"),
-Self::PHYSICAL_DEVICE_SHADER_CORE_BUILTINS_PROPERTIES_ARM => Some("PHYSICAL_DEVICE_SHADER_CORE_BUILTINS_PROPERTIES_ARM"),
-Self::PHYSICAL_DEVICE_SHADER_CORE_PROPERTIES_ARM => Some("PHYSICAL_DEVICE_SHADER_CORE_PROPERTIES_ARM"),
-Self::PHYSICAL_DEVICE_SHADER_INSTRUMENTATION_FEATURES_ARM => Some("PHYSICAL_DEVICE_SHADER_INSTRUMENTATION_FEATURES_ARM"),
-Self::PHYSICAL_DEVICE_SHADER_INSTRUMENTATION_PROPERTIES_ARM => Some("PHYSICAL_DEVICE_SHADER_INSTRUMENTATION_PROPERTIES_ARM"),
-Self::SHADER_INSTRUMENTATION_CREATE_INFO_ARM => Some("SHADER_INSTRUMENTATION_CREATE_INFO_ARM"),
-Self::SHADER_INSTRUMENTATION_METRIC_DESCRIPTION_ARM => Some("SHADER_INSTRUMENTATION_METRIC_DESCRIPTION_ARM"),
-Self::TENSOR_EXPLICIT_TILING_FORMAT_PROPERTIES_ARM => Some("TENSOR_EXPLICIT_TILING_FORMAT_PROPERTIES_ARM"),
-Self::TENSOR_ROLLING_BACKING_CREATE_INFO_ARM => Some("TENSOR_ROLLING_BACKING_CREATE_INFO_ARM"),
-Self::TENSOR_CREATE_INFO_ARM => Some("TENSOR_CREATE_INFO_ARM"),
-Self::TENSOR_VIEW_CREATE_INFO_ARM => Some("TENSOR_VIEW_CREATE_INFO_ARM"),
-Self::BIND_TENSOR_MEMORY_INFO_ARM => Some("BIND_TENSOR_MEMORY_INFO_ARM"),
-Self::WRITE_DESCRIPTOR_SET_TENSOR_ARM => Some("WRITE_DESCRIPTOR_SET_TENSOR_ARM"),
-Self::PHYSICAL_DEVICE_TENSOR_PROPERTIES_ARM => Some("PHYSICAL_DEVICE_TENSOR_PROPERTIES_ARM"),
-Self::TENSOR_FORMAT_PROPERTIES_ARM => Some("TENSOR_FORMAT_PROPERTIES_ARM"),
-Self::TENSOR_DESCRIPTION_ARM => Some("TENSOR_DESCRIPTION_ARM"),
-Self::TENSOR_MEMORY_REQUIREMENTS_INFO_ARM => Some("TENSOR_MEMORY_REQUIREMENTS_INFO_ARM"),
-Self::TENSOR_MEMORY_BARRIER_ARM => Some("TENSOR_MEMORY_BARRIER_ARM"),
-Self::PHYSICAL_DEVICE_TENSOR_FEATURES_ARM => Some("PHYSICAL_DEVICE_TENSOR_FEATURES_ARM"),
-Self::DEVICE_TENSOR_MEMORY_REQUIREMENTS_ARM => Some("DEVICE_TENSOR_MEMORY_REQUIREMENTS_ARM"),
-Self::COPY_TENSOR_INFO_ARM => Some("COPY_TENSOR_INFO_ARM"),
-Self::TENSOR_COPY_ARM => Some("TENSOR_COPY_ARM"),
-Self::TENSOR_DEPENDENCY_INFO_ARM => Some("TENSOR_DEPENDENCY_INFO_ARM"),
-Self::MEMORY_DEDICATED_ALLOCATE_INFO_TENSOR_ARM => Some("MEMORY_DEDICATED_ALLOCATE_INFO_TENSOR_ARM"),
-Self::PHYSICAL_DEVICE_EXTERNAL_TENSOR_INFO_ARM => Some("PHYSICAL_DEVICE_EXTERNAL_TENSOR_INFO_ARM"),
-Self::EXTERNAL_TENSOR_PROPERTIES_ARM => Some("EXTERNAL_TENSOR_PROPERTIES_ARM"),
-Self::EXTERNAL_MEMORY_TENSOR_CREATE_INFO_ARM => Some("EXTERNAL_MEMORY_TENSOR_CREATE_INFO_ARM"),
-Self::PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_TENSOR_FEATURES_ARM => Some("PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_TENSOR_FEATURES_ARM"),
-Self::PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_TENSOR_PROPERTIES_ARM => Some("PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_TENSOR_PROPERTIES_ARM"),
-Self::DESCRIPTOR_GET_TENSOR_INFO_ARM => Some("DESCRIPTOR_GET_TENSOR_INFO_ARM"),
-Self::TENSOR_CAPTURE_DESCRIPTOR_DATA_INFO_ARM => Some("TENSOR_CAPTURE_DESCRIPTOR_DATA_INFO_ARM"),
-Self::TENSOR_VIEW_CAPTURE_DESCRIPTOR_DATA_INFO_ARM => Some("TENSOR_VIEW_CAPTURE_DESCRIPTOR_DATA_INFO_ARM"),
-Self::FRAME_BOUNDARY_TENSORS_ARM => Some("FRAME_BOUNDARY_TENSORS_ARM"),
-Self::PHYSICAL_DEVICE_4444_FORMATS_FEATURES_EXT => Some("PHYSICAL_DEVICE_4444_FORMATS_FEATURES_EXT"),
-Self::IMAGE_VIEW_ASTC_DECODE_MODE_EXT => Some("IMAGE_VIEW_ASTC_DECODE_MODE_EXT"),
-Self::PHYSICAL_DEVICE_ASTC_DECODE_FEATURES_EXT => Some("PHYSICAL_DEVICE_ASTC_DECODE_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_ATTACHMENT_FEEDBACK_LOOP_DYNAMIC_STATE_FEATURES_EXT => Some("PHYSICAL_DEVICE_ATTACHMENT_FEEDBACK_LOOP_DYNAMIC_STATE_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_ATTACHMENT_FEEDBACK_LOOP_LAYOUT_FEATURES_EXT => Some("PHYSICAL_DEVICE_ATTACHMENT_FEEDBACK_LOOP_LAYOUT_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_FEATURES_EXT => Some("PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_PROPERTIES_EXT"),
-Self::PIPELINE_COLOR_BLEND_ADVANCED_STATE_CREATE_INFO_EXT => Some("PIPELINE_COLOR_BLEND_ADVANCED_STATE_CREATE_INFO_EXT"),
-Self::PHYSICAL_DEVICE_BORDER_COLOR_SWIZZLE_FEATURES_EXT => Some("PHYSICAL_DEVICE_BORDER_COLOR_SWIZZLE_FEATURES_EXT"),
-Self::SAMPLER_BORDER_COLOR_COMPONENT_MAPPING_CREATE_INFO_EXT => Some("SAMPLER_BORDER_COLOR_COMPONENT_MAPPING_CREATE_INFO_EXT"),
-Self::PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES_EXT => Some("PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES_EXT"),
-Self::BUFFER_DEVICE_ADDRESS_CREATE_INFO_EXT => Some("BUFFER_DEVICE_ADDRESS_CREATE_INFO_EXT"),
-Self::PHYSICAL_DEVICE_COLOR_WRITE_ENABLE_FEATURES_EXT => Some("PHYSICAL_DEVICE_COLOR_WRITE_ENABLE_FEATURES_EXT"),
-Self::PIPELINE_COLOR_WRITE_CREATE_INFO_EXT => Some("PIPELINE_COLOR_WRITE_CREATE_INFO_EXT"),
-Self::COMMAND_BUFFER_INHERITANCE_CONDITIONAL_RENDERING_INFO_EXT => Some("COMMAND_BUFFER_INHERITANCE_CONDITIONAL_RENDERING_INFO_EXT"),
-Self::PHYSICAL_DEVICE_CONDITIONAL_RENDERING_FEATURES_EXT => Some("PHYSICAL_DEVICE_CONDITIONAL_RENDERING_FEATURES_EXT"),
-Self::CONDITIONAL_RENDERING_BEGIN_INFO_EXT => Some("CONDITIONAL_RENDERING_BEGIN_INFO_EXT"),
-Self::PHYSICAL_DEVICE_CONSERVATIVE_RASTERIZATION_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_CONSERVATIVE_RASTERIZATION_PROPERTIES_EXT"),
-Self::PIPELINE_RASTERIZATION_CONSERVATIVE_STATE_CREATE_INFO_EXT => Some("PIPELINE_RASTERIZATION_CONSERVATIVE_STATE_CREATE_INFO_EXT"),
-Self::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_MAINTENANCE_1_FEATURES_EXT => Some("PHYSICAL_DEVICE_COOPERATIVE_MATRIX_MAINTENANCE_1_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_INFO_2_EXT => Some("PHYSICAL_DEVICE_COOPERATIVE_MATRIX_INFO_2_EXT"),
-Self::COOPERATIVE_MATRIX_PROPERTIES_2_EXT => Some("COOPERATIVE_MATRIX_PROPERTIES_2_EXT"),
-Self::SAMPLER_CUSTOM_BORDER_COLOR_CREATE_INFO_EXT => Some("SAMPLER_CUSTOM_BORDER_COLOR_CREATE_INFO_EXT"),
-Self::PHYSICAL_DEVICE_CUSTOM_BORDER_COLOR_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_CUSTOM_BORDER_COLOR_PROPERTIES_EXT"),
-Self::PHYSICAL_DEVICE_CUSTOM_BORDER_COLOR_FEATURES_EXT => Some("PHYSICAL_DEVICE_CUSTOM_BORDER_COLOR_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_CUSTOM_RESOLVE_FEATURES_EXT => Some("PHYSICAL_DEVICE_CUSTOM_RESOLVE_FEATURES_EXT"),
-Self::BEGIN_CUSTOM_RESOLVE_INFO_EXT => Some("BEGIN_CUSTOM_RESOLVE_INFO_EXT"),
-Self::CUSTOM_RESOLVE_CREATE_INFO_EXT => Some("CUSTOM_RESOLVE_CREATE_INFO_EXT"),
-Self::DEBUG_MARKER_OBJECT_NAME_INFO_EXT => Some("DEBUG_MARKER_OBJECT_NAME_INFO_EXT"),
-Self::DEBUG_MARKER_OBJECT_TAG_INFO_EXT => Some("DEBUG_MARKER_OBJECT_TAG_INFO_EXT"),
-Self::DEBUG_MARKER_MARKER_INFO_EXT => Some("DEBUG_MARKER_MARKER_INFO_EXT"),
-Self::DEBUG_REPORT_CALLBACK_CREATE_INFO_EXT => Some("DEBUG_REPORT_CALLBACK_CREATE_INFO_EXT"),
-Self::DEBUG_UTILS_OBJECT_NAME_INFO_EXT => Some("DEBUG_UTILS_OBJECT_NAME_INFO_EXT"),
-Self::DEBUG_UTILS_OBJECT_TAG_INFO_EXT => Some("DEBUG_UTILS_OBJECT_TAG_INFO_EXT"),
-Self::DEBUG_UTILS_LABEL_EXT => Some("DEBUG_UTILS_LABEL_EXT"),
-Self::DEBUG_UTILS_MESSENGER_CALLBACK_DATA_EXT => Some("DEBUG_UTILS_MESSENGER_CALLBACK_DATA_EXT"),
-Self::DEBUG_UTILS_MESSENGER_CREATE_INFO_EXT => Some("DEBUG_UTILS_MESSENGER_CREATE_INFO_EXT"),
-Self::PHYSICAL_DEVICE_DEPTH_BIAS_CONTROL_FEATURES_EXT => Some("PHYSICAL_DEVICE_DEPTH_BIAS_CONTROL_FEATURES_EXT"),
-Self::DEPTH_BIAS_INFO_EXT => Some("DEPTH_BIAS_INFO_EXT"),
-Self::DEPTH_BIAS_REPRESENTATION_INFO_EXT => Some("DEPTH_BIAS_REPRESENTATION_INFO_EXT"),
-Self::PHYSICAL_DEVICE_DEPTH_CLAMP_CONTROL_FEATURES_EXT => Some("PHYSICAL_DEVICE_DEPTH_CLAMP_CONTROL_FEATURES_EXT"),
-Self::PIPELINE_VIEWPORT_DEPTH_CLAMP_CONTROL_CREATE_INFO_EXT => Some("PIPELINE_VIEWPORT_DEPTH_CLAMP_CONTROL_CREATE_INFO_EXT"),
-Self::PHYSICAL_DEVICE_DEPTH_CLIP_CONTROL_FEATURES_EXT => Some("PHYSICAL_DEVICE_DEPTH_CLIP_CONTROL_FEATURES_EXT"),
-Self::PIPELINE_VIEWPORT_DEPTH_CLIP_CONTROL_CREATE_INFO_EXT => Some("PIPELINE_VIEWPORT_DEPTH_CLIP_CONTROL_CREATE_INFO_EXT"),
-Self::PHYSICAL_DEVICE_DEPTH_CLIP_ENABLE_FEATURES_EXT => Some("PHYSICAL_DEVICE_DEPTH_CLIP_ENABLE_FEATURES_EXT"),
-Self::PIPELINE_RASTERIZATION_DEPTH_CLIP_STATE_CREATE_INFO_EXT => Some("PIPELINE_RASTERIZATION_DEPTH_CLIP_STATE_CREATE_INFO_EXT"),
-Self::PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_PROPERTIES_EXT"),
-Self::PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_DENSITY_MAP_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_DENSITY_MAP_PROPERTIES_EXT"),
-Self::PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_FEATURES_EXT => Some("PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_FEATURES_EXT"),
-Self::DESCRIPTOR_ADDRESS_INFO_EXT => Some("DESCRIPTOR_ADDRESS_INFO_EXT"),
-Self::DESCRIPTOR_GET_INFO_EXT => Some("DESCRIPTOR_GET_INFO_EXT"),
-Self::BUFFER_CAPTURE_DESCRIPTOR_DATA_INFO_EXT => Some("BUFFER_CAPTURE_DESCRIPTOR_DATA_INFO_EXT"),
-Self::IMAGE_CAPTURE_DESCRIPTOR_DATA_INFO_EXT => Some("IMAGE_CAPTURE_DESCRIPTOR_DATA_INFO_EXT"),
-Self::IMAGE_VIEW_CAPTURE_DESCRIPTOR_DATA_INFO_EXT => Some("IMAGE_VIEW_CAPTURE_DESCRIPTOR_DATA_INFO_EXT"),
-Self::SAMPLER_CAPTURE_DESCRIPTOR_DATA_INFO_EXT => Some("SAMPLER_CAPTURE_DESCRIPTOR_DATA_INFO_EXT"),
-Self::OPAQUE_CAPTURE_DESCRIPTOR_DATA_CREATE_INFO_EXT => Some("OPAQUE_CAPTURE_DESCRIPTOR_DATA_CREATE_INFO_EXT"),
-Self::DESCRIPTOR_BUFFER_BINDING_INFO_EXT => Some("DESCRIPTOR_BUFFER_BINDING_INFO_EXT"),
-Self::DESCRIPTOR_BUFFER_BINDING_PUSH_DESCRIPTOR_BUFFER_HANDLE_EXT => Some("DESCRIPTOR_BUFFER_BINDING_PUSH_DESCRIPTOR_BUFFER_HANDLE_EXT"),
-Self::ACCELERATION_STRUCTURE_CAPTURE_DESCRIPTOR_DATA_INFO_EXT => Some("ACCELERATION_STRUCTURE_CAPTURE_DESCRIPTOR_DATA_INFO_EXT"),
-Self::TEXEL_BUFFER_DESCRIPTOR_INFO_EXT => Some("TEXEL_BUFFER_DESCRIPTOR_INFO_EXT"),
-Self::IMAGE_DESCRIPTOR_INFO_EXT => Some("IMAGE_DESCRIPTOR_INFO_EXT"),
-Self::RESOURCE_DESCRIPTOR_INFO_EXT => Some("RESOURCE_DESCRIPTOR_INFO_EXT"),
-Self::BIND_HEAP_INFO_EXT => Some("BIND_HEAP_INFO_EXT"),
-Self::PUSH_DATA_INFO_EXT => Some("PUSH_DATA_INFO_EXT"),
-Self::DESCRIPTOR_SET_AND_BINDING_MAPPING_EXT => Some("DESCRIPTOR_SET_AND_BINDING_MAPPING_EXT"),
-Self::SHADER_DESCRIPTOR_SET_AND_BINDING_MAPPING_INFO_EXT => Some("SHADER_DESCRIPTOR_SET_AND_BINDING_MAPPING_INFO_EXT"),
-Self::OPAQUE_CAPTURE_DATA_CREATE_INFO_EXT => Some("OPAQUE_CAPTURE_DATA_CREATE_INFO_EXT"),
-Self::PHYSICAL_DEVICE_DESCRIPTOR_HEAP_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_DESCRIPTOR_HEAP_PROPERTIES_EXT"),
-Self::PHYSICAL_DEVICE_DESCRIPTOR_HEAP_FEATURES_EXT => Some("PHYSICAL_DEVICE_DESCRIPTOR_HEAP_FEATURES_EXT"),
-Self::COMMAND_BUFFER_INHERITANCE_DESCRIPTOR_HEAP_INFO_EXT => Some("COMMAND_BUFFER_INHERITANCE_DESCRIPTOR_HEAP_INFO_EXT"),
-Self::SAMPLER_CUSTOM_BORDER_COLOR_INDEX_CREATE_INFO_EXT => Some("SAMPLER_CUSTOM_BORDER_COLOR_INDEX_CREATE_INFO_EXT"),
-Self::INDIRECT_COMMANDS_LAYOUT_PUSH_DATA_TOKEN_NV => Some("INDIRECT_COMMANDS_LAYOUT_PUSH_DATA_TOKEN_NV"),
-Self::SUBSAMPLED_IMAGE_FORMAT_PROPERTIES_EXT => Some("SUBSAMPLED_IMAGE_FORMAT_PROPERTIES_EXT"),
-Self::PHYSICAL_DEVICE_DESCRIPTOR_HEAP_TENSOR_PROPERTIES_ARM => Some("PHYSICAL_DEVICE_DESCRIPTOR_HEAP_TENSOR_PROPERTIES_ARM"),
-Self::PHYSICAL_DEVICE_ADDRESS_BINDING_REPORT_FEATURES_EXT => Some("PHYSICAL_DEVICE_ADDRESS_BINDING_REPORT_FEATURES_EXT"),
-Self::DEVICE_ADDRESS_BINDING_CALLBACK_DATA_EXT => Some("DEVICE_ADDRESS_BINDING_CALLBACK_DATA_EXT"),
-Self::PHYSICAL_DEVICE_FAULT_FEATURES_EXT => Some("PHYSICAL_DEVICE_FAULT_FEATURES_EXT"),
-Self::DEVICE_FAULT_COUNTS_EXT => Some("DEVICE_FAULT_COUNTS_EXT"),
-Self::DEVICE_FAULT_INFO_EXT => Some("DEVICE_FAULT_INFO_EXT"),
-Self::PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_FEATURES_EXT => Some("PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_PROPERTIES_EXT"),
-Self::GENERATED_COMMANDS_MEMORY_REQUIREMENTS_INFO_EXT => Some("GENERATED_COMMANDS_MEMORY_REQUIREMENTS_INFO_EXT"),
-Self::INDIRECT_EXECUTION_SET_CREATE_INFO_EXT => Some("INDIRECT_EXECUTION_SET_CREATE_INFO_EXT"),
-Self::GENERATED_COMMANDS_INFO_EXT => Some("GENERATED_COMMANDS_INFO_EXT"),
-Self::INDIRECT_COMMANDS_LAYOUT_CREATE_INFO_EXT => Some("INDIRECT_COMMANDS_LAYOUT_CREATE_INFO_EXT"),
-Self::INDIRECT_COMMANDS_LAYOUT_TOKEN_EXT => Some("INDIRECT_COMMANDS_LAYOUT_TOKEN_EXT"),
-Self::WRITE_INDIRECT_EXECUTION_SET_PIPELINE_EXT => Some("WRITE_INDIRECT_EXECUTION_SET_PIPELINE_EXT"),
-Self::WRITE_INDIRECT_EXECUTION_SET_SHADER_EXT => Some("WRITE_INDIRECT_EXECUTION_SET_SHADER_EXT"),
-Self::INDIRECT_EXECUTION_SET_PIPELINE_INFO_EXT => Some("INDIRECT_EXECUTION_SET_PIPELINE_INFO_EXT"),
-Self::INDIRECT_EXECUTION_SET_SHADER_INFO_EXT => Some("INDIRECT_EXECUTION_SET_SHADER_INFO_EXT"),
-Self::INDIRECT_EXECUTION_SET_SHADER_LAYOUT_INFO_EXT => Some("INDIRECT_EXECUTION_SET_SHADER_LAYOUT_INFO_EXT"),
-Self::GENERATED_COMMANDS_PIPELINE_INFO_EXT => Some("GENERATED_COMMANDS_PIPELINE_INFO_EXT"),
-Self::GENERATED_COMMANDS_SHADER_INFO_EXT => Some("GENERATED_COMMANDS_SHADER_INFO_EXT"),
-Self::PHYSICAL_DEVICE_DEVICE_MEMORY_REPORT_FEATURES_EXT => Some("PHYSICAL_DEVICE_DEVICE_MEMORY_REPORT_FEATURES_EXT"),
-Self::DEVICE_DEVICE_MEMORY_REPORT_CREATE_INFO_EXT => Some("DEVICE_DEVICE_MEMORY_REPORT_CREATE_INFO_EXT"),
-Self::DEVICE_MEMORY_REPORT_CALLBACK_DATA_EXT => Some("DEVICE_MEMORY_REPORT_CALLBACK_DATA_EXT"),
-Self::DIRECTFB_SURFACE_CREATE_INFO_EXT => Some("DIRECTFB_SURFACE_CREATE_INFO_EXT"),
-Self::PHYSICAL_DEVICE_DISCARD_RECTANGLE_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_DISCARD_RECTANGLE_PROPERTIES_EXT"),
-Self::PIPELINE_DISCARD_RECTANGLE_STATE_CREATE_INFO_EXT => Some("PIPELINE_DISCARD_RECTANGLE_STATE_CREATE_INFO_EXT"),
-Self::DISPLAY_POWER_INFO_EXT => Some("DISPLAY_POWER_INFO_EXT"),
-Self::DEVICE_EVENT_INFO_EXT => Some("DEVICE_EVENT_INFO_EXT"),
-Self::DISPLAY_EVENT_INFO_EXT => Some("DISPLAY_EVENT_INFO_EXT"),
-Self::SWAPCHAIN_COUNTER_CREATE_INFO_EXT => Some("SWAPCHAIN_COUNTER_CREATE_INFO_EXT"),
-Self::SURFACE_CAPABILITIES_2_EXT => Some("SURFACE_CAPABILITIES_2_EXT"),
-Self::PHYSICAL_DEVICE_DYNAMIC_RENDERING_UNUSED_ATTACHMENTS_FEATURES_EXT => Some("PHYSICAL_DEVICE_DYNAMIC_RENDERING_UNUSED_ATTACHMENTS_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_FEATURES_EXT => Some("PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_2_FEATURES_EXT => Some("PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_2_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_3_FEATURES_EXT => Some("PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_3_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_3_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_3_PROPERTIES_EXT"),
-Self::EXTERNAL_MEMORY_ACQUIRE_UNMODIFIED_EXT => Some("EXTERNAL_MEMORY_ACQUIRE_UNMODIFIED_EXT"),
-Self::IMPORT_MEMORY_HOST_POINTER_INFO_EXT => Some("IMPORT_MEMORY_HOST_POINTER_INFO_EXT"),
-Self::MEMORY_HOST_POINTER_PROPERTIES_EXT => Some("MEMORY_HOST_POINTER_PROPERTIES_EXT"),
-Self::PHYSICAL_DEVICE_EXTERNAL_MEMORY_HOST_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_EXTERNAL_MEMORY_HOST_PROPERTIES_EXT"),
-Self::IMPORT_MEMORY_METAL_HANDLE_INFO_EXT => Some("IMPORT_MEMORY_METAL_HANDLE_INFO_EXT"),
-Self::MEMORY_METAL_HANDLE_PROPERTIES_EXT => Some("MEMORY_METAL_HANDLE_PROPERTIES_EXT"),
-Self::MEMORY_GET_METAL_HANDLE_INFO_EXT => Some("MEMORY_GET_METAL_HANDLE_INFO_EXT"),
-Self::PHYSICAL_DEVICE_IMAGE_VIEW_IMAGE_FORMAT_INFO_EXT => Some("PHYSICAL_DEVICE_IMAGE_VIEW_IMAGE_FORMAT_INFO_EXT"),
-Self::FILTER_CUBIC_IMAGE_VIEW_IMAGE_FORMAT_PROPERTIES_EXT => Some("FILTER_CUBIC_IMAGE_VIEW_IMAGE_FORMAT_PROPERTIES_EXT"),
-Self::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_FEATURES_EXT => Some("PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_PROPERTIES_EXT"),
-Self::RENDER_PASS_FRAGMENT_DENSITY_MAP_CREATE_INFO_EXT => Some("RENDER_PASS_FRAGMENT_DENSITY_MAP_CREATE_INFO_EXT"),
-Self::RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT_INFO_EXT => Some("RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT_INFO_EXT"),
-Self::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_2_FEATURES_EXT => Some("PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_2_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_2_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_2_PROPERTIES_EXT"),
-Self::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_OFFSET_FEATURES_EXT => Some("PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_OFFSET_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_OFFSET_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_OFFSET_PROPERTIES_EXT"),
-Self::RENDER_PASS_FRAGMENT_DENSITY_MAP_OFFSET_END_INFO_EXT => Some("RENDER_PASS_FRAGMENT_DENSITY_MAP_OFFSET_END_INFO_EXT"),
-Self::PHYSICAL_DEVICE_FRAGMENT_SHADER_INTERLOCK_FEATURES_EXT => Some("PHYSICAL_DEVICE_FRAGMENT_SHADER_INTERLOCK_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_FRAME_BOUNDARY_FEATURES_EXT => Some("PHYSICAL_DEVICE_FRAME_BOUNDARY_FEATURES_EXT"),
-Self::FRAME_BOUNDARY_EXT => Some("FRAME_BOUNDARY_EXT"),
-Self::SURFACE_FULL_SCREEN_EXCLUSIVE_INFO_EXT => Some("SURFACE_FULL_SCREEN_EXCLUSIVE_INFO_EXT"),
-Self::SURFACE_CAPABILITIES_FULL_SCREEN_EXCLUSIVE_EXT => Some("SURFACE_CAPABILITIES_FULL_SCREEN_EXCLUSIVE_EXT"),
-Self::SURFACE_FULL_SCREEN_EXCLUSIVE_WIN32_INFO_EXT => Some("SURFACE_FULL_SCREEN_EXCLUSIVE_WIN32_INFO_EXT"),
-Self::PHYSICAL_DEVICE_GRAPHICS_PIPELINE_LIBRARY_FEATURES_EXT => Some("PHYSICAL_DEVICE_GRAPHICS_PIPELINE_LIBRARY_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_GRAPHICS_PIPELINE_LIBRARY_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_GRAPHICS_PIPELINE_LIBRARY_PROPERTIES_EXT"),
-Self::GRAPHICS_PIPELINE_LIBRARY_CREATE_INFO_EXT => Some("GRAPHICS_PIPELINE_LIBRARY_CREATE_INFO_EXT"),
-Self::HDR_METADATA_EXT => Some("HDR_METADATA_EXT"),
-Self::HEADLESS_SURFACE_CREATE_INFO_EXT => Some("HEADLESS_SURFACE_CREATE_INFO_EXT"),
-Self::PHYSICAL_DEVICE_IMAGE_2D_VIEW_OF_3D_FEATURES_EXT => Some("PHYSICAL_DEVICE_IMAGE_2D_VIEW_OF_3D_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_IMAGE_COMPRESSION_CONTROL_FEATURES_EXT => Some("PHYSICAL_DEVICE_IMAGE_COMPRESSION_CONTROL_FEATURES_EXT"),
-Self::IMAGE_COMPRESSION_CONTROL_EXT => Some("IMAGE_COMPRESSION_CONTROL_EXT"),
-Self::IMAGE_COMPRESSION_PROPERTIES_EXT => Some("IMAGE_COMPRESSION_PROPERTIES_EXT"),
-Self::PHYSICAL_DEVICE_IMAGE_COMPRESSION_CONTROL_SWAPCHAIN_FEATURES_EXT => Some("PHYSICAL_DEVICE_IMAGE_COMPRESSION_CONTROL_SWAPCHAIN_FEATURES_EXT"),
-Self::DRM_FORMAT_MODIFIER_PROPERTIES_LIST_EXT => Some("DRM_FORMAT_MODIFIER_PROPERTIES_LIST_EXT"),
-Self::PHYSICAL_DEVICE_IMAGE_DRM_FORMAT_MODIFIER_INFO_EXT => Some("PHYSICAL_DEVICE_IMAGE_DRM_FORMAT_MODIFIER_INFO_EXT"),
-Self::IMAGE_DRM_FORMAT_MODIFIER_LIST_CREATE_INFO_EXT => Some("IMAGE_DRM_FORMAT_MODIFIER_LIST_CREATE_INFO_EXT"),
-Self::IMAGE_DRM_FORMAT_MODIFIER_EXPLICIT_CREATE_INFO_EXT => Some("IMAGE_DRM_FORMAT_MODIFIER_EXPLICIT_CREATE_INFO_EXT"),
-Self::IMAGE_DRM_FORMAT_MODIFIER_PROPERTIES_EXT => Some("IMAGE_DRM_FORMAT_MODIFIER_PROPERTIES_EXT"),
-Self::DRM_FORMAT_MODIFIER_PROPERTIES_LIST_2_EXT => Some("DRM_FORMAT_MODIFIER_PROPERTIES_LIST_2_EXT"),
-Self::PHYSICAL_DEVICE_IMAGE_SLICED_VIEW_OF_3D_FEATURES_EXT => Some("PHYSICAL_DEVICE_IMAGE_SLICED_VIEW_OF_3D_FEATURES_EXT"),
-Self::IMAGE_VIEW_SLICED_CREATE_INFO_EXT => Some("IMAGE_VIEW_SLICED_CREATE_INFO_EXT"),
-Self::PHYSICAL_DEVICE_IMAGE_TILING_CONTROL_FEATURES_EXT => Some("PHYSICAL_DEVICE_IMAGE_TILING_CONTROL_FEATURES_EXT"),
-Self::IMAGE_TILING_CONTROL_CREATE_INFO_EXT => Some("IMAGE_TILING_CONTROL_CREATE_INFO_EXT"),
-Self::PHYSICAL_DEVICE_IMAGE_VIEW_MIN_LOD_FEATURES_EXT => Some("PHYSICAL_DEVICE_IMAGE_VIEW_MIN_LOD_FEATURES_EXT"),
-Self::IMAGE_VIEW_MIN_LOD_CREATE_INFO_EXT => Some("IMAGE_VIEW_MIN_LOD_CREATE_INFO_EXT"),
-Self::LAYER_SETTINGS_CREATE_INFO_EXT => Some("LAYER_SETTINGS_CREATE_INFO_EXT"),
-Self::PHYSICAL_DEVICE_LEGACY_DITHERING_FEATURES_EXT => Some("PHYSICAL_DEVICE_LEGACY_DITHERING_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_LEGACY_VERTEX_ATTRIBUTES_FEATURES_EXT => Some("PHYSICAL_DEVICE_LEGACY_VERTEX_ATTRIBUTES_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_LEGACY_VERTEX_ATTRIBUTES_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_LEGACY_VERTEX_ATTRIBUTES_PROPERTIES_EXT"),
-Self::PHYSICAL_DEVICE_MAP_MEMORY_PLACED_FEATURES_EXT => Some("PHYSICAL_DEVICE_MAP_MEMORY_PLACED_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_MAP_MEMORY_PLACED_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_MAP_MEMORY_PLACED_PROPERTIES_EXT"),
-Self::MEMORY_MAP_PLACED_INFO_EXT => Some("MEMORY_MAP_PLACED_INFO_EXT"),
-Self::PHYSICAL_DEVICE_MEMORY_BUDGET_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_MEMORY_BUDGET_PROPERTIES_EXT"),
-Self::PHYSICAL_DEVICE_MEMORY_DECOMPRESSION_FEATURES_EXT => Some("PHYSICAL_DEVICE_MEMORY_DECOMPRESSION_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_MEMORY_DECOMPRESSION_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_MEMORY_DECOMPRESSION_PROPERTIES_EXT"),
-Self::DECOMPRESS_MEMORY_INFO_EXT => Some("DECOMPRESS_MEMORY_INFO_EXT"),
-Self::PHYSICAL_DEVICE_MEMORY_PRIORITY_FEATURES_EXT => Some("PHYSICAL_DEVICE_MEMORY_PRIORITY_FEATURES_EXT"),
-Self::MEMORY_PRIORITY_ALLOCATE_INFO_EXT => Some("MEMORY_PRIORITY_ALLOCATE_INFO_EXT"),
-Self::PHYSICAL_DEVICE_MESH_SHADER_FEATURES_EXT => Some("PHYSICAL_DEVICE_MESH_SHADER_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_MESH_SHADER_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_MESH_SHADER_PROPERTIES_EXT"),
-Self::EXPORT_METAL_OBJECT_CREATE_INFO_EXT => Some("EXPORT_METAL_OBJECT_CREATE_INFO_EXT"),
-Self::EXPORT_METAL_OBJECTS_INFO_EXT => Some("EXPORT_METAL_OBJECTS_INFO_EXT"),
-Self::EXPORT_METAL_DEVICE_INFO_EXT => Some("EXPORT_METAL_DEVICE_INFO_EXT"),
-Self::EXPORT_METAL_COMMAND_QUEUE_INFO_EXT => Some("EXPORT_METAL_COMMAND_QUEUE_INFO_EXT"),
-Self::EXPORT_METAL_BUFFER_INFO_EXT => Some("EXPORT_METAL_BUFFER_INFO_EXT"),
-Self::IMPORT_METAL_BUFFER_INFO_EXT => Some("IMPORT_METAL_BUFFER_INFO_EXT"),
-Self::EXPORT_METAL_TEXTURE_INFO_EXT => Some("EXPORT_METAL_TEXTURE_INFO_EXT"),
-Self::IMPORT_METAL_TEXTURE_INFO_EXT => Some("IMPORT_METAL_TEXTURE_INFO_EXT"),
-Self::EXPORT_METAL_IO_SURFACE_INFO_EXT => Some("EXPORT_METAL_IO_SURFACE_INFO_EXT"),
-Self::IMPORT_METAL_IO_SURFACE_INFO_EXT => Some("IMPORT_METAL_IO_SURFACE_INFO_EXT"),
-Self::EXPORT_METAL_SHARED_EVENT_INFO_EXT => Some("EXPORT_METAL_SHARED_EVENT_INFO_EXT"),
-Self::IMPORT_METAL_SHARED_EVENT_INFO_EXT => Some("IMPORT_METAL_SHARED_EVENT_INFO_EXT"),
-Self::METAL_SURFACE_CREATE_INFO_EXT => Some("METAL_SURFACE_CREATE_INFO_EXT"),
-Self::PHYSICAL_DEVICE_MULTI_DRAW_FEATURES_EXT => Some("PHYSICAL_DEVICE_MULTI_DRAW_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_MULTI_DRAW_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_MULTI_DRAW_PROPERTIES_EXT"),
-Self::PHYSICAL_DEVICE_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_FEATURES_EXT => Some("PHYSICAL_DEVICE_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_FEATURES_EXT"),
-Self::SUBPASS_RESOLVE_PERFORMANCE_QUERY_EXT => Some("SUBPASS_RESOLVE_PERFORMANCE_QUERY_EXT"),
-Self::MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_INFO_EXT => Some("MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_INFO_EXT"),
-Self::PHYSICAL_DEVICE_MULTISAMPLED_RENDER_TO_SWAPCHAIN_FEATURES_EXT => Some("PHYSICAL_DEVICE_MULTISAMPLED_RENDER_TO_SWAPCHAIN_FEATURES_EXT"),
-Self::SWAPCHAIN_FLAGS_SURFACE_CAPABILITIES_EXT => Some("SWAPCHAIN_FLAGS_SURFACE_CAPABILITIES_EXT"),
-Self::PHYSICAL_DEVICE_MUTABLE_DESCRIPTOR_TYPE_FEATURES_EXT => Some("PHYSICAL_DEVICE_MUTABLE_DESCRIPTOR_TYPE_FEATURES_EXT"),
-Self::MUTABLE_DESCRIPTOR_TYPE_CREATE_INFO_EXT => Some("MUTABLE_DESCRIPTOR_TYPE_CREATE_INFO_EXT"),
-Self::PHYSICAL_DEVICE_NESTED_COMMAND_BUFFER_FEATURES_EXT => Some("PHYSICAL_DEVICE_NESTED_COMMAND_BUFFER_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_NESTED_COMMAND_BUFFER_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_NESTED_COMMAND_BUFFER_PROPERTIES_EXT"),
-Self::PHYSICAL_DEVICE_NON_SEAMLESS_CUBE_MAP_FEATURES_EXT => Some("PHYSICAL_DEVICE_NON_SEAMLESS_CUBE_MAP_FEATURES_EXT"),
-Self::MICROMAP_BUILD_INFO_EXT => Some("MICROMAP_BUILD_INFO_EXT"),
-Self::MICROMAP_VERSION_INFO_EXT => Some("MICROMAP_VERSION_INFO_EXT"),
-Self::COPY_MICROMAP_INFO_EXT => Some("COPY_MICROMAP_INFO_EXT"),
-Self::COPY_MICROMAP_TO_MEMORY_INFO_EXT => Some("COPY_MICROMAP_TO_MEMORY_INFO_EXT"),
-Self::COPY_MEMORY_TO_MICROMAP_INFO_EXT => Some("COPY_MEMORY_TO_MICROMAP_INFO_EXT"),
-Self::PHYSICAL_DEVICE_OPACITY_MICROMAP_FEATURES_EXT => Some("PHYSICAL_DEVICE_OPACITY_MICROMAP_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_OPACITY_MICROMAP_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_OPACITY_MICROMAP_PROPERTIES_EXT"),
-Self::MICROMAP_CREATE_INFO_EXT => Some("MICROMAP_CREATE_INFO_EXT"),
-Self::MICROMAP_BUILD_SIZES_INFO_EXT => Some("MICROMAP_BUILD_SIZES_INFO_EXT"),
-Self::ACCELERATION_STRUCTURE_TRIANGLES_OPACITY_MICROMAP_EXT => Some("ACCELERATION_STRUCTURE_TRIANGLES_OPACITY_MICROMAP_EXT"),
-Self::PHYSICAL_DEVICE_PAGEABLE_DEVICE_LOCAL_MEMORY_FEATURES_EXT => Some("PHYSICAL_DEVICE_PAGEABLE_DEVICE_LOCAL_MEMORY_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_PCI_BUS_INFO_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_PCI_BUS_INFO_PROPERTIES_EXT"),
-Self::PHYSICAL_DEVICE_DRM_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_DRM_PROPERTIES_EXT"),
-Self::PIPELINE_PROPERTIES_IDENTIFIER_EXT => Some("PIPELINE_PROPERTIES_IDENTIFIER_EXT"),
-Self::PHYSICAL_DEVICE_PIPELINE_PROPERTIES_FEATURES_EXT => Some("PHYSICAL_DEVICE_PIPELINE_PROPERTIES_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_PRESENT_TIMING_FEATURES_EXT => Some("PHYSICAL_DEVICE_PRESENT_TIMING_FEATURES_EXT"),
-Self::SWAPCHAIN_TIMING_PROPERTIES_EXT => Some("SWAPCHAIN_TIMING_PROPERTIES_EXT"),
-Self::SWAPCHAIN_TIME_DOMAIN_PROPERTIES_EXT => Some("SWAPCHAIN_TIME_DOMAIN_PROPERTIES_EXT"),
-Self::PRESENT_TIMINGS_INFO_EXT => Some("PRESENT_TIMINGS_INFO_EXT"),
-Self::PRESENT_TIMING_INFO_EXT => Some("PRESENT_TIMING_INFO_EXT"),
-Self::PAST_PRESENTATION_TIMING_INFO_EXT => Some("PAST_PRESENTATION_TIMING_INFO_EXT"),
-Self::PAST_PRESENTATION_TIMING_PROPERTIES_EXT => Some("PAST_PRESENTATION_TIMING_PROPERTIES_EXT"),
-Self::PAST_PRESENTATION_TIMING_EXT => Some("PAST_PRESENTATION_TIMING_EXT"),
-Self::PRESENT_TIMING_SURFACE_CAPABILITIES_EXT => Some("PRESENT_TIMING_SURFACE_CAPABILITIES_EXT"),
-Self::SWAPCHAIN_CALIBRATED_TIMESTAMP_INFO_EXT => Some("SWAPCHAIN_CALIBRATED_TIMESTAMP_INFO_EXT"),
-Self::PHYSICAL_DEVICE_PRIMITIVE_RESTART_INDEX_FEATURES_EXT => Some("PHYSICAL_DEVICE_PRIMITIVE_RESTART_INDEX_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_PRIMITIVE_TOPOLOGY_LIST_RESTART_FEATURES_EXT => Some("PHYSICAL_DEVICE_PRIMITIVE_TOPOLOGY_LIST_RESTART_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_PRIMITIVES_GENERATED_QUERY_FEATURES_EXT => Some("PHYSICAL_DEVICE_PRIMITIVES_GENERATED_QUERY_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_PROVOKING_VERTEX_FEATURES_EXT => Some("PHYSICAL_DEVICE_PROVOKING_VERTEX_FEATURES_EXT"),
-Self::PIPELINE_RASTERIZATION_PROVOKING_VERTEX_STATE_CREATE_INFO_EXT => Some("PIPELINE_RASTERIZATION_PROVOKING_VERTEX_STATE_CREATE_INFO_EXT"),
-Self::PHYSICAL_DEVICE_PROVOKING_VERTEX_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_PROVOKING_VERTEX_PROPERTIES_EXT"),
-Self::PHYSICAL_DEVICE_RASTERIZATION_ORDER_ATTACHMENT_ACCESS_FEATURES_EXT => Some("PHYSICAL_DEVICE_RASTERIZATION_ORDER_ATTACHMENT_ACCESS_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_FEATURES_EXT => Some("PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_PROPERTIES_EXT"),
-Self::PHYSICAL_DEVICE_RGBA10X6_FORMATS_FEATURES_EXT => Some("PHYSICAL_DEVICE_RGBA10X6_FORMATS_FEATURES_EXT"),
-Self::SAMPLE_LOCATIONS_INFO_EXT => Some("SAMPLE_LOCATIONS_INFO_EXT"),
-Self::RENDER_PASS_SAMPLE_LOCATIONS_BEGIN_INFO_EXT => Some("RENDER_PASS_SAMPLE_LOCATIONS_BEGIN_INFO_EXT"),
-Self::PIPELINE_SAMPLE_LOCATIONS_STATE_CREATE_INFO_EXT => Some("PIPELINE_SAMPLE_LOCATIONS_STATE_CREATE_INFO_EXT"),
-Self::PHYSICAL_DEVICE_SAMPLE_LOCATIONS_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_SAMPLE_LOCATIONS_PROPERTIES_EXT"),
-Self::MULTISAMPLE_PROPERTIES_EXT => Some("MULTISAMPLE_PROPERTIES_EXT"),
-Self::PHYSICAL_DEVICE_SHADER_64_BIT_INDEXING_FEATURES_EXT => Some("PHYSICAL_DEVICE_SHADER_64_BIT_INDEXING_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT_FEATURES_EXT => Some("PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT_2_FEATURES_EXT => Some("PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT_2_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_SHADER_FLOAT8_FEATURES_EXT => Some("PHYSICAL_DEVICE_SHADER_FLOAT8_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_SHADER_IMAGE_ATOMIC_INT64_FEATURES_EXT => Some("PHYSICAL_DEVICE_SHADER_IMAGE_ATOMIC_INT64_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_SHADER_LONG_VECTOR_FEATURES_EXT => Some("PHYSICAL_DEVICE_SHADER_LONG_VECTOR_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_SHADER_LONG_VECTOR_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_SHADER_LONG_VECTOR_PROPERTIES_EXT"),
-Self::PHYSICAL_DEVICE_SHADER_MODULE_IDENTIFIER_FEATURES_EXT => Some("PHYSICAL_DEVICE_SHADER_MODULE_IDENTIFIER_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_SHADER_MODULE_IDENTIFIER_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_SHADER_MODULE_IDENTIFIER_PROPERTIES_EXT"),
-Self::PIPELINE_SHADER_STAGE_MODULE_IDENTIFIER_CREATE_INFO_EXT => Some("PIPELINE_SHADER_STAGE_MODULE_IDENTIFIER_CREATE_INFO_EXT"),
-Self::SHADER_MODULE_IDENTIFIER_EXT => Some("SHADER_MODULE_IDENTIFIER_EXT"),
-Self::PHYSICAL_DEVICE_SHADER_OBJECT_FEATURES_EXT => Some("PHYSICAL_DEVICE_SHADER_OBJECT_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_SHADER_OBJECT_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_SHADER_OBJECT_PROPERTIES_EXT"),
-Self::SHADER_CREATE_INFO_EXT => Some("SHADER_CREATE_INFO_EXT"),
-Self::VERTEX_INPUT_BINDING_DESCRIPTION_2_EXT => Some("VERTEX_INPUT_BINDING_DESCRIPTION_2_EXT"),
-Self::VERTEX_INPUT_ATTRIBUTE_DESCRIPTION_2_EXT => Some("VERTEX_INPUT_ATTRIBUTE_DESCRIPTION_2_EXT"),
-Self::PHYSICAL_DEVICE_SHADER_OCP_MICROSCALING_TYPES_FEATURES_EXT => Some("PHYSICAL_DEVICE_SHADER_OCP_MICROSCALING_TYPES_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_SHADER_REPLICATED_COMPOSITES_FEATURES_EXT => Some("PHYSICAL_DEVICE_SHADER_REPLICATED_COMPOSITES_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_SHADER_SPLIT_BARRIER_FEATURES_EXT => Some("PHYSICAL_DEVICE_SHADER_SPLIT_BARRIER_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_SHADER_SPLIT_BARRIER_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_SHADER_SPLIT_BARRIER_PROPERTIES_EXT"),
-Self::PHYSICAL_DEVICE_SHADER_SUBGROUP_PARTITIONED_FEATURES_EXT => Some("PHYSICAL_DEVICE_SHADER_SUBGROUP_PARTITIONED_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_SHADER_TILE_IMAGE_FEATURES_EXT => Some("PHYSICAL_DEVICE_SHADER_TILE_IMAGE_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_SHADER_TILE_IMAGE_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_SHADER_TILE_IMAGE_PROPERTIES_EXT"),
-Self::PHYSICAL_DEVICE_SHADER_UNIFORM_BUFFER_UNSIZED_ARRAY_FEATURES_EXT => Some("PHYSICAL_DEVICE_SHADER_UNIFORM_BUFFER_UNSIZED_ARRAY_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_SUBPASS_MERGE_FEEDBACK_FEATURES_EXT => Some("PHYSICAL_DEVICE_SUBPASS_MERGE_FEEDBACK_FEATURES_EXT"),
-Self::RENDER_PASS_CREATION_CONTROL_EXT => Some("RENDER_PASS_CREATION_CONTROL_EXT"),
-Self::RENDER_PASS_CREATION_FEEDBACK_CREATE_INFO_EXT => Some("RENDER_PASS_CREATION_FEEDBACK_CREATE_INFO_EXT"),
-Self::RENDER_PASS_SUBPASS_FEEDBACK_CREATE_INFO_EXT => Some("RENDER_PASS_SUBPASS_FEEDBACK_CREATE_INFO_EXT"),
-Self::PHYSICAL_DEVICE_TEXEL_BUFFER_ALIGNMENT_FEATURES_EXT => Some("PHYSICAL_DEVICE_TEXEL_BUFFER_ALIGNMENT_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_TEXTURE_COMPRESSION_ASTC_3D_FEATURES_EXT => Some("PHYSICAL_DEVICE_TEXTURE_COMPRESSION_ASTC_3D_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_FEATURES_EXT => Some("PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_PROPERTIES_EXT"),
-Self::PIPELINE_RASTERIZATION_STATE_STREAM_CREATE_INFO_EXT => Some("PIPELINE_RASTERIZATION_STATE_STREAM_CREATE_INFO_EXT"),
-Self::VALIDATION_CACHE_CREATE_INFO_EXT => Some("VALIDATION_CACHE_CREATE_INFO_EXT"),
-Self::SHADER_MODULE_VALIDATION_CACHE_CREATE_INFO_EXT => Some("SHADER_MODULE_VALIDATION_CACHE_CREATE_INFO_EXT"),
-Self::VALIDATION_FEATURES_EXT => Some("VALIDATION_FEATURES_EXT"),
-Self::VALIDATION_FLAGS_EXT => Some("VALIDATION_FLAGS_EXT"),
-Self::PHYSICAL_DEVICE_VERTEX_ADDRESS_BINDING_UNRESTRICTED_FEATURES_EXT => Some("PHYSICAL_DEVICE_VERTEX_ADDRESS_BINDING_UNRESTRICTED_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_PROPERTIES_EXT"),
-Self::PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_ROBUSTNESS_FEATURES_EXT => Some("PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_ROBUSTNESS_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_VERTEX_INPUT_DYNAMIC_STATE_FEATURES_EXT => Some("PHYSICAL_DEVICE_VERTEX_INPUT_DYNAMIC_STATE_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_YCBCR_2_PLANE_444_FORMATS_FEATURES_EXT => Some("PHYSICAL_DEVICE_YCBCR_2_PLANE_444_FORMATS_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_YCBCR_IMAGE_ARRAYS_FEATURES_EXT => Some("PHYSICAL_DEVICE_YCBCR_IMAGE_ARRAYS_FEATURES_EXT"),
-Self::PHYSICAL_DEVICE_ZERO_INITIALIZE_DEVICE_MEMORY_FEATURES_EXT => Some("PHYSICAL_DEVICE_ZERO_INITIALIZE_DEVICE_MEMORY_FEATURES_EXT"),
-Self::BUFFER_COLLECTION_CREATE_INFO_FUCHSIA => Some("BUFFER_COLLECTION_CREATE_INFO_FUCHSIA"),
-Self::IMPORT_MEMORY_BUFFER_COLLECTION_FUCHSIA => Some("IMPORT_MEMORY_BUFFER_COLLECTION_FUCHSIA"),
-Self::BUFFER_COLLECTION_IMAGE_CREATE_INFO_FUCHSIA => Some("BUFFER_COLLECTION_IMAGE_CREATE_INFO_FUCHSIA"),
-Self::BUFFER_COLLECTION_PROPERTIES_FUCHSIA => Some("BUFFER_COLLECTION_PROPERTIES_FUCHSIA"),
-Self::BUFFER_CONSTRAINTS_INFO_FUCHSIA => Some("BUFFER_CONSTRAINTS_INFO_FUCHSIA"),
-Self::BUFFER_COLLECTION_BUFFER_CREATE_INFO_FUCHSIA => Some("BUFFER_COLLECTION_BUFFER_CREATE_INFO_FUCHSIA"),
-Self::IMAGE_CONSTRAINTS_INFO_FUCHSIA => Some("IMAGE_CONSTRAINTS_INFO_FUCHSIA"),
-Self::IMAGE_FORMAT_CONSTRAINTS_INFO_FUCHSIA => Some("IMAGE_FORMAT_CONSTRAINTS_INFO_FUCHSIA"),
-Self::SYSMEM_COLOR_SPACE_FUCHSIA => Some("SYSMEM_COLOR_SPACE_FUCHSIA"),
-Self::BUFFER_COLLECTION_CONSTRAINTS_INFO_FUCHSIA => Some("BUFFER_COLLECTION_CONSTRAINTS_INFO_FUCHSIA"),
-Self::IMPORT_MEMORY_ZIRCON_HANDLE_INFO_FUCHSIA => Some("IMPORT_MEMORY_ZIRCON_HANDLE_INFO_FUCHSIA"),
-Self::MEMORY_ZIRCON_HANDLE_PROPERTIES_FUCHSIA => Some("MEMORY_ZIRCON_HANDLE_PROPERTIES_FUCHSIA"),
-Self::MEMORY_GET_ZIRCON_HANDLE_INFO_FUCHSIA => Some("MEMORY_GET_ZIRCON_HANDLE_INFO_FUCHSIA"),
-Self::IMPORT_SEMAPHORE_ZIRCON_HANDLE_INFO_FUCHSIA => Some("IMPORT_SEMAPHORE_ZIRCON_HANDLE_INFO_FUCHSIA"),
-Self::SEMAPHORE_GET_ZIRCON_HANDLE_INFO_FUCHSIA => Some("SEMAPHORE_GET_ZIRCON_HANDLE_INFO_FUCHSIA"),
-Self::IMAGEPIPE_SURFACE_CREATE_INFO_FUCHSIA => Some("IMAGEPIPE_SURFACE_CREATE_INFO_FUCHSIA"),
-Self::PRESENT_FRAME_TOKEN_GGP => Some("PRESENT_FRAME_TOKEN_GGP"),
-Self::STREAM_DESCRIPTOR_SURFACE_CREATE_INFO_GGP => Some("STREAM_DESCRIPTOR_SURFACE_CREATE_INFO_GGP"),
-Self::PRESENT_TIMES_INFO_GOOGLE => Some("PRESENT_TIMES_INFO_GOOGLE"),
-Self::PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE => Some("PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE"),
-Self::HDR_SMPTE_ST_209450_GOOGLE => Some("HDR_SMPTE_ST_209450_GOOGLE"),
-Self::SURFACE_CAPABILITIES_HDR_SMPTE_ST_209450_GOOGLE => Some("SURFACE_CAPABILITIES_HDR_SMPTE_ST_209450_GOOGLE"),
-Self::PHYSICAL_DEVICE_CLUSTER_CULLING_SHADER_FEATURES_HUAWEI => Some("PHYSICAL_DEVICE_CLUSTER_CULLING_SHADER_FEATURES_HUAWEI"),
-Self::PHYSICAL_DEVICE_CLUSTER_CULLING_SHADER_PROPERTIES_HUAWEI => Some("PHYSICAL_DEVICE_CLUSTER_CULLING_SHADER_PROPERTIES_HUAWEI"),
-Self::PHYSICAL_DEVICE_CLUSTER_CULLING_SHADER_VRS_FEATURES_HUAWEI => Some("PHYSICAL_DEVICE_CLUSTER_CULLING_SHADER_VRS_FEATURES_HUAWEI"),
-Self::PHYSICAL_DEVICE_HDR_VIVID_FEATURES_HUAWEI => Some("PHYSICAL_DEVICE_HDR_VIVID_FEATURES_HUAWEI"),
-Self::HDR_VIVID_DYNAMIC_METADATA_HUAWEI => Some("HDR_VIVID_DYNAMIC_METADATA_HUAWEI"),
-Self::PHYSICAL_DEVICE_INVOCATION_MASK_FEATURES_HUAWEI => Some("PHYSICAL_DEVICE_INVOCATION_MASK_FEATURES_HUAWEI"),
-Self::SUBPASS_SHADING_PIPELINE_CREATE_INFO_HUAWEI => Some("SUBPASS_SHADING_PIPELINE_CREATE_INFO_HUAWEI"),
-Self::PHYSICAL_DEVICE_SUBPASS_SHADING_FEATURES_HUAWEI => Some("PHYSICAL_DEVICE_SUBPASS_SHADING_FEATURES_HUAWEI"),
-Self::PHYSICAL_DEVICE_SUBPASS_SHADING_PROPERTIES_HUAWEI => Some("PHYSICAL_DEVICE_SUBPASS_SHADING_PROPERTIES_HUAWEI"),
-Self::PHYSICAL_DEVICE_RELAXED_LINE_RASTERIZATION_FEATURES_IMG => Some("PHYSICAL_DEVICE_RELAXED_LINE_RASTERIZATION_FEATURES_IMG"),
-Self::PHYSICAL_DEVICE_INFO_PROPERTIES_INTEL => Some("PHYSICAL_DEVICE_INFO_PROPERTIES_INTEL"),
-Self::QUERY_POOL_PERFORMANCE_QUERY_CREATE_INFO_INTEL => Some("QUERY_POOL_PERFORMANCE_QUERY_CREATE_INFO_INTEL"),
-Self::INITIALIZE_PERFORMANCE_API_INFO_INTEL => Some("INITIALIZE_PERFORMANCE_API_INFO_INTEL"),
-Self::PERFORMANCE_MARKER_INFO_INTEL => Some("PERFORMANCE_MARKER_INFO_INTEL"),
-Self::PERFORMANCE_STREAM_MARKER_INFO_INTEL => Some("PERFORMANCE_STREAM_MARKER_INFO_INTEL"),
-Self::PERFORMANCE_OVERRIDE_INFO_INTEL => Some("PERFORMANCE_OVERRIDE_INFO_INTEL"),
-Self::PERFORMANCE_CONFIGURATION_ACQUIRE_INFO_INTEL => Some("PERFORMANCE_CONFIGURATION_ACQUIRE_INFO_INTEL"),
-Self::PHYSICAL_DEVICE_SHADER_INTEGER_FUNCTIONS_2_FEATURES_INTEL => Some("PHYSICAL_DEVICE_SHADER_INTEGER_FUNCTIONS_2_FEATURES_INTEL"),
-Self::WRITE_DESCRIPTOR_SET_ACCELERATION_STRUCTURE_KHR => Some("WRITE_DESCRIPTOR_SET_ACCELERATION_STRUCTURE_KHR"),
-Self::ACCELERATION_STRUCTURE_BUILD_GEOMETRY_INFO_KHR => Some("ACCELERATION_STRUCTURE_BUILD_GEOMETRY_INFO_KHR"),
-Self::ACCELERATION_STRUCTURE_DEVICE_ADDRESS_INFO_KHR => Some("ACCELERATION_STRUCTURE_DEVICE_ADDRESS_INFO_KHR"),
-Self::ACCELERATION_STRUCTURE_GEOMETRY_AABBS_DATA_KHR => Some("ACCELERATION_STRUCTURE_GEOMETRY_AABBS_DATA_KHR"),
-Self::ACCELERATION_STRUCTURE_GEOMETRY_INSTANCES_DATA_KHR => Some("ACCELERATION_STRUCTURE_GEOMETRY_INSTANCES_DATA_KHR"),
-Self::ACCELERATION_STRUCTURE_GEOMETRY_TRIANGLES_DATA_KHR => Some("ACCELERATION_STRUCTURE_GEOMETRY_TRIANGLES_DATA_KHR"),
-Self::ACCELERATION_STRUCTURE_GEOMETRY_KHR => Some("ACCELERATION_STRUCTURE_GEOMETRY_KHR"),
-Self::ACCELERATION_STRUCTURE_VERSION_INFO_KHR => Some("ACCELERATION_STRUCTURE_VERSION_INFO_KHR"),
-Self::COPY_ACCELERATION_STRUCTURE_INFO_KHR => Some("COPY_ACCELERATION_STRUCTURE_INFO_KHR"),
-Self::COPY_ACCELERATION_STRUCTURE_TO_MEMORY_INFO_KHR => Some("COPY_ACCELERATION_STRUCTURE_TO_MEMORY_INFO_KHR"),
-Self::COPY_MEMORY_TO_ACCELERATION_STRUCTURE_INFO_KHR => Some("COPY_MEMORY_TO_ACCELERATION_STRUCTURE_INFO_KHR"),
-Self::PHYSICAL_DEVICE_ACCELERATION_STRUCTURE_FEATURES_KHR => Some("PHYSICAL_DEVICE_ACCELERATION_STRUCTURE_FEATURES_KHR"),
-Self::PHYSICAL_DEVICE_ACCELERATION_STRUCTURE_PROPERTIES_KHR => Some("PHYSICAL_DEVICE_ACCELERATION_STRUCTURE_PROPERTIES_KHR"),
-Self::ACCELERATION_STRUCTURE_CREATE_INFO_KHR => Some("ACCELERATION_STRUCTURE_CREATE_INFO_KHR"),
-Self::ACCELERATION_STRUCTURE_BUILD_SIZES_INFO_KHR => Some("ACCELERATION_STRUCTURE_BUILD_SIZES_INFO_KHR"),
-Self::ANDROID_SURFACE_CREATE_INFO_KHR => Some("ANDROID_SURFACE_CREATE_INFO_KHR"),
-Self::CALIBRATED_TIMESTAMP_INFO_KHR => Some("CALIBRATED_TIMESTAMP_INFO_KHR"),
-Self::PHYSICAL_DEVICE_COMPUTE_SHADER_DERIVATIVES_FEATURES_KHR => Some("PHYSICAL_DEVICE_COMPUTE_SHADER_DERIVATIVES_FEATURES_KHR"),
-Self::PHYSICAL_DEVICE_COMPUTE_SHADER_DERIVATIVES_PROPERTIES_KHR => Some("PHYSICAL_DEVICE_COMPUTE_SHADER_DERIVATIVES_PROPERTIES_KHR"),
-Self::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_FEATURES_KHR => Some("PHYSICAL_DEVICE_COOPERATIVE_MATRIX_FEATURES_KHR"),
-Self::COOPERATIVE_MATRIX_PROPERTIES_KHR => Some("COOPERATIVE_MATRIX_PROPERTIES_KHR"),
-Self::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_PROPERTIES_KHR => Some("PHYSICAL_DEVICE_COOPERATIVE_MATRIX_PROPERTIES_KHR"),
-Self::PHYSICAL_DEVICE_COPY_MEMORY_INDIRECT_FEATURES_KHR => Some("PHYSICAL_DEVICE_COPY_MEMORY_INDIRECT_FEATURES_KHR"),
-Self::PHYSICAL_DEVICE_COPY_MEMORY_INDIRECT_PROPERTIES_KHR => Some("PHYSICAL_DEVICE_COPY_MEMORY_INDIRECT_PROPERTIES_KHR"),
-Self::COPY_MEMORY_INDIRECT_INFO_KHR => Some("COPY_MEMORY_INDIRECT_INFO_KHR"),
-Self::COPY_MEMORY_TO_IMAGE_INDIRECT_INFO_KHR => Some("COPY_MEMORY_TO_IMAGE_INDIRECT_INFO_KHR"),
-Self::PHYSICAL_DEVICE_DEPTH_CLAMP_ZERO_ONE_FEATURES_KHR => Some("PHYSICAL_DEVICE_DEPTH_CLAMP_ZERO_ONE_FEATURES_KHR"),
-Self::DEVICE_MEMORY_COPY_KHR => Some("DEVICE_MEMORY_COPY_KHR"),
-Self::COPY_DEVICE_MEMORY_INFO_KHR => Some("COPY_DEVICE_MEMORY_INFO_KHR"),
-Self::DEVICE_MEMORY_IMAGE_COPY_KHR => Some("DEVICE_MEMORY_IMAGE_COPY_KHR"),
-Self::COPY_DEVICE_MEMORY_IMAGE_INFO_KHR => Some("COPY_DEVICE_MEMORY_IMAGE_INFO_KHR"),
-Self::MEMORY_RANGE_BARRIERS_INFO_KHR => Some("MEMORY_RANGE_BARRIERS_INFO_KHR"),
-Self::MEMORY_RANGE_BARRIER_KHR => Some("MEMORY_RANGE_BARRIER_KHR"),
-Self::PHYSICAL_DEVICE_DEVICE_ADDRESS_COMMANDS_FEATURES_KHR => Some("PHYSICAL_DEVICE_DEVICE_ADDRESS_COMMANDS_FEATURES_KHR"),
-Self::BIND_INDEX_BUFFER_3_INFO_KHR => Some("BIND_INDEX_BUFFER_3_INFO_KHR"),
-Self::BIND_VERTEX_BUFFER_3_INFO_KHR => Some("BIND_VERTEX_BUFFER_3_INFO_KHR"),
-Self::DRAW_INDIRECT_2_INFO_KHR => Some("DRAW_INDIRECT_2_INFO_KHR"),
-Self::DRAW_INDIRECT_COUNT_2_INFO_KHR => Some("DRAW_INDIRECT_COUNT_2_INFO_KHR"),
-Self::DISPATCH_INDIRECT_2_INFO_KHR => Some("DISPATCH_INDIRECT_2_INFO_KHR"),
-Self::CONDITIONAL_RENDERING_BEGIN_INFO_2_EXT => Some("CONDITIONAL_RENDERING_BEGIN_INFO_2_EXT"),
-Self::BIND_TRANSFORM_FEEDBACK_BUFFER_2_INFO_EXT => Some("BIND_TRANSFORM_FEEDBACK_BUFFER_2_INFO_EXT"),
-Self::MEMORY_MARKER_INFO_AMD => Some("MEMORY_MARKER_INFO_AMD"),
-Self::ACCELERATION_STRUCTURE_CREATE_INFO_2_KHR => Some("ACCELERATION_STRUCTURE_CREATE_INFO_2_KHR"),
-Self::PHYSICAL_DEVICE_FAULT_FEATURES_KHR => Some("PHYSICAL_DEVICE_FAULT_FEATURES_KHR"),
-Self::PHYSICAL_DEVICE_FAULT_PROPERTIES_KHR => Some("PHYSICAL_DEVICE_FAULT_PROPERTIES_KHR"),
-Self::DEVICE_FAULT_INFO_KHR => Some("DEVICE_FAULT_INFO_KHR"),
-Self::DEVICE_FAULT_DEBUG_INFO_KHR => Some("DEVICE_FAULT_DEBUG_INFO_KHR"),
-Self::DEVICE_GROUP_PRESENT_CAPABILITIES_KHR => Some("DEVICE_GROUP_PRESENT_CAPABILITIES_KHR"),
-Self::IMAGE_SWAPCHAIN_CREATE_INFO_KHR => Some("IMAGE_SWAPCHAIN_CREATE_INFO_KHR"),
-Self::BIND_IMAGE_MEMORY_SWAPCHAIN_INFO_KHR => Some("BIND_IMAGE_MEMORY_SWAPCHAIN_INFO_KHR"),
-Self::ACQUIRE_NEXT_IMAGE_INFO_KHR => Some("ACQUIRE_NEXT_IMAGE_INFO_KHR"),
-Self::DEVICE_GROUP_PRESENT_INFO_KHR => Some("DEVICE_GROUP_PRESENT_INFO_KHR"),
-Self::DEVICE_GROUP_SWAPCHAIN_CREATE_INFO_KHR => Some("DEVICE_GROUP_SWAPCHAIN_CREATE_INFO_KHR"),
-Self::DISPLAY_MODE_CREATE_INFO_KHR => Some("DISPLAY_MODE_CREATE_INFO_KHR"),
-Self::DISPLAY_SURFACE_CREATE_INFO_KHR => Some("DISPLAY_SURFACE_CREATE_INFO_KHR"),
-Self::DISPLAY_PRESENT_INFO_KHR => Some("DISPLAY_PRESENT_INFO_KHR"),
-Self::FORMAT_PROPERTIES_4_KHR => Some("FORMAT_PROPERTIES_4_KHR"),
-Self::IMAGE_CREATE_FLAGS_2_CREATE_INFO_KHR => Some("IMAGE_CREATE_FLAGS_2_CREATE_INFO_KHR"),
-Self::IMAGE_USAGE_FLAGS_2_CREATE_INFO_KHR => Some("IMAGE_USAGE_FLAGS_2_CREATE_INFO_KHR"),
-Self::IMAGE_VIEW_USAGE_2_CREATE_INFO_KHR => Some("IMAGE_VIEW_USAGE_2_CREATE_INFO_KHR"),
-Self::PHYSICAL_DEVICE_EXTENDED_FLAGS_FEATURES_KHR => Some("PHYSICAL_DEVICE_EXTENDED_FLAGS_FEATURES_KHR"),
-Self::IMAGE_STENCIL_USAGE_2_CREATE_INFO_KHR => Some("IMAGE_STENCIL_USAGE_2_CREATE_INFO_KHR"),
-Self::SHARED_PRESENT_SURFACE_CAPABILITIES_2_KHR => Some("SHARED_PRESENT_SURFACE_CAPABILITIES_2_KHR"),
-Self::IMPORT_FENCE_FD_INFO_KHR => Some("IMPORT_FENCE_FD_INFO_KHR"),
-Self::FENCE_GET_FD_INFO_KHR => Some("FENCE_GET_FD_INFO_KHR"),
-Self::IMPORT_FENCE_WIN32_HANDLE_INFO_KHR => Some("IMPORT_FENCE_WIN32_HANDLE_INFO_KHR"),
-Self::EXPORT_FENCE_WIN32_HANDLE_INFO_KHR => Some("EXPORT_FENCE_WIN32_HANDLE_INFO_KHR"),
-Self::FENCE_GET_WIN32_HANDLE_INFO_KHR => Some("FENCE_GET_WIN32_HANDLE_INFO_KHR"),
-Self::IMPORT_MEMORY_FD_INFO_KHR => Some("IMPORT_MEMORY_FD_INFO_KHR"),
-Self::MEMORY_FD_PROPERTIES_KHR => Some("MEMORY_FD_PROPERTIES_KHR"),
-Self::MEMORY_GET_FD_INFO_KHR => Some("MEMORY_GET_FD_INFO_KHR"),
-Self::IMPORT_MEMORY_WIN32_HANDLE_INFO_KHR => Some("IMPORT_MEMORY_WIN32_HANDLE_INFO_KHR"),
-Self::EXPORT_MEMORY_WIN32_HANDLE_INFO_KHR => Some("EXPORT_MEMORY_WIN32_HANDLE_INFO_KHR"),
-Self::MEMORY_WIN32_HANDLE_PROPERTIES_KHR => Some("MEMORY_WIN32_HANDLE_PROPERTIES_KHR"),
-Self::MEMORY_GET_WIN32_HANDLE_INFO_KHR => Some("MEMORY_GET_WIN32_HANDLE_INFO_KHR"),
-Self::IMPORT_SEMAPHORE_FD_INFO_KHR => Some("IMPORT_SEMAPHORE_FD_INFO_KHR"),
-Self::SEMAPHORE_GET_FD_INFO_KHR => Some("SEMAPHORE_GET_FD_INFO_KHR"),
-Self::IMPORT_SEMAPHORE_WIN32_HANDLE_INFO_KHR => Some("IMPORT_SEMAPHORE_WIN32_HANDLE_INFO_KHR"),
-Self::EXPORT_SEMAPHORE_WIN32_HANDLE_INFO_KHR => Some("EXPORT_SEMAPHORE_WIN32_HANDLE_INFO_KHR"),
-Self::D3D12_FENCE_SUBMIT_INFO_KHR => Some("D3D12_FENCE_SUBMIT_INFO_KHR"),
-Self::SEMAPHORE_GET_WIN32_HANDLE_INFO_KHR => Some("SEMAPHORE_GET_WIN32_HANDLE_INFO_KHR"),
-Self::PHYSICAL_DEVICE_FRAGMENT_SHADER_BARYCENTRIC_FEATURES_KHR => Some("PHYSICAL_DEVICE_FRAGMENT_SHADER_BARYCENTRIC_FEATURES_KHR"),
-Self::PHYSICAL_DEVICE_FRAGMENT_SHADER_BARYCENTRIC_PROPERTIES_KHR => Some("PHYSICAL_DEVICE_FRAGMENT_SHADER_BARYCENTRIC_PROPERTIES_KHR"),
-Self::FRAGMENT_SHADING_RATE_ATTACHMENT_INFO_KHR => Some("FRAGMENT_SHADING_RATE_ATTACHMENT_INFO_KHR"),
-Self::PIPELINE_FRAGMENT_SHADING_RATE_STATE_CREATE_INFO_KHR => Some("PIPELINE_FRAGMENT_SHADING_RATE_STATE_CREATE_INFO_KHR"),
-Self::PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_PROPERTIES_KHR => Some("PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_PROPERTIES_KHR"),
-Self::PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_FEATURES_KHR => Some("PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_FEATURES_KHR"),
-Self::PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_KHR => Some("PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_KHR"),
-Self::RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT_INFO_KHR => Some("RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT_INFO_KHR"),
-Self::DISPLAY_PROPERTIES_2_KHR => Some("DISPLAY_PROPERTIES_2_KHR"),
-Self::DISPLAY_PLANE_PROPERTIES_2_KHR => Some("DISPLAY_PLANE_PROPERTIES_2_KHR"),
-Self::DISPLAY_MODE_PROPERTIES_2_KHR => Some("DISPLAY_MODE_PROPERTIES_2_KHR"),
-Self::DISPLAY_PLANE_INFO_2_KHR => Some("DISPLAY_PLANE_INFO_2_KHR"),
-Self::DISPLAY_PLANE_CAPABILITIES_2_KHR => Some("DISPLAY_PLANE_CAPABILITIES_2_KHR"),
-Self::PHYSICAL_DEVICE_SURFACE_INFO_2_KHR => Some("PHYSICAL_DEVICE_SURFACE_INFO_2_KHR"),
-Self::SURFACE_CAPABILITIES_2_KHR => Some("SURFACE_CAPABILITIES_2_KHR"),
-Self::SURFACE_FORMAT_2_KHR => Some("SURFACE_FORMAT_2_KHR"),
-Self::PRESENT_REGIONS_KHR => Some("PRESENT_REGIONS_KHR"),
-Self::PHYSICAL_DEVICE_INTERNALLY_SYNCHRONIZED_QUEUES_FEATURES_KHR => Some("PHYSICAL_DEVICE_INTERNALLY_SYNCHRONIZED_QUEUES_FEATURES_KHR"),
-Self::PHYSICAL_DEVICE_MAINTENANCE_10_FEATURES_KHR => Some("PHYSICAL_DEVICE_MAINTENANCE_10_FEATURES_KHR"),
-Self::PHYSICAL_DEVICE_MAINTENANCE_10_PROPERTIES_KHR => Some("PHYSICAL_DEVICE_MAINTENANCE_10_PROPERTIES_KHR"),
-Self::RENDERING_ATTACHMENT_FLAGS_INFO_KHR => Some("RENDERING_ATTACHMENT_FLAGS_INFO_KHR"),
-Self::RENDERING_END_INFO_KHR => Some("RENDERING_END_INFO_KHR"),
-Self::RESOLVE_IMAGE_MODE_INFO_KHR => Some("RESOLVE_IMAGE_MODE_INFO_KHR"),
-Self::PHYSICAL_DEVICE_MAINTENANCE_11_FEATURES_KHR => Some("PHYSICAL_DEVICE_MAINTENANCE_11_FEATURES_KHR"),
-Self::QUEUE_FAMILY_OPTIMAL_IMAGE_TRANSFER_GRANULARITY_PROPERTIES_KHR => Some("QUEUE_FAMILY_OPTIMAL_IMAGE_TRANSFER_GRANULARITY_PROPERTIES_KHR"),
-Self::PHYSICAL_DEVICE_MAINTENANCE_12_FEATURES_KHR => Some("PHYSICAL_DEVICE_MAINTENANCE_12_FEATURES_KHR"),
-Self::PHYSICAL_DEVICE_MAINTENANCE_12_PROPERTIES_KHR => Some("PHYSICAL_DEVICE_MAINTENANCE_12_PROPERTIES_KHR"),
-Self::SET_DESCRIPTOR_BUFFER_OFFSETS_INFO_EXT => Some("SET_DESCRIPTOR_BUFFER_OFFSETS_INFO_EXT"),
-Self::BIND_DESCRIPTOR_BUFFER_EMBEDDED_SAMPLERS_INFO_EXT => Some("BIND_DESCRIPTOR_BUFFER_EMBEDDED_SAMPLERS_INFO_EXT"),
-Self::PHYSICAL_DEVICE_MAINTENANCE_7_FEATURES_KHR => Some("PHYSICAL_DEVICE_MAINTENANCE_7_FEATURES_KHR"),
-Self::PHYSICAL_DEVICE_MAINTENANCE_7_PROPERTIES_KHR => Some("PHYSICAL_DEVICE_MAINTENANCE_7_PROPERTIES_KHR"),
-Self::PHYSICAL_DEVICE_LAYERED_API_PROPERTIES_LIST_KHR => Some("PHYSICAL_DEVICE_LAYERED_API_PROPERTIES_LIST_KHR"),
-Self::PHYSICAL_DEVICE_LAYERED_API_PROPERTIES_KHR => Some("PHYSICAL_DEVICE_LAYERED_API_PROPERTIES_KHR"),
-Self::PHYSICAL_DEVICE_LAYERED_API_VULKAN_PROPERTIES_KHR => Some("PHYSICAL_DEVICE_LAYERED_API_VULKAN_PROPERTIES_KHR"),
-Self::PHYSICAL_DEVICE_MAINTENANCE_8_FEATURES_KHR => Some("PHYSICAL_DEVICE_MAINTENANCE_8_FEATURES_KHR"),
-Self::MEMORY_BARRIER_ACCESS_FLAGS_3_KHR => Some("MEMORY_BARRIER_ACCESS_FLAGS_3_KHR"),
-Self::PHYSICAL_DEVICE_MAINTENANCE_9_FEATURES_KHR => Some("PHYSICAL_DEVICE_MAINTENANCE_9_FEATURES_KHR"),
-Self::PHYSICAL_DEVICE_MAINTENANCE_9_PROPERTIES_KHR => Some("PHYSICAL_DEVICE_MAINTENANCE_9_PROPERTIES_KHR"),
-Self::QUEUE_FAMILY_OWNERSHIP_TRANSFER_PROPERTIES_KHR => Some("QUEUE_FAMILY_OWNERSHIP_TRANSFER_PROPERTIES_KHR"),
-Self::PHYSICAL_DEVICE_OPACITY_MICROMAP_FEATURES_KHR => Some("PHYSICAL_DEVICE_OPACITY_MICROMAP_FEATURES_KHR"),
-Self::PHYSICAL_DEVICE_OPACITY_MICROMAP_PROPERTIES_KHR => Some("PHYSICAL_DEVICE_OPACITY_MICROMAP_PROPERTIES_KHR"),
-Self::ACCELERATION_STRUCTURE_GEOMETRY_MICROMAP_DATA_KHR => Some("ACCELERATION_STRUCTURE_GEOMETRY_MICROMAP_DATA_KHR"),
-Self::ACCELERATION_STRUCTURE_TRIANGLES_OPACITY_MICROMAP_KHR => Some("ACCELERATION_STRUCTURE_TRIANGLES_OPACITY_MICROMAP_KHR"),
-Self::PHYSICAL_DEVICE_PERFORMANCE_QUERY_FEATURES_KHR => Some("PHYSICAL_DEVICE_PERFORMANCE_QUERY_FEATURES_KHR"),
-Self::PHYSICAL_DEVICE_PERFORMANCE_QUERY_PROPERTIES_KHR => Some("PHYSICAL_DEVICE_PERFORMANCE_QUERY_PROPERTIES_KHR"),
-Self::QUERY_POOL_PERFORMANCE_CREATE_INFO_KHR => Some("QUERY_POOL_PERFORMANCE_CREATE_INFO_KHR"),
-Self::PERFORMANCE_QUERY_SUBMIT_INFO_KHR => Some("PERFORMANCE_QUERY_SUBMIT_INFO_KHR"),
-Self::ACQUIRE_PROFILING_LOCK_INFO_KHR => Some("ACQUIRE_PROFILING_LOCK_INFO_KHR"),
-Self::PERFORMANCE_COUNTER_KHR => Some("PERFORMANCE_COUNTER_KHR"),
-Self::PERFORMANCE_COUNTER_DESCRIPTION_KHR => Some("PERFORMANCE_COUNTER_DESCRIPTION_KHR"),
-Self::PHYSICAL_DEVICE_PIPELINE_BINARY_FEATURES_KHR => Some("PHYSICAL_DEVICE_PIPELINE_BINARY_FEATURES_KHR"),
-Self::PIPELINE_BINARY_CREATE_INFO_KHR => Some("PIPELINE_BINARY_CREATE_INFO_KHR"),
-Self::PIPELINE_BINARY_INFO_KHR => Some("PIPELINE_BINARY_INFO_KHR"),
-Self::PIPELINE_BINARY_KEY_KHR => Some("PIPELINE_BINARY_KEY_KHR"),
-Self::PHYSICAL_DEVICE_PIPELINE_BINARY_PROPERTIES_KHR => Some("PHYSICAL_DEVICE_PIPELINE_BINARY_PROPERTIES_KHR"),
-Self::RELEASE_CAPTURED_PIPELINE_DATA_INFO_KHR => Some("RELEASE_CAPTURED_PIPELINE_DATA_INFO_KHR"),
-Self::PIPELINE_BINARY_DATA_INFO_KHR => Some("PIPELINE_BINARY_DATA_INFO_KHR"),
-Self::PIPELINE_CREATE_INFO_KHR => Some("PIPELINE_CREATE_INFO_KHR"),
-Self::DEVICE_PIPELINE_BINARY_INTERNAL_CACHE_CONTROL_KHR => Some("DEVICE_PIPELINE_BINARY_INTERNAL_CACHE_CONTROL_KHR"),
-Self::PIPELINE_BINARY_HANDLES_INFO_KHR => Some("PIPELINE_BINARY_HANDLES_INFO_KHR"),
-Self::PHYSICAL_DEVICE_PIPELINE_EXECUTABLE_PROPERTIES_FEATURES_KHR => Some("PHYSICAL_DEVICE_PIPELINE_EXECUTABLE_PROPERTIES_FEATURES_KHR"),
-Self::PIPELINE_INFO_KHR => Some("PIPELINE_INFO_KHR"),
-Self::PIPELINE_EXECUTABLE_PROPERTIES_KHR => Some("PIPELINE_EXECUTABLE_PROPERTIES_KHR"),
-Self::PIPELINE_EXECUTABLE_INFO_KHR => Some("PIPELINE_EXECUTABLE_INFO_KHR"),
-Self::PIPELINE_EXECUTABLE_STATISTIC_KHR => Some("PIPELINE_EXECUTABLE_STATISTIC_KHR"),
-Self::PIPELINE_EXECUTABLE_INTERNAL_REPRESENTATION_KHR => Some("PIPELINE_EXECUTABLE_INTERNAL_REPRESENTATION_KHR"),
-Self::PIPELINE_LIBRARY_CREATE_INFO_KHR => Some("PIPELINE_LIBRARY_CREATE_INFO_KHR"),
-Self::PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_KHR => Some("PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_KHR"),
-#[cfg(feature = "provisional")]
-Self::PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR => Some("PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR"),
-#[cfg(feature = "provisional")]
-Self::PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR => Some("PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR"),
-Self::PRESENT_ID_KHR => Some("PRESENT_ID_KHR"),
-Self::PHYSICAL_DEVICE_PRESENT_ID_FEATURES_KHR => Some("PHYSICAL_DEVICE_PRESENT_ID_FEATURES_KHR"),
-Self::SURFACE_CAPABILITIES_PRESENT_ID_2_KHR => Some("SURFACE_CAPABILITIES_PRESENT_ID_2_KHR"),
-Self::PRESENT_ID_2_KHR => Some("PRESENT_ID_2_KHR"),
-Self::PHYSICAL_DEVICE_PRESENT_ID_2_FEATURES_KHR => Some("PHYSICAL_DEVICE_PRESENT_ID_2_FEATURES_KHR"),
-Self::PHYSICAL_DEVICE_PRESENT_MODE_FIFO_LATEST_READY_FEATURES_KHR => Some("PHYSICAL_DEVICE_PRESENT_MODE_FIFO_LATEST_READY_FEATURES_KHR"),
-Self::PHYSICAL_DEVICE_PRESENT_WAIT_FEATURES_KHR => Some("PHYSICAL_DEVICE_PRESENT_WAIT_FEATURES_KHR"),
-Self::SURFACE_CAPABILITIES_PRESENT_WAIT_2_KHR => Some("SURFACE_CAPABILITIES_PRESENT_WAIT_2_KHR"),
-Self::PHYSICAL_DEVICE_PRESENT_WAIT_2_FEATURES_KHR => Some("PHYSICAL_DEVICE_PRESENT_WAIT_2_FEATURES_KHR"),
-Self::PRESENT_WAIT_2_INFO_KHR => Some("PRESENT_WAIT_2_INFO_KHR"),
-Self::PHYSICAL_DEVICE_RAY_QUERY_FEATURES_KHR => Some("PHYSICAL_DEVICE_RAY_QUERY_FEATURES_KHR"),
-Self::PHYSICAL_DEVICE_RAY_TRACING_MAINTENANCE_1_FEATURES_KHR => Some("PHYSICAL_DEVICE_RAY_TRACING_MAINTENANCE_1_FEATURES_KHR"),
-Self::PHYSICAL_DEVICE_RAY_TRACING_PIPELINE_FEATURES_KHR => Some("PHYSICAL_DEVICE_RAY_TRACING_PIPELINE_FEATURES_KHR"),
-Self::PHYSICAL_DEVICE_RAY_TRACING_PIPELINE_PROPERTIES_KHR => Some("PHYSICAL_DEVICE_RAY_TRACING_PIPELINE_PROPERTIES_KHR"),
-Self::RAY_TRACING_PIPELINE_CREATE_INFO_KHR => Some("RAY_TRACING_PIPELINE_CREATE_INFO_KHR"),
-Self::RAY_TRACING_SHADER_GROUP_CREATE_INFO_KHR => Some("RAY_TRACING_SHADER_GROUP_CREATE_INFO_KHR"),
-Self::RAY_TRACING_PIPELINE_INTERFACE_CREATE_INFO_KHR => Some("RAY_TRACING_PIPELINE_INTERFACE_CREATE_INFO_KHR"),
-Self::PHYSICAL_DEVICE_RAY_TRACING_POSITION_FETCH_FEATURES_KHR => Some("PHYSICAL_DEVICE_RAY_TRACING_POSITION_FETCH_FEATURES_KHR"),
-Self::PHYSICAL_DEVICE_ROBUSTNESS_2_FEATURES_KHR => Some("PHYSICAL_DEVICE_ROBUSTNESS_2_FEATURES_KHR"),
-Self::PHYSICAL_DEVICE_ROBUSTNESS_2_PROPERTIES_KHR => Some("PHYSICAL_DEVICE_ROBUSTNESS_2_PROPERTIES_KHR"),
-Self::PHYSICAL_DEVICE_SHADER_ABORT_FEATURES_KHR => Some("PHYSICAL_DEVICE_SHADER_ABORT_FEATURES_KHR"),
-Self::DEVICE_FAULT_SHADER_ABORT_MESSAGE_INFO_KHR => Some("DEVICE_FAULT_SHADER_ABORT_MESSAGE_INFO_KHR"),
-Self::PHYSICAL_DEVICE_SHADER_ABORT_PROPERTIES_KHR => Some("PHYSICAL_DEVICE_SHADER_ABORT_PROPERTIES_KHR"),
-Self::PHYSICAL_DEVICE_SHADER_BFLOAT16_FEATURES_KHR => Some("PHYSICAL_DEVICE_SHADER_BFLOAT16_FEATURES_KHR"),
-Self::PHYSICAL_DEVICE_SHADER_CLOCK_FEATURES_KHR => Some("PHYSICAL_DEVICE_SHADER_CLOCK_FEATURES_KHR"),
-Self::PHYSICAL_DEVICE_SHADER_CONSTANT_DATA_FEATURES_KHR => Some("PHYSICAL_DEVICE_SHADER_CONSTANT_DATA_FEATURES_KHR"),
-Self::PHYSICAL_DEVICE_SHADER_FMA_FEATURES_KHR => Some("PHYSICAL_DEVICE_SHADER_FMA_FEATURES_KHR"),
-Self::PHYSICAL_DEVICE_SHADER_MAXIMAL_RECONVERGENCE_FEATURES_KHR => Some("PHYSICAL_DEVICE_SHADER_MAXIMAL_RECONVERGENCE_FEATURES_KHR"),
-Self::PHYSICAL_DEVICE_SHADER_QUAD_CONTROL_FEATURES_KHR => Some("PHYSICAL_DEVICE_SHADER_QUAD_CONTROL_FEATURES_KHR"),
-Self::PHYSICAL_DEVICE_SHADER_RELAXED_EXTENDED_INSTRUCTION_FEATURES_KHR => Some("PHYSICAL_DEVICE_SHADER_RELAXED_EXTENDED_INSTRUCTION_FEATURES_KHR"),
-Self::PHYSICAL_DEVICE_SHADER_SUBGROUP_UNIFORM_CONTROL_FLOW_FEATURES_KHR => Some("PHYSICAL_DEVICE_SHADER_SUBGROUP_UNIFORM_CONTROL_FLOW_FEATURES_KHR"),
-Self::PHYSICAL_DEVICE_SHADER_UNTYPED_POINTERS_FEATURES_KHR => Some("PHYSICAL_DEVICE_SHADER_UNTYPED_POINTERS_FEATURES_KHR"),
-Self::SHARED_PRESENT_SURFACE_CAPABILITIES_KHR => Some("SHARED_PRESENT_SURFACE_CAPABILITIES_KHR"),
-Self::SURFACE_PRESENT_MODE_KHR => Some("SURFACE_PRESENT_MODE_KHR"),
-Self::SURFACE_PRESENT_SCALING_CAPABILITIES_KHR => Some("SURFACE_PRESENT_SCALING_CAPABILITIES_KHR"),
-Self::SURFACE_PRESENT_MODE_COMPATIBILITY_KHR => Some("SURFACE_PRESENT_MODE_COMPATIBILITY_KHR"),
-Self::SURFACE_PROTECTED_CAPABILITIES_KHR => Some("SURFACE_PROTECTED_CAPABILITIES_KHR"),
-Self::SWAPCHAIN_CREATE_INFO_KHR => Some("SWAPCHAIN_CREATE_INFO_KHR"),
-Self::PRESENT_INFO_KHR => Some("PRESENT_INFO_KHR"),
-Self::PHYSICAL_DEVICE_SWAPCHAIN_MAINTENANCE_1_FEATURES_KHR => Some("PHYSICAL_DEVICE_SWAPCHAIN_MAINTENANCE_1_FEATURES_KHR"),
-Self::SWAPCHAIN_PRESENT_FENCE_INFO_KHR => Some("SWAPCHAIN_PRESENT_FENCE_INFO_KHR"),
-Self::SWAPCHAIN_PRESENT_MODES_CREATE_INFO_KHR => Some("SWAPCHAIN_PRESENT_MODES_CREATE_INFO_KHR"),
-Self::SWAPCHAIN_PRESENT_MODE_INFO_KHR => Some("SWAPCHAIN_PRESENT_MODE_INFO_KHR"),
-Self::SWAPCHAIN_PRESENT_SCALING_CREATE_INFO_KHR => Some("SWAPCHAIN_PRESENT_SCALING_CREATE_INFO_KHR"),
-Self::RELEASE_SWAPCHAIN_IMAGES_INFO_KHR => Some("RELEASE_SWAPCHAIN_IMAGES_INFO_KHR"),
-Self::PHYSICAL_DEVICE_UNIFIED_IMAGE_LAYOUTS_FEATURES_KHR => Some("PHYSICAL_DEVICE_UNIFIED_IMAGE_LAYOUTS_FEATURES_KHR"),
-Self::ATTACHMENT_FEEDBACK_LOOP_INFO_EXT => Some("ATTACHMENT_FEEDBACK_LOOP_INFO_EXT"),
-Self::VIDEO_DECODE_AV1_CAPABILITIES_KHR => Some("VIDEO_DECODE_AV1_CAPABILITIES_KHR"),
-Self::VIDEO_DECODE_AV1_PICTURE_INFO_KHR => Some("VIDEO_DECODE_AV1_PICTURE_INFO_KHR"),
-Self::VIDEO_DECODE_AV1_PROFILE_INFO_KHR => Some("VIDEO_DECODE_AV1_PROFILE_INFO_KHR"),
-Self::VIDEO_DECODE_AV1_SESSION_PARAMETERS_CREATE_INFO_KHR => Some("VIDEO_DECODE_AV1_SESSION_PARAMETERS_CREATE_INFO_KHR"),
-Self::VIDEO_DECODE_AV1_DPB_SLOT_INFO_KHR => Some("VIDEO_DECODE_AV1_DPB_SLOT_INFO_KHR"),
-Self::VIDEO_DECODE_H264_CAPABILITIES_KHR => Some("VIDEO_DECODE_H264_CAPABILITIES_KHR"),
-Self::VIDEO_DECODE_H264_PICTURE_INFO_KHR => Some("VIDEO_DECODE_H264_PICTURE_INFO_KHR"),
-Self::VIDEO_DECODE_H264_PROFILE_INFO_KHR => Some("VIDEO_DECODE_H264_PROFILE_INFO_KHR"),
-Self::VIDEO_DECODE_H264_SESSION_PARAMETERS_CREATE_INFO_KHR => Some("VIDEO_DECODE_H264_SESSION_PARAMETERS_CREATE_INFO_KHR"),
-Self::VIDEO_DECODE_H264_SESSION_PARAMETERS_ADD_INFO_KHR => Some("VIDEO_DECODE_H264_SESSION_PARAMETERS_ADD_INFO_KHR"),
-Self::VIDEO_DECODE_H264_DPB_SLOT_INFO_KHR => Some("VIDEO_DECODE_H264_DPB_SLOT_INFO_KHR"),
-Self::VIDEO_DECODE_H265_CAPABILITIES_KHR => Some("VIDEO_DECODE_H265_CAPABILITIES_KHR"),
-Self::VIDEO_DECODE_H265_SESSION_PARAMETERS_CREATE_INFO_KHR => Some("VIDEO_DECODE_H265_SESSION_PARAMETERS_CREATE_INFO_KHR"),
-Self::VIDEO_DECODE_H265_SESSION_PARAMETERS_ADD_INFO_KHR => Some("VIDEO_DECODE_H265_SESSION_PARAMETERS_ADD_INFO_KHR"),
-Self::VIDEO_DECODE_H265_PROFILE_INFO_KHR => Some("VIDEO_DECODE_H265_PROFILE_INFO_KHR"),
-Self::VIDEO_DECODE_H265_PICTURE_INFO_KHR => Some("VIDEO_DECODE_H265_PICTURE_INFO_KHR"),
-Self::VIDEO_DECODE_H265_DPB_SLOT_INFO_KHR => Some("VIDEO_DECODE_H265_DPB_SLOT_INFO_KHR"),
-Self::VIDEO_DECODE_INFO_KHR => Some("VIDEO_DECODE_INFO_KHR"),
-Self::VIDEO_DECODE_CAPABILITIES_KHR => Some("VIDEO_DECODE_CAPABILITIES_KHR"),
-Self::VIDEO_DECODE_USAGE_INFO_KHR => Some("VIDEO_DECODE_USAGE_INFO_KHR"),
-Self::PHYSICAL_DEVICE_VIDEO_DECODE_VP9_FEATURES_KHR => Some("PHYSICAL_DEVICE_VIDEO_DECODE_VP9_FEATURES_KHR"),
-Self::VIDEO_DECODE_VP9_CAPABILITIES_KHR => Some("VIDEO_DECODE_VP9_CAPABILITIES_KHR"),
-Self::VIDEO_DECODE_VP9_PICTURE_INFO_KHR => Some("VIDEO_DECODE_VP9_PICTURE_INFO_KHR"),
-Self::VIDEO_DECODE_VP9_PROFILE_INFO_KHR => Some("VIDEO_DECODE_VP9_PROFILE_INFO_KHR"),
-Self::VIDEO_ENCODE_AV1_CAPABILITIES_KHR => Some("VIDEO_ENCODE_AV1_CAPABILITIES_KHR"),
-Self::VIDEO_ENCODE_AV1_SESSION_PARAMETERS_CREATE_INFO_KHR => Some("VIDEO_ENCODE_AV1_SESSION_PARAMETERS_CREATE_INFO_KHR"),
-Self::VIDEO_ENCODE_AV1_PICTURE_INFO_KHR => Some("VIDEO_ENCODE_AV1_PICTURE_INFO_KHR"),
-Self::VIDEO_ENCODE_AV1_DPB_SLOT_INFO_KHR => Some("VIDEO_ENCODE_AV1_DPB_SLOT_INFO_KHR"),
-Self::PHYSICAL_DEVICE_VIDEO_ENCODE_AV1_FEATURES_KHR => Some("PHYSICAL_DEVICE_VIDEO_ENCODE_AV1_FEATURES_KHR"),
-Self::VIDEO_ENCODE_AV1_PROFILE_INFO_KHR => Some("VIDEO_ENCODE_AV1_PROFILE_INFO_KHR"),
-Self::VIDEO_ENCODE_AV1_RATE_CONTROL_INFO_KHR => Some("VIDEO_ENCODE_AV1_RATE_CONTROL_INFO_KHR"),
-Self::VIDEO_ENCODE_AV1_RATE_CONTROL_LAYER_INFO_KHR => Some("VIDEO_ENCODE_AV1_RATE_CONTROL_LAYER_INFO_KHR"),
-Self::VIDEO_ENCODE_AV1_QUALITY_LEVEL_PROPERTIES_KHR => Some("VIDEO_ENCODE_AV1_QUALITY_LEVEL_PROPERTIES_KHR"),
-Self::VIDEO_ENCODE_AV1_SESSION_CREATE_INFO_KHR => Some("VIDEO_ENCODE_AV1_SESSION_CREATE_INFO_KHR"),
-Self::VIDEO_ENCODE_AV1_GOP_REMAINING_FRAME_INFO_KHR => Some("VIDEO_ENCODE_AV1_GOP_REMAINING_FRAME_INFO_KHR"),
-Self::PHYSICAL_DEVICE_VIDEO_ENCODE_FEEDBACK_2_FEATURES_KHR => Some("PHYSICAL_DEVICE_VIDEO_ENCODE_FEEDBACK_2_FEATURES_KHR"),
-Self::VIDEO_ENCODE_FEEDBACK_2_CAPABILITIES_KHR => Some("VIDEO_ENCODE_FEEDBACK_2_CAPABILITIES_KHR"),
-Self::QUERY_POOL_VIDEO_ENCODE_PER_PARTITION_FEEDBACK_CREATE_INFO_KHR => Some("QUERY_POOL_VIDEO_ENCODE_PER_PARTITION_FEEDBACK_CREATE_INFO_KHR"),
-Self::VIDEO_ENCODE_H264_CAPABILITIES_KHR => Some("VIDEO_ENCODE_H264_CAPABILITIES_KHR"),
-Self::VIDEO_ENCODE_H264_SESSION_PARAMETERS_CREATE_INFO_KHR => Some("VIDEO_ENCODE_H264_SESSION_PARAMETERS_CREATE_INFO_KHR"),
-Self::VIDEO_ENCODE_H264_SESSION_PARAMETERS_ADD_INFO_KHR => Some("VIDEO_ENCODE_H264_SESSION_PARAMETERS_ADD_INFO_KHR"),
-Self::VIDEO_ENCODE_H264_PICTURE_INFO_KHR => Some("VIDEO_ENCODE_H264_PICTURE_INFO_KHR"),
-Self::VIDEO_ENCODE_H264_DPB_SLOT_INFO_KHR => Some("VIDEO_ENCODE_H264_DPB_SLOT_INFO_KHR"),
-Self::VIDEO_ENCODE_H264_NALU_SLICE_INFO_KHR => Some("VIDEO_ENCODE_H264_NALU_SLICE_INFO_KHR"),
-Self::VIDEO_ENCODE_H264_GOP_REMAINING_FRAME_INFO_KHR => Some("VIDEO_ENCODE_H264_GOP_REMAINING_FRAME_INFO_KHR"),
-Self::VIDEO_ENCODE_H264_PROFILE_INFO_KHR => Some("VIDEO_ENCODE_H264_PROFILE_INFO_KHR"),
-Self::VIDEO_ENCODE_H264_RATE_CONTROL_INFO_KHR => Some("VIDEO_ENCODE_H264_RATE_CONTROL_INFO_KHR"),
-Self::VIDEO_ENCODE_H264_RATE_CONTROL_LAYER_INFO_KHR => Some("VIDEO_ENCODE_H264_RATE_CONTROL_LAYER_INFO_KHR"),
-Self::VIDEO_ENCODE_H264_SESSION_CREATE_INFO_KHR => Some("VIDEO_ENCODE_H264_SESSION_CREATE_INFO_KHR"),
-Self::VIDEO_ENCODE_H264_QUALITY_LEVEL_PROPERTIES_KHR => Some("VIDEO_ENCODE_H264_QUALITY_LEVEL_PROPERTIES_KHR"),
-Self::VIDEO_ENCODE_H264_SESSION_PARAMETERS_GET_INFO_KHR => Some("VIDEO_ENCODE_H264_SESSION_PARAMETERS_GET_INFO_KHR"),
-Self::VIDEO_ENCODE_H264_SESSION_PARAMETERS_FEEDBACK_INFO_KHR => Some("VIDEO_ENCODE_H264_SESSION_PARAMETERS_FEEDBACK_INFO_KHR"),
-Self::VIDEO_ENCODE_H265_CAPABILITIES_KHR => Some("VIDEO_ENCODE_H265_CAPABILITIES_KHR"),
-Self::VIDEO_ENCODE_H265_SESSION_PARAMETERS_CREATE_INFO_KHR => Some("VIDEO_ENCODE_H265_SESSION_PARAMETERS_CREATE_INFO_KHR"),
-Self::VIDEO_ENCODE_H265_SESSION_PARAMETERS_ADD_INFO_KHR => Some("VIDEO_ENCODE_H265_SESSION_PARAMETERS_ADD_INFO_KHR"),
-Self::VIDEO_ENCODE_H265_PICTURE_INFO_KHR => Some("VIDEO_ENCODE_H265_PICTURE_INFO_KHR"),
-Self::VIDEO_ENCODE_H265_DPB_SLOT_INFO_KHR => Some("VIDEO_ENCODE_H265_DPB_SLOT_INFO_KHR"),
-Self::VIDEO_ENCODE_H265_NALU_SLICE_SEGMENT_INFO_KHR => Some("VIDEO_ENCODE_H265_NALU_SLICE_SEGMENT_INFO_KHR"),
-Self::VIDEO_ENCODE_H265_GOP_REMAINING_FRAME_INFO_KHR => Some("VIDEO_ENCODE_H265_GOP_REMAINING_FRAME_INFO_KHR"),
-Self::VIDEO_ENCODE_H265_PROFILE_INFO_KHR => Some("VIDEO_ENCODE_H265_PROFILE_INFO_KHR"),
-Self::VIDEO_ENCODE_H265_RATE_CONTROL_INFO_KHR => Some("VIDEO_ENCODE_H265_RATE_CONTROL_INFO_KHR"),
-Self::VIDEO_ENCODE_H265_RATE_CONTROL_LAYER_INFO_KHR => Some("VIDEO_ENCODE_H265_RATE_CONTROL_LAYER_INFO_KHR"),
-Self::VIDEO_ENCODE_H265_SESSION_CREATE_INFO_KHR => Some("VIDEO_ENCODE_H265_SESSION_CREATE_INFO_KHR"),
-Self::VIDEO_ENCODE_H265_QUALITY_LEVEL_PROPERTIES_KHR => Some("VIDEO_ENCODE_H265_QUALITY_LEVEL_PROPERTIES_KHR"),
-Self::VIDEO_ENCODE_H265_SESSION_PARAMETERS_GET_INFO_KHR => Some("VIDEO_ENCODE_H265_SESSION_PARAMETERS_GET_INFO_KHR"),
-Self::VIDEO_ENCODE_H265_SESSION_PARAMETERS_FEEDBACK_INFO_KHR => Some("VIDEO_ENCODE_H265_SESSION_PARAMETERS_FEEDBACK_INFO_KHR"),
-Self::VIDEO_ENCODE_INTRA_REFRESH_CAPABILITIES_KHR => Some("VIDEO_ENCODE_INTRA_REFRESH_CAPABILITIES_KHR"),
-Self::VIDEO_ENCODE_SESSION_INTRA_REFRESH_CREATE_INFO_KHR => Some("VIDEO_ENCODE_SESSION_INTRA_REFRESH_CREATE_INFO_KHR"),
-Self::VIDEO_ENCODE_INTRA_REFRESH_INFO_KHR => Some("VIDEO_ENCODE_INTRA_REFRESH_INFO_KHR"),
-Self::VIDEO_REFERENCE_INTRA_REFRESH_INFO_KHR => Some("VIDEO_REFERENCE_INTRA_REFRESH_INFO_KHR"),
-Self::PHYSICAL_DEVICE_VIDEO_ENCODE_INTRA_REFRESH_FEATURES_KHR => Some("PHYSICAL_DEVICE_VIDEO_ENCODE_INTRA_REFRESH_FEATURES_KHR"),
-Self::VIDEO_ENCODE_QUANTIZATION_MAP_CAPABILITIES_KHR => Some("VIDEO_ENCODE_QUANTIZATION_MAP_CAPABILITIES_KHR"),
-Self::VIDEO_FORMAT_QUANTIZATION_MAP_PROPERTIES_KHR => Some("VIDEO_FORMAT_QUANTIZATION_MAP_PROPERTIES_KHR"),
-Self::VIDEO_ENCODE_QUANTIZATION_MAP_INFO_KHR => Some("VIDEO_ENCODE_QUANTIZATION_MAP_INFO_KHR"),
-Self::VIDEO_ENCODE_QUANTIZATION_MAP_SESSION_PARAMETERS_CREATE_INFO_KHR => Some("VIDEO_ENCODE_QUANTIZATION_MAP_SESSION_PARAMETERS_CREATE_INFO_KHR"),
-Self::PHYSICAL_DEVICE_VIDEO_ENCODE_QUANTIZATION_MAP_FEATURES_KHR => Some("PHYSICAL_DEVICE_VIDEO_ENCODE_QUANTIZATION_MAP_FEATURES_KHR"),
-Self::VIDEO_ENCODE_H264_QUANTIZATION_MAP_CAPABILITIES_KHR => Some("VIDEO_ENCODE_H264_QUANTIZATION_MAP_CAPABILITIES_KHR"),
-Self::VIDEO_ENCODE_H265_QUANTIZATION_MAP_CAPABILITIES_KHR => Some("VIDEO_ENCODE_H265_QUANTIZATION_MAP_CAPABILITIES_KHR"),
-Self::VIDEO_FORMAT_H265_QUANTIZATION_MAP_PROPERTIES_KHR => Some("VIDEO_FORMAT_H265_QUANTIZATION_MAP_PROPERTIES_KHR"),
-Self::VIDEO_ENCODE_AV1_QUANTIZATION_MAP_CAPABILITIES_KHR => Some("VIDEO_ENCODE_AV1_QUANTIZATION_MAP_CAPABILITIES_KHR"),
-Self::VIDEO_FORMAT_AV1_QUANTIZATION_MAP_PROPERTIES_KHR => Some("VIDEO_FORMAT_AV1_QUANTIZATION_MAP_PROPERTIES_KHR"),
-Self::VIDEO_ENCODE_INFO_KHR => Some("VIDEO_ENCODE_INFO_KHR"),
-Self::VIDEO_ENCODE_RATE_CONTROL_INFO_KHR => Some("VIDEO_ENCODE_RATE_CONTROL_INFO_KHR"),
-Self::VIDEO_ENCODE_RATE_CONTROL_LAYER_INFO_KHR => Some("VIDEO_ENCODE_RATE_CONTROL_LAYER_INFO_KHR"),
-Self::VIDEO_ENCODE_CAPABILITIES_KHR => Some("VIDEO_ENCODE_CAPABILITIES_KHR"),
-Self::VIDEO_ENCODE_USAGE_INFO_KHR => Some("VIDEO_ENCODE_USAGE_INFO_KHR"),
-Self::QUERY_POOL_VIDEO_ENCODE_FEEDBACK_CREATE_INFO_KHR => Some("QUERY_POOL_VIDEO_ENCODE_FEEDBACK_CREATE_INFO_KHR"),
-Self::PHYSICAL_DEVICE_VIDEO_ENCODE_QUALITY_LEVEL_INFO_KHR => Some("PHYSICAL_DEVICE_VIDEO_ENCODE_QUALITY_LEVEL_INFO_KHR"),
-Self::VIDEO_ENCODE_QUALITY_LEVEL_PROPERTIES_KHR => Some("VIDEO_ENCODE_QUALITY_LEVEL_PROPERTIES_KHR"),
-Self::VIDEO_ENCODE_QUALITY_LEVEL_INFO_KHR => Some("VIDEO_ENCODE_QUALITY_LEVEL_INFO_KHR"),
-Self::VIDEO_ENCODE_SESSION_PARAMETERS_GET_INFO_KHR => Some("VIDEO_ENCODE_SESSION_PARAMETERS_GET_INFO_KHR"),
-Self::VIDEO_ENCODE_SESSION_PARAMETERS_FEEDBACK_INFO_KHR => Some("VIDEO_ENCODE_SESSION_PARAMETERS_FEEDBACK_INFO_KHR"),
-Self::PHYSICAL_DEVICE_VIDEO_MAINTENANCE_1_FEATURES_KHR => Some("PHYSICAL_DEVICE_VIDEO_MAINTENANCE_1_FEATURES_KHR"),
-Self::VIDEO_INLINE_QUERY_INFO_KHR => Some("VIDEO_INLINE_QUERY_INFO_KHR"),
-Self::PHYSICAL_DEVICE_VIDEO_MAINTENANCE_2_FEATURES_KHR => Some("PHYSICAL_DEVICE_VIDEO_MAINTENANCE_2_FEATURES_KHR"),
-Self::VIDEO_DECODE_H264_INLINE_SESSION_PARAMETERS_INFO_KHR => Some("VIDEO_DECODE_H264_INLINE_SESSION_PARAMETERS_INFO_KHR"),
-Self::VIDEO_DECODE_H265_INLINE_SESSION_PARAMETERS_INFO_KHR => Some("VIDEO_DECODE_H265_INLINE_SESSION_PARAMETERS_INFO_KHR"),
-Self::VIDEO_DECODE_AV1_INLINE_SESSION_PARAMETERS_INFO_KHR => Some("VIDEO_DECODE_AV1_INLINE_SESSION_PARAMETERS_INFO_KHR"),
-Self::VIDEO_PROFILE_INFO_KHR => Some("VIDEO_PROFILE_INFO_KHR"),
-Self::VIDEO_CAPABILITIES_KHR => Some("VIDEO_CAPABILITIES_KHR"),
-Self::VIDEO_PICTURE_RESOURCE_INFO_KHR => Some("VIDEO_PICTURE_RESOURCE_INFO_KHR"),
-Self::VIDEO_SESSION_MEMORY_REQUIREMENTS_KHR => Some("VIDEO_SESSION_MEMORY_REQUIREMENTS_KHR"),
-Self::BIND_VIDEO_SESSION_MEMORY_INFO_KHR => Some("BIND_VIDEO_SESSION_MEMORY_INFO_KHR"),
-Self::VIDEO_SESSION_CREATE_INFO_KHR => Some("VIDEO_SESSION_CREATE_INFO_KHR"),
-Self::VIDEO_SESSION_PARAMETERS_CREATE_INFO_KHR => Some("VIDEO_SESSION_PARAMETERS_CREATE_INFO_KHR"),
-Self::VIDEO_SESSION_PARAMETERS_UPDATE_INFO_KHR => Some("VIDEO_SESSION_PARAMETERS_UPDATE_INFO_KHR"),
-Self::VIDEO_BEGIN_CODING_INFO_KHR => Some("VIDEO_BEGIN_CODING_INFO_KHR"),
-Self::VIDEO_END_CODING_INFO_KHR => Some("VIDEO_END_CODING_INFO_KHR"),
-Self::VIDEO_CODING_CONTROL_INFO_KHR => Some("VIDEO_CODING_CONTROL_INFO_KHR"),
-Self::VIDEO_REFERENCE_SLOT_INFO_KHR => Some("VIDEO_REFERENCE_SLOT_INFO_KHR"),
-Self::QUEUE_FAMILY_VIDEO_PROPERTIES_KHR => Some("QUEUE_FAMILY_VIDEO_PROPERTIES_KHR"),
-Self::VIDEO_PROFILE_LIST_INFO_KHR => Some("VIDEO_PROFILE_LIST_INFO_KHR"),
-Self::PHYSICAL_DEVICE_VIDEO_FORMAT_INFO_KHR => Some("PHYSICAL_DEVICE_VIDEO_FORMAT_INFO_KHR"),
-Self::VIDEO_FORMAT_PROPERTIES_KHR => Some("VIDEO_FORMAT_PROPERTIES_KHR"),
-Self::QUEUE_FAMILY_QUERY_RESULT_STATUS_PROPERTIES_KHR => Some("QUEUE_FAMILY_QUERY_RESULT_STATUS_PROPERTIES_KHR"),
-Self::WAYLAND_SURFACE_CREATE_INFO_KHR => Some("WAYLAND_SURFACE_CREATE_INFO_KHR"),
-Self::WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO_KHR => Some("WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO_KHR"),
-Self::WIN32_SURFACE_CREATE_INFO_KHR => Some("WIN32_SURFACE_CREATE_INFO_KHR"),
-Self::PHYSICAL_DEVICE_WORKGROUP_MEMORY_EXPLICIT_LAYOUT_FEATURES_KHR => Some("PHYSICAL_DEVICE_WORKGROUP_MEMORY_EXPLICIT_LAYOUT_FEATURES_KHR"),
-Self::XCB_SURFACE_CREATE_INFO_KHR => Some("XCB_SURFACE_CREATE_INFO_KHR"),
-Self::XLIB_SURFACE_CREATE_INFO_KHR => Some("XLIB_SURFACE_CREATE_INFO_KHR"),
-Self::DIRECT_DRIVER_LOADING_INFO_LUNARG => Some("DIRECT_DRIVER_LOADING_INFO_LUNARG"),
-Self::DIRECT_DRIVER_LOADING_LIST_LUNARG => Some("DIRECT_DRIVER_LOADING_LIST_LUNARG"),
-Self::PHYSICAL_DEVICE_IMAGE_ALIGNMENT_CONTROL_FEATURES_MESA => Some("PHYSICAL_DEVICE_IMAGE_ALIGNMENT_CONTROL_FEATURES_MESA"),
-Self::PHYSICAL_DEVICE_IMAGE_ALIGNMENT_CONTROL_PROPERTIES_MESA => Some("PHYSICAL_DEVICE_IMAGE_ALIGNMENT_CONTROL_PROPERTIES_MESA"),
-Self::IMAGE_ALIGNMENT_CONTROL_CREATE_INFO_MESA => Some("IMAGE_ALIGNMENT_CONTROL_CREATE_INFO_MESA"),
-Self::PHYSICAL_DEVICE_LAYERED_DRIVER_PROPERTIES_MSFT => Some("PHYSICAL_DEVICE_LAYERED_DRIVER_PROPERTIES_MSFT"),
-Self::IOS_SURFACE_CREATE_INFO_MVK => Some("IOS_SURFACE_CREATE_INFO_MVK"),
-Self::MACOS_SURFACE_CREATE_INFO_MVK => Some("MACOS_SURFACE_CREATE_INFO_MVK"),
-Self::VI_SURFACE_CREATE_INFO_NN => Some("VI_SURFACE_CREATE_INFO_NN"),
-Self::CU_MODULE_CREATE_INFO_NVX => Some("CU_MODULE_CREATE_INFO_NVX"),
-Self::CU_FUNCTION_CREATE_INFO_NVX => Some("CU_FUNCTION_CREATE_INFO_NVX"),
-Self::CU_LAUNCH_INFO_NVX => Some("CU_LAUNCH_INFO_NVX"),
-Self::CU_MODULE_TEXTURING_MODE_CREATE_INFO_NVX => Some("CU_MODULE_TEXTURING_MODE_CREATE_INFO_NVX"),
-Self::IMAGE_VIEW_HANDLE_INFO_NVX => Some("IMAGE_VIEW_HANDLE_INFO_NVX"),
-Self::IMAGE_VIEW_ADDRESS_PROPERTIES_NVX => Some("IMAGE_VIEW_ADDRESS_PROPERTIES_NVX"),
-Self::PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_ATTRIBUTES_PROPERTIES_NVX => Some("PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_ATTRIBUTES_PROPERTIES_NVX"),
-Self::MULTIVIEW_PER_VIEW_ATTRIBUTES_INFO_NVX => Some("MULTIVIEW_PER_VIEW_ATTRIBUTES_INFO_NVX"),
-Self::PIPELINE_VIEWPORT_W_SCALING_STATE_CREATE_INFO_NV => Some("PIPELINE_VIEWPORT_W_SCALING_STATE_CREATE_INFO_NV"),
-Self::PHYSICAL_DEVICE_CLUSTER_ACCELERATION_STRUCTURE_FEATURES_NV => Some("PHYSICAL_DEVICE_CLUSTER_ACCELERATION_STRUCTURE_FEATURES_NV"),
-Self::PHYSICAL_DEVICE_CLUSTER_ACCELERATION_STRUCTURE_PROPERTIES_NV => Some("PHYSICAL_DEVICE_CLUSTER_ACCELERATION_STRUCTURE_PROPERTIES_NV"),
-Self::CLUSTER_ACCELERATION_STRUCTURE_CLUSTERS_BOTTOM_LEVEL_INPUT_NV => Some("CLUSTER_ACCELERATION_STRUCTURE_CLUSTERS_BOTTOM_LEVEL_INPUT_NV"),
-Self::CLUSTER_ACCELERATION_STRUCTURE_TRIANGLE_CLUSTER_INPUT_NV => Some("CLUSTER_ACCELERATION_STRUCTURE_TRIANGLE_CLUSTER_INPUT_NV"),
-Self::CLUSTER_ACCELERATION_STRUCTURE_MOVE_OBJECTS_INPUT_NV => Some("CLUSTER_ACCELERATION_STRUCTURE_MOVE_OBJECTS_INPUT_NV"),
-Self::CLUSTER_ACCELERATION_STRUCTURE_INPUT_INFO_NV => Some("CLUSTER_ACCELERATION_STRUCTURE_INPUT_INFO_NV"),
-Self::CLUSTER_ACCELERATION_STRUCTURE_COMMANDS_INFO_NV => Some("CLUSTER_ACCELERATION_STRUCTURE_COMMANDS_INFO_NV"),
-Self::RAY_TRACING_PIPELINE_CLUSTER_ACCELERATION_STRUCTURE_CREATE_INFO_NV => Some("RAY_TRACING_PIPELINE_CLUSTER_ACCELERATION_STRUCTURE_CREATE_INFO_NV"),
-Self::PHYSICAL_DEVICE_COMMAND_BUFFER_INHERITANCE_FEATURES_NV => Some("PHYSICAL_DEVICE_COMMAND_BUFFER_INHERITANCE_FEATURES_NV"),
-Self::COMPUTE_OCCUPANCY_PRIORITY_PARAMETERS_NV => Some("COMPUTE_OCCUPANCY_PRIORITY_PARAMETERS_NV"),
-Self::PHYSICAL_DEVICE_COMPUTE_OCCUPANCY_PRIORITY_FEATURES_NV => Some("PHYSICAL_DEVICE_COMPUTE_OCCUPANCY_PRIORITY_FEATURES_NV"),
-Self::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_FEATURES_NV => Some("PHYSICAL_DEVICE_COOPERATIVE_MATRIX_FEATURES_NV"),
-Self::COOPERATIVE_MATRIX_PROPERTIES_NV => Some("COOPERATIVE_MATRIX_PROPERTIES_NV"),
-Self::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_PROPERTIES_NV => Some("PHYSICAL_DEVICE_COOPERATIVE_MATRIX_PROPERTIES_NV"),
-Self::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_2_FEATURES_NV => Some("PHYSICAL_DEVICE_COOPERATIVE_MATRIX_2_FEATURES_NV"),
-Self::COOPERATIVE_MATRIX_FLEXIBLE_DIMENSIONS_PROPERTIES_NV => Some("COOPERATIVE_MATRIX_FLEXIBLE_DIMENSIONS_PROPERTIES_NV"),
-Self::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_2_PROPERTIES_NV => Some("PHYSICAL_DEVICE_COOPERATIVE_MATRIX_2_PROPERTIES_NV"),
-Self::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_DECODE_VECTOR_FEATURES_NV => Some("PHYSICAL_DEVICE_COOPERATIVE_MATRIX_DECODE_VECTOR_FEATURES_NV"),
-Self::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV => Some("PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV"),
-Self::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV => Some("PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV"),
-Self::COOPERATIVE_VECTOR_PROPERTIES_NV => Some("COOPERATIVE_VECTOR_PROPERTIES_NV"),
-Self::CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV => Some("CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV"),
-Self::PHYSICAL_DEVICE_COPY_MEMORY_INDIRECT_FEATURES_NV => Some("PHYSICAL_DEVICE_COPY_MEMORY_INDIRECT_FEATURES_NV"),
-Self::PHYSICAL_DEVICE_CORNER_SAMPLED_IMAGE_FEATURES_NV => Some("PHYSICAL_DEVICE_CORNER_SAMPLED_IMAGE_FEATURES_NV"),
-Self::PHYSICAL_DEVICE_COVERAGE_REDUCTION_MODE_FEATURES_NV => Some("PHYSICAL_DEVICE_COVERAGE_REDUCTION_MODE_FEATURES_NV"),
-Self::PIPELINE_COVERAGE_REDUCTION_STATE_CREATE_INFO_NV => Some("PIPELINE_COVERAGE_REDUCTION_STATE_CREATE_INFO_NV"),
-Self::FRAMEBUFFER_MIXED_SAMPLES_COMBINATION_NV => Some("FRAMEBUFFER_MIXED_SAMPLES_COMBINATION_NV"),
-#[cfg(feature = "provisional")]
-Self::CUDA_MODULE_CREATE_INFO_NV => Some("CUDA_MODULE_CREATE_INFO_NV"),
-#[cfg(feature = "provisional")]
-Self::CUDA_FUNCTION_CREATE_INFO_NV => Some("CUDA_FUNCTION_CREATE_INFO_NV"),
-#[cfg(feature = "provisional")]
-Self::CUDA_LAUNCH_INFO_NV => Some("CUDA_LAUNCH_INFO_NV"),
-#[cfg(feature = "provisional")]
-Self::PHYSICAL_DEVICE_CUDA_KERNEL_LAUNCH_FEATURES_NV => Some("PHYSICAL_DEVICE_CUDA_KERNEL_LAUNCH_FEATURES_NV"),
-#[cfg(feature = "provisional")]
-Self::PHYSICAL_DEVICE_CUDA_KERNEL_LAUNCH_PROPERTIES_NV => Some("PHYSICAL_DEVICE_CUDA_KERNEL_LAUNCH_PROPERTIES_NV"),
-Self::DEDICATED_ALLOCATION_IMAGE_CREATE_INFO_NV => Some("DEDICATED_ALLOCATION_IMAGE_CREATE_INFO_NV"),
-Self::DEDICATED_ALLOCATION_BUFFER_CREATE_INFO_NV => Some("DEDICATED_ALLOCATION_BUFFER_CREATE_INFO_NV"),
-Self::DEDICATED_ALLOCATION_MEMORY_ALLOCATE_INFO_NV => Some("DEDICATED_ALLOCATION_MEMORY_ALLOCATE_INFO_NV"),
-Self::PHYSICAL_DEVICE_DEDICATED_ALLOCATION_IMAGE_ALIASING_FEATURES_NV => Some("PHYSICAL_DEVICE_DEDICATED_ALLOCATION_IMAGE_ALIASING_FEATURES_NV"),
-Self::PHYSICAL_DEVICE_DESCRIPTOR_POOL_OVERALLOCATION_FEATURES_NV => Some("PHYSICAL_DEVICE_DESCRIPTOR_POOL_OVERALLOCATION_FEATURES_NV"),
-Self::CHECKPOINT_DATA_NV => Some("CHECKPOINT_DATA_NV"),
-Self::QUEUE_FAMILY_CHECKPOINT_PROPERTIES_NV => Some("QUEUE_FAMILY_CHECKPOINT_PROPERTIES_NV"),
-Self::QUEUE_FAMILY_CHECKPOINT_PROPERTIES_2_NV => Some("QUEUE_FAMILY_CHECKPOINT_PROPERTIES_2_NV"),
-Self::CHECKPOINT_DATA_2_NV => Some("CHECKPOINT_DATA_2_NV"),
-Self::PHYSICAL_DEVICE_DIAGNOSTICS_CONFIG_FEATURES_NV => Some("PHYSICAL_DEVICE_DIAGNOSTICS_CONFIG_FEATURES_NV"),
-Self::DEVICE_DIAGNOSTICS_CONFIG_CREATE_INFO_NV => Some("DEVICE_DIAGNOSTICS_CONFIG_CREATE_INFO_NV"),
-Self::PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_PROPERTIES_NV => Some("PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_PROPERTIES_NV"),
-Self::GRAPHICS_SHADER_GROUP_CREATE_INFO_NV => Some("GRAPHICS_SHADER_GROUP_CREATE_INFO_NV"),
-Self::GRAPHICS_PIPELINE_SHADER_GROUPS_CREATE_INFO_NV => Some("GRAPHICS_PIPELINE_SHADER_GROUPS_CREATE_INFO_NV"),
-Self::INDIRECT_COMMANDS_LAYOUT_TOKEN_NV => Some("INDIRECT_COMMANDS_LAYOUT_TOKEN_NV"),
-Self::INDIRECT_COMMANDS_LAYOUT_CREATE_INFO_NV => Some("INDIRECT_COMMANDS_LAYOUT_CREATE_INFO_NV"),
-Self::GENERATED_COMMANDS_INFO_NV => Some("GENERATED_COMMANDS_INFO_NV"),
-Self::GENERATED_COMMANDS_MEMORY_REQUIREMENTS_INFO_NV => Some("GENERATED_COMMANDS_MEMORY_REQUIREMENTS_INFO_NV"),
-Self::PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_FEATURES_NV => Some("PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_FEATURES_NV"),
-Self::PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_COMPUTE_FEATURES_NV => Some("PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_COMPUTE_FEATURES_NV"),
-Self::COMPUTE_PIPELINE_INDIRECT_BUFFER_INFO_NV => Some("COMPUTE_PIPELINE_INDIRECT_BUFFER_INFO_NV"),
-Self::PIPELINE_INDIRECT_DEVICE_ADDRESS_INFO_NV => Some("PIPELINE_INDIRECT_DEVICE_ADDRESS_INFO_NV"),
-#[cfg(feature = "provisional")]
-Self::PHYSICAL_DEVICE_DISPLACEMENT_MICROMAP_FEATURES_NV => Some("PHYSICAL_DEVICE_DISPLACEMENT_MICROMAP_FEATURES_NV"),
-#[cfg(feature = "provisional")]
-Self::PHYSICAL_DEVICE_DISPLACEMENT_MICROMAP_PROPERTIES_NV => Some("PHYSICAL_DEVICE_DISPLACEMENT_MICROMAP_PROPERTIES_NV"),
-#[cfg(feature = "provisional")]
-Self::ACCELERATION_STRUCTURE_TRIANGLES_DISPLACEMENT_MICROMAP_NV => Some("ACCELERATION_STRUCTURE_TRIANGLES_DISPLACEMENT_MICROMAP_NV"),
-Self::DISPLAY_SURFACE_STEREO_CREATE_INFO_NV => Some("DISPLAY_SURFACE_STEREO_CREATE_INFO_NV"),
-Self::DISPLAY_MODE_STEREO_PROPERTIES_NV => Some("DISPLAY_MODE_STEREO_PROPERTIES_NV"),
-Self::PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_FEATURES_NV => Some("PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_FEATURES_NV"),
-Self::PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_PROPERTIES_NV => Some("PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_PROPERTIES_NV"),
-Self::EXTERNAL_COMPUTE_QUEUE_DEVICE_CREATE_INFO_NV => Some("EXTERNAL_COMPUTE_QUEUE_DEVICE_CREATE_INFO_NV"),
-Self::EXTERNAL_COMPUTE_QUEUE_CREATE_INFO_NV => Some("EXTERNAL_COMPUTE_QUEUE_CREATE_INFO_NV"),
-Self::EXTERNAL_COMPUTE_QUEUE_DATA_PARAMS_NV => Some("EXTERNAL_COMPUTE_QUEUE_DATA_PARAMS_NV"),
-Self::PHYSICAL_DEVICE_EXTERNAL_COMPUTE_QUEUE_PROPERTIES_NV => Some("PHYSICAL_DEVICE_EXTERNAL_COMPUTE_QUEUE_PROPERTIES_NV"),
-Self::EXTERNAL_MEMORY_IMAGE_CREATE_INFO_NV => Some("EXTERNAL_MEMORY_IMAGE_CREATE_INFO_NV"),
-Self::EXPORT_MEMORY_ALLOCATE_INFO_NV => Some("EXPORT_MEMORY_ALLOCATE_INFO_NV"),
-Self::MEMORY_GET_REMOTE_ADDRESS_INFO_NV => Some("MEMORY_GET_REMOTE_ADDRESS_INFO_NV"),
-Self::PHYSICAL_DEVICE_EXTERNAL_MEMORY_RDMA_FEATURES_NV => Some("PHYSICAL_DEVICE_EXTERNAL_MEMORY_RDMA_FEATURES_NV"),
-Self::IMPORT_MEMORY_WIN32_HANDLE_INFO_NV => Some("IMPORT_MEMORY_WIN32_HANDLE_INFO_NV"),
-Self::EXPORT_MEMORY_WIN32_HANDLE_INFO_NV => Some("EXPORT_MEMORY_WIN32_HANDLE_INFO_NV"),
-Self::PIPELINE_COVERAGE_TO_COLOR_STATE_CREATE_INFO_NV => Some("PIPELINE_COVERAGE_TO_COLOR_STATE_CREATE_INFO_NV"),
-Self::PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_ENUMS_PROPERTIES_NV => Some("PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_ENUMS_PROPERTIES_NV"),
-Self::PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_ENUMS_FEATURES_NV => Some("PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_ENUMS_FEATURES_NV"),
-Self::PIPELINE_FRAGMENT_SHADING_RATE_ENUM_STATE_CREATE_INFO_NV => Some("PIPELINE_FRAGMENT_SHADING_RATE_ENUM_STATE_CREATE_INFO_NV"),
-Self::PIPELINE_COVERAGE_MODULATION_STATE_CREATE_INFO_NV => Some("PIPELINE_COVERAGE_MODULATION_STATE_CREATE_INFO_NV"),
-Self::PHYSICAL_DEVICE_INHERITED_VIEWPORT_SCISSOR_FEATURES_NV => Some("PHYSICAL_DEVICE_INHERITED_VIEWPORT_SCISSOR_FEATURES_NV"),
-Self::COMMAND_BUFFER_INHERITANCE_VIEWPORT_SCISSOR_INFO_NV => Some("COMMAND_BUFFER_INHERITANCE_VIEWPORT_SCISSOR_INFO_NV"),
-Self::PHYSICAL_DEVICE_LINEAR_COLOR_ATTACHMENT_FEATURES_NV => Some("PHYSICAL_DEVICE_LINEAR_COLOR_ATTACHMENT_FEATURES_NV"),
-Self::QUERY_LOW_LATENCY_SUPPORT_NV => Some("QUERY_LOW_LATENCY_SUPPORT_NV"),
-Self::LATENCY_SLEEP_MODE_INFO_NV => Some("LATENCY_SLEEP_MODE_INFO_NV"),
-Self::LATENCY_SLEEP_INFO_NV => Some("LATENCY_SLEEP_INFO_NV"),
-Self::SET_LATENCY_MARKER_INFO_NV => Some("SET_LATENCY_MARKER_INFO_NV"),
-Self::GET_LATENCY_MARKER_INFO_NV => Some("GET_LATENCY_MARKER_INFO_NV"),
-Self::LATENCY_TIMINGS_FRAME_REPORT_NV => Some("LATENCY_TIMINGS_FRAME_REPORT_NV"),
-Self::LATENCY_SUBMISSION_PRESENT_ID_NV => Some("LATENCY_SUBMISSION_PRESENT_ID_NV"),
-Self::OUT_OF_BAND_QUEUE_TYPE_INFO_NV => Some("OUT_OF_BAND_QUEUE_TYPE_INFO_NV"),
-Self::SWAPCHAIN_LATENCY_CREATE_INFO_NV => Some("SWAPCHAIN_LATENCY_CREATE_INFO_NV"),
-Self::LATENCY_SURFACE_CAPABILITIES_NV => Some("LATENCY_SURFACE_CAPABILITIES_NV"),
-Self::PHYSICAL_DEVICE_MESH_SHADER_FEATURES_NV => Some("PHYSICAL_DEVICE_MESH_SHADER_FEATURES_NV"),
-Self::PHYSICAL_DEVICE_MESH_SHADER_PROPERTIES_NV => Some("PHYSICAL_DEVICE_MESH_SHADER_PROPERTIES_NV"),
-Self::PHYSICAL_DEVICE_OPTICAL_FLOW_FEATURES_NV => Some("PHYSICAL_DEVICE_OPTICAL_FLOW_FEATURES_NV"),
-Self::PHYSICAL_DEVICE_OPTICAL_FLOW_PROPERTIES_NV => Some("PHYSICAL_DEVICE_OPTICAL_FLOW_PROPERTIES_NV"),
-Self::OPTICAL_FLOW_IMAGE_FORMAT_INFO_NV => Some("OPTICAL_FLOW_IMAGE_FORMAT_INFO_NV"),
-Self::OPTICAL_FLOW_IMAGE_FORMAT_PROPERTIES_NV => Some("OPTICAL_FLOW_IMAGE_FORMAT_PROPERTIES_NV"),
-Self::OPTICAL_FLOW_SESSION_CREATE_INFO_NV => Some("OPTICAL_FLOW_SESSION_CREATE_INFO_NV"),
-Self::OPTICAL_FLOW_EXECUTE_INFO_NV => Some("OPTICAL_FLOW_EXECUTE_INFO_NV"),
-Self::OPTICAL_FLOW_SESSION_CREATE_PRIVATE_DATA_INFO_NV => Some("OPTICAL_FLOW_SESSION_CREATE_PRIVATE_DATA_INFO_NV"),
-Self::PHYSICAL_DEVICE_PARTITIONED_ACCELERATION_STRUCTURE_FEATURES_NV => Some("PHYSICAL_DEVICE_PARTITIONED_ACCELERATION_STRUCTURE_FEATURES_NV"),
-Self::PHYSICAL_DEVICE_PARTITIONED_ACCELERATION_STRUCTURE_PROPERTIES_NV => Some("PHYSICAL_DEVICE_PARTITIONED_ACCELERATION_STRUCTURE_PROPERTIES_NV"),
-Self::WRITE_DESCRIPTOR_SET_PARTITIONED_ACCELERATION_STRUCTURE_NV => Some("WRITE_DESCRIPTOR_SET_PARTITIONED_ACCELERATION_STRUCTURE_NV"),
-Self::PARTITIONED_ACCELERATION_STRUCTURE_INSTANCES_INPUT_NV => Some("PARTITIONED_ACCELERATION_STRUCTURE_INSTANCES_INPUT_NV"),
-Self::BUILD_PARTITIONED_ACCELERATION_STRUCTURE_INFO_NV => Some("BUILD_PARTITIONED_ACCELERATION_STRUCTURE_INFO_NV"),
-Self::PARTITIONED_ACCELERATION_STRUCTURE_FLAGS_NV => Some("PARTITIONED_ACCELERATION_STRUCTURE_FLAGS_NV"),
-Self::PHYSICAL_DEVICE_PER_STAGE_DESCRIPTOR_SET_FEATURES_NV => Some("PHYSICAL_DEVICE_PER_STAGE_DESCRIPTOR_SET_FEATURES_NV"),
-Self::PHYSICAL_DEVICE_PRESENT_BARRIER_FEATURES_NV => Some("PHYSICAL_DEVICE_PRESENT_BARRIER_FEATURES_NV"),
-Self::SURFACE_CAPABILITIES_PRESENT_BARRIER_NV => Some("SURFACE_CAPABILITIES_PRESENT_BARRIER_NV"),
-Self::SWAPCHAIN_PRESENT_BARRIER_CREATE_INFO_NV => Some("SWAPCHAIN_PRESENT_BARRIER_CREATE_INFO_NV"),
-Self::SET_PRESENT_CONFIG_NV => Some("SET_PRESENT_CONFIG_NV"),
-Self::PHYSICAL_DEVICE_PRESENT_METERING_FEATURES_NV => Some("PHYSICAL_DEVICE_PRESENT_METERING_FEATURES_NV"),
-Self::PHYSICAL_DEVICE_PRIVATE_DATA_BASE_HANDLE_FEATURES_NV => Some("PHYSICAL_DEVICE_PRIVATE_DATA_BASE_HANDLE_FEATURES_NV"),
-Self::PUSH_CONSTANT_BANK_INFO_NV => Some("PUSH_CONSTANT_BANK_INFO_NV"),
-Self::PHYSICAL_DEVICE_PUSH_CONSTANT_BANK_FEATURES_NV => Some("PHYSICAL_DEVICE_PUSH_CONSTANT_BANK_FEATURES_NV"),
-Self::PHYSICAL_DEVICE_PUSH_CONSTANT_BANK_PROPERTIES_NV => Some("PHYSICAL_DEVICE_PUSH_CONSTANT_BANK_PROPERTIES_NV"),
-Self::PHYSICAL_DEVICE_RAW_ACCESS_CHAINS_FEATURES_NV => Some("PHYSICAL_DEVICE_RAW_ACCESS_CHAINS_FEATURES_NV"),
-Self::RAY_TRACING_PIPELINE_CREATE_INFO_NV => Some("RAY_TRACING_PIPELINE_CREATE_INFO_NV"),
-Self::ACCELERATION_STRUCTURE_CREATE_INFO_NV => Some("ACCELERATION_STRUCTURE_CREATE_INFO_NV"),
-Self::GEOMETRY_NV => Some("GEOMETRY_NV"),
-Self::GEOMETRY_TRIANGLES_NV => Some("GEOMETRY_TRIANGLES_NV"),
-Self::GEOMETRY_AABB_NV => Some("GEOMETRY_AABB_NV"),
-Self::BIND_ACCELERATION_STRUCTURE_MEMORY_INFO_NV => Some("BIND_ACCELERATION_STRUCTURE_MEMORY_INFO_NV"),
-Self::WRITE_DESCRIPTOR_SET_ACCELERATION_STRUCTURE_NV => Some("WRITE_DESCRIPTOR_SET_ACCELERATION_STRUCTURE_NV"),
-Self::ACCELERATION_STRUCTURE_MEMORY_REQUIREMENTS_INFO_NV => Some("ACCELERATION_STRUCTURE_MEMORY_REQUIREMENTS_INFO_NV"),
-Self::PHYSICAL_DEVICE_RAY_TRACING_PROPERTIES_NV => Some("PHYSICAL_DEVICE_RAY_TRACING_PROPERTIES_NV"),
-Self::RAY_TRACING_SHADER_GROUP_CREATE_INFO_NV => Some("RAY_TRACING_SHADER_GROUP_CREATE_INFO_NV"),
-Self::ACCELERATION_STRUCTURE_INFO_NV => Some("ACCELERATION_STRUCTURE_INFO_NV"),
-Self::PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_FEATURES_NV => Some("PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_FEATURES_NV"),
-Self::PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_PROPERTIES_NV => Some("PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_PROPERTIES_NV"),
-Self::PHYSICAL_DEVICE_RAY_TRACING_LINEAR_SWEPT_SPHERES_FEATURES_NV => Some("PHYSICAL_DEVICE_RAY_TRACING_LINEAR_SWEPT_SPHERES_FEATURES_NV"),
-Self::ACCELERATION_STRUCTURE_GEOMETRY_LINEAR_SWEPT_SPHERES_DATA_NV => Some("ACCELERATION_STRUCTURE_GEOMETRY_LINEAR_SWEPT_SPHERES_DATA_NV"),
-Self::ACCELERATION_STRUCTURE_GEOMETRY_SPHERES_DATA_NV => Some("ACCELERATION_STRUCTURE_GEOMETRY_SPHERES_DATA_NV"),
-Self::ACCELERATION_STRUCTURE_GEOMETRY_MOTION_TRIANGLES_DATA_NV => Some("ACCELERATION_STRUCTURE_GEOMETRY_MOTION_TRIANGLES_DATA_NV"),
-Self::PHYSICAL_DEVICE_RAY_TRACING_MOTION_BLUR_FEATURES_NV => Some("PHYSICAL_DEVICE_RAY_TRACING_MOTION_BLUR_FEATURES_NV"),
-Self::ACCELERATION_STRUCTURE_MOTION_INFO_NV => Some("ACCELERATION_STRUCTURE_MOTION_INFO_NV"),
-Self::PHYSICAL_DEVICE_RAY_TRACING_VALIDATION_FEATURES_NV => Some("PHYSICAL_DEVICE_RAY_TRACING_VALIDATION_FEATURES_NV"),
-Self::PHYSICAL_DEVICE_REPRESENTATIVE_FRAGMENT_TEST_FEATURES_NV => Some("PHYSICAL_DEVICE_REPRESENTATIVE_FRAGMENT_TEST_FEATURES_NV"),
-Self::PIPELINE_REPRESENTATIVE_FRAGMENT_TEST_STATE_CREATE_INFO_NV => Some("PIPELINE_REPRESENTATIVE_FRAGMENT_TEST_STATE_CREATE_INFO_NV"),
-Self::PIPELINE_VIEWPORT_EXCLUSIVE_SCISSOR_STATE_CREATE_INFO_NV => Some("PIPELINE_VIEWPORT_EXCLUSIVE_SCISSOR_STATE_CREATE_INFO_NV"),
-Self::PHYSICAL_DEVICE_EXCLUSIVE_SCISSOR_FEATURES_NV => Some("PHYSICAL_DEVICE_EXCLUSIVE_SCISSOR_FEATURES_NV"),
-Self::PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT16_VECTOR_FEATURES_NV => Some("PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT16_VECTOR_FEATURES_NV"),
-Self::PHYSICAL_DEVICE_SHADER_IMAGE_FOOTPRINT_FEATURES_NV => Some("PHYSICAL_DEVICE_SHADER_IMAGE_FOOTPRINT_FEATURES_NV"),
-Self::PHYSICAL_DEVICE_SHADER_SM_BUILTINS_FEATURES_NV => Some("PHYSICAL_DEVICE_SHADER_SM_BUILTINS_FEATURES_NV"),
-Self::PHYSICAL_DEVICE_SHADER_SM_BUILTINS_PROPERTIES_NV => Some("PHYSICAL_DEVICE_SHADER_SM_BUILTINS_PROPERTIES_NV"),
-Self::PIPELINE_VIEWPORT_SHADING_RATE_IMAGE_STATE_CREATE_INFO_NV => Some("PIPELINE_VIEWPORT_SHADING_RATE_IMAGE_STATE_CREATE_INFO_NV"),
-Self::PHYSICAL_DEVICE_SHADING_RATE_IMAGE_FEATURES_NV => Some("PHYSICAL_DEVICE_SHADING_RATE_IMAGE_FEATURES_NV"),
-Self::PHYSICAL_DEVICE_SHADING_RATE_IMAGE_PROPERTIES_NV => Some("PHYSICAL_DEVICE_SHADING_RATE_IMAGE_PROPERTIES_NV"),
-Self::PIPELINE_VIEWPORT_COARSE_SAMPLE_ORDER_STATE_CREATE_INFO_NV => Some("PIPELINE_VIEWPORT_COARSE_SAMPLE_ORDER_STATE_CREATE_INFO_NV"),
-Self::PIPELINE_VIEWPORT_SWIZZLE_STATE_CREATE_INFO_NV => Some("PIPELINE_VIEWPORT_SWIZZLE_STATE_CREATE_INFO_NV"),
-Self::WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO_NV => Some("WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO_NV"),
-Self::NATIVE_BUFFER_USAGE_OHOS => Some("NATIVE_BUFFER_USAGE_OHOS"),
-Self::NATIVE_BUFFER_PROPERTIES_OHOS => Some("NATIVE_BUFFER_PROPERTIES_OHOS"),
-Self::NATIVE_BUFFER_FORMAT_PROPERTIES_OHOS => Some("NATIVE_BUFFER_FORMAT_PROPERTIES_OHOS"),
-Self::IMPORT_NATIVE_BUFFER_INFO_OHOS => Some("IMPORT_NATIVE_BUFFER_INFO_OHOS"),
-Self::MEMORY_GET_NATIVE_BUFFER_INFO_OHOS => Some("MEMORY_GET_NATIVE_BUFFER_INFO_OHOS"),
-Self::EXTERNAL_FORMAT_OHOS => Some("EXTERNAL_FORMAT_OHOS"),
-Self::SURFACE_CREATE_INFO_OHOS => Some("SURFACE_CREATE_INFO_OHOS"),
-Self::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_CONVERSION_FEATURES_QCOM => Some("PHYSICAL_DEVICE_COOPERATIVE_MATRIX_CONVERSION_FEATURES_QCOM"),
-Self::PHYSICAL_DEVICE_DATA_GRAPH_MODEL_FEATURES_QCOM => Some("PHYSICAL_DEVICE_DATA_GRAPH_MODEL_FEATURES_QCOM"),
-Self::DATA_GRAPH_PIPELINE_BUILTIN_MODEL_CREATE_INFO_QCOM => Some("DATA_GRAPH_PIPELINE_BUILTIN_MODEL_CREATE_INFO_QCOM"),
-Self::PHYSICAL_DEVICE_ELAPSED_TIMER_QUERY_FEATURES_QCOM => Some("PHYSICAL_DEVICE_ELAPSED_TIMER_QUERY_FEATURES_QCOM"),
-Self::PHYSICAL_DEVICE_CUBIC_CLAMP_FEATURES_QCOM => Some("PHYSICAL_DEVICE_CUBIC_CLAMP_FEATURES_QCOM"),
-Self::SAMPLER_CUBIC_WEIGHTS_CREATE_INFO_QCOM => Some("SAMPLER_CUBIC_WEIGHTS_CREATE_INFO_QCOM"),
-Self::PHYSICAL_DEVICE_CUBIC_WEIGHTS_FEATURES_QCOM => Some("PHYSICAL_DEVICE_CUBIC_WEIGHTS_FEATURES_QCOM"),
-Self::BLIT_IMAGE_CUBIC_WEIGHTS_INFO_QCOM => Some("BLIT_IMAGE_CUBIC_WEIGHTS_INFO_QCOM"),
-Self::PHYSICAL_DEVICE_IMAGE_PROCESSING_FEATURES_QCOM => Some("PHYSICAL_DEVICE_IMAGE_PROCESSING_FEATURES_QCOM"),
-Self::PHYSICAL_DEVICE_IMAGE_PROCESSING_PROPERTIES_QCOM => Some("PHYSICAL_DEVICE_IMAGE_PROCESSING_PROPERTIES_QCOM"),
-Self::IMAGE_VIEW_SAMPLE_WEIGHT_CREATE_INFO_QCOM => Some("IMAGE_VIEW_SAMPLE_WEIGHT_CREATE_INFO_QCOM"),
-Self::PHYSICAL_DEVICE_IMAGE_PROCESSING_2_FEATURES_QCOM => Some("PHYSICAL_DEVICE_IMAGE_PROCESSING_2_FEATURES_QCOM"),
-Self::PHYSICAL_DEVICE_IMAGE_PROCESSING_2_PROPERTIES_QCOM => Some("PHYSICAL_DEVICE_IMAGE_PROCESSING_2_PROPERTIES_QCOM"),
-Self::SAMPLER_BLOCK_MATCH_WINDOW_CREATE_INFO_QCOM => Some("SAMPLER_BLOCK_MATCH_WINDOW_CREATE_INFO_QCOM"),
-Self::PHYSICAL_DEVICE_IMAGE_PROCESSING_3_FEATURES_QCOM => Some("PHYSICAL_DEVICE_IMAGE_PROCESSING_3_FEATURES_QCOM"),
-Self::PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_RENDER_AREAS_FEATURES_QCOM => Some("PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_RENDER_AREAS_FEATURES_QCOM"),
-Self::MULTIVIEW_PER_VIEW_RENDER_AREAS_RENDER_PASS_BEGIN_INFO_QCOM => Some("MULTIVIEW_PER_VIEW_RENDER_AREAS_RENDER_PASS_BEGIN_INFO_QCOM"),
-Self::PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_VIEWPORTS_FEATURES_QCOM => Some("PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_VIEWPORTS_FEATURES_QCOM"),
-Self::PERF_HINT_INFO_QCOM => Some("PERF_HINT_INFO_QCOM"),
-Self::PHYSICAL_DEVICE_QUEUE_PERF_HINT_FEATURES_QCOM => Some("PHYSICAL_DEVICE_QUEUE_PERF_HINT_FEATURES_QCOM"),
-Self::PHYSICAL_DEVICE_QUEUE_PERF_HINT_PROPERTIES_QCOM => Some("PHYSICAL_DEVICE_QUEUE_PERF_HINT_PROPERTIES_QCOM"),
-Self::COMMAND_BUFFER_INHERITANCE_RENDER_PASS_TRANSFORM_INFO_QCOM => Some("COMMAND_BUFFER_INHERITANCE_RENDER_PASS_TRANSFORM_INFO_QCOM"),
-Self::RENDER_PASS_TRANSFORM_BEGIN_INFO_QCOM => Some("RENDER_PASS_TRANSFORM_BEGIN_INFO_QCOM"),
-Self::COPY_COMMAND_TRANSFORM_INFO_QCOM => Some("COPY_COMMAND_TRANSFORM_INFO_QCOM"),
-Self::PHYSICAL_DEVICE_SHADER_MULTIPLE_WAIT_QUEUES_FEATURES_QCOM => Some("PHYSICAL_DEVICE_SHADER_MULTIPLE_WAIT_QUEUES_FEATURES_QCOM"),
-Self::PHYSICAL_DEVICE_SHADER_MULTIPLE_WAIT_QUEUES_PROPERTIES_QCOM => Some("PHYSICAL_DEVICE_SHADER_MULTIPLE_WAIT_QUEUES_PROPERTIES_QCOM"),
-Self::PHYSICAL_DEVICE_TILE_MEMORY_HEAP_FEATURES_QCOM => Some("PHYSICAL_DEVICE_TILE_MEMORY_HEAP_FEATURES_QCOM"),
-Self::PHYSICAL_DEVICE_TILE_MEMORY_HEAP_PROPERTIES_QCOM => Some("PHYSICAL_DEVICE_TILE_MEMORY_HEAP_PROPERTIES_QCOM"),
-Self::TILE_MEMORY_REQUIREMENTS_QCOM => Some("TILE_MEMORY_REQUIREMENTS_QCOM"),
-Self::TILE_MEMORY_BIND_INFO_QCOM => Some("TILE_MEMORY_BIND_INFO_QCOM"),
-Self::TILE_MEMORY_SIZE_INFO_QCOM => Some("TILE_MEMORY_SIZE_INFO_QCOM"),
-Self::PHYSICAL_DEVICE_TILE_PROPERTIES_FEATURES_QCOM => Some("PHYSICAL_DEVICE_TILE_PROPERTIES_FEATURES_QCOM"),
-Self::TILE_PROPERTIES_QCOM => Some("TILE_PROPERTIES_QCOM"),
-Self::PHYSICAL_DEVICE_TILE_SHADING_FEATURES_QCOM => Some("PHYSICAL_DEVICE_TILE_SHADING_FEATURES_QCOM"),
-Self::PHYSICAL_DEVICE_TILE_SHADING_PROPERTIES_QCOM => Some("PHYSICAL_DEVICE_TILE_SHADING_PROPERTIES_QCOM"),
-Self::RENDER_PASS_TILE_SHADING_CREATE_INFO_QCOM => Some("RENDER_PASS_TILE_SHADING_CREATE_INFO_QCOM"),
-Self::PER_TILE_BEGIN_INFO_QCOM => Some("PER_TILE_BEGIN_INFO_QCOM"),
-Self::PER_TILE_END_INFO_QCOM => Some("PER_TILE_END_INFO_QCOM"),
-Self::DISPATCH_TILE_INFO_QCOM => Some("DISPATCH_TILE_INFO_QCOM"),
-Self::PHYSICAL_DEVICE_YCBCR_DEGAMMA_FEATURES_QCOM => Some("PHYSICAL_DEVICE_YCBCR_DEGAMMA_FEATURES_QCOM"),
-Self::SAMPLER_YCBCR_CONVERSION_YCBCR_DEGAMMA_CREATE_INFO_QCOM => Some("SAMPLER_YCBCR_CONVERSION_YCBCR_DEGAMMA_CREATE_INFO_QCOM"),
-Self::SCREEN_BUFFER_PROPERTIES_QNX => Some("SCREEN_BUFFER_PROPERTIES_QNX"),
-Self::SCREEN_BUFFER_FORMAT_PROPERTIES_QNX => Some("SCREEN_BUFFER_FORMAT_PROPERTIES_QNX"),
-Self::IMPORT_SCREEN_BUFFER_INFO_QNX => Some("IMPORT_SCREEN_BUFFER_INFO_QNX"),
-Self::EXTERNAL_FORMAT_QNX => Some("EXTERNAL_FORMAT_QNX"),
-Self::PHYSICAL_DEVICE_EXTERNAL_MEMORY_SCREEN_BUFFER_FEATURES_QNX => Some("PHYSICAL_DEVICE_EXTERNAL_MEMORY_SCREEN_BUFFER_FEATURES_QNX"),
-Self::SCREEN_SURFACE_CREATE_INFO_QNX => Some("SCREEN_SURFACE_CREATE_INFO_QNX"),
-Self::PHYSICAL_DEVICE_AMIGO_PROFILING_FEATURES_SEC => Some("PHYSICAL_DEVICE_AMIGO_PROFILING_FEATURES_SEC"),
-Self::AMIGO_PROFILING_SUBMIT_INFO_SEC => Some("AMIGO_PROFILING_SUBMIT_INFO_SEC"),
-Self::PHYSICAL_DEVICE_PIPELINE_CACHE_INCREMENTAL_MODE_FEATURES_SEC => Some("PHYSICAL_DEVICE_PIPELINE_CACHE_INCREMENTAL_MODE_FEATURES_SEC"),
-Self::PHYSICAL_DEVICE_THROTTLE_HINT_FEATURES_SEC => Some("PHYSICAL_DEVICE_THROTTLE_HINT_FEATURES_SEC"),
-Self::THROTTLE_HINT_SUBMIT_INFO_SEC => Some("THROTTLE_HINT_SUBMIT_INFO_SEC"),
-Self::UBM_SURFACE_CREATE_INFO_SEC => Some("UBM_SURFACE_CREATE_INFO_SEC"),
-Self::PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_FEATURES_VALVE => Some("PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_FEATURES_VALVE"),
-Self::PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_PROPERTIES_VALVE => Some("PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_PROPERTIES_VALVE"),
-Self::BUFFER_DEVICE_ADDRESS_ALIGNMENT_ALLOCATE_INFO_VALVE => Some("BUFFER_DEVICE_ADDRESS_ALIGNMENT_ALLOCATE_INFO_VALVE"),
-Self::PHYSICAL_DEVICE_DESCRIPTOR_SET_HOST_MAPPING_FEATURES_VALVE => Some("PHYSICAL_DEVICE_DESCRIPTOR_SET_HOST_MAPPING_FEATURES_VALVE"),
-Self::DESCRIPTOR_SET_BINDING_REFERENCE_VALVE => Some("DESCRIPTOR_SET_BINDING_REFERENCE_VALVE"),
-Self::DESCRIPTOR_SET_LAYOUT_HOST_MAPPING_INFO_VALVE => Some("DESCRIPTOR_SET_LAYOUT_HOST_MAPPING_INFO_VALVE"),
-Self::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_LAYERED_FEATURES_VALVE => Some("PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_LAYERED_FEATURES_VALVE"),
-Self::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_LAYERED_PROPERTIES_VALVE => Some("PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_LAYERED_PROPERTIES_VALVE"),
-Self::PIPELINE_FRAGMENT_DENSITY_MAP_LAYERED_CREATE_INFO_VALVE => Some("PIPELINE_FRAGMENT_DENSITY_MAP_LAYERED_CREATE_INFO_VALVE"),
-Self::PHYSICAL_DEVICE_SHADER_MIXED_FLOAT_DOT_PRODUCT_FEATURES_VALVE => Some("PHYSICAL_DEVICE_SHADER_MIXED_FLOAT_DOT_PRODUCT_FEATURES_VALVE"),
-Self::PHYSICAL_DEVICE_VIDEO_ENCODE_RGB_CONVERSION_FEATURES_VALVE => Some("PHYSICAL_DEVICE_VIDEO_ENCODE_RGB_CONVERSION_FEATURES_VALVE"),
-Self::VIDEO_ENCODE_RGB_CONVERSION_CAPABILITIES_VALVE => Some("VIDEO_ENCODE_RGB_CONVERSION_CAPABILITIES_VALVE"),
-Self::VIDEO_ENCODE_PROFILE_RGB_CONVERSION_INFO_VALVE => Some("VIDEO_ENCODE_PROFILE_RGB_CONVERSION_INFO_VALVE"),
-Self::VIDEO_ENCODE_SESSION_RGB_CONVERSION_CREATE_INFO_VALVE => Some("VIDEO_ENCODE_SESSION_RGB_CONVERSION_CREATE_INFO_VALVE"),
-Self::BIND_BUFFER_MEMORY_INFO => Some("BIND_BUFFER_MEMORY_INFO"),
-Self::BIND_IMAGE_MEMORY_INFO => Some("BIND_IMAGE_MEMORY_INFO"),
-Self::MEMORY_DEDICATED_REQUIREMENTS => Some("MEMORY_DEDICATED_REQUIREMENTS"),
-Self::MEMORY_DEDICATED_ALLOCATE_INFO => Some("MEMORY_DEDICATED_ALLOCATE_INFO"),
-Self::MEMORY_ALLOCATE_FLAGS_INFO => Some("MEMORY_ALLOCATE_FLAGS_INFO"),
-Self::DEVICE_GROUP_COMMAND_BUFFER_BEGIN_INFO => Some("DEVICE_GROUP_COMMAND_BUFFER_BEGIN_INFO"),
-Self::DEVICE_GROUP_SUBMIT_INFO => Some("DEVICE_GROUP_SUBMIT_INFO"),
-Self::DEVICE_GROUP_BIND_SPARSE_INFO => Some("DEVICE_GROUP_BIND_SPARSE_INFO"),
-Self::BIND_BUFFER_MEMORY_DEVICE_GROUP_INFO => Some("BIND_BUFFER_MEMORY_DEVICE_GROUP_INFO"),
-Self::BIND_IMAGE_MEMORY_DEVICE_GROUP_INFO => Some("BIND_IMAGE_MEMORY_DEVICE_GROUP_INFO"),
-Self::PHYSICAL_DEVICE_GROUP_PROPERTIES => Some("PHYSICAL_DEVICE_GROUP_PROPERTIES"),
-Self::DEVICE_GROUP_DEVICE_CREATE_INFO => Some("DEVICE_GROUP_DEVICE_CREATE_INFO"),
-Self::BUFFER_MEMORY_REQUIREMENTS_INFO_2 => Some("BUFFER_MEMORY_REQUIREMENTS_INFO_2"),
-Self::IMAGE_MEMORY_REQUIREMENTS_INFO_2 => Some("IMAGE_MEMORY_REQUIREMENTS_INFO_2"),
-Self::IMAGE_SPARSE_MEMORY_REQUIREMENTS_INFO_2 => Some("IMAGE_SPARSE_MEMORY_REQUIREMENTS_INFO_2"),
-Self::MEMORY_REQUIREMENTS_2 => Some("MEMORY_REQUIREMENTS_2"),
-Self::SPARSE_IMAGE_MEMORY_REQUIREMENTS_2 => Some("SPARSE_IMAGE_MEMORY_REQUIREMENTS_2"),
-Self::PHYSICAL_DEVICE_FEATURES_2 => Some("PHYSICAL_DEVICE_FEATURES_2"),
-Self::PHYSICAL_DEVICE_PROPERTIES_2 => Some("PHYSICAL_DEVICE_PROPERTIES_2"),
-Self::FORMAT_PROPERTIES_2 => Some("FORMAT_PROPERTIES_2"),
-Self::IMAGE_FORMAT_PROPERTIES_2 => Some("IMAGE_FORMAT_PROPERTIES_2"),
-Self::PHYSICAL_DEVICE_IMAGE_FORMAT_INFO_2 => Some("PHYSICAL_DEVICE_IMAGE_FORMAT_INFO_2"),
-Self::QUEUE_FAMILY_PROPERTIES_2 => Some("QUEUE_FAMILY_PROPERTIES_2"),
-Self::PHYSICAL_DEVICE_MEMORY_PROPERTIES_2 => Some("PHYSICAL_DEVICE_MEMORY_PROPERTIES_2"),
-Self::SPARSE_IMAGE_FORMAT_PROPERTIES_2 => Some("SPARSE_IMAGE_FORMAT_PROPERTIES_2"),
-Self::PHYSICAL_DEVICE_SPARSE_IMAGE_FORMAT_INFO_2 => Some("PHYSICAL_DEVICE_SPARSE_IMAGE_FORMAT_INFO_2"),
-Self::IMAGE_VIEW_USAGE_CREATE_INFO => Some("IMAGE_VIEW_USAGE_CREATE_INFO"),
-Self::PROTECTED_SUBMIT_INFO => Some("PROTECTED_SUBMIT_INFO"),
-Self::PHYSICAL_DEVICE_PROTECTED_MEMORY_FEATURES => Some("PHYSICAL_DEVICE_PROTECTED_MEMORY_FEATURES"),
-Self::PHYSICAL_DEVICE_PROTECTED_MEMORY_PROPERTIES => Some("PHYSICAL_DEVICE_PROTECTED_MEMORY_PROPERTIES"),
-Self::DEVICE_QUEUE_INFO_2 => Some("DEVICE_QUEUE_INFO_2"),
-Self::PHYSICAL_DEVICE_EXTERNAL_IMAGE_FORMAT_INFO => Some("PHYSICAL_DEVICE_EXTERNAL_IMAGE_FORMAT_INFO"),
-Self::EXTERNAL_IMAGE_FORMAT_PROPERTIES => Some("EXTERNAL_IMAGE_FORMAT_PROPERTIES"),
-Self::PHYSICAL_DEVICE_EXTERNAL_BUFFER_INFO => Some("PHYSICAL_DEVICE_EXTERNAL_BUFFER_INFO"),
-Self::EXTERNAL_BUFFER_PROPERTIES => Some("EXTERNAL_BUFFER_PROPERTIES"),
-Self::PHYSICAL_DEVICE_ID_PROPERTIES => Some("PHYSICAL_DEVICE_ID_PROPERTIES"),
-Self::EXTERNAL_MEMORY_BUFFER_CREATE_INFO => Some("EXTERNAL_MEMORY_BUFFER_CREATE_INFO"),
-Self::EXTERNAL_MEMORY_IMAGE_CREATE_INFO => Some("EXTERNAL_MEMORY_IMAGE_CREATE_INFO"),
-Self::EXPORT_MEMORY_ALLOCATE_INFO => Some("EXPORT_MEMORY_ALLOCATE_INFO"),
-Self::PHYSICAL_DEVICE_EXTERNAL_FENCE_INFO => Some("PHYSICAL_DEVICE_EXTERNAL_FENCE_INFO"),
-Self::EXTERNAL_FENCE_PROPERTIES => Some("EXTERNAL_FENCE_PROPERTIES"),
-Self::EXPORT_FENCE_CREATE_INFO => Some("EXPORT_FENCE_CREATE_INFO"),
-Self::EXPORT_SEMAPHORE_CREATE_INFO => Some("EXPORT_SEMAPHORE_CREATE_INFO"),
-Self::PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_INFO => Some("PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_INFO"),
-Self::EXTERNAL_SEMAPHORE_PROPERTIES => Some("EXTERNAL_SEMAPHORE_PROPERTIES"),
-Self::PHYSICAL_DEVICE_SUBGROUP_PROPERTIES => Some("PHYSICAL_DEVICE_SUBGROUP_PROPERTIES"),
-Self::PHYSICAL_DEVICE_16BIT_STORAGE_FEATURES => Some("PHYSICAL_DEVICE_16BIT_STORAGE_FEATURES"),
-Self::PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES => Some("PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES"),
-Self::DESCRIPTOR_UPDATE_TEMPLATE_CREATE_INFO => Some("DESCRIPTOR_UPDATE_TEMPLATE_CREATE_INFO"),
-Self::PHYSICAL_DEVICE_MAINTENANCE_3_PROPERTIES => Some("PHYSICAL_DEVICE_MAINTENANCE_3_PROPERTIES"),
-Self::DESCRIPTOR_SET_LAYOUT_SUPPORT => Some("DESCRIPTOR_SET_LAYOUT_SUPPORT"),
-Self::SAMPLER_YCBCR_CONVERSION_CREATE_INFO => Some("SAMPLER_YCBCR_CONVERSION_CREATE_INFO"),
-Self::SAMPLER_YCBCR_CONVERSION_INFO => Some("SAMPLER_YCBCR_CONVERSION_INFO"),
-Self::BIND_IMAGE_PLANE_MEMORY_INFO => Some("BIND_IMAGE_PLANE_MEMORY_INFO"),
-Self::IMAGE_PLANE_MEMORY_REQUIREMENTS_INFO => Some("IMAGE_PLANE_MEMORY_REQUIREMENTS_INFO"),
-Self::PHYSICAL_DEVICE_SAMPLER_YCBCR_CONVERSION_FEATURES => Some("PHYSICAL_DEVICE_SAMPLER_YCBCR_CONVERSION_FEATURES"),
-Self::SAMPLER_YCBCR_CONVERSION_IMAGE_FORMAT_PROPERTIES => Some("SAMPLER_YCBCR_CONVERSION_IMAGE_FORMAT_PROPERTIES"),
-Self::DEVICE_GROUP_RENDER_PASS_BEGIN_INFO => Some("DEVICE_GROUP_RENDER_PASS_BEGIN_INFO"),
-Self::PHYSICAL_DEVICE_POINT_CLIPPING_PROPERTIES => Some("PHYSICAL_DEVICE_POINT_CLIPPING_PROPERTIES"),
-Self::RENDER_PASS_INPUT_ATTACHMENT_ASPECT_CREATE_INFO => Some("RENDER_PASS_INPUT_ATTACHMENT_ASPECT_CREATE_INFO"),
-Self::PIPELINE_TESSELLATION_DOMAIN_ORIGIN_STATE_CREATE_INFO => Some("PIPELINE_TESSELLATION_DOMAIN_ORIGIN_STATE_CREATE_INFO"),
-Self::RENDER_PASS_MULTIVIEW_CREATE_INFO => Some("RENDER_PASS_MULTIVIEW_CREATE_INFO"),
-Self::PHYSICAL_DEVICE_MULTIVIEW_FEATURES => Some("PHYSICAL_DEVICE_MULTIVIEW_FEATURES"),
-Self::PHYSICAL_DEVICE_MULTIVIEW_PROPERTIES => Some("PHYSICAL_DEVICE_MULTIVIEW_PROPERTIES"),
-Self::PHYSICAL_DEVICE_SHADER_DRAW_PARAMETERS_FEATURES => Some("PHYSICAL_DEVICE_SHADER_DRAW_PARAMETERS_FEATURES"),
-Self::PHYSICAL_DEVICE_DRIVER_PROPERTIES => Some("PHYSICAL_DEVICE_DRIVER_PROPERTIES"),
-Self::IMAGE_FORMAT_LIST_CREATE_INFO => Some("IMAGE_FORMAT_LIST_CREATE_INFO"),
-Self::PHYSICAL_DEVICE_VULKAN_MEMORY_MODEL_FEATURES => Some("PHYSICAL_DEVICE_VULKAN_MEMORY_MODEL_FEATURES"),
-Self::PHYSICAL_DEVICE_HOST_QUERY_RESET_FEATURES => Some("PHYSICAL_DEVICE_HOST_QUERY_RESET_FEATURES"),
-Self::PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_FEATURES => Some("PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_FEATURES"),
-Self::PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_PROPERTIES => Some("PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_PROPERTIES"),
-Self::SEMAPHORE_TYPE_CREATE_INFO => Some("SEMAPHORE_TYPE_CREATE_INFO"),
-Self::TIMELINE_SEMAPHORE_SUBMIT_INFO => Some("TIMELINE_SEMAPHORE_SUBMIT_INFO"),
-Self::SEMAPHORE_WAIT_INFO => Some("SEMAPHORE_WAIT_INFO"),
-Self::SEMAPHORE_SIGNAL_INFO => Some("SEMAPHORE_SIGNAL_INFO"),
-Self::PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES => Some("PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES"),
-Self::BUFFER_DEVICE_ADDRESS_INFO => Some("BUFFER_DEVICE_ADDRESS_INFO"),
-Self::BUFFER_OPAQUE_CAPTURE_ADDRESS_CREATE_INFO => Some("BUFFER_OPAQUE_CAPTURE_ADDRESS_CREATE_INFO"),
-Self::MEMORY_OPAQUE_CAPTURE_ADDRESS_ALLOCATE_INFO => Some("MEMORY_OPAQUE_CAPTURE_ADDRESS_ALLOCATE_INFO"),
-Self::DEVICE_MEMORY_OPAQUE_CAPTURE_ADDRESS_INFO => Some("DEVICE_MEMORY_OPAQUE_CAPTURE_ADDRESS_INFO"),
-Self::PHYSICAL_DEVICE_8BIT_STORAGE_FEATURES => Some("PHYSICAL_DEVICE_8BIT_STORAGE_FEATURES"),
-Self::PHYSICAL_DEVICE_SHADER_ATOMIC_INT64_FEATURES => Some("PHYSICAL_DEVICE_SHADER_ATOMIC_INT64_FEATURES"),
-Self::PHYSICAL_DEVICE_SHADER_FLOAT16_INT8_FEATURES => Some("PHYSICAL_DEVICE_SHADER_FLOAT16_INT8_FEATURES"),
-Self::PHYSICAL_DEVICE_FLOAT_CONTROLS_PROPERTIES => Some("PHYSICAL_DEVICE_FLOAT_CONTROLS_PROPERTIES"),
-Self::DESCRIPTOR_SET_LAYOUT_BINDING_FLAGS_CREATE_INFO => Some("DESCRIPTOR_SET_LAYOUT_BINDING_FLAGS_CREATE_INFO"),
-Self::PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_FEATURES => Some("PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_FEATURES"),
-Self::PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_PROPERTIES => Some("PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_PROPERTIES"),
-Self::DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_ALLOCATE_INFO => Some("DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_ALLOCATE_INFO"),
-Self::DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_LAYOUT_SUPPORT => Some("DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_LAYOUT_SUPPORT"),
-Self::PHYSICAL_DEVICE_SCALAR_BLOCK_LAYOUT_FEATURES => Some("PHYSICAL_DEVICE_SCALAR_BLOCK_LAYOUT_FEATURES"),
-Self::PHYSICAL_DEVICE_SAMPLER_FILTER_MINMAX_PROPERTIES => Some("PHYSICAL_DEVICE_SAMPLER_FILTER_MINMAX_PROPERTIES"),
-Self::SAMPLER_REDUCTION_MODE_CREATE_INFO => Some("SAMPLER_REDUCTION_MODE_CREATE_INFO"),
-Self::PHYSICAL_DEVICE_UNIFORM_BUFFER_STANDARD_LAYOUT_FEATURES => Some("PHYSICAL_DEVICE_UNIFORM_BUFFER_STANDARD_LAYOUT_FEATURES"),
-Self::PHYSICAL_DEVICE_SHADER_SUBGROUP_EXTENDED_TYPES_FEATURES => Some("PHYSICAL_DEVICE_SHADER_SUBGROUP_EXTENDED_TYPES_FEATURES"),
-Self::ATTACHMENT_DESCRIPTION_2 => Some("ATTACHMENT_DESCRIPTION_2"),
-Self::ATTACHMENT_REFERENCE_2 => Some("ATTACHMENT_REFERENCE_2"),
-Self::SUBPASS_DESCRIPTION_2 => Some("SUBPASS_DESCRIPTION_2"),
-Self::SUBPASS_DEPENDENCY_2 => Some("SUBPASS_DEPENDENCY_2"),
-Self::RENDER_PASS_CREATE_INFO_2 => Some("RENDER_PASS_CREATE_INFO_2"),
-Self::SUBPASS_BEGIN_INFO => Some("SUBPASS_BEGIN_INFO"),
-Self::SUBPASS_END_INFO => Some("SUBPASS_END_INFO"),
-Self::PHYSICAL_DEVICE_DEPTH_STENCIL_RESOLVE_PROPERTIES => Some("PHYSICAL_DEVICE_DEPTH_STENCIL_RESOLVE_PROPERTIES"),
-Self::SUBPASS_DESCRIPTION_DEPTH_STENCIL_RESOLVE => Some("SUBPASS_DESCRIPTION_DEPTH_STENCIL_RESOLVE"),
-Self::IMAGE_STENCIL_USAGE_CREATE_INFO => Some("IMAGE_STENCIL_USAGE_CREATE_INFO"),
-Self::PHYSICAL_DEVICE_IMAGELESS_FRAMEBUFFER_FEATURES => Some("PHYSICAL_DEVICE_IMAGELESS_FRAMEBUFFER_FEATURES"),
-Self::FRAMEBUFFER_ATTACHMENTS_CREATE_INFO => Some("FRAMEBUFFER_ATTACHMENTS_CREATE_INFO"),
-Self::FRAMEBUFFER_ATTACHMENT_IMAGE_INFO => Some("FRAMEBUFFER_ATTACHMENT_IMAGE_INFO"),
-Self::RENDER_PASS_ATTACHMENT_BEGIN_INFO => Some("RENDER_PASS_ATTACHMENT_BEGIN_INFO"),
-Self::PHYSICAL_DEVICE_SEPARATE_DEPTH_STENCIL_LAYOUTS_FEATURES => Some("PHYSICAL_DEVICE_SEPARATE_DEPTH_STENCIL_LAYOUTS_FEATURES"),
-Self::ATTACHMENT_REFERENCE_STENCIL_LAYOUT => Some("ATTACHMENT_REFERENCE_STENCIL_LAYOUT"),
-Self::ATTACHMENT_DESCRIPTION_STENCIL_LAYOUT => Some("ATTACHMENT_DESCRIPTION_STENCIL_LAYOUT"),
-Self::PHYSICAL_DEVICE_VULKAN_1_1_FEATURES => Some("PHYSICAL_DEVICE_VULKAN_1_1_FEATURES"),
-Self::PHYSICAL_DEVICE_VULKAN_1_1_PROPERTIES => Some("PHYSICAL_DEVICE_VULKAN_1_1_PROPERTIES"),
-Self::PHYSICAL_DEVICE_VULKAN_1_2_FEATURES => Some("PHYSICAL_DEVICE_VULKAN_1_2_FEATURES"),
-Self::PHYSICAL_DEVICE_VULKAN_1_2_PROPERTIES => Some("PHYSICAL_DEVICE_VULKAN_1_2_PROPERTIES"),
-Self::PHYSICAL_DEVICE_TOOL_PROPERTIES => Some("PHYSICAL_DEVICE_TOOL_PROPERTIES"),
-Self::PHYSICAL_DEVICE_PRIVATE_DATA_FEATURES => Some("PHYSICAL_DEVICE_PRIVATE_DATA_FEATURES"),
-Self::DEVICE_PRIVATE_DATA_CREATE_INFO => Some("DEVICE_PRIVATE_DATA_CREATE_INFO"),
-Self::PRIVATE_DATA_SLOT_CREATE_INFO => Some("PRIVATE_DATA_SLOT_CREATE_INFO"),
-Self::MEMORY_BARRIER_2 => Some("MEMORY_BARRIER_2"),
-Self::BUFFER_MEMORY_BARRIER_2 => Some("BUFFER_MEMORY_BARRIER_2"),
-Self::IMAGE_MEMORY_BARRIER_2 => Some("IMAGE_MEMORY_BARRIER_2"),
-Self::DEPENDENCY_INFO => Some("DEPENDENCY_INFO"),
-Self::SUBMIT_INFO_2 => Some("SUBMIT_INFO_2"),
-Self::SEMAPHORE_SUBMIT_INFO => Some("SEMAPHORE_SUBMIT_INFO"),
-Self::COMMAND_BUFFER_SUBMIT_INFO => Some("COMMAND_BUFFER_SUBMIT_INFO"),
-Self::PHYSICAL_DEVICE_SYNCHRONIZATION_2_FEATURES => Some("PHYSICAL_DEVICE_SYNCHRONIZATION_2_FEATURES"),
-Self::COPY_BUFFER_INFO_2 => Some("COPY_BUFFER_INFO_2"),
-Self::COPY_IMAGE_INFO_2 => Some("COPY_IMAGE_INFO_2"),
-Self::COPY_BUFFER_TO_IMAGE_INFO_2 => Some("COPY_BUFFER_TO_IMAGE_INFO_2"),
-Self::COPY_IMAGE_TO_BUFFER_INFO_2 => Some("COPY_IMAGE_TO_BUFFER_INFO_2"),
-Self::BUFFER_COPY_2 => Some("BUFFER_COPY_2"),
-Self::IMAGE_COPY_2 => Some("IMAGE_COPY_2"),
-Self::BUFFER_IMAGE_COPY_2 => Some("BUFFER_IMAGE_COPY_2"),
-Self::PHYSICAL_DEVICE_TEXTURE_COMPRESSION_ASTC_HDR_FEATURES => Some("PHYSICAL_DEVICE_TEXTURE_COMPRESSION_ASTC_HDR_FEATURES"),
-Self::FORMAT_PROPERTIES_3 => Some("FORMAT_PROPERTIES_3"),
-Self::PHYSICAL_DEVICE_MAINTENANCE_4_FEATURES => Some("PHYSICAL_DEVICE_MAINTENANCE_4_FEATURES"),
-Self::PHYSICAL_DEVICE_MAINTENANCE_4_PROPERTIES => Some("PHYSICAL_DEVICE_MAINTENANCE_4_PROPERTIES"),
-Self::DEVICE_BUFFER_MEMORY_REQUIREMENTS => Some("DEVICE_BUFFER_MEMORY_REQUIREMENTS"),
-Self::DEVICE_IMAGE_MEMORY_REQUIREMENTS => Some("DEVICE_IMAGE_MEMORY_REQUIREMENTS"),
-Self::PIPELINE_CREATION_FEEDBACK_CREATE_INFO => Some("PIPELINE_CREATION_FEEDBACK_CREATE_INFO"),
-Self::PHYSICAL_DEVICE_SHADER_TERMINATE_INVOCATION_FEATURES => Some("PHYSICAL_DEVICE_SHADER_TERMINATE_INVOCATION_FEATURES"),
-Self::PHYSICAL_DEVICE_SHADER_DEMOTE_TO_HELPER_INVOCATION_FEATURES => Some("PHYSICAL_DEVICE_SHADER_DEMOTE_TO_HELPER_INVOCATION_FEATURES"),
-Self::PHYSICAL_DEVICE_PIPELINE_CREATION_CACHE_CONTROL_FEATURES => Some("PHYSICAL_DEVICE_PIPELINE_CREATION_CACHE_CONTROL_FEATURES"),
-Self::PHYSICAL_DEVICE_ZERO_INITIALIZE_WORKGROUP_MEMORY_FEATURES => Some("PHYSICAL_DEVICE_ZERO_INITIALIZE_WORKGROUP_MEMORY_FEATURES"),
-Self::PHYSICAL_DEVICE_IMAGE_ROBUSTNESS_FEATURES => Some("PHYSICAL_DEVICE_IMAGE_ROBUSTNESS_FEATURES"),
-Self::PHYSICAL_DEVICE_SUBGROUP_SIZE_CONTROL_PROPERTIES => Some("PHYSICAL_DEVICE_SUBGROUP_SIZE_CONTROL_PROPERTIES"),
-Self::PIPELINE_SHADER_STAGE_REQUIRED_SUBGROUP_SIZE_CREATE_INFO => Some("PIPELINE_SHADER_STAGE_REQUIRED_SUBGROUP_SIZE_CREATE_INFO"),
-Self::PHYSICAL_DEVICE_SUBGROUP_SIZE_CONTROL_FEATURES => Some("PHYSICAL_DEVICE_SUBGROUP_SIZE_CONTROL_FEATURES"),
-Self::PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_FEATURES => Some("PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_FEATURES"),
-Self::PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_PROPERTIES => Some("PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_PROPERTIES"),
-Self::WRITE_DESCRIPTOR_SET_INLINE_UNIFORM_BLOCK => Some("WRITE_DESCRIPTOR_SET_INLINE_UNIFORM_BLOCK"),
-Self::DESCRIPTOR_POOL_INLINE_UNIFORM_BLOCK_CREATE_INFO => Some("DESCRIPTOR_POOL_INLINE_UNIFORM_BLOCK_CREATE_INFO"),
-Self::PHYSICAL_DEVICE_SHADER_INTEGER_DOT_PRODUCT_FEATURES => Some("PHYSICAL_DEVICE_SHADER_INTEGER_DOT_PRODUCT_FEATURES"),
-Self::PHYSICAL_DEVICE_SHADER_INTEGER_DOT_PRODUCT_PROPERTIES => Some("PHYSICAL_DEVICE_SHADER_INTEGER_DOT_PRODUCT_PROPERTIES"),
-Self::PHYSICAL_DEVICE_TEXEL_BUFFER_ALIGNMENT_PROPERTIES => Some("PHYSICAL_DEVICE_TEXEL_BUFFER_ALIGNMENT_PROPERTIES"),
-Self::BLIT_IMAGE_INFO_2 => Some("BLIT_IMAGE_INFO_2"),
-Self::RESOLVE_IMAGE_INFO_2 => Some("RESOLVE_IMAGE_INFO_2"),
-Self::IMAGE_BLIT_2 => Some("IMAGE_BLIT_2"),
-Self::IMAGE_RESOLVE_2 => Some("IMAGE_RESOLVE_2"),
-Self::RENDERING_INFO => Some("RENDERING_INFO"),
-Self::RENDERING_ATTACHMENT_INFO => Some("RENDERING_ATTACHMENT_INFO"),
-Self::PIPELINE_RENDERING_CREATE_INFO => Some("PIPELINE_RENDERING_CREATE_INFO"),
-Self::PHYSICAL_DEVICE_DYNAMIC_RENDERING_FEATURES => Some("PHYSICAL_DEVICE_DYNAMIC_RENDERING_FEATURES"),
-Self::COMMAND_BUFFER_INHERITANCE_RENDERING_INFO => Some("COMMAND_BUFFER_INHERITANCE_RENDERING_INFO"),
-Self::PHYSICAL_DEVICE_VULKAN_1_3_FEATURES => Some("PHYSICAL_DEVICE_VULKAN_1_3_FEATURES"),
-Self::PHYSICAL_DEVICE_VULKAN_1_3_PROPERTIES => Some("PHYSICAL_DEVICE_VULKAN_1_3_PROPERTIES"),
-Self::DEVICE_QUEUE_GLOBAL_PRIORITY_CREATE_INFO => Some("DEVICE_QUEUE_GLOBAL_PRIORITY_CREATE_INFO"),
-Self::PHYSICAL_DEVICE_GLOBAL_PRIORITY_QUERY_FEATURES => Some("PHYSICAL_DEVICE_GLOBAL_PRIORITY_QUERY_FEATURES"),
-Self::QUEUE_FAMILY_GLOBAL_PRIORITY_PROPERTIES => Some("QUEUE_FAMILY_GLOBAL_PRIORITY_PROPERTIES"),
-Self::PHYSICAL_DEVICE_INDEX_TYPE_UINT8_FEATURES => Some("PHYSICAL_DEVICE_INDEX_TYPE_UINT8_FEATURES"),
-Self::MEMORY_MAP_INFO => Some("MEMORY_MAP_INFO"),
-Self::MEMORY_UNMAP_INFO => Some("MEMORY_UNMAP_INFO"),
-Self::PHYSICAL_DEVICE_MAINTENANCE_5_FEATURES => Some("PHYSICAL_DEVICE_MAINTENANCE_5_FEATURES"),
-Self::PHYSICAL_DEVICE_MAINTENANCE_5_PROPERTIES => Some("PHYSICAL_DEVICE_MAINTENANCE_5_PROPERTIES"),
-Self::DEVICE_IMAGE_SUBRESOURCE_INFO => Some("DEVICE_IMAGE_SUBRESOURCE_INFO"),
-Self::SUBRESOURCE_LAYOUT_2 => Some("SUBRESOURCE_LAYOUT_2"),
-Self::IMAGE_SUBRESOURCE_2 => Some("IMAGE_SUBRESOURCE_2"),
-Self::BUFFER_USAGE_FLAGS_2_CREATE_INFO => Some("BUFFER_USAGE_FLAGS_2_CREATE_INFO"),
-Self::PHYSICAL_DEVICE_MAINTENANCE_6_FEATURES => Some("PHYSICAL_DEVICE_MAINTENANCE_6_FEATURES"),
-Self::PHYSICAL_DEVICE_MAINTENANCE_6_PROPERTIES => Some("PHYSICAL_DEVICE_MAINTENANCE_6_PROPERTIES"),
-Self::BIND_MEMORY_STATUS => Some("BIND_MEMORY_STATUS"),
-Self::PHYSICAL_DEVICE_HOST_IMAGE_COPY_FEATURES => Some("PHYSICAL_DEVICE_HOST_IMAGE_COPY_FEATURES"),
-Self::PHYSICAL_DEVICE_HOST_IMAGE_COPY_PROPERTIES => Some("PHYSICAL_DEVICE_HOST_IMAGE_COPY_PROPERTIES"),
-Self::MEMORY_TO_IMAGE_COPY => Some("MEMORY_TO_IMAGE_COPY"),
-Self::IMAGE_TO_MEMORY_COPY => Some("IMAGE_TO_MEMORY_COPY"),
-Self::COPY_IMAGE_TO_MEMORY_INFO => Some("COPY_IMAGE_TO_MEMORY_INFO"),
-Self::COPY_MEMORY_TO_IMAGE_INFO => Some("COPY_MEMORY_TO_IMAGE_INFO"),
-Self::HOST_IMAGE_LAYOUT_TRANSITION_INFO => Some("HOST_IMAGE_LAYOUT_TRANSITION_INFO"),
-Self::COPY_IMAGE_TO_IMAGE_INFO => Some("COPY_IMAGE_TO_IMAGE_INFO"),
-Self::SUBRESOURCE_HOST_MEMCPY_SIZE => Some("SUBRESOURCE_HOST_MEMCPY_SIZE"),
-Self::HOST_IMAGE_COPY_DEVICE_PERFORMANCE_QUERY => Some("HOST_IMAGE_COPY_DEVICE_PERFORMANCE_QUERY"),
-Self::PHYSICAL_DEVICE_SHADER_SUBGROUP_ROTATE_FEATURES => Some("PHYSICAL_DEVICE_SHADER_SUBGROUP_ROTATE_FEATURES"),
-Self::PHYSICAL_DEVICE_SHADER_FLOAT_CONTROLS_2_FEATURES => Some("PHYSICAL_DEVICE_SHADER_FLOAT_CONTROLS_2_FEATURES"),
-Self::PHYSICAL_DEVICE_SHADER_EXPECT_ASSUME_FEATURES => Some("PHYSICAL_DEVICE_SHADER_EXPECT_ASSUME_FEATURES"),
-Self::PIPELINE_CREATE_FLAGS_2_CREATE_INFO => Some("PIPELINE_CREATE_FLAGS_2_CREATE_INFO"),
-Self::PHYSICAL_DEVICE_PUSH_DESCRIPTOR_PROPERTIES => Some("PHYSICAL_DEVICE_PUSH_DESCRIPTOR_PROPERTIES"),
-Self::BIND_DESCRIPTOR_SETS_INFO => Some("BIND_DESCRIPTOR_SETS_INFO"),
-Self::PUSH_CONSTANTS_INFO => Some("PUSH_CONSTANTS_INFO"),
-Self::PUSH_DESCRIPTOR_SET_INFO => Some("PUSH_DESCRIPTOR_SET_INFO"),
-Self::PUSH_DESCRIPTOR_SET_WITH_TEMPLATE_INFO => Some("PUSH_DESCRIPTOR_SET_WITH_TEMPLATE_INFO"),
-Self::PHYSICAL_DEVICE_PIPELINE_PROTECTED_ACCESS_FEATURES => Some("PHYSICAL_DEVICE_PIPELINE_PROTECTED_ACCESS_FEATURES"),
-Self::PIPELINE_ROBUSTNESS_CREATE_INFO => Some("PIPELINE_ROBUSTNESS_CREATE_INFO"),
-Self::PHYSICAL_DEVICE_PIPELINE_ROBUSTNESS_FEATURES => Some("PHYSICAL_DEVICE_PIPELINE_ROBUSTNESS_FEATURES"),
-Self::PHYSICAL_DEVICE_PIPELINE_ROBUSTNESS_PROPERTIES => Some("PHYSICAL_DEVICE_PIPELINE_ROBUSTNESS_PROPERTIES"),
-Self::PHYSICAL_DEVICE_LINE_RASTERIZATION_FEATURES => Some("PHYSICAL_DEVICE_LINE_RASTERIZATION_FEATURES"),
-Self::PIPELINE_RASTERIZATION_LINE_STATE_CREATE_INFO => Some("PIPELINE_RASTERIZATION_LINE_STATE_CREATE_INFO"),
-Self::PHYSICAL_DEVICE_LINE_RASTERIZATION_PROPERTIES => Some("PHYSICAL_DEVICE_LINE_RASTERIZATION_PROPERTIES"),
-Self::PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_PROPERTIES => Some("PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_PROPERTIES"),
-Self::PIPELINE_VERTEX_INPUT_DIVISOR_STATE_CREATE_INFO => Some("PIPELINE_VERTEX_INPUT_DIVISOR_STATE_CREATE_INFO"),
-Self::PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_FEATURES => Some("PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_FEATURES"),
-Self::RENDERING_AREA_INFO => Some("RENDERING_AREA_INFO"),
-Self::PHYSICAL_DEVICE_DYNAMIC_RENDERING_LOCAL_READ_FEATURES => Some("PHYSICAL_DEVICE_DYNAMIC_RENDERING_LOCAL_READ_FEATURES"),
-Self::RENDERING_ATTACHMENT_LOCATION_INFO => Some("RENDERING_ATTACHMENT_LOCATION_INFO"),
-Self::RENDERING_INPUT_ATTACHMENT_INDEX_INFO => Some("RENDERING_INPUT_ATTACHMENT_INDEX_INFO"),
-Self::PHYSICAL_DEVICE_VULKAN_1_4_FEATURES => Some("PHYSICAL_DEVICE_VULKAN_1_4_FEATURES"),
-Self::PHYSICAL_DEVICE_VULKAN_1_4_PROPERTIES => Some("PHYSICAL_DEVICE_VULKAN_1_4_PROPERTIES"),
-_ => None
-        };
+                Self::APPLICATION_INFO => Some("APPLICATION_INFO"),
+                Self::INSTANCE_CREATE_INFO => Some("INSTANCE_CREATE_INFO"),
+                Self::DEVICE_QUEUE_CREATE_INFO => Some("DEVICE_QUEUE_CREATE_INFO"),
+                Self::DEVICE_CREATE_INFO => Some("DEVICE_CREATE_INFO"),
+                Self::SUBMIT_INFO => Some("SUBMIT_INFO"),
+                Self::MEMORY_ALLOCATE_INFO => Some("MEMORY_ALLOCATE_INFO"),
+                Self::MAPPED_MEMORY_RANGE => Some("MAPPED_MEMORY_RANGE"),
+                Self::BIND_SPARSE_INFO => Some("BIND_SPARSE_INFO"),
+                Self::FENCE_CREATE_INFO => Some("FENCE_CREATE_INFO"),
+                Self::SEMAPHORE_CREATE_INFO => Some("SEMAPHORE_CREATE_INFO"),
+                Self::EVENT_CREATE_INFO => Some("EVENT_CREATE_INFO"),
+                Self::QUERY_POOL_CREATE_INFO => Some("QUERY_POOL_CREATE_INFO"),
+                Self::BUFFER_CREATE_INFO => Some("BUFFER_CREATE_INFO"),
+                Self::BUFFER_VIEW_CREATE_INFO => Some("BUFFER_VIEW_CREATE_INFO"),
+                Self::IMAGE_CREATE_INFO => Some("IMAGE_CREATE_INFO"),
+                Self::IMAGE_VIEW_CREATE_INFO => Some("IMAGE_VIEW_CREATE_INFO"),
+                Self::SHADER_MODULE_CREATE_INFO => Some("SHADER_MODULE_CREATE_INFO"),
+                Self::PIPELINE_CACHE_CREATE_INFO => Some("PIPELINE_CACHE_CREATE_INFO"),
+                Self::PIPELINE_SHADER_STAGE_CREATE_INFO => Some("PIPELINE_SHADER_STAGE_CREATE_INFO"),
+                Self::PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO => Some("PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO"),
+                Self::PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO => Some("PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO"),
+                Self::PIPELINE_TESSELLATION_STATE_CREATE_INFO => Some("PIPELINE_TESSELLATION_STATE_CREATE_INFO"),
+                Self::PIPELINE_VIEWPORT_STATE_CREATE_INFO => Some("PIPELINE_VIEWPORT_STATE_CREATE_INFO"),
+                Self::PIPELINE_RASTERIZATION_STATE_CREATE_INFO => Some("PIPELINE_RASTERIZATION_STATE_CREATE_INFO"),
+                Self::PIPELINE_MULTISAMPLE_STATE_CREATE_INFO => Some("PIPELINE_MULTISAMPLE_STATE_CREATE_INFO"),
+                Self::PIPELINE_DEPTH_STENCIL_STATE_CREATE_INFO => Some("PIPELINE_DEPTH_STENCIL_STATE_CREATE_INFO"),
+                Self::PIPELINE_COLOR_BLEND_STATE_CREATE_INFO => Some("PIPELINE_COLOR_BLEND_STATE_CREATE_INFO"),
+                Self::PIPELINE_DYNAMIC_STATE_CREATE_INFO => Some("PIPELINE_DYNAMIC_STATE_CREATE_INFO"),
+                Self::GRAPHICS_PIPELINE_CREATE_INFO => Some("GRAPHICS_PIPELINE_CREATE_INFO"),
+                Self::COMPUTE_PIPELINE_CREATE_INFO => Some("COMPUTE_PIPELINE_CREATE_INFO"),
+                Self::PIPELINE_LAYOUT_CREATE_INFO => Some("PIPELINE_LAYOUT_CREATE_INFO"),
+                Self::SAMPLER_CREATE_INFO => Some("SAMPLER_CREATE_INFO"),
+                Self::DESCRIPTOR_SET_LAYOUT_CREATE_INFO => Some("DESCRIPTOR_SET_LAYOUT_CREATE_INFO"),
+                Self::DESCRIPTOR_POOL_CREATE_INFO => Some("DESCRIPTOR_POOL_CREATE_INFO"),
+                Self::DESCRIPTOR_SET_ALLOCATE_INFO => Some("DESCRIPTOR_SET_ALLOCATE_INFO"),
+                Self::WRITE_DESCRIPTOR_SET => Some("WRITE_DESCRIPTOR_SET"),
+                Self::COPY_DESCRIPTOR_SET => Some("COPY_DESCRIPTOR_SET"),
+                Self::FRAMEBUFFER_CREATE_INFO => Some("FRAMEBUFFER_CREATE_INFO"),
+                Self::RENDER_PASS_CREATE_INFO => Some("RENDER_PASS_CREATE_INFO"),
+                Self::COMMAND_POOL_CREATE_INFO => Some("COMMAND_POOL_CREATE_INFO"),
+                Self::COMMAND_BUFFER_ALLOCATE_INFO => Some("COMMAND_BUFFER_ALLOCATE_INFO"),
+                Self::COMMAND_BUFFER_INHERITANCE_INFO => Some("COMMAND_BUFFER_INHERITANCE_INFO"),
+                Self::COMMAND_BUFFER_BEGIN_INFO => Some("COMMAND_BUFFER_BEGIN_INFO"),
+                Self::RENDER_PASS_BEGIN_INFO => Some("RENDER_PASS_BEGIN_INFO"),
+                Self::BUFFER_MEMORY_BARRIER => Some("BUFFER_MEMORY_BARRIER"),
+                Self::IMAGE_MEMORY_BARRIER => Some("IMAGE_MEMORY_BARRIER"),
+                Self::MEMORY_BARRIER => Some("MEMORY_BARRIER"),
+                Self::LOADER_INSTANCE_CREATE_INFO => Some("LOADER_INSTANCE_CREATE_INFO"),
+                Self::LOADER_DEVICE_CREATE_INFO => Some("LOADER_DEVICE_CREATE_INFO"),
+                #[cfg(feature = "provisional")]
+                Self::PHYSICAL_DEVICE_DENSE_GEOMETRY_FORMAT_FEATURES_AMDX => {
+                    Some("PHYSICAL_DEVICE_DENSE_GEOMETRY_FORMAT_FEATURES_AMDX")
+                }
+                #[cfg(feature = "provisional")]
+                Self::ACCELERATION_STRUCTURE_DENSE_GEOMETRY_FORMAT_TRIANGLES_DATA_AMDX => {
+                    Some("ACCELERATION_STRUCTURE_DENSE_GEOMETRY_FORMAT_TRIANGLES_DATA_AMDX")
+                }
+                #[cfg(feature = "provisional")]
+                Self::PHYSICAL_DEVICE_SHADER_ENQUEUE_FEATURES_AMDX => {
+                    Some("PHYSICAL_DEVICE_SHADER_ENQUEUE_FEATURES_AMDX")
+                }
+                #[cfg(feature = "provisional")]
+                Self::PHYSICAL_DEVICE_SHADER_ENQUEUE_PROPERTIES_AMDX => {
+                    Some("PHYSICAL_DEVICE_SHADER_ENQUEUE_PROPERTIES_AMDX")
+                }
+                #[cfg(feature = "provisional")]
+                Self::EXECUTION_GRAPH_PIPELINE_SCRATCH_SIZE_AMDX => Some("EXECUTION_GRAPH_PIPELINE_SCRATCH_SIZE_AMDX"),
+                #[cfg(feature = "provisional")]
+                Self::EXECUTION_GRAPH_PIPELINE_CREATE_INFO_AMDX => Some("EXECUTION_GRAPH_PIPELINE_CREATE_INFO_AMDX"),
+                #[cfg(feature = "provisional")]
+                Self::PIPELINE_SHADER_STAGE_NODE_CREATE_INFO_AMDX => {
+                    Some("PIPELINE_SHADER_STAGE_NODE_CREATE_INFO_AMDX")
+                }
+                Self::PHYSICAL_DEVICE_ANTI_LAG_FEATURES_AMD => Some("PHYSICAL_DEVICE_ANTI_LAG_FEATURES_AMD"),
+                Self::ANTI_LAG_DATA_AMD => Some("ANTI_LAG_DATA_AMD"),
+                Self::ANTI_LAG_PRESENTATION_INFO_AMD => Some("ANTI_LAG_PRESENTATION_INFO_AMD"),
+                Self::PHYSICAL_DEVICE_COHERENT_MEMORY_FEATURES_AMD => {
+                    Some("PHYSICAL_DEVICE_COHERENT_MEMORY_FEATURES_AMD")
+                }
+                Self::DISPLAY_NATIVE_HDR_SURFACE_CAPABILITIES_AMD => {
+                    Some("DISPLAY_NATIVE_HDR_SURFACE_CAPABILITIES_AMD")
+                }
+                Self::SWAPCHAIN_DISPLAY_NATIVE_HDR_CREATE_INFO_AMD => {
+                    Some("SWAPCHAIN_DISPLAY_NATIVE_HDR_CREATE_INFO_AMD")
+                }
+                Self::PHYSICAL_DEVICE_GPA_FEATURES_AMD => Some("PHYSICAL_DEVICE_GPA_FEATURES_AMD"),
+                Self::PHYSICAL_DEVICE_GPA_PROPERTIES_AMD => Some("PHYSICAL_DEVICE_GPA_PROPERTIES_AMD"),
+                Self::GPA_SAMPLE_BEGIN_INFO_AMD => Some("GPA_SAMPLE_BEGIN_INFO_AMD"),
+                Self::GPA_SESSION_CREATE_INFO_AMD => Some("GPA_SESSION_CREATE_INFO_AMD"),
+                Self::GPA_DEVICE_CLOCK_MODE_INFO_AMD => Some("GPA_DEVICE_CLOCK_MODE_INFO_AMD"),
+                Self::PHYSICAL_DEVICE_GPA_PROPERTIES_2_AMD => Some("PHYSICAL_DEVICE_GPA_PROPERTIES_2_AMD"),
+                Self::GPA_DEVICE_GET_CLOCK_INFO_AMD => Some("GPA_DEVICE_GET_CLOCK_INFO_AMD"),
+                Self::DEVICE_MEMORY_OVERALLOCATION_CREATE_INFO_AMD => {
+                    Some("DEVICE_MEMORY_OVERALLOCATION_CREATE_INFO_AMD")
+                }
+                Self::ATTACHMENT_SAMPLE_COUNT_INFO_AMD => Some("ATTACHMENT_SAMPLE_COUNT_INFO_AMD"),
+                Self::PIPELINE_COMPILER_CONTROL_CREATE_INFO_AMD => Some("PIPELINE_COMPILER_CONTROL_CREATE_INFO_AMD"),
+                Self::PIPELINE_RASTERIZATION_STATE_RASTERIZATION_ORDER_AMD => {
+                    Some("PIPELINE_RASTERIZATION_STATE_RASTERIZATION_ORDER_AMD")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_CORE_PROPERTIES_AMD => Some("PHYSICAL_DEVICE_SHADER_CORE_PROPERTIES_AMD"),
+                Self::PHYSICAL_DEVICE_SHADER_CORE_PROPERTIES_2_AMD => {
+                    Some("PHYSICAL_DEVICE_SHADER_CORE_PROPERTIES_2_AMD")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_AMD => {
+                    Some("PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_AMD")
+                }
+                Self::TEXTURE_LOD_GATHER_FORMAT_PROPERTIES_AMD => Some("TEXTURE_LOD_GATHER_FORMAT_PROPERTIES_AMD"),
+                Self::PHYSICAL_DEVICE_EXTERNAL_FORMAT_RESOLVE_FEATURES_ANDROID => {
+                    Some("PHYSICAL_DEVICE_EXTERNAL_FORMAT_RESOLVE_FEATURES_ANDROID")
+                }
+                Self::PHYSICAL_DEVICE_EXTERNAL_FORMAT_RESOLVE_PROPERTIES_ANDROID => {
+                    Some("PHYSICAL_DEVICE_EXTERNAL_FORMAT_RESOLVE_PROPERTIES_ANDROID")
+                }
+                Self::ANDROID_HARDWARE_BUFFER_FORMAT_RESOLVE_PROPERTIES_ANDROID => {
+                    Some("ANDROID_HARDWARE_BUFFER_FORMAT_RESOLVE_PROPERTIES_ANDROID")
+                }
+                Self::ANDROID_HARDWARE_BUFFER_USAGE_ANDROID => Some("ANDROID_HARDWARE_BUFFER_USAGE_ANDROID"),
+                Self::ANDROID_HARDWARE_BUFFER_PROPERTIES_ANDROID => Some("ANDROID_HARDWARE_BUFFER_PROPERTIES_ANDROID"),
+                Self::ANDROID_HARDWARE_BUFFER_FORMAT_PROPERTIES_ANDROID => {
+                    Some("ANDROID_HARDWARE_BUFFER_FORMAT_PROPERTIES_ANDROID")
+                }
+                Self::IMPORT_ANDROID_HARDWARE_BUFFER_INFO_ANDROID => {
+                    Some("IMPORT_ANDROID_HARDWARE_BUFFER_INFO_ANDROID")
+                }
+                Self::MEMORY_GET_ANDROID_HARDWARE_BUFFER_INFO_ANDROID => {
+                    Some("MEMORY_GET_ANDROID_HARDWARE_BUFFER_INFO_ANDROID")
+                }
+                Self::EXTERNAL_FORMAT_ANDROID => Some("EXTERNAL_FORMAT_ANDROID"),
+                Self::ANDROID_HARDWARE_BUFFER_FORMAT_PROPERTIES_2_ANDROID => {
+                    Some("ANDROID_HARDWARE_BUFFER_FORMAT_PROPERTIES_2_ANDROID")
+                }
+                Self::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_LAYOUTS_FEATURES_ARM => {
+                    Some("PHYSICAL_DEVICE_COOPERATIVE_MATRIX_LAYOUTS_FEATURES_ARM")
+                }
+                Self::DATA_GRAPH_PIPELINE_CREATE_INFO_ARM => Some("DATA_GRAPH_PIPELINE_CREATE_INFO_ARM"),
+                Self::DATA_GRAPH_PIPELINE_SESSION_CREATE_INFO_ARM => {
+                    Some("DATA_GRAPH_PIPELINE_SESSION_CREATE_INFO_ARM")
+                }
+                Self::DATA_GRAPH_PIPELINE_RESOURCE_INFO_ARM => Some("DATA_GRAPH_PIPELINE_RESOURCE_INFO_ARM"),
+                Self::DATA_GRAPH_PIPELINE_CONSTANT_ARM => Some("DATA_GRAPH_PIPELINE_CONSTANT_ARM"),
+                Self::DATA_GRAPH_PIPELINE_SESSION_MEMORY_REQUIREMENTS_INFO_ARM => {
+                    Some("DATA_GRAPH_PIPELINE_SESSION_MEMORY_REQUIREMENTS_INFO_ARM")
+                }
+                Self::BIND_DATA_GRAPH_PIPELINE_SESSION_MEMORY_INFO_ARM => {
+                    Some("BIND_DATA_GRAPH_PIPELINE_SESSION_MEMORY_INFO_ARM")
+                }
+                Self::PHYSICAL_DEVICE_DATA_GRAPH_FEATURES_ARM => Some("PHYSICAL_DEVICE_DATA_GRAPH_FEATURES_ARM"),
+                Self::DATA_GRAPH_PIPELINE_SHADER_MODULE_CREATE_INFO_ARM => {
+                    Some("DATA_GRAPH_PIPELINE_SHADER_MODULE_CREATE_INFO_ARM")
+                }
+                Self::DATA_GRAPH_PIPELINE_PROPERTY_QUERY_RESULT_ARM => {
+                    Some("DATA_GRAPH_PIPELINE_PROPERTY_QUERY_RESULT_ARM")
+                }
+                Self::DATA_GRAPH_PIPELINE_INFO_ARM => Some("DATA_GRAPH_PIPELINE_INFO_ARM"),
+                Self::DATA_GRAPH_PIPELINE_COMPILER_CONTROL_CREATE_INFO_ARM => {
+                    Some("DATA_GRAPH_PIPELINE_COMPILER_CONTROL_CREATE_INFO_ARM")
+                }
+                Self::DATA_GRAPH_PIPELINE_SESSION_BIND_POINT_REQUIREMENTS_INFO_ARM => {
+                    Some("DATA_GRAPH_PIPELINE_SESSION_BIND_POINT_REQUIREMENTS_INFO_ARM")
+                }
+                Self::DATA_GRAPH_PIPELINE_SESSION_BIND_POINT_REQUIREMENT_ARM => {
+                    Some("DATA_GRAPH_PIPELINE_SESSION_BIND_POINT_REQUIREMENT_ARM")
+                }
+                Self::DATA_GRAPH_PIPELINE_IDENTIFIER_CREATE_INFO_ARM => {
+                    Some("DATA_GRAPH_PIPELINE_IDENTIFIER_CREATE_INFO_ARM")
+                }
+                Self::DATA_GRAPH_PIPELINE_DISPATCH_INFO_ARM => Some("DATA_GRAPH_PIPELINE_DISPATCH_INFO_ARM"),
+                Self::DATA_GRAPH_PROCESSING_ENGINE_CREATE_INFO_ARM => {
+                    Some("DATA_GRAPH_PROCESSING_ENGINE_CREATE_INFO_ARM")
+                }
+                Self::QUEUE_FAMILY_DATA_GRAPH_PROCESSING_ENGINE_PROPERTIES_ARM => {
+                    Some("QUEUE_FAMILY_DATA_GRAPH_PROCESSING_ENGINE_PROPERTIES_ARM")
+                }
+                Self::QUEUE_FAMILY_DATA_GRAPH_PROPERTIES_ARM => Some("QUEUE_FAMILY_DATA_GRAPH_PROPERTIES_ARM"),
+                Self::PHYSICAL_DEVICE_QUEUE_FAMILY_DATA_GRAPH_PROCESSING_ENGINE_INFO_ARM => {
+                    Some("PHYSICAL_DEVICE_QUEUE_FAMILY_DATA_GRAPH_PROCESSING_ENGINE_INFO_ARM")
+                }
+                Self::DATA_GRAPH_PIPELINE_CONSTANT_TENSOR_SEMI_STRUCTURED_SPARSITY_INFO_ARM => {
+                    Some("DATA_GRAPH_PIPELINE_CONSTANT_TENSOR_SEMI_STRUCTURED_SPARSITY_INFO_ARM")
+                }
+                Self::QUEUE_FAMILY_DATA_GRAPH_TOSA_PROPERTIES_ARM => {
+                    Some("QUEUE_FAMILY_DATA_GRAPH_TOSA_PROPERTIES_ARM")
+                }
+                Self::DATA_GRAPH_PIPELINE_NEURAL_STATISTICS_CREATE_INFO_ARM => {
+                    Some("DATA_GRAPH_PIPELINE_NEURAL_STATISTICS_CREATE_INFO_ARM")
+                }
+                Self::DATA_GRAPH_PIPELINE_SESSION_NEURAL_STATISTICS_CREATE_INFO_ARM => {
+                    Some("DATA_GRAPH_PIPELINE_SESSION_NEURAL_STATISTICS_CREATE_INFO_ARM")
+                }
+                Self::PHYSICAL_DEVICE_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_FEATURES_ARM => {
+                    Some("PHYSICAL_DEVICE_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_FEATURES_ARM")
+                }
+                Self::PHYSICAL_DEVICE_DATA_GRAPH_OPTICAL_FLOW_FEATURES_ARM => {
+                    Some("PHYSICAL_DEVICE_DATA_GRAPH_OPTICAL_FLOW_FEATURES_ARM")
+                }
+                Self::QUEUE_FAMILY_DATA_GRAPH_OPTICAL_FLOW_PROPERTIES_ARM => {
+                    Some("QUEUE_FAMILY_DATA_GRAPH_OPTICAL_FLOW_PROPERTIES_ARM")
+                }
+                Self::DATA_GRAPH_OPTICAL_FLOW_IMAGE_FORMAT_INFO_ARM => {
+                    Some("DATA_GRAPH_OPTICAL_FLOW_IMAGE_FORMAT_INFO_ARM")
+                }
+                Self::DATA_GRAPH_OPTICAL_FLOW_IMAGE_FORMAT_PROPERTIES_ARM => {
+                    Some("DATA_GRAPH_OPTICAL_FLOW_IMAGE_FORMAT_PROPERTIES_ARM")
+                }
+                Self::DATA_GRAPH_PIPELINE_OPTICAL_FLOW_DISPATCH_INFO_ARM => {
+                    Some("DATA_GRAPH_PIPELINE_OPTICAL_FLOW_DISPATCH_INFO_ARM")
+                }
+                Self::DATA_GRAPH_PIPELINE_OPTICAL_FLOW_CREATE_INFO_ARM => {
+                    Some("DATA_GRAPH_PIPELINE_OPTICAL_FLOW_CREATE_INFO_ARM")
+                }
+                Self::DATA_GRAPH_PIPELINE_RESOURCE_INFO_IMAGE_LAYOUT_ARM => {
+                    Some("DATA_GRAPH_PIPELINE_RESOURCE_INFO_IMAGE_LAYOUT_ARM")
+                }
+                Self::DATA_GRAPH_PIPELINE_SINGLE_NODE_CREATE_INFO_ARM => {
+                    Some("DATA_GRAPH_PIPELINE_SINGLE_NODE_CREATE_INFO_ARM")
+                }
+                Self::DATA_GRAPH_PIPELINE_SINGLE_NODE_CONNECTION_ARM => {
+                    Some("DATA_GRAPH_PIPELINE_SINGLE_NODE_CONNECTION_ARM")
+                }
+                Self::PHYSICAL_DEVICE_FORMAT_PACK_FEATURES_ARM => Some("PHYSICAL_DEVICE_FORMAT_PACK_FEATURES_ARM"),
+                Self::PHYSICAL_DEVICE_PERFORMANCE_COUNTERS_BY_REGION_FEATURES_ARM => {
+                    Some("PHYSICAL_DEVICE_PERFORMANCE_COUNTERS_BY_REGION_FEATURES_ARM")
+                }
+                Self::PHYSICAL_DEVICE_PERFORMANCE_COUNTERS_BY_REGION_PROPERTIES_ARM => {
+                    Some("PHYSICAL_DEVICE_PERFORMANCE_COUNTERS_BY_REGION_PROPERTIES_ARM")
+                }
+                Self::PERFORMANCE_COUNTER_ARM => Some("PERFORMANCE_COUNTER_ARM"),
+                Self::PERFORMANCE_COUNTER_DESCRIPTION_ARM => Some("PERFORMANCE_COUNTER_DESCRIPTION_ARM"),
+                Self::RENDER_PASS_PERFORMANCE_COUNTERS_BY_REGION_BEGIN_INFO_ARM => {
+                    Some("RENDER_PASS_PERFORMANCE_COUNTERS_BY_REGION_BEGIN_INFO_ARM")
+                }
+                Self::PHYSICAL_DEVICE_PIPELINE_OPACITY_MICROMAP_FEATURES_ARM => {
+                    Some("PHYSICAL_DEVICE_PIPELINE_OPACITY_MICROMAP_FEATURES_ARM")
+                }
+                Self::PHYSICAL_DEVICE_RENDER_PASS_STRIPED_FEATURES_ARM => {
+                    Some("PHYSICAL_DEVICE_RENDER_PASS_STRIPED_FEATURES_ARM")
+                }
+                Self::PHYSICAL_DEVICE_RENDER_PASS_STRIPED_PROPERTIES_ARM => {
+                    Some("PHYSICAL_DEVICE_RENDER_PASS_STRIPED_PROPERTIES_ARM")
+                }
+                Self::RENDER_PASS_STRIPE_BEGIN_INFO_ARM => Some("RENDER_PASS_STRIPE_BEGIN_INFO_ARM"),
+                Self::RENDER_PASS_STRIPE_INFO_ARM => Some("RENDER_PASS_STRIPE_INFO_ARM"),
+                Self::RENDER_PASS_STRIPE_SUBMIT_INFO_ARM => Some("RENDER_PASS_STRIPE_SUBMIT_INFO_ARM"),
+                Self::DEVICE_QUEUE_SHADER_CORE_CONTROL_CREATE_INFO_ARM => {
+                    Some("DEVICE_QUEUE_SHADER_CORE_CONTROL_CREATE_INFO_ARM")
+                }
+                Self::PHYSICAL_DEVICE_SCHEDULING_CONTROLS_FEATURES_ARM => {
+                    Some("PHYSICAL_DEVICE_SCHEDULING_CONTROLS_FEATURES_ARM")
+                }
+                Self::PHYSICAL_DEVICE_SCHEDULING_CONTROLS_PROPERTIES_ARM => {
+                    Some("PHYSICAL_DEVICE_SCHEDULING_CONTROLS_PROPERTIES_ARM")
+                }
+                Self::DISPATCH_PARAMETERS_ARM => Some("DISPATCH_PARAMETERS_ARM"),
+                Self::PHYSICAL_DEVICE_SCHEDULING_CONTROLS_DISPATCH_PARAMETERS_PROPERTIES_ARM => {
+                    Some("PHYSICAL_DEVICE_SCHEDULING_CONTROLS_DISPATCH_PARAMETERS_PROPERTIES_ARM")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_CORE_BUILTINS_FEATURES_ARM => {
+                    Some("PHYSICAL_DEVICE_SHADER_CORE_BUILTINS_FEATURES_ARM")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_CORE_BUILTINS_PROPERTIES_ARM => {
+                    Some("PHYSICAL_DEVICE_SHADER_CORE_BUILTINS_PROPERTIES_ARM")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_CORE_PROPERTIES_ARM => Some("PHYSICAL_DEVICE_SHADER_CORE_PROPERTIES_ARM"),
+                Self::PHYSICAL_DEVICE_SHADER_INSTRUMENTATION_FEATURES_ARM => {
+                    Some("PHYSICAL_DEVICE_SHADER_INSTRUMENTATION_FEATURES_ARM")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_INSTRUMENTATION_PROPERTIES_ARM => {
+                    Some("PHYSICAL_DEVICE_SHADER_INSTRUMENTATION_PROPERTIES_ARM")
+                }
+                Self::SHADER_INSTRUMENTATION_CREATE_INFO_ARM => Some("SHADER_INSTRUMENTATION_CREATE_INFO_ARM"),
+                Self::SHADER_INSTRUMENTATION_METRIC_DESCRIPTION_ARM => {
+                    Some("SHADER_INSTRUMENTATION_METRIC_DESCRIPTION_ARM")
+                }
+                Self::TENSOR_EXPLICIT_TILING_FORMAT_PROPERTIES_ARM => {
+                    Some("TENSOR_EXPLICIT_TILING_FORMAT_PROPERTIES_ARM")
+                }
+                Self::TENSOR_ROLLING_BACKING_CREATE_INFO_ARM => Some("TENSOR_ROLLING_BACKING_CREATE_INFO_ARM"),
+                Self::TENSOR_CREATE_INFO_ARM => Some("TENSOR_CREATE_INFO_ARM"),
+                Self::TENSOR_VIEW_CREATE_INFO_ARM => Some("TENSOR_VIEW_CREATE_INFO_ARM"),
+                Self::BIND_TENSOR_MEMORY_INFO_ARM => Some("BIND_TENSOR_MEMORY_INFO_ARM"),
+                Self::WRITE_DESCRIPTOR_SET_TENSOR_ARM => Some("WRITE_DESCRIPTOR_SET_TENSOR_ARM"),
+                Self::PHYSICAL_DEVICE_TENSOR_PROPERTIES_ARM => Some("PHYSICAL_DEVICE_TENSOR_PROPERTIES_ARM"),
+                Self::TENSOR_FORMAT_PROPERTIES_ARM => Some("TENSOR_FORMAT_PROPERTIES_ARM"),
+                Self::TENSOR_DESCRIPTION_ARM => Some("TENSOR_DESCRIPTION_ARM"),
+                Self::TENSOR_MEMORY_REQUIREMENTS_INFO_ARM => Some("TENSOR_MEMORY_REQUIREMENTS_INFO_ARM"),
+                Self::TENSOR_MEMORY_BARRIER_ARM => Some("TENSOR_MEMORY_BARRIER_ARM"),
+                Self::PHYSICAL_DEVICE_TENSOR_FEATURES_ARM => Some("PHYSICAL_DEVICE_TENSOR_FEATURES_ARM"),
+                Self::DEVICE_TENSOR_MEMORY_REQUIREMENTS_ARM => Some("DEVICE_TENSOR_MEMORY_REQUIREMENTS_ARM"),
+                Self::COPY_TENSOR_INFO_ARM => Some("COPY_TENSOR_INFO_ARM"),
+                Self::TENSOR_COPY_ARM => Some("TENSOR_COPY_ARM"),
+                Self::TENSOR_DEPENDENCY_INFO_ARM => Some("TENSOR_DEPENDENCY_INFO_ARM"),
+                Self::MEMORY_DEDICATED_ALLOCATE_INFO_TENSOR_ARM => Some("MEMORY_DEDICATED_ALLOCATE_INFO_TENSOR_ARM"),
+                Self::PHYSICAL_DEVICE_EXTERNAL_TENSOR_INFO_ARM => Some("PHYSICAL_DEVICE_EXTERNAL_TENSOR_INFO_ARM"),
+                Self::EXTERNAL_TENSOR_PROPERTIES_ARM => Some("EXTERNAL_TENSOR_PROPERTIES_ARM"),
+                Self::EXTERNAL_MEMORY_TENSOR_CREATE_INFO_ARM => Some("EXTERNAL_MEMORY_TENSOR_CREATE_INFO_ARM"),
+                Self::PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_TENSOR_FEATURES_ARM => {
+                    Some("PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_TENSOR_FEATURES_ARM")
+                }
+                Self::PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_TENSOR_PROPERTIES_ARM => {
+                    Some("PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_TENSOR_PROPERTIES_ARM")
+                }
+                Self::DESCRIPTOR_GET_TENSOR_INFO_ARM => Some("DESCRIPTOR_GET_TENSOR_INFO_ARM"),
+                Self::TENSOR_CAPTURE_DESCRIPTOR_DATA_INFO_ARM => Some("TENSOR_CAPTURE_DESCRIPTOR_DATA_INFO_ARM"),
+                Self::TENSOR_VIEW_CAPTURE_DESCRIPTOR_DATA_INFO_ARM => {
+                    Some("TENSOR_VIEW_CAPTURE_DESCRIPTOR_DATA_INFO_ARM")
+                }
+                Self::FRAME_BOUNDARY_TENSORS_ARM => Some("FRAME_BOUNDARY_TENSORS_ARM"),
+                Self::PHYSICAL_DEVICE_4444_FORMATS_FEATURES_EXT => Some("PHYSICAL_DEVICE_4444_FORMATS_FEATURES_EXT"),
+                Self::IMAGE_VIEW_ASTC_DECODE_MODE_EXT => Some("IMAGE_VIEW_ASTC_DECODE_MODE_EXT"),
+                Self::PHYSICAL_DEVICE_ASTC_DECODE_FEATURES_EXT => Some("PHYSICAL_DEVICE_ASTC_DECODE_FEATURES_EXT"),
+                Self::PHYSICAL_DEVICE_ATTACHMENT_FEEDBACK_LOOP_DYNAMIC_STATE_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_ATTACHMENT_FEEDBACK_LOOP_DYNAMIC_STATE_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_ATTACHMENT_FEEDBACK_LOOP_LAYOUT_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_ATTACHMENT_FEEDBACK_LOOP_LAYOUT_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_PROPERTIES_EXT => {
+                    Some("PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_PROPERTIES_EXT")
+                }
+                Self::PIPELINE_COLOR_BLEND_ADVANCED_STATE_CREATE_INFO_EXT => {
+                    Some("PIPELINE_COLOR_BLEND_ADVANCED_STATE_CREATE_INFO_EXT")
+                }
+                Self::PHYSICAL_DEVICE_BORDER_COLOR_SWIZZLE_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_BORDER_COLOR_SWIZZLE_FEATURES_EXT")
+                }
+                Self::SAMPLER_BORDER_COLOR_COMPONENT_MAPPING_CREATE_INFO_EXT => {
+                    Some("SAMPLER_BORDER_COLOR_COMPONENT_MAPPING_CREATE_INFO_EXT")
+                }
+                Self::PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES_EXT")
+                }
+                Self::BUFFER_DEVICE_ADDRESS_CREATE_INFO_EXT => Some("BUFFER_DEVICE_ADDRESS_CREATE_INFO_EXT"),
+                Self::PHYSICAL_DEVICE_COLOR_WRITE_ENABLE_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_COLOR_WRITE_ENABLE_FEATURES_EXT")
+                }
+                Self::PIPELINE_COLOR_WRITE_CREATE_INFO_EXT => Some("PIPELINE_COLOR_WRITE_CREATE_INFO_EXT"),
+                Self::COMMAND_BUFFER_INHERITANCE_CONDITIONAL_RENDERING_INFO_EXT => {
+                    Some("COMMAND_BUFFER_INHERITANCE_CONDITIONAL_RENDERING_INFO_EXT")
+                }
+                Self::PHYSICAL_DEVICE_CONDITIONAL_RENDERING_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_CONDITIONAL_RENDERING_FEATURES_EXT")
+                }
+                Self::CONDITIONAL_RENDERING_BEGIN_INFO_EXT => Some("CONDITIONAL_RENDERING_BEGIN_INFO_EXT"),
+                Self::PHYSICAL_DEVICE_CONSERVATIVE_RASTERIZATION_PROPERTIES_EXT => {
+                    Some("PHYSICAL_DEVICE_CONSERVATIVE_RASTERIZATION_PROPERTIES_EXT")
+                }
+                Self::PIPELINE_RASTERIZATION_CONSERVATIVE_STATE_CREATE_INFO_EXT => {
+                    Some("PIPELINE_RASTERIZATION_CONSERVATIVE_STATE_CREATE_INFO_EXT")
+                }
+                Self::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_MAINTENANCE_1_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_COOPERATIVE_MATRIX_MAINTENANCE_1_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_INFO_2_EXT => {
+                    Some("PHYSICAL_DEVICE_COOPERATIVE_MATRIX_INFO_2_EXT")
+                }
+                Self::COOPERATIVE_MATRIX_PROPERTIES_2_EXT => Some("COOPERATIVE_MATRIX_PROPERTIES_2_EXT"),
+                Self::SAMPLER_CUSTOM_BORDER_COLOR_CREATE_INFO_EXT => {
+                    Some("SAMPLER_CUSTOM_BORDER_COLOR_CREATE_INFO_EXT")
+                }
+                Self::PHYSICAL_DEVICE_CUSTOM_BORDER_COLOR_PROPERTIES_EXT => {
+                    Some("PHYSICAL_DEVICE_CUSTOM_BORDER_COLOR_PROPERTIES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_CUSTOM_BORDER_COLOR_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_CUSTOM_BORDER_COLOR_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_CUSTOM_RESOLVE_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_CUSTOM_RESOLVE_FEATURES_EXT")
+                }
+                Self::BEGIN_CUSTOM_RESOLVE_INFO_EXT => Some("BEGIN_CUSTOM_RESOLVE_INFO_EXT"),
+                Self::CUSTOM_RESOLVE_CREATE_INFO_EXT => Some("CUSTOM_RESOLVE_CREATE_INFO_EXT"),
+                Self::DEBUG_MARKER_OBJECT_NAME_INFO_EXT => Some("DEBUG_MARKER_OBJECT_NAME_INFO_EXT"),
+                Self::DEBUG_MARKER_OBJECT_TAG_INFO_EXT => Some("DEBUG_MARKER_OBJECT_TAG_INFO_EXT"),
+                Self::DEBUG_MARKER_MARKER_INFO_EXT => Some("DEBUG_MARKER_MARKER_INFO_EXT"),
+                Self::DEBUG_REPORT_CALLBACK_CREATE_INFO_EXT => Some("DEBUG_REPORT_CALLBACK_CREATE_INFO_EXT"),
+                Self::DEBUG_UTILS_OBJECT_NAME_INFO_EXT => Some("DEBUG_UTILS_OBJECT_NAME_INFO_EXT"),
+                Self::DEBUG_UTILS_OBJECT_TAG_INFO_EXT => Some("DEBUG_UTILS_OBJECT_TAG_INFO_EXT"),
+                Self::DEBUG_UTILS_LABEL_EXT => Some("DEBUG_UTILS_LABEL_EXT"),
+                Self::DEBUG_UTILS_MESSENGER_CALLBACK_DATA_EXT => Some("DEBUG_UTILS_MESSENGER_CALLBACK_DATA_EXT"),
+                Self::DEBUG_UTILS_MESSENGER_CREATE_INFO_EXT => Some("DEBUG_UTILS_MESSENGER_CREATE_INFO_EXT"),
+                Self::PHYSICAL_DEVICE_DEPTH_BIAS_CONTROL_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_DEPTH_BIAS_CONTROL_FEATURES_EXT")
+                }
+                Self::DEPTH_BIAS_INFO_EXT => Some("DEPTH_BIAS_INFO_EXT"),
+                Self::DEPTH_BIAS_REPRESENTATION_INFO_EXT => Some("DEPTH_BIAS_REPRESENTATION_INFO_EXT"),
+                Self::PHYSICAL_DEVICE_DEPTH_CLAMP_CONTROL_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_DEPTH_CLAMP_CONTROL_FEATURES_EXT")
+                }
+                Self::PIPELINE_VIEWPORT_DEPTH_CLAMP_CONTROL_CREATE_INFO_EXT => {
+                    Some("PIPELINE_VIEWPORT_DEPTH_CLAMP_CONTROL_CREATE_INFO_EXT")
+                }
+                Self::PHYSICAL_DEVICE_DEPTH_CLIP_CONTROL_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_DEPTH_CLIP_CONTROL_FEATURES_EXT")
+                }
+                Self::PIPELINE_VIEWPORT_DEPTH_CLIP_CONTROL_CREATE_INFO_EXT => {
+                    Some("PIPELINE_VIEWPORT_DEPTH_CLIP_CONTROL_CREATE_INFO_EXT")
+                }
+                Self::PHYSICAL_DEVICE_DEPTH_CLIP_ENABLE_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_DEPTH_CLIP_ENABLE_FEATURES_EXT")
+                }
+                Self::PIPELINE_RASTERIZATION_DEPTH_CLIP_STATE_CREATE_INFO_EXT => {
+                    Some("PIPELINE_RASTERIZATION_DEPTH_CLIP_STATE_CREATE_INFO_EXT")
+                }
+                Self::PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_PROPERTIES_EXT => {
+                    Some("PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_PROPERTIES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_DENSITY_MAP_PROPERTIES_EXT => {
+                    Some("PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_DENSITY_MAP_PROPERTIES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_FEATURES_EXT")
+                }
+                Self::DESCRIPTOR_ADDRESS_INFO_EXT => Some("DESCRIPTOR_ADDRESS_INFO_EXT"),
+                Self::DESCRIPTOR_GET_INFO_EXT => Some("DESCRIPTOR_GET_INFO_EXT"),
+                Self::BUFFER_CAPTURE_DESCRIPTOR_DATA_INFO_EXT => Some("BUFFER_CAPTURE_DESCRIPTOR_DATA_INFO_EXT"),
+                Self::IMAGE_CAPTURE_DESCRIPTOR_DATA_INFO_EXT => Some("IMAGE_CAPTURE_DESCRIPTOR_DATA_INFO_EXT"),
+                Self::IMAGE_VIEW_CAPTURE_DESCRIPTOR_DATA_INFO_EXT => {
+                    Some("IMAGE_VIEW_CAPTURE_DESCRIPTOR_DATA_INFO_EXT")
+                }
+                Self::SAMPLER_CAPTURE_DESCRIPTOR_DATA_INFO_EXT => Some("SAMPLER_CAPTURE_DESCRIPTOR_DATA_INFO_EXT"),
+                Self::OPAQUE_CAPTURE_DESCRIPTOR_DATA_CREATE_INFO_EXT => {
+                    Some("OPAQUE_CAPTURE_DESCRIPTOR_DATA_CREATE_INFO_EXT")
+                }
+                Self::DESCRIPTOR_BUFFER_BINDING_INFO_EXT => Some("DESCRIPTOR_BUFFER_BINDING_INFO_EXT"),
+                Self::DESCRIPTOR_BUFFER_BINDING_PUSH_DESCRIPTOR_BUFFER_HANDLE_EXT => {
+                    Some("DESCRIPTOR_BUFFER_BINDING_PUSH_DESCRIPTOR_BUFFER_HANDLE_EXT")
+                }
+                Self::ACCELERATION_STRUCTURE_CAPTURE_DESCRIPTOR_DATA_INFO_EXT => {
+                    Some("ACCELERATION_STRUCTURE_CAPTURE_DESCRIPTOR_DATA_INFO_EXT")
+                }
+                Self::TEXEL_BUFFER_DESCRIPTOR_INFO_EXT => Some("TEXEL_BUFFER_DESCRIPTOR_INFO_EXT"),
+                Self::IMAGE_DESCRIPTOR_INFO_EXT => Some("IMAGE_DESCRIPTOR_INFO_EXT"),
+                Self::RESOURCE_DESCRIPTOR_INFO_EXT => Some("RESOURCE_DESCRIPTOR_INFO_EXT"),
+                Self::BIND_HEAP_INFO_EXT => Some("BIND_HEAP_INFO_EXT"),
+                Self::PUSH_DATA_INFO_EXT => Some("PUSH_DATA_INFO_EXT"),
+                Self::DESCRIPTOR_SET_AND_BINDING_MAPPING_EXT => Some("DESCRIPTOR_SET_AND_BINDING_MAPPING_EXT"),
+                Self::SHADER_DESCRIPTOR_SET_AND_BINDING_MAPPING_INFO_EXT => {
+                    Some("SHADER_DESCRIPTOR_SET_AND_BINDING_MAPPING_INFO_EXT")
+                }
+                Self::OPAQUE_CAPTURE_DATA_CREATE_INFO_EXT => Some("OPAQUE_CAPTURE_DATA_CREATE_INFO_EXT"),
+                Self::PHYSICAL_DEVICE_DESCRIPTOR_HEAP_PROPERTIES_EXT => {
+                    Some("PHYSICAL_DEVICE_DESCRIPTOR_HEAP_PROPERTIES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_DESCRIPTOR_HEAP_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_DESCRIPTOR_HEAP_FEATURES_EXT")
+                }
+                Self::COMMAND_BUFFER_INHERITANCE_DESCRIPTOR_HEAP_INFO_EXT => {
+                    Some("COMMAND_BUFFER_INHERITANCE_DESCRIPTOR_HEAP_INFO_EXT")
+                }
+                Self::SAMPLER_CUSTOM_BORDER_COLOR_INDEX_CREATE_INFO_EXT => {
+                    Some("SAMPLER_CUSTOM_BORDER_COLOR_INDEX_CREATE_INFO_EXT")
+                }
+                Self::INDIRECT_COMMANDS_LAYOUT_PUSH_DATA_TOKEN_NV => {
+                    Some("INDIRECT_COMMANDS_LAYOUT_PUSH_DATA_TOKEN_NV")
+                }
+                Self::SUBSAMPLED_IMAGE_FORMAT_PROPERTIES_EXT => Some("SUBSAMPLED_IMAGE_FORMAT_PROPERTIES_EXT"),
+                Self::PHYSICAL_DEVICE_DESCRIPTOR_HEAP_TENSOR_PROPERTIES_ARM => {
+                    Some("PHYSICAL_DEVICE_DESCRIPTOR_HEAP_TENSOR_PROPERTIES_ARM")
+                }
+                Self::PHYSICAL_DEVICE_ADDRESS_BINDING_REPORT_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_ADDRESS_BINDING_REPORT_FEATURES_EXT")
+                }
+                Self::DEVICE_ADDRESS_BINDING_CALLBACK_DATA_EXT => Some("DEVICE_ADDRESS_BINDING_CALLBACK_DATA_EXT"),
+                Self::PHYSICAL_DEVICE_FAULT_FEATURES_EXT => Some("PHYSICAL_DEVICE_FAULT_FEATURES_EXT"),
+                Self::DEVICE_FAULT_COUNTS_EXT => Some("DEVICE_FAULT_COUNTS_EXT"),
+                Self::DEVICE_FAULT_INFO_EXT => Some("DEVICE_FAULT_INFO_EXT"),
+                Self::PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_PROPERTIES_EXT => {
+                    Some("PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_PROPERTIES_EXT")
+                }
+                Self::GENERATED_COMMANDS_MEMORY_REQUIREMENTS_INFO_EXT => {
+                    Some("GENERATED_COMMANDS_MEMORY_REQUIREMENTS_INFO_EXT")
+                }
+                Self::INDIRECT_EXECUTION_SET_CREATE_INFO_EXT => Some("INDIRECT_EXECUTION_SET_CREATE_INFO_EXT"),
+                Self::GENERATED_COMMANDS_INFO_EXT => Some("GENERATED_COMMANDS_INFO_EXT"),
+                Self::INDIRECT_COMMANDS_LAYOUT_CREATE_INFO_EXT => Some("INDIRECT_COMMANDS_LAYOUT_CREATE_INFO_EXT"),
+                Self::INDIRECT_COMMANDS_LAYOUT_TOKEN_EXT => Some("INDIRECT_COMMANDS_LAYOUT_TOKEN_EXT"),
+                Self::WRITE_INDIRECT_EXECUTION_SET_PIPELINE_EXT => Some("WRITE_INDIRECT_EXECUTION_SET_PIPELINE_EXT"),
+                Self::WRITE_INDIRECT_EXECUTION_SET_SHADER_EXT => Some("WRITE_INDIRECT_EXECUTION_SET_SHADER_EXT"),
+                Self::INDIRECT_EXECUTION_SET_PIPELINE_INFO_EXT => Some("INDIRECT_EXECUTION_SET_PIPELINE_INFO_EXT"),
+                Self::INDIRECT_EXECUTION_SET_SHADER_INFO_EXT => Some("INDIRECT_EXECUTION_SET_SHADER_INFO_EXT"),
+                Self::INDIRECT_EXECUTION_SET_SHADER_LAYOUT_INFO_EXT => {
+                    Some("INDIRECT_EXECUTION_SET_SHADER_LAYOUT_INFO_EXT")
+                }
+                Self::GENERATED_COMMANDS_PIPELINE_INFO_EXT => Some("GENERATED_COMMANDS_PIPELINE_INFO_EXT"),
+                Self::GENERATED_COMMANDS_SHADER_INFO_EXT => Some("GENERATED_COMMANDS_SHADER_INFO_EXT"),
+                Self::PHYSICAL_DEVICE_DEVICE_MEMORY_REPORT_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_DEVICE_MEMORY_REPORT_FEATURES_EXT")
+                }
+                Self::DEVICE_DEVICE_MEMORY_REPORT_CREATE_INFO_EXT => {
+                    Some("DEVICE_DEVICE_MEMORY_REPORT_CREATE_INFO_EXT")
+                }
+                Self::DEVICE_MEMORY_REPORT_CALLBACK_DATA_EXT => Some("DEVICE_MEMORY_REPORT_CALLBACK_DATA_EXT"),
+                Self::DIRECTFB_SURFACE_CREATE_INFO_EXT => Some("DIRECTFB_SURFACE_CREATE_INFO_EXT"),
+                Self::PHYSICAL_DEVICE_DISCARD_RECTANGLE_PROPERTIES_EXT => {
+                    Some("PHYSICAL_DEVICE_DISCARD_RECTANGLE_PROPERTIES_EXT")
+                }
+                Self::PIPELINE_DISCARD_RECTANGLE_STATE_CREATE_INFO_EXT => {
+                    Some("PIPELINE_DISCARD_RECTANGLE_STATE_CREATE_INFO_EXT")
+                }
+                Self::DISPLAY_POWER_INFO_EXT => Some("DISPLAY_POWER_INFO_EXT"),
+                Self::DEVICE_EVENT_INFO_EXT => Some("DEVICE_EVENT_INFO_EXT"),
+                Self::DISPLAY_EVENT_INFO_EXT => Some("DISPLAY_EVENT_INFO_EXT"),
+                Self::SWAPCHAIN_COUNTER_CREATE_INFO_EXT => Some("SWAPCHAIN_COUNTER_CREATE_INFO_EXT"),
+                Self::SURFACE_CAPABILITIES_2_EXT => Some("SURFACE_CAPABILITIES_2_EXT"),
+                Self::PHYSICAL_DEVICE_DYNAMIC_RENDERING_UNUSED_ATTACHMENTS_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_DYNAMIC_RENDERING_UNUSED_ATTACHMENTS_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_2_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_2_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_3_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_3_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_3_PROPERTIES_EXT => {
+                    Some("PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_3_PROPERTIES_EXT")
+                }
+                Self::EXTERNAL_MEMORY_ACQUIRE_UNMODIFIED_EXT => Some("EXTERNAL_MEMORY_ACQUIRE_UNMODIFIED_EXT"),
+                Self::IMPORT_MEMORY_HOST_POINTER_INFO_EXT => Some("IMPORT_MEMORY_HOST_POINTER_INFO_EXT"),
+                Self::MEMORY_HOST_POINTER_PROPERTIES_EXT => Some("MEMORY_HOST_POINTER_PROPERTIES_EXT"),
+                Self::PHYSICAL_DEVICE_EXTERNAL_MEMORY_HOST_PROPERTIES_EXT => {
+                    Some("PHYSICAL_DEVICE_EXTERNAL_MEMORY_HOST_PROPERTIES_EXT")
+                }
+                Self::IMPORT_MEMORY_METAL_HANDLE_INFO_EXT => Some("IMPORT_MEMORY_METAL_HANDLE_INFO_EXT"),
+                Self::MEMORY_METAL_HANDLE_PROPERTIES_EXT => Some("MEMORY_METAL_HANDLE_PROPERTIES_EXT"),
+                Self::MEMORY_GET_METAL_HANDLE_INFO_EXT => Some("MEMORY_GET_METAL_HANDLE_INFO_EXT"),
+                Self::PHYSICAL_DEVICE_IMAGE_VIEW_IMAGE_FORMAT_INFO_EXT => {
+                    Some("PHYSICAL_DEVICE_IMAGE_VIEW_IMAGE_FORMAT_INFO_EXT")
+                }
+                Self::FILTER_CUBIC_IMAGE_VIEW_IMAGE_FORMAT_PROPERTIES_EXT => {
+                    Some("FILTER_CUBIC_IMAGE_VIEW_IMAGE_FORMAT_PROPERTIES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_PROPERTIES_EXT => {
+                    Some("PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_PROPERTIES_EXT")
+                }
+                Self::RENDER_PASS_FRAGMENT_DENSITY_MAP_CREATE_INFO_EXT => {
+                    Some("RENDER_PASS_FRAGMENT_DENSITY_MAP_CREATE_INFO_EXT")
+                }
+                Self::RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT_INFO_EXT => {
+                    Some("RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT_INFO_EXT")
+                }
+                Self::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_2_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_2_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_2_PROPERTIES_EXT => {
+                    Some("PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_2_PROPERTIES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_OFFSET_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_OFFSET_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_OFFSET_PROPERTIES_EXT => {
+                    Some("PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_OFFSET_PROPERTIES_EXT")
+                }
+                Self::RENDER_PASS_FRAGMENT_DENSITY_MAP_OFFSET_END_INFO_EXT => {
+                    Some("RENDER_PASS_FRAGMENT_DENSITY_MAP_OFFSET_END_INFO_EXT")
+                }
+                Self::PHYSICAL_DEVICE_FRAGMENT_SHADER_INTERLOCK_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_FRAGMENT_SHADER_INTERLOCK_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_FRAME_BOUNDARY_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_FRAME_BOUNDARY_FEATURES_EXT")
+                }
+                Self::FRAME_BOUNDARY_EXT => Some("FRAME_BOUNDARY_EXT"),
+                Self::SURFACE_FULL_SCREEN_EXCLUSIVE_INFO_EXT => Some("SURFACE_FULL_SCREEN_EXCLUSIVE_INFO_EXT"),
+                Self::SURFACE_CAPABILITIES_FULL_SCREEN_EXCLUSIVE_EXT => {
+                    Some("SURFACE_CAPABILITIES_FULL_SCREEN_EXCLUSIVE_EXT")
+                }
+                Self::SURFACE_FULL_SCREEN_EXCLUSIVE_WIN32_INFO_EXT => {
+                    Some("SURFACE_FULL_SCREEN_EXCLUSIVE_WIN32_INFO_EXT")
+                }
+                Self::PHYSICAL_DEVICE_GRAPHICS_PIPELINE_LIBRARY_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_GRAPHICS_PIPELINE_LIBRARY_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_GRAPHICS_PIPELINE_LIBRARY_PROPERTIES_EXT => {
+                    Some("PHYSICAL_DEVICE_GRAPHICS_PIPELINE_LIBRARY_PROPERTIES_EXT")
+                }
+                Self::GRAPHICS_PIPELINE_LIBRARY_CREATE_INFO_EXT => Some("GRAPHICS_PIPELINE_LIBRARY_CREATE_INFO_EXT"),
+                Self::HDR_METADATA_EXT => Some("HDR_METADATA_EXT"),
+                Self::HEADLESS_SURFACE_CREATE_INFO_EXT => Some("HEADLESS_SURFACE_CREATE_INFO_EXT"),
+                Self::PHYSICAL_DEVICE_IMAGE_2D_VIEW_OF_3D_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_IMAGE_2D_VIEW_OF_3D_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_IMAGE_COMPRESSION_CONTROL_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_IMAGE_COMPRESSION_CONTROL_FEATURES_EXT")
+                }
+                Self::IMAGE_COMPRESSION_CONTROL_EXT => Some("IMAGE_COMPRESSION_CONTROL_EXT"),
+                Self::IMAGE_COMPRESSION_PROPERTIES_EXT => Some("IMAGE_COMPRESSION_PROPERTIES_EXT"),
+                Self::PHYSICAL_DEVICE_IMAGE_COMPRESSION_CONTROL_SWAPCHAIN_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_IMAGE_COMPRESSION_CONTROL_SWAPCHAIN_FEATURES_EXT")
+                }
+                Self::DRM_FORMAT_MODIFIER_PROPERTIES_LIST_EXT => Some("DRM_FORMAT_MODIFIER_PROPERTIES_LIST_EXT"),
+                Self::PHYSICAL_DEVICE_IMAGE_DRM_FORMAT_MODIFIER_INFO_EXT => {
+                    Some("PHYSICAL_DEVICE_IMAGE_DRM_FORMAT_MODIFIER_INFO_EXT")
+                }
+                Self::IMAGE_DRM_FORMAT_MODIFIER_LIST_CREATE_INFO_EXT => {
+                    Some("IMAGE_DRM_FORMAT_MODIFIER_LIST_CREATE_INFO_EXT")
+                }
+                Self::IMAGE_DRM_FORMAT_MODIFIER_EXPLICIT_CREATE_INFO_EXT => {
+                    Some("IMAGE_DRM_FORMAT_MODIFIER_EXPLICIT_CREATE_INFO_EXT")
+                }
+                Self::IMAGE_DRM_FORMAT_MODIFIER_PROPERTIES_EXT => Some("IMAGE_DRM_FORMAT_MODIFIER_PROPERTIES_EXT"),
+                Self::DRM_FORMAT_MODIFIER_PROPERTIES_LIST_2_EXT => Some("DRM_FORMAT_MODIFIER_PROPERTIES_LIST_2_EXT"),
+                Self::PHYSICAL_DEVICE_IMAGE_SLICED_VIEW_OF_3D_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_IMAGE_SLICED_VIEW_OF_3D_FEATURES_EXT")
+                }
+                Self::IMAGE_VIEW_SLICED_CREATE_INFO_EXT => Some("IMAGE_VIEW_SLICED_CREATE_INFO_EXT"),
+                Self::PHYSICAL_DEVICE_IMAGE_TILING_CONTROL_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_IMAGE_TILING_CONTROL_FEATURES_EXT")
+                }
+                Self::IMAGE_TILING_CONTROL_CREATE_INFO_EXT => Some("IMAGE_TILING_CONTROL_CREATE_INFO_EXT"),
+                Self::PHYSICAL_DEVICE_IMAGE_VIEW_MIN_LOD_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_IMAGE_VIEW_MIN_LOD_FEATURES_EXT")
+                }
+                Self::IMAGE_VIEW_MIN_LOD_CREATE_INFO_EXT => Some("IMAGE_VIEW_MIN_LOD_CREATE_INFO_EXT"),
+                Self::LAYER_SETTINGS_CREATE_INFO_EXT => Some("LAYER_SETTINGS_CREATE_INFO_EXT"),
+                Self::PHYSICAL_DEVICE_LEGACY_DITHERING_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_LEGACY_DITHERING_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_LEGACY_VERTEX_ATTRIBUTES_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_LEGACY_VERTEX_ATTRIBUTES_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_LEGACY_VERTEX_ATTRIBUTES_PROPERTIES_EXT => {
+                    Some("PHYSICAL_DEVICE_LEGACY_VERTEX_ATTRIBUTES_PROPERTIES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_MAP_MEMORY_PLACED_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_MAP_MEMORY_PLACED_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_MAP_MEMORY_PLACED_PROPERTIES_EXT => {
+                    Some("PHYSICAL_DEVICE_MAP_MEMORY_PLACED_PROPERTIES_EXT")
+                }
+                Self::MEMORY_MAP_PLACED_INFO_EXT => Some("MEMORY_MAP_PLACED_INFO_EXT"),
+                Self::PHYSICAL_DEVICE_MEMORY_BUDGET_PROPERTIES_EXT => {
+                    Some("PHYSICAL_DEVICE_MEMORY_BUDGET_PROPERTIES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_MEMORY_DECOMPRESSION_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_MEMORY_DECOMPRESSION_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_MEMORY_DECOMPRESSION_PROPERTIES_EXT => {
+                    Some("PHYSICAL_DEVICE_MEMORY_DECOMPRESSION_PROPERTIES_EXT")
+                }
+                Self::DECOMPRESS_MEMORY_INFO_EXT => Some("DECOMPRESS_MEMORY_INFO_EXT"),
+                Self::PHYSICAL_DEVICE_MEMORY_PRIORITY_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_MEMORY_PRIORITY_FEATURES_EXT")
+                }
+                Self::MEMORY_PRIORITY_ALLOCATE_INFO_EXT => Some("MEMORY_PRIORITY_ALLOCATE_INFO_EXT"),
+                Self::PHYSICAL_DEVICE_MESH_SHADER_FEATURES_EXT => Some("PHYSICAL_DEVICE_MESH_SHADER_FEATURES_EXT"),
+                Self::PHYSICAL_DEVICE_MESH_SHADER_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_MESH_SHADER_PROPERTIES_EXT"),
+                Self::EXPORT_METAL_OBJECT_CREATE_INFO_EXT => Some("EXPORT_METAL_OBJECT_CREATE_INFO_EXT"),
+                Self::EXPORT_METAL_OBJECTS_INFO_EXT => Some("EXPORT_METAL_OBJECTS_INFO_EXT"),
+                Self::EXPORT_METAL_DEVICE_INFO_EXT => Some("EXPORT_METAL_DEVICE_INFO_EXT"),
+                Self::EXPORT_METAL_COMMAND_QUEUE_INFO_EXT => Some("EXPORT_METAL_COMMAND_QUEUE_INFO_EXT"),
+                Self::EXPORT_METAL_BUFFER_INFO_EXT => Some("EXPORT_METAL_BUFFER_INFO_EXT"),
+                Self::IMPORT_METAL_BUFFER_INFO_EXT => Some("IMPORT_METAL_BUFFER_INFO_EXT"),
+                Self::EXPORT_METAL_TEXTURE_INFO_EXT => Some("EXPORT_METAL_TEXTURE_INFO_EXT"),
+                Self::IMPORT_METAL_TEXTURE_INFO_EXT => Some("IMPORT_METAL_TEXTURE_INFO_EXT"),
+                Self::EXPORT_METAL_IO_SURFACE_INFO_EXT => Some("EXPORT_METAL_IO_SURFACE_INFO_EXT"),
+                Self::IMPORT_METAL_IO_SURFACE_INFO_EXT => Some("IMPORT_METAL_IO_SURFACE_INFO_EXT"),
+                Self::EXPORT_METAL_SHARED_EVENT_INFO_EXT => Some("EXPORT_METAL_SHARED_EVENT_INFO_EXT"),
+                Self::IMPORT_METAL_SHARED_EVENT_INFO_EXT => Some("IMPORT_METAL_SHARED_EVENT_INFO_EXT"),
+                Self::METAL_SURFACE_CREATE_INFO_EXT => Some("METAL_SURFACE_CREATE_INFO_EXT"),
+                Self::PHYSICAL_DEVICE_MULTI_DRAW_FEATURES_EXT => Some("PHYSICAL_DEVICE_MULTI_DRAW_FEATURES_EXT"),
+                Self::PHYSICAL_DEVICE_MULTI_DRAW_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_MULTI_DRAW_PROPERTIES_EXT"),
+                Self::PHYSICAL_DEVICE_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_FEATURES_EXT")
+                }
+                Self::SUBPASS_RESOLVE_PERFORMANCE_QUERY_EXT => Some("SUBPASS_RESOLVE_PERFORMANCE_QUERY_EXT"),
+                Self::MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_INFO_EXT => {
+                    Some("MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_INFO_EXT")
+                }
+                Self::PHYSICAL_DEVICE_MULTISAMPLED_RENDER_TO_SWAPCHAIN_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_MULTISAMPLED_RENDER_TO_SWAPCHAIN_FEATURES_EXT")
+                }
+                Self::SWAPCHAIN_FLAGS_SURFACE_CAPABILITIES_EXT => Some("SWAPCHAIN_FLAGS_SURFACE_CAPABILITIES_EXT"),
+                Self::PHYSICAL_DEVICE_MUTABLE_DESCRIPTOR_TYPE_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_MUTABLE_DESCRIPTOR_TYPE_FEATURES_EXT")
+                }
+                Self::MUTABLE_DESCRIPTOR_TYPE_CREATE_INFO_EXT => Some("MUTABLE_DESCRIPTOR_TYPE_CREATE_INFO_EXT"),
+                Self::PHYSICAL_DEVICE_NESTED_COMMAND_BUFFER_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_NESTED_COMMAND_BUFFER_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_NESTED_COMMAND_BUFFER_PROPERTIES_EXT => {
+                    Some("PHYSICAL_DEVICE_NESTED_COMMAND_BUFFER_PROPERTIES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_NON_SEAMLESS_CUBE_MAP_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_NON_SEAMLESS_CUBE_MAP_FEATURES_EXT")
+                }
+                Self::MICROMAP_BUILD_INFO_EXT => Some("MICROMAP_BUILD_INFO_EXT"),
+                Self::MICROMAP_VERSION_INFO_EXT => Some("MICROMAP_VERSION_INFO_EXT"),
+                Self::COPY_MICROMAP_INFO_EXT => Some("COPY_MICROMAP_INFO_EXT"),
+                Self::COPY_MICROMAP_TO_MEMORY_INFO_EXT => Some("COPY_MICROMAP_TO_MEMORY_INFO_EXT"),
+                Self::COPY_MEMORY_TO_MICROMAP_INFO_EXT => Some("COPY_MEMORY_TO_MICROMAP_INFO_EXT"),
+                Self::PHYSICAL_DEVICE_OPACITY_MICROMAP_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_OPACITY_MICROMAP_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_OPACITY_MICROMAP_PROPERTIES_EXT => {
+                    Some("PHYSICAL_DEVICE_OPACITY_MICROMAP_PROPERTIES_EXT")
+                }
+                Self::MICROMAP_CREATE_INFO_EXT => Some("MICROMAP_CREATE_INFO_EXT"),
+                Self::MICROMAP_BUILD_SIZES_INFO_EXT => Some("MICROMAP_BUILD_SIZES_INFO_EXT"),
+                Self::ACCELERATION_STRUCTURE_TRIANGLES_OPACITY_MICROMAP_EXT => {
+                    Some("ACCELERATION_STRUCTURE_TRIANGLES_OPACITY_MICROMAP_EXT")
+                }
+                Self::PHYSICAL_DEVICE_PAGEABLE_DEVICE_LOCAL_MEMORY_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_PAGEABLE_DEVICE_LOCAL_MEMORY_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_PCI_BUS_INFO_PROPERTIES_EXT => {
+                    Some("PHYSICAL_DEVICE_PCI_BUS_INFO_PROPERTIES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_DRM_PROPERTIES_EXT => Some("PHYSICAL_DEVICE_DRM_PROPERTIES_EXT"),
+                Self::PIPELINE_PROPERTIES_IDENTIFIER_EXT => Some("PIPELINE_PROPERTIES_IDENTIFIER_EXT"),
+                Self::PHYSICAL_DEVICE_PIPELINE_PROPERTIES_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_PIPELINE_PROPERTIES_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_PRESENT_TIMING_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_PRESENT_TIMING_FEATURES_EXT")
+                }
+                Self::SWAPCHAIN_TIMING_PROPERTIES_EXT => Some("SWAPCHAIN_TIMING_PROPERTIES_EXT"),
+                Self::SWAPCHAIN_TIME_DOMAIN_PROPERTIES_EXT => Some("SWAPCHAIN_TIME_DOMAIN_PROPERTIES_EXT"),
+                Self::PRESENT_TIMINGS_INFO_EXT => Some("PRESENT_TIMINGS_INFO_EXT"),
+                Self::PRESENT_TIMING_INFO_EXT => Some("PRESENT_TIMING_INFO_EXT"),
+                Self::PAST_PRESENTATION_TIMING_INFO_EXT => Some("PAST_PRESENTATION_TIMING_INFO_EXT"),
+                Self::PAST_PRESENTATION_TIMING_PROPERTIES_EXT => Some("PAST_PRESENTATION_TIMING_PROPERTIES_EXT"),
+                Self::PAST_PRESENTATION_TIMING_EXT => Some("PAST_PRESENTATION_TIMING_EXT"),
+                Self::PRESENT_TIMING_SURFACE_CAPABILITIES_EXT => Some("PRESENT_TIMING_SURFACE_CAPABILITIES_EXT"),
+                Self::SWAPCHAIN_CALIBRATED_TIMESTAMP_INFO_EXT => Some("SWAPCHAIN_CALIBRATED_TIMESTAMP_INFO_EXT"),
+                Self::PHYSICAL_DEVICE_PRIMITIVE_RESTART_INDEX_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_PRIMITIVE_RESTART_INDEX_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_PRIMITIVE_TOPOLOGY_LIST_RESTART_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_PRIMITIVE_TOPOLOGY_LIST_RESTART_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_PRIMITIVES_GENERATED_QUERY_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_PRIMITIVES_GENERATED_QUERY_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_PROVOKING_VERTEX_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_PROVOKING_VERTEX_FEATURES_EXT")
+                }
+                Self::PIPELINE_RASTERIZATION_PROVOKING_VERTEX_STATE_CREATE_INFO_EXT => {
+                    Some("PIPELINE_RASTERIZATION_PROVOKING_VERTEX_STATE_CREATE_INFO_EXT")
+                }
+                Self::PHYSICAL_DEVICE_PROVOKING_VERTEX_PROPERTIES_EXT => {
+                    Some("PHYSICAL_DEVICE_PROVOKING_VERTEX_PROPERTIES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_RASTERIZATION_ORDER_ATTACHMENT_ACCESS_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_RASTERIZATION_ORDER_ATTACHMENT_ACCESS_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_PROPERTIES_EXT => {
+                    Some("PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_PROPERTIES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_RGBA10X6_FORMATS_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_RGBA10X6_FORMATS_FEATURES_EXT")
+                }
+                Self::SAMPLE_LOCATIONS_INFO_EXT => Some("SAMPLE_LOCATIONS_INFO_EXT"),
+                Self::RENDER_PASS_SAMPLE_LOCATIONS_BEGIN_INFO_EXT => {
+                    Some("RENDER_PASS_SAMPLE_LOCATIONS_BEGIN_INFO_EXT")
+                }
+                Self::PIPELINE_SAMPLE_LOCATIONS_STATE_CREATE_INFO_EXT => {
+                    Some("PIPELINE_SAMPLE_LOCATIONS_STATE_CREATE_INFO_EXT")
+                }
+                Self::PHYSICAL_DEVICE_SAMPLE_LOCATIONS_PROPERTIES_EXT => {
+                    Some("PHYSICAL_DEVICE_SAMPLE_LOCATIONS_PROPERTIES_EXT")
+                }
+                Self::MULTISAMPLE_PROPERTIES_EXT => Some("MULTISAMPLE_PROPERTIES_EXT"),
+                Self::PHYSICAL_DEVICE_SHADER_64_BIT_INDEXING_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_SHADER_64_BIT_INDEXING_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT_2_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT_2_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_FLOAT8_FEATURES_EXT => Some("PHYSICAL_DEVICE_SHADER_FLOAT8_FEATURES_EXT"),
+                Self::PHYSICAL_DEVICE_SHADER_IMAGE_ATOMIC_INT64_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_SHADER_IMAGE_ATOMIC_INT64_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_LONG_VECTOR_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_SHADER_LONG_VECTOR_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_LONG_VECTOR_PROPERTIES_EXT => {
+                    Some("PHYSICAL_DEVICE_SHADER_LONG_VECTOR_PROPERTIES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_MODULE_IDENTIFIER_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_SHADER_MODULE_IDENTIFIER_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_MODULE_IDENTIFIER_PROPERTIES_EXT => {
+                    Some("PHYSICAL_DEVICE_SHADER_MODULE_IDENTIFIER_PROPERTIES_EXT")
+                }
+                Self::PIPELINE_SHADER_STAGE_MODULE_IDENTIFIER_CREATE_INFO_EXT => {
+                    Some("PIPELINE_SHADER_STAGE_MODULE_IDENTIFIER_CREATE_INFO_EXT")
+                }
+                Self::SHADER_MODULE_IDENTIFIER_EXT => Some("SHADER_MODULE_IDENTIFIER_EXT"),
+                Self::PHYSICAL_DEVICE_SHADER_OBJECT_FEATURES_EXT => Some("PHYSICAL_DEVICE_SHADER_OBJECT_FEATURES_EXT"),
+                Self::PHYSICAL_DEVICE_SHADER_OBJECT_PROPERTIES_EXT => {
+                    Some("PHYSICAL_DEVICE_SHADER_OBJECT_PROPERTIES_EXT")
+                }
+                Self::SHADER_CREATE_INFO_EXT => Some("SHADER_CREATE_INFO_EXT"),
+                Self::VERTEX_INPUT_BINDING_DESCRIPTION_2_EXT => Some("VERTEX_INPUT_BINDING_DESCRIPTION_2_EXT"),
+                Self::VERTEX_INPUT_ATTRIBUTE_DESCRIPTION_2_EXT => Some("VERTEX_INPUT_ATTRIBUTE_DESCRIPTION_2_EXT"),
+                Self::PHYSICAL_DEVICE_SHADER_OCP_MICROSCALING_TYPES_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_SHADER_OCP_MICROSCALING_TYPES_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_REPLICATED_COMPOSITES_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_SHADER_REPLICATED_COMPOSITES_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_SPLIT_BARRIER_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_SHADER_SPLIT_BARRIER_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_SPLIT_BARRIER_PROPERTIES_EXT => {
+                    Some("PHYSICAL_DEVICE_SHADER_SPLIT_BARRIER_PROPERTIES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_SUBGROUP_PARTITIONED_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_SHADER_SUBGROUP_PARTITIONED_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_TILE_IMAGE_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_SHADER_TILE_IMAGE_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_TILE_IMAGE_PROPERTIES_EXT => {
+                    Some("PHYSICAL_DEVICE_SHADER_TILE_IMAGE_PROPERTIES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_UNIFORM_BUFFER_UNSIZED_ARRAY_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_SHADER_UNIFORM_BUFFER_UNSIZED_ARRAY_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_SUBPASS_MERGE_FEEDBACK_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_SUBPASS_MERGE_FEEDBACK_FEATURES_EXT")
+                }
+                Self::RENDER_PASS_CREATION_CONTROL_EXT => Some("RENDER_PASS_CREATION_CONTROL_EXT"),
+                Self::RENDER_PASS_CREATION_FEEDBACK_CREATE_INFO_EXT => {
+                    Some("RENDER_PASS_CREATION_FEEDBACK_CREATE_INFO_EXT")
+                }
+                Self::RENDER_PASS_SUBPASS_FEEDBACK_CREATE_INFO_EXT => {
+                    Some("RENDER_PASS_SUBPASS_FEEDBACK_CREATE_INFO_EXT")
+                }
+                Self::PHYSICAL_DEVICE_TEXEL_BUFFER_ALIGNMENT_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_TEXEL_BUFFER_ALIGNMENT_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_TEXTURE_COMPRESSION_ASTC_3D_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_TEXTURE_COMPRESSION_ASTC_3D_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_PROPERTIES_EXT => {
+                    Some("PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_PROPERTIES_EXT")
+                }
+                Self::PIPELINE_RASTERIZATION_STATE_STREAM_CREATE_INFO_EXT => {
+                    Some("PIPELINE_RASTERIZATION_STATE_STREAM_CREATE_INFO_EXT")
+                }
+                Self::VALIDATION_CACHE_CREATE_INFO_EXT => Some("VALIDATION_CACHE_CREATE_INFO_EXT"),
+                Self::SHADER_MODULE_VALIDATION_CACHE_CREATE_INFO_EXT => {
+                    Some("SHADER_MODULE_VALIDATION_CACHE_CREATE_INFO_EXT")
+                }
+                Self::VALIDATION_FEATURES_EXT => Some("VALIDATION_FEATURES_EXT"),
+                Self::VALIDATION_FLAGS_EXT => Some("VALIDATION_FLAGS_EXT"),
+                Self::PHYSICAL_DEVICE_VERTEX_ADDRESS_BINDING_UNRESTRICTED_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_VERTEX_ADDRESS_BINDING_UNRESTRICTED_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_PROPERTIES_EXT => {
+                    Some("PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_PROPERTIES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_ROBUSTNESS_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_ROBUSTNESS_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_VERTEX_INPUT_DYNAMIC_STATE_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_VERTEX_INPUT_DYNAMIC_STATE_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_YCBCR_2_PLANE_444_FORMATS_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_YCBCR_2_PLANE_444_FORMATS_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_YCBCR_IMAGE_ARRAYS_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_YCBCR_IMAGE_ARRAYS_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_ZERO_INITIALIZE_DEVICE_MEMORY_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_ZERO_INITIALIZE_DEVICE_MEMORY_FEATURES_EXT")
+                }
+                Self::BUFFER_COLLECTION_CREATE_INFO_FUCHSIA => Some("BUFFER_COLLECTION_CREATE_INFO_FUCHSIA"),
+                Self::IMPORT_MEMORY_BUFFER_COLLECTION_FUCHSIA => Some("IMPORT_MEMORY_BUFFER_COLLECTION_FUCHSIA"),
+                Self::BUFFER_COLLECTION_IMAGE_CREATE_INFO_FUCHSIA => {
+                    Some("BUFFER_COLLECTION_IMAGE_CREATE_INFO_FUCHSIA")
+                }
+                Self::BUFFER_COLLECTION_PROPERTIES_FUCHSIA => Some("BUFFER_COLLECTION_PROPERTIES_FUCHSIA"),
+                Self::BUFFER_CONSTRAINTS_INFO_FUCHSIA => Some("BUFFER_CONSTRAINTS_INFO_FUCHSIA"),
+                Self::BUFFER_COLLECTION_BUFFER_CREATE_INFO_FUCHSIA => {
+                    Some("BUFFER_COLLECTION_BUFFER_CREATE_INFO_FUCHSIA")
+                }
+                Self::IMAGE_CONSTRAINTS_INFO_FUCHSIA => Some("IMAGE_CONSTRAINTS_INFO_FUCHSIA"),
+                Self::IMAGE_FORMAT_CONSTRAINTS_INFO_FUCHSIA => Some("IMAGE_FORMAT_CONSTRAINTS_INFO_FUCHSIA"),
+                Self::SYSMEM_COLOR_SPACE_FUCHSIA => Some("SYSMEM_COLOR_SPACE_FUCHSIA"),
+                Self::BUFFER_COLLECTION_CONSTRAINTS_INFO_FUCHSIA => Some("BUFFER_COLLECTION_CONSTRAINTS_INFO_FUCHSIA"),
+                Self::IMPORT_MEMORY_ZIRCON_HANDLE_INFO_FUCHSIA => Some("IMPORT_MEMORY_ZIRCON_HANDLE_INFO_FUCHSIA"),
+                Self::MEMORY_ZIRCON_HANDLE_PROPERTIES_FUCHSIA => Some("MEMORY_ZIRCON_HANDLE_PROPERTIES_FUCHSIA"),
+                Self::MEMORY_GET_ZIRCON_HANDLE_INFO_FUCHSIA => Some("MEMORY_GET_ZIRCON_HANDLE_INFO_FUCHSIA"),
+                Self::IMPORT_SEMAPHORE_ZIRCON_HANDLE_INFO_FUCHSIA => {
+                    Some("IMPORT_SEMAPHORE_ZIRCON_HANDLE_INFO_FUCHSIA")
+                }
+                Self::SEMAPHORE_GET_ZIRCON_HANDLE_INFO_FUCHSIA => Some("SEMAPHORE_GET_ZIRCON_HANDLE_INFO_FUCHSIA"),
+                Self::IMAGEPIPE_SURFACE_CREATE_INFO_FUCHSIA => Some("IMAGEPIPE_SURFACE_CREATE_INFO_FUCHSIA"),
+                Self::PRESENT_FRAME_TOKEN_GGP => Some("PRESENT_FRAME_TOKEN_GGP"),
+                Self::STREAM_DESCRIPTOR_SURFACE_CREATE_INFO_GGP => Some("STREAM_DESCRIPTOR_SURFACE_CREATE_INFO_GGP"),
+                Self::PRESENT_TIMES_INFO_GOOGLE => Some("PRESENT_TIMES_INFO_GOOGLE"),
+                Self::PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE => {
+                    Some("PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE")
+                }
+                Self::HDR_SMPTE_ST_209450_GOOGLE => Some("HDR_SMPTE_ST_209450_GOOGLE"),
+                Self::SURFACE_CAPABILITIES_HDR_SMPTE_ST_209450_GOOGLE => {
+                    Some("SURFACE_CAPABILITIES_HDR_SMPTE_ST_209450_GOOGLE")
+                }
+                Self::PHYSICAL_DEVICE_CLUSTER_CULLING_SHADER_FEATURES_HUAWEI => {
+                    Some("PHYSICAL_DEVICE_CLUSTER_CULLING_SHADER_FEATURES_HUAWEI")
+                }
+                Self::PHYSICAL_DEVICE_CLUSTER_CULLING_SHADER_PROPERTIES_HUAWEI => {
+                    Some("PHYSICAL_DEVICE_CLUSTER_CULLING_SHADER_PROPERTIES_HUAWEI")
+                }
+                Self::PHYSICAL_DEVICE_CLUSTER_CULLING_SHADER_VRS_FEATURES_HUAWEI => {
+                    Some("PHYSICAL_DEVICE_CLUSTER_CULLING_SHADER_VRS_FEATURES_HUAWEI")
+                }
+                Self::PHYSICAL_DEVICE_HDR_VIVID_FEATURES_HUAWEI => Some("PHYSICAL_DEVICE_HDR_VIVID_FEATURES_HUAWEI"),
+                Self::HDR_VIVID_DYNAMIC_METADATA_HUAWEI => Some("HDR_VIVID_DYNAMIC_METADATA_HUAWEI"),
+                Self::PHYSICAL_DEVICE_INVOCATION_MASK_FEATURES_HUAWEI => {
+                    Some("PHYSICAL_DEVICE_INVOCATION_MASK_FEATURES_HUAWEI")
+                }
+                Self::SUBPASS_SHADING_PIPELINE_CREATE_INFO_HUAWEI => {
+                    Some("SUBPASS_SHADING_PIPELINE_CREATE_INFO_HUAWEI")
+                }
+                Self::PHYSICAL_DEVICE_SUBPASS_SHADING_FEATURES_HUAWEI => {
+                    Some("PHYSICAL_DEVICE_SUBPASS_SHADING_FEATURES_HUAWEI")
+                }
+                Self::PHYSICAL_DEVICE_SUBPASS_SHADING_PROPERTIES_HUAWEI => {
+                    Some("PHYSICAL_DEVICE_SUBPASS_SHADING_PROPERTIES_HUAWEI")
+                }
+                Self::PHYSICAL_DEVICE_RELAXED_LINE_RASTERIZATION_FEATURES_IMG => {
+                    Some("PHYSICAL_DEVICE_RELAXED_LINE_RASTERIZATION_FEATURES_IMG")
+                }
+                Self::PHYSICAL_DEVICE_INFO_PROPERTIES_INTEL => Some("PHYSICAL_DEVICE_INFO_PROPERTIES_INTEL"),
+                Self::QUERY_POOL_PERFORMANCE_QUERY_CREATE_INFO_INTEL => {
+                    Some("QUERY_POOL_PERFORMANCE_QUERY_CREATE_INFO_INTEL")
+                }
+                Self::INITIALIZE_PERFORMANCE_API_INFO_INTEL => Some("INITIALIZE_PERFORMANCE_API_INFO_INTEL"),
+                Self::PERFORMANCE_MARKER_INFO_INTEL => Some("PERFORMANCE_MARKER_INFO_INTEL"),
+                Self::PERFORMANCE_STREAM_MARKER_INFO_INTEL => Some("PERFORMANCE_STREAM_MARKER_INFO_INTEL"),
+                Self::PERFORMANCE_OVERRIDE_INFO_INTEL => Some("PERFORMANCE_OVERRIDE_INFO_INTEL"),
+                Self::PERFORMANCE_CONFIGURATION_ACQUIRE_INFO_INTEL => {
+                    Some("PERFORMANCE_CONFIGURATION_ACQUIRE_INFO_INTEL")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_INTEGER_FUNCTIONS_2_FEATURES_INTEL => {
+                    Some("PHYSICAL_DEVICE_SHADER_INTEGER_FUNCTIONS_2_FEATURES_INTEL")
+                }
+                Self::WRITE_DESCRIPTOR_SET_ACCELERATION_STRUCTURE_KHR => {
+                    Some("WRITE_DESCRIPTOR_SET_ACCELERATION_STRUCTURE_KHR")
+                }
+                Self::ACCELERATION_STRUCTURE_BUILD_GEOMETRY_INFO_KHR => {
+                    Some("ACCELERATION_STRUCTURE_BUILD_GEOMETRY_INFO_KHR")
+                }
+                Self::ACCELERATION_STRUCTURE_DEVICE_ADDRESS_INFO_KHR => {
+                    Some("ACCELERATION_STRUCTURE_DEVICE_ADDRESS_INFO_KHR")
+                }
+                Self::ACCELERATION_STRUCTURE_GEOMETRY_AABBS_DATA_KHR => {
+                    Some("ACCELERATION_STRUCTURE_GEOMETRY_AABBS_DATA_KHR")
+                }
+                Self::ACCELERATION_STRUCTURE_GEOMETRY_INSTANCES_DATA_KHR => {
+                    Some("ACCELERATION_STRUCTURE_GEOMETRY_INSTANCES_DATA_KHR")
+                }
+                Self::ACCELERATION_STRUCTURE_GEOMETRY_TRIANGLES_DATA_KHR => {
+                    Some("ACCELERATION_STRUCTURE_GEOMETRY_TRIANGLES_DATA_KHR")
+                }
+                Self::ACCELERATION_STRUCTURE_GEOMETRY_KHR => Some("ACCELERATION_STRUCTURE_GEOMETRY_KHR"),
+                Self::ACCELERATION_STRUCTURE_VERSION_INFO_KHR => Some("ACCELERATION_STRUCTURE_VERSION_INFO_KHR"),
+                Self::COPY_ACCELERATION_STRUCTURE_INFO_KHR => Some("COPY_ACCELERATION_STRUCTURE_INFO_KHR"),
+                Self::COPY_ACCELERATION_STRUCTURE_TO_MEMORY_INFO_KHR => {
+                    Some("COPY_ACCELERATION_STRUCTURE_TO_MEMORY_INFO_KHR")
+                }
+                Self::COPY_MEMORY_TO_ACCELERATION_STRUCTURE_INFO_KHR => {
+                    Some("COPY_MEMORY_TO_ACCELERATION_STRUCTURE_INFO_KHR")
+                }
+                Self::PHYSICAL_DEVICE_ACCELERATION_STRUCTURE_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_ACCELERATION_STRUCTURE_FEATURES_KHR")
+                }
+                Self::PHYSICAL_DEVICE_ACCELERATION_STRUCTURE_PROPERTIES_KHR => {
+                    Some("PHYSICAL_DEVICE_ACCELERATION_STRUCTURE_PROPERTIES_KHR")
+                }
+                Self::ACCELERATION_STRUCTURE_CREATE_INFO_KHR => Some("ACCELERATION_STRUCTURE_CREATE_INFO_KHR"),
+                Self::ACCELERATION_STRUCTURE_BUILD_SIZES_INFO_KHR => {
+                    Some("ACCELERATION_STRUCTURE_BUILD_SIZES_INFO_KHR")
+                }
+                Self::ANDROID_SURFACE_CREATE_INFO_KHR => Some("ANDROID_SURFACE_CREATE_INFO_KHR"),
+                Self::CALIBRATED_TIMESTAMP_INFO_KHR => Some("CALIBRATED_TIMESTAMP_INFO_KHR"),
+                Self::PHYSICAL_DEVICE_COMPUTE_SHADER_DERIVATIVES_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_COMPUTE_SHADER_DERIVATIVES_FEATURES_KHR")
+                }
+                Self::PHYSICAL_DEVICE_COMPUTE_SHADER_DERIVATIVES_PROPERTIES_KHR => {
+                    Some("PHYSICAL_DEVICE_COMPUTE_SHADER_DERIVATIVES_PROPERTIES_KHR")
+                }
+                Self::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_COOPERATIVE_MATRIX_FEATURES_KHR")
+                }
+                Self::COOPERATIVE_MATRIX_PROPERTIES_KHR => Some("COOPERATIVE_MATRIX_PROPERTIES_KHR"),
+                Self::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_PROPERTIES_KHR => {
+                    Some("PHYSICAL_DEVICE_COOPERATIVE_MATRIX_PROPERTIES_KHR")
+                }
+                Self::PHYSICAL_DEVICE_COPY_MEMORY_INDIRECT_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_COPY_MEMORY_INDIRECT_FEATURES_KHR")
+                }
+                Self::PHYSICAL_DEVICE_COPY_MEMORY_INDIRECT_PROPERTIES_KHR => {
+                    Some("PHYSICAL_DEVICE_COPY_MEMORY_INDIRECT_PROPERTIES_KHR")
+                }
+                Self::COPY_MEMORY_INDIRECT_INFO_KHR => Some("COPY_MEMORY_INDIRECT_INFO_KHR"),
+                Self::COPY_MEMORY_TO_IMAGE_INDIRECT_INFO_KHR => Some("COPY_MEMORY_TO_IMAGE_INDIRECT_INFO_KHR"),
+                Self::PHYSICAL_DEVICE_DEPTH_CLAMP_ZERO_ONE_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_DEPTH_CLAMP_ZERO_ONE_FEATURES_KHR")
+                }
+                Self::DEVICE_MEMORY_COPY_KHR => Some("DEVICE_MEMORY_COPY_KHR"),
+                Self::COPY_DEVICE_MEMORY_INFO_KHR => Some("COPY_DEVICE_MEMORY_INFO_KHR"),
+                Self::DEVICE_MEMORY_IMAGE_COPY_KHR => Some("DEVICE_MEMORY_IMAGE_COPY_KHR"),
+                Self::COPY_DEVICE_MEMORY_IMAGE_INFO_KHR => Some("COPY_DEVICE_MEMORY_IMAGE_INFO_KHR"),
+                Self::MEMORY_RANGE_BARRIERS_INFO_KHR => Some("MEMORY_RANGE_BARRIERS_INFO_KHR"),
+                Self::MEMORY_RANGE_BARRIER_KHR => Some("MEMORY_RANGE_BARRIER_KHR"),
+                Self::PHYSICAL_DEVICE_DEVICE_ADDRESS_COMMANDS_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_DEVICE_ADDRESS_COMMANDS_FEATURES_KHR")
+                }
+                Self::BIND_INDEX_BUFFER_3_INFO_KHR => Some("BIND_INDEX_BUFFER_3_INFO_KHR"),
+                Self::BIND_VERTEX_BUFFER_3_INFO_KHR => Some("BIND_VERTEX_BUFFER_3_INFO_KHR"),
+                Self::DRAW_INDIRECT_2_INFO_KHR => Some("DRAW_INDIRECT_2_INFO_KHR"),
+                Self::DRAW_INDIRECT_COUNT_2_INFO_KHR => Some("DRAW_INDIRECT_COUNT_2_INFO_KHR"),
+                Self::DISPATCH_INDIRECT_2_INFO_KHR => Some("DISPATCH_INDIRECT_2_INFO_KHR"),
+                Self::CONDITIONAL_RENDERING_BEGIN_INFO_2_EXT => Some("CONDITIONAL_RENDERING_BEGIN_INFO_2_EXT"),
+                Self::BIND_TRANSFORM_FEEDBACK_BUFFER_2_INFO_EXT => Some("BIND_TRANSFORM_FEEDBACK_BUFFER_2_INFO_EXT"),
+                Self::MEMORY_MARKER_INFO_AMD => Some("MEMORY_MARKER_INFO_AMD"),
+                Self::ACCELERATION_STRUCTURE_CREATE_INFO_2_KHR => Some("ACCELERATION_STRUCTURE_CREATE_INFO_2_KHR"),
+                Self::PHYSICAL_DEVICE_FAULT_FEATURES_KHR => Some("PHYSICAL_DEVICE_FAULT_FEATURES_KHR"),
+                Self::PHYSICAL_DEVICE_FAULT_PROPERTIES_KHR => Some("PHYSICAL_DEVICE_FAULT_PROPERTIES_KHR"),
+                Self::DEVICE_FAULT_INFO_KHR => Some("DEVICE_FAULT_INFO_KHR"),
+                Self::DEVICE_FAULT_DEBUG_INFO_KHR => Some("DEVICE_FAULT_DEBUG_INFO_KHR"),
+                Self::DEVICE_GROUP_PRESENT_CAPABILITIES_KHR => Some("DEVICE_GROUP_PRESENT_CAPABILITIES_KHR"),
+                Self::IMAGE_SWAPCHAIN_CREATE_INFO_KHR => Some("IMAGE_SWAPCHAIN_CREATE_INFO_KHR"),
+                Self::BIND_IMAGE_MEMORY_SWAPCHAIN_INFO_KHR => Some("BIND_IMAGE_MEMORY_SWAPCHAIN_INFO_KHR"),
+                Self::ACQUIRE_NEXT_IMAGE_INFO_KHR => Some("ACQUIRE_NEXT_IMAGE_INFO_KHR"),
+                Self::DEVICE_GROUP_PRESENT_INFO_KHR => Some("DEVICE_GROUP_PRESENT_INFO_KHR"),
+                Self::DEVICE_GROUP_SWAPCHAIN_CREATE_INFO_KHR => Some("DEVICE_GROUP_SWAPCHAIN_CREATE_INFO_KHR"),
+                Self::DISPLAY_MODE_CREATE_INFO_KHR => Some("DISPLAY_MODE_CREATE_INFO_KHR"),
+                Self::DISPLAY_SURFACE_CREATE_INFO_KHR => Some("DISPLAY_SURFACE_CREATE_INFO_KHR"),
+                Self::DISPLAY_PRESENT_INFO_KHR => Some("DISPLAY_PRESENT_INFO_KHR"),
+                Self::FORMAT_PROPERTIES_4_KHR => Some("FORMAT_PROPERTIES_4_KHR"),
+                Self::IMAGE_CREATE_FLAGS_2_CREATE_INFO_KHR => Some("IMAGE_CREATE_FLAGS_2_CREATE_INFO_KHR"),
+                Self::IMAGE_USAGE_FLAGS_2_CREATE_INFO_KHR => Some("IMAGE_USAGE_FLAGS_2_CREATE_INFO_KHR"),
+                Self::IMAGE_VIEW_USAGE_2_CREATE_INFO_KHR => Some("IMAGE_VIEW_USAGE_2_CREATE_INFO_KHR"),
+                Self::PHYSICAL_DEVICE_EXTENDED_FLAGS_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_EXTENDED_FLAGS_FEATURES_KHR")
+                }
+                Self::IMAGE_STENCIL_USAGE_2_CREATE_INFO_KHR => Some("IMAGE_STENCIL_USAGE_2_CREATE_INFO_KHR"),
+                Self::SHARED_PRESENT_SURFACE_CAPABILITIES_2_KHR => Some("SHARED_PRESENT_SURFACE_CAPABILITIES_2_KHR"),
+                Self::IMPORT_FENCE_FD_INFO_KHR => Some("IMPORT_FENCE_FD_INFO_KHR"),
+                Self::FENCE_GET_FD_INFO_KHR => Some("FENCE_GET_FD_INFO_KHR"),
+                Self::IMPORT_FENCE_WIN32_HANDLE_INFO_KHR => Some("IMPORT_FENCE_WIN32_HANDLE_INFO_KHR"),
+                Self::EXPORT_FENCE_WIN32_HANDLE_INFO_KHR => Some("EXPORT_FENCE_WIN32_HANDLE_INFO_KHR"),
+                Self::FENCE_GET_WIN32_HANDLE_INFO_KHR => Some("FENCE_GET_WIN32_HANDLE_INFO_KHR"),
+                Self::IMPORT_MEMORY_FD_INFO_KHR => Some("IMPORT_MEMORY_FD_INFO_KHR"),
+                Self::MEMORY_FD_PROPERTIES_KHR => Some("MEMORY_FD_PROPERTIES_KHR"),
+                Self::MEMORY_GET_FD_INFO_KHR => Some("MEMORY_GET_FD_INFO_KHR"),
+                Self::IMPORT_MEMORY_WIN32_HANDLE_INFO_KHR => Some("IMPORT_MEMORY_WIN32_HANDLE_INFO_KHR"),
+                Self::EXPORT_MEMORY_WIN32_HANDLE_INFO_KHR => Some("EXPORT_MEMORY_WIN32_HANDLE_INFO_KHR"),
+                Self::MEMORY_WIN32_HANDLE_PROPERTIES_KHR => Some("MEMORY_WIN32_HANDLE_PROPERTIES_KHR"),
+                Self::MEMORY_GET_WIN32_HANDLE_INFO_KHR => Some("MEMORY_GET_WIN32_HANDLE_INFO_KHR"),
+                Self::IMPORT_SEMAPHORE_FD_INFO_KHR => Some("IMPORT_SEMAPHORE_FD_INFO_KHR"),
+                Self::SEMAPHORE_GET_FD_INFO_KHR => Some("SEMAPHORE_GET_FD_INFO_KHR"),
+                Self::IMPORT_SEMAPHORE_WIN32_HANDLE_INFO_KHR => Some("IMPORT_SEMAPHORE_WIN32_HANDLE_INFO_KHR"),
+                Self::EXPORT_SEMAPHORE_WIN32_HANDLE_INFO_KHR => Some("EXPORT_SEMAPHORE_WIN32_HANDLE_INFO_KHR"),
+                Self::D3D12_FENCE_SUBMIT_INFO_KHR => Some("D3D12_FENCE_SUBMIT_INFO_KHR"),
+                Self::SEMAPHORE_GET_WIN32_HANDLE_INFO_KHR => Some("SEMAPHORE_GET_WIN32_HANDLE_INFO_KHR"),
+                Self::PHYSICAL_DEVICE_FRAGMENT_SHADER_BARYCENTRIC_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_FRAGMENT_SHADER_BARYCENTRIC_FEATURES_KHR")
+                }
+                Self::PHYSICAL_DEVICE_FRAGMENT_SHADER_BARYCENTRIC_PROPERTIES_KHR => {
+                    Some("PHYSICAL_DEVICE_FRAGMENT_SHADER_BARYCENTRIC_PROPERTIES_KHR")
+                }
+                Self::FRAGMENT_SHADING_RATE_ATTACHMENT_INFO_KHR => Some("FRAGMENT_SHADING_RATE_ATTACHMENT_INFO_KHR"),
+                Self::PIPELINE_FRAGMENT_SHADING_RATE_STATE_CREATE_INFO_KHR => {
+                    Some("PIPELINE_FRAGMENT_SHADING_RATE_STATE_CREATE_INFO_KHR")
+                }
+                Self::PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_PROPERTIES_KHR => {
+                    Some("PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_PROPERTIES_KHR")
+                }
+                Self::PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_FEATURES_KHR")
+                }
+                Self::PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_KHR => Some("PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_KHR"),
+                Self::RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT_INFO_KHR => {
+                    Some("RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT_INFO_KHR")
+                }
+                Self::DISPLAY_PROPERTIES_2_KHR => Some("DISPLAY_PROPERTIES_2_KHR"),
+                Self::DISPLAY_PLANE_PROPERTIES_2_KHR => Some("DISPLAY_PLANE_PROPERTIES_2_KHR"),
+                Self::DISPLAY_MODE_PROPERTIES_2_KHR => Some("DISPLAY_MODE_PROPERTIES_2_KHR"),
+                Self::DISPLAY_PLANE_INFO_2_KHR => Some("DISPLAY_PLANE_INFO_2_KHR"),
+                Self::DISPLAY_PLANE_CAPABILITIES_2_KHR => Some("DISPLAY_PLANE_CAPABILITIES_2_KHR"),
+                Self::PHYSICAL_DEVICE_SURFACE_INFO_2_KHR => Some("PHYSICAL_DEVICE_SURFACE_INFO_2_KHR"),
+                Self::SURFACE_CAPABILITIES_2_KHR => Some("SURFACE_CAPABILITIES_2_KHR"),
+                Self::SURFACE_FORMAT_2_KHR => Some("SURFACE_FORMAT_2_KHR"),
+                Self::PRESENT_REGIONS_KHR => Some("PRESENT_REGIONS_KHR"),
+                Self::PHYSICAL_DEVICE_INTERNALLY_SYNCHRONIZED_QUEUES_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_INTERNALLY_SYNCHRONIZED_QUEUES_FEATURES_KHR")
+                }
+                Self::PHYSICAL_DEVICE_MAINTENANCE_10_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_MAINTENANCE_10_FEATURES_KHR")
+                }
+                Self::PHYSICAL_DEVICE_MAINTENANCE_10_PROPERTIES_KHR => {
+                    Some("PHYSICAL_DEVICE_MAINTENANCE_10_PROPERTIES_KHR")
+                }
+                Self::RENDERING_ATTACHMENT_FLAGS_INFO_KHR => Some("RENDERING_ATTACHMENT_FLAGS_INFO_KHR"),
+                Self::RENDERING_END_INFO_KHR => Some("RENDERING_END_INFO_KHR"),
+                Self::RESOLVE_IMAGE_MODE_INFO_KHR => Some("RESOLVE_IMAGE_MODE_INFO_KHR"),
+                Self::PHYSICAL_DEVICE_MAINTENANCE_11_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_MAINTENANCE_11_FEATURES_KHR")
+                }
+                Self::QUEUE_FAMILY_OPTIMAL_IMAGE_TRANSFER_GRANULARITY_PROPERTIES_KHR => {
+                    Some("QUEUE_FAMILY_OPTIMAL_IMAGE_TRANSFER_GRANULARITY_PROPERTIES_KHR")
+                }
+                Self::PHYSICAL_DEVICE_MAINTENANCE_12_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_MAINTENANCE_12_FEATURES_KHR")
+                }
+                Self::PHYSICAL_DEVICE_MAINTENANCE_12_PROPERTIES_KHR => {
+                    Some("PHYSICAL_DEVICE_MAINTENANCE_12_PROPERTIES_KHR")
+                }
+                Self::SET_DESCRIPTOR_BUFFER_OFFSETS_INFO_EXT => Some("SET_DESCRIPTOR_BUFFER_OFFSETS_INFO_EXT"),
+                Self::BIND_DESCRIPTOR_BUFFER_EMBEDDED_SAMPLERS_INFO_EXT => {
+                    Some("BIND_DESCRIPTOR_BUFFER_EMBEDDED_SAMPLERS_INFO_EXT")
+                }
+                Self::PHYSICAL_DEVICE_MAINTENANCE_7_FEATURES_KHR => Some("PHYSICAL_DEVICE_MAINTENANCE_7_FEATURES_KHR"),
+                Self::PHYSICAL_DEVICE_MAINTENANCE_7_PROPERTIES_KHR => {
+                    Some("PHYSICAL_DEVICE_MAINTENANCE_7_PROPERTIES_KHR")
+                }
+                Self::PHYSICAL_DEVICE_LAYERED_API_PROPERTIES_LIST_KHR => {
+                    Some("PHYSICAL_DEVICE_LAYERED_API_PROPERTIES_LIST_KHR")
+                }
+                Self::PHYSICAL_DEVICE_LAYERED_API_PROPERTIES_KHR => Some("PHYSICAL_DEVICE_LAYERED_API_PROPERTIES_KHR"),
+                Self::PHYSICAL_DEVICE_LAYERED_API_VULKAN_PROPERTIES_KHR => {
+                    Some("PHYSICAL_DEVICE_LAYERED_API_VULKAN_PROPERTIES_KHR")
+                }
+                Self::PHYSICAL_DEVICE_MAINTENANCE_8_FEATURES_KHR => Some("PHYSICAL_DEVICE_MAINTENANCE_8_FEATURES_KHR"),
+                Self::MEMORY_BARRIER_ACCESS_FLAGS_3_KHR => Some("MEMORY_BARRIER_ACCESS_FLAGS_3_KHR"),
+                Self::PHYSICAL_DEVICE_MAINTENANCE_9_FEATURES_KHR => Some("PHYSICAL_DEVICE_MAINTENANCE_9_FEATURES_KHR"),
+                Self::PHYSICAL_DEVICE_MAINTENANCE_9_PROPERTIES_KHR => {
+                    Some("PHYSICAL_DEVICE_MAINTENANCE_9_PROPERTIES_KHR")
+                }
+                Self::QUEUE_FAMILY_OWNERSHIP_TRANSFER_PROPERTIES_KHR => {
+                    Some("QUEUE_FAMILY_OWNERSHIP_TRANSFER_PROPERTIES_KHR")
+                }
+                Self::PHYSICAL_DEVICE_OPACITY_MICROMAP_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_OPACITY_MICROMAP_FEATURES_KHR")
+                }
+                Self::PHYSICAL_DEVICE_OPACITY_MICROMAP_PROPERTIES_KHR => {
+                    Some("PHYSICAL_DEVICE_OPACITY_MICROMAP_PROPERTIES_KHR")
+                }
+                Self::ACCELERATION_STRUCTURE_GEOMETRY_MICROMAP_DATA_KHR => {
+                    Some("ACCELERATION_STRUCTURE_GEOMETRY_MICROMAP_DATA_KHR")
+                }
+                Self::ACCELERATION_STRUCTURE_TRIANGLES_OPACITY_MICROMAP_KHR => {
+                    Some("ACCELERATION_STRUCTURE_TRIANGLES_OPACITY_MICROMAP_KHR")
+                }
+                Self::PHYSICAL_DEVICE_PERFORMANCE_QUERY_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_PERFORMANCE_QUERY_FEATURES_KHR")
+                }
+                Self::PHYSICAL_DEVICE_PERFORMANCE_QUERY_PROPERTIES_KHR => {
+                    Some("PHYSICAL_DEVICE_PERFORMANCE_QUERY_PROPERTIES_KHR")
+                }
+                Self::QUERY_POOL_PERFORMANCE_CREATE_INFO_KHR => Some("QUERY_POOL_PERFORMANCE_CREATE_INFO_KHR"),
+                Self::PERFORMANCE_QUERY_SUBMIT_INFO_KHR => Some("PERFORMANCE_QUERY_SUBMIT_INFO_KHR"),
+                Self::ACQUIRE_PROFILING_LOCK_INFO_KHR => Some("ACQUIRE_PROFILING_LOCK_INFO_KHR"),
+                Self::PERFORMANCE_COUNTER_KHR => Some("PERFORMANCE_COUNTER_KHR"),
+                Self::PERFORMANCE_COUNTER_DESCRIPTION_KHR => Some("PERFORMANCE_COUNTER_DESCRIPTION_KHR"),
+                Self::PHYSICAL_DEVICE_PIPELINE_BINARY_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_PIPELINE_BINARY_FEATURES_KHR")
+                }
+                Self::PIPELINE_BINARY_CREATE_INFO_KHR => Some("PIPELINE_BINARY_CREATE_INFO_KHR"),
+                Self::PIPELINE_BINARY_INFO_KHR => Some("PIPELINE_BINARY_INFO_KHR"),
+                Self::PIPELINE_BINARY_KEY_KHR => Some("PIPELINE_BINARY_KEY_KHR"),
+                Self::PHYSICAL_DEVICE_PIPELINE_BINARY_PROPERTIES_KHR => {
+                    Some("PHYSICAL_DEVICE_PIPELINE_BINARY_PROPERTIES_KHR")
+                }
+                Self::RELEASE_CAPTURED_PIPELINE_DATA_INFO_KHR => Some("RELEASE_CAPTURED_PIPELINE_DATA_INFO_KHR"),
+                Self::PIPELINE_BINARY_DATA_INFO_KHR => Some("PIPELINE_BINARY_DATA_INFO_KHR"),
+                Self::PIPELINE_CREATE_INFO_KHR => Some("PIPELINE_CREATE_INFO_KHR"),
+                Self::DEVICE_PIPELINE_BINARY_INTERNAL_CACHE_CONTROL_KHR => {
+                    Some("DEVICE_PIPELINE_BINARY_INTERNAL_CACHE_CONTROL_KHR")
+                }
+                Self::PIPELINE_BINARY_HANDLES_INFO_KHR => Some("PIPELINE_BINARY_HANDLES_INFO_KHR"),
+                Self::PHYSICAL_DEVICE_PIPELINE_EXECUTABLE_PROPERTIES_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_PIPELINE_EXECUTABLE_PROPERTIES_FEATURES_KHR")
+                }
+                Self::PIPELINE_INFO_KHR => Some("PIPELINE_INFO_KHR"),
+                Self::PIPELINE_EXECUTABLE_PROPERTIES_KHR => Some("PIPELINE_EXECUTABLE_PROPERTIES_KHR"),
+                Self::PIPELINE_EXECUTABLE_INFO_KHR => Some("PIPELINE_EXECUTABLE_INFO_KHR"),
+                Self::PIPELINE_EXECUTABLE_STATISTIC_KHR => Some("PIPELINE_EXECUTABLE_STATISTIC_KHR"),
+                Self::PIPELINE_EXECUTABLE_INTERNAL_REPRESENTATION_KHR => {
+                    Some("PIPELINE_EXECUTABLE_INTERNAL_REPRESENTATION_KHR")
+                }
+                Self::PIPELINE_LIBRARY_CREATE_INFO_KHR => Some("PIPELINE_LIBRARY_CREATE_INFO_KHR"),
+                Self::PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_KHR")
+                }
+                #[cfg(feature = "provisional")]
+                Self::PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR")
+                }
+                #[cfg(feature = "provisional")]
+                Self::PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR => {
+                    Some("PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR")
+                }
+                Self::PRESENT_ID_KHR => Some("PRESENT_ID_KHR"),
+                Self::PHYSICAL_DEVICE_PRESENT_ID_FEATURES_KHR => Some("PHYSICAL_DEVICE_PRESENT_ID_FEATURES_KHR"),
+                Self::SURFACE_CAPABILITIES_PRESENT_ID_2_KHR => Some("SURFACE_CAPABILITIES_PRESENT_ID_2_KHR"),
+                Self::PRESENT_ID_2_KHR => Some("PRESENT_ID_2_KHR"),
+                Self::PHYSICAL_DEVICE_PRESENT_ID_2_FEATURES_KHR => Some("PHYSICAL_DEVICE_PRESENT_ID_2_FEATURES_KHR"),
+                Self::PHYSICAL_DEVICE_PRESENT_MODE_FIFO_LATEST_READY_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_PRESENT_MODE_FIFO_LATEST_READY_FEATURES_KHR")
+                }
+                Self::PHYSICAL_DEVICE_PRESENT_WAIT_FEATURES_KHR => Some("PHYSICAL_DEVICE_PRESENT_WAIT_FEATURES_KHR"),
+                Self::SURFACE_CAPABILITIES_PRESENT_WAIT_2_KHR => Some("SURFACE_CAPABILITIES_PRESENT_WAIT_2_KHR"),
+                Self::PHYSICAL_DEVICE_PRESENT_WAIT_2_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_PRESENT_WAIT_2_FEATURES_KHR")
+                }
+                Self::PRESENT_WAIT_2_INFO_KHR => Some("PRESENT_WAIT_2_INFO_KHR"),
+                Self::PHYSICAL_DEVICE_RAY_QUERY_FEATURES_KHR => Some("PHYSICAL_DEVICE_RAY_QUERY_FEATURES_KHR"),
+                Self::PHYSICAL_DEVICE_RAY_TRACING_MAINTENANCE_1_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_RAY_TRACING_MAINTENANCE_1_FEATURES_KHR")
+                }
+                Self::PHYSICAL_DEVICE_RAY_TRACING_PIPELINE_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_RAY_TRACING_PIPELINE_FEATURES_KHR")
+                }
+                Self::PHYSICAL_DEVICE_RAY_TRACING_PIPELINE_PROPERTIES_KHR => {
+                    Some("PHYSICAL_DEVICE_RAY_TRACING_PIPELINE_PROPERTIES_KHR")
+                }
+                Self::RAY_TRACING_PIPELINE_CREATE_INFO_KHR => Some("RAY_TRACING_PIPELINE_CREATE_INFO_KHR"),
+                Self::RAY_TRACING_SHADER_GROUP_CREATE_INFO_KHR => Some("RAY_TRACING_SHADER_GROUP_CREATE_INFO_KHR"),
+                Self::RAY_TRACING_PIPELINE_INTERFACE_CREATE_INFO_KHR => {
+                    Some("RAY_TRACING_PIPELINE_INTERFACE_CREATE_INFO_KHR")
+                }
+                Self::PHYSICAL_DEVICE_RAY_TRACING_POSITION_FETCH_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_RAY_TRACING_POSITION_FETCH_FEATURES_KHR")
+                }
+                Self::PHYSICAL_DEVICE_ROBUSTNESS_2_FEATURES_KHR => Some("PHYSICAL_DEVICE_ROBUSTNESS_2_FEATURES_KHR"),
+                Self::PHYSICAL_DEVICE_ROBUSTNESS_2_PROPERTIES_KHR => {
+                    Some("PHYSICAL_DEVICE_ROBUSTNESS_2_PROPERTIES_KHR")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_ABORT_FEATURES_KHR => Some("PHYSICAL_DEVICE_SHADER_ABORT_FEATURES_KHR"),
+                Self::DEVICE_FAULT_SHADER_ABORT_MESSAGE_INFO_KHR => Some("DEVICE_FAULT_SHADER_ABORT_MESSAGE_INFO_KHR"),
+                Self::PHYSICAL_DEVICE_SHADER_ABORT_PROPERTIES_KHR => {
+                    Some("PHYSICAL_DEVICE_SHADER_ABORT_PROPERTIES_KHR")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_BFLOAT16_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_SHADER_BFLOAT16_FEATURES_KHR")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_CLOCK_FEATURES_KHR => Some("PHYSICAL_DEVICE_SHADER_CLOCK_FEATURES_KHR"),
+                Self::PHYSICAL_DEVICE_SHADER_CONSTANT_DATA_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_SHADER_CONSTANT_DATA_FEATURES_KHR")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_FMA_FEATURES_KHR => Some("PHYSICAL_DEVICE_SHADER_FMA_FEATURES_KHR"),
+                Self::PHYSICAL_DEVICE_SHADER_MAXIMAL_RECONVERGENCE_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_SHADER_MAXIMAL_RECONVERGENCE_FEATURES_KHR")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_QUAD_CONTROL_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_SHADER_QUAD_CONTROL_FEATURES_KHR")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_RELAXED_EXTENDED_INSTRUCTION_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_SHADER_RELAXED_EXTENDED_INSTRUCTION_FEATURES_KHR")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_SUBGROUP_UNIFORM_CONTROL_FLOW_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_SHADER_SUBGROUP_UNIFORM_CONTROL_FLOW_FEATURES_KHR")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_UNTYPED_POINTERS_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_SHADER_UNTYPED_POINTERS_FEATURES_KHR")
+                }
+                Self::SHARED_PRESENT_SURFACE_CAPABILITIES_KHR => Some("SHARED_PRESENT_SURFACE_CAPABILITIES_KHR"),
+                Self::SURFACE_PRESENT_MODE_KHR => Some("SURFACE_PRESENT_MODE_KHR"),
+                Self::SURFACE_PRESENT_SCALING_CAPABILITIES_KHR => Some("SURFACE_PRESENT_SCALING_CAPABILITIES_KHR"),
+                Self::SURFACE_PRESENT_MODE_COMPATIBILITY_KHR => Some("SURFACE_PRESENT_MODE_COMPATIBILITY_KHR"),
+                Self::SURFACE_PROTECTED_CAPABILITIES_KHR => Some("SURFACE_PROTECTED_CAPABILITIES_KHR"),
+                Self::SWAPCHAIN_CREATE_INFO_KHR => Some("SWAPCHAIN_CREATE_INFO_KHR"),
+                Self::PRESENT_INFO_KHR => Some("PRESENT_INFO_KHR"),
+                Self::PHYSICAL_DEVICE_SWAPCHAIN_MAINTENANCE_1_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_SWAPCHAIN_MAINTENANCE_1_FEATURES_KHR")
+                }
+                Self::SWAPCHAIN_PRESENT_FENCE_INFO_KHR => Some("SWAPCHAIN_PRESENT_FENCE_INFO_KHR"),
+                Self::SWAPCHAIN_PRESENT_MODES_CREATE_INFO_KHR => Some("SWAPCHAIN_PRESENT_MODES_CREATE_INFO_KHR"),
+                Self::SWAPCHAIN_PRESENT_MODE_INFO_KHR => Some("SWAPCHAIN_PRESENT_MODE_INFO_KHR"),
+                Self::SWAPCHAIN_PRESENT_SCALING_CREATE_INFO_KHR => Some("SWAPCHAIN_PRESENT_SCALING_CREATE_INFO_KHR"),
+                Self::RELEASE_SWAPCHAIN_IMAGES_INFO_KHR => Some("RELEASE_SWAPCHAIN_IMAGES_INFO_KHR"),
+                Self::PHYSICAL_DEVICE_UNIFIED_IMAGE_LAYOUTS_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_UNIFIED_IMAGE_LAYOUTS_FEATURES_KHR")
+                }
+                Self::ATTACHMENT_FEEDBACK_LOOP_INFO_EXT => Some("ATTACHMENT_FEEDBACK_LOOP_INFO_EXT"),
+                Self::VIDEO_DECODE_AV1_CAPABILITIES_KHR => Some("VIDEO_DECODE_AV1_CAPABILITIES_KHR"),
+                Self::VIDEO_DECODE_AV1_PICTURE_INFO_KHR => Some("VIDEO_DECODE_AV1_PICTURE_INFO_KHR"),
+                Self::VIDEO_DECODE_AV1_PROFILE_INFO_KHR => Some("VIDEO_DECODE_AV1_PROFILE_INFO_KHR"),
+                Self::VIDEO_DECODE_AV1_SESSION_PARAMETERS_CREATE_INFO_KHR => {
+                    Some("VIDEO_DECODE_AV1_SESSION_PARAMETERS_CREATE_INFO_KHR")
+                }
+                Self::VIDEO_DECODE_AV1_DPB_SLOT_INFO_KHR => Some("VIDEO_DECODE_AV1_DPB_SLOT_INFO_KHR"),
+                Self::VIDEO_DECODE_H264_CAPABILITIES_KHR => Some("VIDEO_DECODE_H264_CAPABILITIES_KHR"),
+                Self::VIDEO_DECODE_H264_PICTURE_INFO_KHR => Some("VIDEO_DECODE_H264_PICTURE_INFO_KHR"),
+                Self::VIDEO_DECODE_H264_PROFILE_INFO_KHR => Some("VIDEO_DECODE_H264_PROFILE_INFO_KHR"),
+                Self::VIDEO_DECODE_H264_SESSION_PARAMETERS_CREATE_INFO_KHR => {
+                    Some("VIDEO_DECODE_H264_SESSION_PARAMETERS_CREATE_INFO_KHR")
+                }
+                Self::VIDEO_DECODE_H264_SESSION_PARAMETERS_ADD_INFO_KHR => {
+                    Some("VIDEO_DECODE_H264_SESSION_PARAMETERS_ADD_INFO_KHR")
+                }
+                Self::VIDEO_DECODE_H264_DPB_SLOT_INFO_KHR => Some("VIDEO_DECODE_H264_DPB_SLOT_INFO_KHR"),
+                Self::VIDEO_DECODE_H265_CAPABILITIES_KHR => Some("VIDEO_DECODE_H265_CAPABILITIES_KHR"),
+                Self::VIDEO_DECODE_H265_SESSION_PARAMETERS_CREATE_INFO_KHR => {
+                    Some("VIDEO_DECODE_H265_SESSION_PARAMETERS_CREATE_INFO_KHR")
+                }
+                Self::VIDEO_DECODE_H265_SESSION_PARAMETERS_ADD_INFO_KHR => {
+                    Some("VIDEO_DECODE_H265_SESSION_PARAMETERS_ADD_INFO_KHR")
+                }
+                Self::VIDEO_DECODE_H265_PROFILE_INFO_KHR => Some("VIDEO_DECODE_H265_PROFILE_INFO_KHR"),
+                Self::VIDEO_DECODE_H265_PICTURE_INFO_KHR => Some("VIDEO_DECODE_H265_PICTURE_INFO_KHR"),
+                Self::VIDEO_DECODE_H265_DPB_SLOT_INFO_KHR => Some("VIDEO_DECODE_H265_DPB_SLOT_INFO_KHR"),
+                Self::VIDEO_DECODE_INFO_KHR => Some("VIDEO_DECODE_INFO_KHR"),
+                Self::VIDEO_DECODE_CAPABILITIES_KHR => Some("VIDEO_DECODE_CAPABILITIES_KHR"),
+                Self::VIDEO_DECODE_USAGE_INFO_KHR => Some("VIDEO_DECODE_USAGE_INFO_KHR"),
+                Self::PHYSICAL_DEVICE_VIDEO_DECODE_VP9_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_VIDEO_DECODE_VP9_FEATURES_KHR")
+                }
+                Self::VIDEO_DECODE_VP9_CAPABILITIES_KHR => Some("VIDEO_DECODE_VP9_CAPABILITIES_KHR"),
+                Self::VIDEO_DECODE_VP9_PICTURE_INFO_KHR => Some("VIDEO_DECODE_VP9_PICTURE_INFO_KHR"),
+                Self::VIDEO_DECODE_VP9_PROFILE_INFO_KHR => Some("VIDEO_DECODE_VP9_PROFILE_INFO_KHR"),
+                Self::VIDEO_ENCODE_AV1_CAPABILITIES_KHR => Some("VIDEO_ENCODE_AV1_CAPABILITIES_KHR"),
+                Self::VIDEO_ENCODE_AV1_SESSION_PARAMETERS_CREATE_INFO_KHR => {
+                    Some("VIDEO_ENCODE_AV1_SESSION_PARAMETERS_CREATE_INFO_KHR")
+                }
+                Self::VIDEO_ENCODE_AV1_PICTURE_INFO_KHR => Some("VIDEO_ENCODE_AV1_PICTURE_INFO_KHR"),
+                Self::VIDEO_ENCODE_AV1_DPB_SLOT_INFO_KHR => Some("VIDEO_ENCODE_AV1_DPB_SLOT_INFO_KHR"),
+                Self::PHYSICAL_DEVICE_VIDEO_ENCODE_AV1_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_VIDEO_ENCODE_AV1_FEATURES_KHR")
+                }
+                Self::VIDEO_ENCODE_AV1_PROFILE_INFO_KHR => Some("VIDEO_ENCODE_AV1_PROFILE_INFO_KHR"),
+                Self::VIDEO_ENCODE_AV1_RATE_CONTROL_INFO_KHR => Some("VIDEO_ENCODE_AV1_RATE_CONTROL_INFO_KHR"),
+                Self::VIDEO_ENCODE_AV1_RATE_CONTROL_LAYER_INFO_KHR => {
+                    Some("VIDEO_ENCODE_AV1_RATE_CONTROL_LAYER_INFO_KHR")
+                }
+                Self::VIDEO_ENCODE_AV1_QUALITY_LEVEL_PROPERTIES_KHR => {
+                    Some("VIDEO_ENCODE_AV1_QUALITY_LEVEL_PROPERTIES_KHR")
+                }
+                Self::VIDEO_ENCODE_AV1_SESSION_CREATE_INFO_KHR => Some("VIDEO_ENCODE_AV1_SESSION_CREATE_INFO_KHR"),
+                Self::VIDEO_ENCODE_AV1_GOP_REMAINING_FRAME_INFO_KHR => {
+                    Some("VIDEO_ENCODE_AV1_GOP_REMAINING_FRAME_INFO_KHR")
+                }
+                Self::PHYSICAL_DEVICE_VIDEO_ENCODE_FEEDBACK_2_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_VIDEO_ENCODE_FEEDBACK_2_FEATURES_KHR")
+                }
+                Self::VIDEO_ENCODE_FEEDBACK_2_CAPABILITIES_KHR => Some("VIDEO_ENCODE_FEEDBACK_2_CAPABILITIES_KHR"),
+                Self::QUERY_POOL_VIDEO_ENCODE_PER_PARTITION_FEEDBACK_CREATE_INFO_KHR => {
+                    Some("QUERY_POOL_VIDEO_ENCODE_PER_PARTITION_FEEDBACK_CREATE_INFO_KHR")
+                }
+                Self::VIDEO_ENCODE_H264_CAPABILITIES_KHR => Some("VIDEO_ENCODE_H264_CAPABILITIES_KHR"),
+                Self::VIDEO_ENCODE_H264_SESSION_PARAMETERS_CREATE_INFO_KHR => {
+                    Some("VIDEO_ENCODE_H264_SESSION_PARAMETERS_CREATE_INFO_KHR")
+                }
+                Self::VIDEO_ENCODE_H264_SESSION_PARAMETERS_ADD_INFO_KHR => {
+                    Some("VIDEO_ENCODE_H264_SESSION_PARAMETERS_ADD_INFO_KHR")
+                }
+                Self::VIDEO_ENCODE_H264_PICTURE_INFO_KHR => Some("VIDEO_ENCODE_H264_PICTURE_INFO_KHR"),
+                Self::VIDEO_ENCODE_H264_DPB_SLOT_INFO_KHR => Some("VIDEO_ENCODE_H264_DPB_SLOT_INFO_KHR"),
+                Self::VIDEO_ENCODE_H264_NALU_SLICE_INFO_KHR => Some("VIDEO_ENCODE_H264_NALU_SLICE_INFO_KHR"),
+                Self::VIDEO_ENCODE_H264_GOP_REMAINING_FRAME_INFO_KHR => {
+                    Some("VIDEO_ENCODE_H264_GOP_REMAINING_FRAME_INFO_KHR")
+                }
+                Self::VIDEO_ENCODE_H264_PROFILE_INFO_KHR => Some("VIDEO_ENCODE_H264_PROFILE_INFO_KHR"),
+                Self::VIDEO_ENCODE_H264_RATE_CONTROL_INFO_KHR => Some("VIDEO_ENCODE_H264_RATE_CONTROL_INFO_KHR"),
+                Self::VIDEO_ENCODE_H264_RATE_CONTROL_LAYER_INFO_KHR => {
+                    Some("VIDEO_ENCODE_H264_RATE_CONTROL_LAYER_INFO_KHR")
+                }
+                Self::VIDEO_ENCODE_H264_SESSION_CREATE_INFO_KHR => Some("VIDEO_ENCODE_H264_SESSION_CREATE_INFO_KHR"),
+                Self::VIDEO_ENCODE_H264_QUALITY_LEVEL_PROPERTIES_KHR => {
+                    Some("VIDEO_ENCODE_H264_QUALITY_LEVEL_PROPERTIES_KHR")
+                }
+                Self::VIDEO_ENCODE_H264_SESSION_PARAMETERS_GET_INFO_KHR => {
+                    Some("VIDEO_ENCODE_H264_SESSION_PARAMETERS_GET_INFO_KHR")
+                }
+                Self::VIDEO_ENCODE_H264_SESSION_PARAMETERS_FEEDBACK_INFO_KHR => {
+                    Some("VIDEO_ENCODE_H264_SESSION_PARAMETERS_FEEDBACK_INFO_KHR")
+                }
+                Self::VIDEO_ENCODE_H265_CAPABILITIES_KHR => Some("VIDEO_ENCODE_H265_CAPABILITIES_KHR"),
+                Self::VIDEO_ENCODE_H265_SESSION_PARAMETERS_CREATE_INFO_KHR => {
+                    Some("VIDEO_ENCODE_H265_SESSION_PARAMETERS_CREATE_INFO_KHR")
+                }
+                Self::VIDEO_ENCODE_H265_SESSION_PARAMETERS_ADD_INFO_KHR => {
+                    Some("VIDEO_ENCODE_H265_SESSION_PARAMETERS_ADD_INFO_KHR")
+                }
+                Self::VIDEO_ENCODE_H265_PICTURE_INFO_KHR => Some("VIDEO_ENCODE_H265_PICTURE_INFO_KHR"),
+                Self::VIDEO_ENCODE_H265_DPB_SLOT_INFO_KHR => Some("VIDEO_ENCODE_H265_DPB_SLOT_INFO_KHR"),
+                Self::VIDEO_ENCODE_H265_NALU_SLICE_SEGMENT_INFO_KHR => {
+                    Some("VIDEO_ENCODE_H265_NALU_SLICE_SEGMENT_INFO_KHR")
+                }
+                Self::VIDEO_ENCODE_H265_GOP_REMAINING_FRAME_INFO_KHR => {
+                    Some("VIDEO_ENCODE_H265_GOP_REMAINING_FRAME_INFO_KHR")
+                }
+                Self::VIDEO_ENCODE_H265_PROFILE_INFO_KHR => Some("VIDEO_ENCODE_H265_PROFILE_INFO_KHR"),
+                Self::VIDEO_ENCODE_H265_RATE_CONTROL_INFO_KHR => Some("VIDEO_ENCODE_H265_RATE_CONTROL_INFO_KHR"),
+                Self::VIDEO_ENCODE_H265_RATE_CONTROL_LAYER_INFO_KHR => {
+                    Some("VIDEO_ENCODE_H265_RATE_CONTROL_LAYER_INFO_KHR")
+                }
+                Self::VIDEO_ENCODE_H265_SESSION_CREATE_INFO_KHR => Some("VIDEO_ENCODE_H265_SESSION_CREATE_INFO_KHR"),
+                Self::VIDEO_ENCODE_H265_QUALITY_LEVEL_PROPERTIES_KHR => {
+                    Some("VIDEO_ENCODE_H265_QUALITY_LEVEL_PROPERTIES_KHR")
+                }
+                Self::VIDEO_ENCODE_H265_SESSION_PARAMETERS_GET_INFO_KHR => {
+                    Some("VIDEO_ENCODE_H265_SESSION_PARAMETERS_GET_INFO_KHR")
+                }
+                Self::VIDEO_ENCODE_H265_SESSION_PARAMETERS_FEEDBACK_INFO_KHR => {
+                    Some("VIDEO_ENCODE_H265_SESSION_PARAMETERS_FEEDBACK_INFO_KHR")
+                }
+                Self::VIDEO_ENCODE_INTRA_REFRESH_CAPABILITIES_KHR => {
+                    Some("VIDEO_ENCODE_INTRA_REFRESH_CAPABILITIES_KHR")
+                }
+                Self::VIDEO_ENCODE_SESSION_INTRA_REFRESH_CREATE_INFO_KHR => {
+                    Some("VIDEO_ENCODE_SESSION_INTRA_REFRESH_CREATE_INFO_KHR")
+                }
+                Self::VIDEO_ENCODE_INTRA_REFRESH_INFO_KHR => Some("VIDEO_ENCODE_INTRA_REFRESH_INFO_KHR"),
+                Self::VIDEO_REFERENCE_INTRA_REFRESH_INFO_KHR => Some("VIDEO_REFERENCE_INTRA_REFRESH_INFO_KHR"),
+                Self::PHYSICAL_DEVICE_VIDEO_ENCODE_INTRA_REFRESH_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_VIDEO_ENCODE_INTRA_REFRESH_FEATURES_KHR")
+                }
+                Self::VIDEO_ENCODE_QUANTIZATION_MAP_CAPABILITIES_KHR => {
+                    Some("VIDEO_ENCODE_QUANTIZATION_MAP_CAPABILITIES_KHR")
+                }
+                Self::VIDEO_FORMAT_QUANTIZATION_MAP_PROPERTIES_KHR => {
+                    Some("VIDEO_FORMAT_QUANTIZATION_MAP_PROPERTIES_KHR")
+                }
+                Self::VIDEO_ENCODE_QUANTIZATION_MAP_INFO_KHR => Some("VIDEO_ENCODE_QUANTIZATION_MAP_INFO_KHR"),
+                Self::VIDEO_ENCODE_QUANTIZATION_MAP_SESSION_PARAMETERS_CREATE_INFO_KHR => {
+                    Some("VIDEO_ENCODE_QUANTIZATION_MAP_SESSION_PARAMETERS_CREATE_INFO_KHR")
+                }
+                Self::PHYSICAL_DEVICE_VIDEO_ENCODE_QUANTIZATION_MAP_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_VIDEO_ENCODE_QUANTIZATION_MAP_FEATURES_KHR")
+                }
+                Self::VIDEO_ENCODE_H264_QUANTIZATION_MAP_CAPABILITIES_KHR => {
+                    Some("VIDEO_ENCODE_H264_QUANTIZATION_MAP_CAPABILITIES_KHR")
+                }
+                Self::VIDEO_ENCODE_H265_QUANTIZATION_MAP_CAPABILITIES_KHR => {
+                    Some("VIDEO_ENCODE_H265_QUANTIZATION_MAP_CAPABILITIES_KHR")
+                }
+                Self::VIDEO_FORMAT_H265_QUANTIZATION_MAP_PROPERTIES_KHR => {
+                    Some("VIDEO_FORMAT_H265_QUANTIZATION_MAP_PROPERTIES_KHR")
+                }
+                Self::VIDEO_ENCODE_AV1_QUANTIZATION_MAP_CAPABILITIES_KHR => {
+                    Some("VIDEO_ENCODE_AV1_QUANTIZATION_MAP_CAPABILITIES_KHR")
+                }
+                Self::VIDEO_FORMAT_AV1_QUANTIZATION_MAP_PROPERTIES_KHR => {
+                    Some("VIDEO_FORMAT_AV1_QUANTIZATION_MAP_PROPERTIES_KHR")
+                }
+                Self::VIDEO_ENCODE_INFO_KHR => Some("VIDEO_ENCODE_INFO_KHR"),
+                Self::VIDEO_ENCODE_RATE_CONTROL_INFO_KHR => Some("VIDEO_ENCODE_RATE_CONTROL_INFO_KHR"),
+                Self::VIDEO_ENCODE_RATE_CONTROL_LAYER_INFO_KHR => Some("VIDEO_ENCODE_RATE_CONTROL_LAYER_INFO_KHR"),
+                Self::VIDEO_ENCODE_CAPABILITIES_KHR => Some("VIDEO_ENCODE_CAPABILITIES_KHR"),
+                Self::VIDEO_ENCODE_USAGE_INFO_KHR => Some("VIDEO_ENCODE_USAGE_INFO_KHR"),
+                Self::QUERY_POOL_VIDEO_ENCODE_FEEDBACK_CREATE_INFO_KHR => {
+                    Some("QUERY_POOL_VIDEO_ENCODE_FEEDBACK_CREATE_INFO_KHR")
+                }
+                Self::PHYSICAL_DEVICE_VIDEO_ENCODE_QUALITY_LEVEL_INFO_KHR => {
+                    Some("PHYSICAL_DEVICE_VIDEO_ENCODE_QUALITY_LEVEL_INFO_KHR")
+                }
+                Self::VIDEO_ENCODE_QUALITY_LEVEL_PROPERTIES_KHR => Some("VIDEO_ENCODE_QUALITY_LEVEL_PROPERTIES_KHR"),
+                Self::VIDEO_ENCODE_QUALITY_LEVEL_INFO_KHR => Some("VIDEO_ENCODE_QUALITY_LEVEL_INFO_KHR"),
+                Self::VIDEO_ENCODE_SESSION_PARAMETERS_GET_INFO_KHR => {
+                    Some("VIDEO_ENCODE_SESSION_PARAMETERS_GET_INFO_KHR")
+                }
+                Self::VIDEO_ENCODE_SESSION_PARAMETERS_FEEDBACK_INFO_KHR => {
+                    Some("VIDEO_ENCODE_SESSION_PARAMETERS_FEEDBACK_INFO_KHR")
+                }
+                Self::PHYSICAL_DEVICE_VIDEO_MAINTENANCE_1_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_VIDEO_MAINTENANCE_1_FEATURES_KHR")
+                }
+                Self::VIDEO_INLINE_QUERY_INFO_KHR => Some("VIDEO_INLINE_QUERY_INFO_KHR"),
+                Self::PHYSICAL_DEVICE_VIDEO_MAINTENANCE_2_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_VIDEO_MAINTENANCE_2_FEATURES_KHR")
+                }
+                Self::VIDEO_DECODE_H264_INLINE_SESSION_PARAMETERS_INFO_KHR => {
+                    Some("VIDEO_DECODE_H264_INLINE_SESSION_PARAMETERS_INFO_KHR")
+                }
+                Self::VIDEO_DECODE_H265_INLINE_SESSION_PARAMETERS_INFO_KHR => {
+                    Some("VIDEO_DECODE_H265_INLINE_SESSION_PARAMETERS_INFO_KHR")
+                }
+                Self::VIDEO_DECODE_AV1_INLINE_SESSION_PARAMETERS_INFO_KHR => {
+                    Some("VIDEO_DECODE_AV1_INLINE_SESSION_PARAMETERS_INFO_KHR")
+                }
+                Self::VIDEO_PROFILE_INFO_KHR => Some("VIDEO_PROFILE_INFO_KHR"),
+                Self::VIDEO_CAPABILITIES_KHR => Some("VIDEO_CAPABILITIES_KHR"),
+                Self::VIDEO_PICTURE_RESOURCE_INFO_KHR => Some("VIDEO_PICTURE_RESOURCE_INFO_KHR"),
+                Self::VIDEO_SESSION_MEMORY_REQUIREMENTS_KHR => Some("VIDEO_SESSION_MEMORY_REQUIREMENTS_KHR"),
+                Self::BIND_VIDEO_SESSION_MEMORY_INFO_KHR => Some("BIND_VIDEO_SESSION_MEMORY_INFO_KHR"),
+                Self::VIDEO_SESSION_CREATE_INFO_KHR => Some("VIDEO_SESSION_CREATE_INFO_KHR"),
+                Self::VIDEO_SESSION_PARAMETERS_CREATE_INFO_KHR => Some("VIDEO_SESSION_PARAMETERS_CREATE_INFO_KHR"),
+                Self::VIDEO_SESSION_PARAMETERS_UPDATE_INFO_KHR => Some("VIDEO_SESSION_PARAMETERS_UPDATE_INFO_KHR"),
+                Self::VIDEO_BEGIN_CODING_INFO_KHR => Some("VIDEO_BEGIN_CODING_INFO_KHR"),
+                Self::VIDEO_END_CODING_INFO_KHR => Some("VIDEO_END_CODING_INFO_KHR"),
+                Self::VIDEO_CODING_CONTROL_INFO_KHR => Some("VIDEO_CODING_CONTROL_INFO_KHR"),
+                Self::VIDEO_REFERENCE_SLOT_INFO_KHR => Some("VIDEO_REFERENCE_SLOT_INFO_KHR"),
+                Self::QUEUE_FAMILY_VIDEO_PROPERTIES_KHR => Some("QUEUE_FAMILY_VIDEO_PROPERTIES_KHR"),
+                Self::VIDEO_PROFILE_LIST_INFO_KHR => Some("VIDEO_PROFILE_LIST_INFO_KHR"),
+                Self::PHYSICAL_DEVICE_VIDEO_FORMAT_INFO_KHR => Some("PHYSICAL_DEVICE_VIDEO_FORMAT_INFO_KHR"),
+                Self::VIDEO_FORMAT_PROPERTIES_KHR => Some("VIDEO_FORMAT_PROPERTIES_KHR"),
+                Self::QUEUE_FAMILY_QUERY_RESULT_STATUS_PROPERTIES_KHR => {
+                    Some("QUEUE_FAMILY_QUERY_RESULT_STATUS_PROPERTIES_KHR")
+                }
+                Self::WAYLAND_SURFACE_CREATE_INFO_KHR => Some("WAYLAND_SURFACE_CREATE_INFO_KHR"),
+                Self::WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO_KHR => Some("WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO_KHR"),
+                Self::WIN32_SURFACE_CREATE_INFO_KHR => Some("WIN32_SURFACE_CREATE_INFO_KHR"),
+                Self::PHYSICAL_DEVICE_WORKGROUP_MEMORY_EXPLICIT_LAYOUT_FEATURES_KHR => {
+                    Some("PHYSICAL_DEVICE_WORKGROUP_MEMORY_EXPLICIT_LAYOUT_FEATURES_KHR")
+                }
+                Self::XCB_SURFACE_CREATE_INFO_KHR => Some("XCB_SURFACE_CREATE_INFO_KHR"),
+                Self::XLIB_SURFACE_CREATE_INFO_KHR => Some("XLIB_SURFACE_CREATE_INFO_KHR"),
+                Self::DIRECT_DRIVER_LOADING_INFO_LUNARG => Some("DIRECT_DRIVER_LOADING_INFO_LUNARG"),
+                Self::DIRECT_DRIVER_LOADING_LIST_LUNARG => Some("DIRECT_DRIVER_LOADING_LIST_LUNARG"),
+                Self::PHYSICAL_DEVICE_IMAGE_ALIGNMENT_CONTROL_FEATURES_MESA => {
+                    Some("PHYSICAL_DEVICE_IMAGE_ALIGNMENT_CONTROL_FEATURES_MESA")
+                }
+                Self::PHYSICAL_DEVICE_IMAGE_ALIGNMENT_CONTROL_PROPERTIES_MESA => {
+                    Some("PHYSICAL_DEVICE_IMAGE_ALIGNMENT_CONTROL_PROPERTIES_MESA")
+                }
+                Self::IMAGE_ALIGNMENT_CONTROL_CREATE_INFO_MESA => Some("IMAGE_ALIGNMENT_CONTROL_CREATE_INFO_MESA"),
+                Self::PHYSICAL_DEVICE_LAYERED_DRIVER_PROPERTIES_MSFT => {
+                    Some("PHYSICAL_DEVICE_LAYERED_DRIVER_PROPERTIES_MSFT")
+                }
+                Self::IOS_SURFACE_CREATE_INFO_MVK => Some("IOS_SURFACE_CREATE_INFO_MVK"),
+                Self::MACOS_SURFACE_CREATE_INFO_MVK => Some("MACOS_SURFACE_CREATE_INFO_MVK"),
+                Self::VI_SURFACE_CREATE_INFO_NN => Some("VI_SURFACE_CREATE_INFO_NN"),
+                Self::CU_MODULE_CREATE_INFO_NVX => Some("CU_MODULE_CREATE_INFO_NVX"),
+                Self::CU_FUNCTION_CREATE_INFO_NVX => Some("CU_FUNCTION_CREATE_INFO_NVX"),
+                Self::CU_LAUNCH_INFO_NVX => Some("CU_LAUNCH_INFO_NVX"),
+                Self::CU_MODULE_TEXTURING_MODE_CREATE_INFO_NVX => Some("CU_MODULE_TEXTURING_MODE_CREATE_INFO_NVX"),
+                Self::IMAGE_VIEW_HANDLE_INFO_NVX => Some("IMAGE_VIEW_HANDLE_INFO_NVX"),
+                Self::IMAGE_VIEW_ADDRESS_PROPERTIES_NVX => Some("IMAGE_VIEW_ADDRESS_PROPERTIES_NVX"),
+                Self::PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_ATTRIBUTES_PROPERTIES_NVX => {
+                    Some("PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_ATTRIBUTES_PROPERTIES_NVX")
+                }
+                Self::MULTIVIEW_PER_VIEW_ATTRIBUTES_INFO_NVX => Some("MULTIVIEW_PER_VIEW_ATTRIBUTES_INFO_NVX"),
+                Self::PIPELINE_VIEWPORT_W_SCALING_STATE_CREATE_INFO_NV => {
+                    Some("PIPELINE_VIEWPORT_W_SCALING_STATE_CREATE_INFO_NV")
+                }
+                Self::PHYSICAL_DEVICE_CLUSTER_ACCELERATION_STRUCTURE_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_CLUSTER_ACCELERATION_STRUCTURE_FEATURES_NV")
+                }
+                Self::PHYSICAL_DEVICE_CLUSTER_ACCELERATION_STRUCTURE_PROPERTIES_NV => {
+                    Some("PHYSICAL_DEVICE_CLUSTER_ACCELERATION_STRUCTURE_PROPERTIES_NV")
+                }
+                Self::CLUSTER_ACCELERATION_STRUCTURE_CLUSTERS_BOTTOM_LEVEL_INPUT_NV => {
+                    Some("CLUSTER_ACCELERATION_STRUCTURE_CLUSTERS_BOTTOM_LEVEL_INPUT_NV")
+                }
+                Self::CLUSTER_ACCELERATION_STRUCTURE_TRIANGLE_CLUSTER_INPUT_NV => {
+                    Some("CLUSTER_ACCELERATION_STRUCTURE_TRIANGLE_CLUSTER_INPUT_NV")
+                }
+                Self::CLUSTER_ACCELERATION_STRUCTURE_MOVE_OBJECTS_INPUT_NV => {
+                    Some("CLUSTER_ACCELERATION_STRUCTURE_MOVE_OBJECTS_INPUT_NV")
+                }
+                Self::CLUSTER_ACCELERATION_STRUCTURE_INPUT_INFO_NV => {
+                    Some("CLUSTER_ACCELERATION_STRUCTURE_INPUT_INFO_NV")
+                }
+                Self::CLUSTER_ACCELERATION_STRUCTURE_COMMANDS_INFO_NV => {
+                    Some("CLUSTER_ACCELERATION_STRUCTURE_COMMANDS_INFO_NV")
+                }
+                Self::RAY_TRACING_PIPELINE_CLUSTER_ACCELERATION_STRUCTURE_CREATE_INFO_NV => {
+                    Some("RAY_TRACING_PIPELINE_CLUSTER_ACCELERATION_STRUCTURE_CREATE_INFO_NV")
+                }
+                Self::PHYSICAL_DEVICE_COMMAND_BUFFER_INHERITANCE_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_COMMAND_BUFFER_INHERITANCE_FEATURES_NV")
+                }
+                Self::COMPUTE_OCCUPANCY_PRIORITY_PARAMETERS_NV => Some("COMPUTE_OCCUPANCY_PRIORITY_PARAMETERS_NV"),
+                Self::PHYSICAL_DEVICE_COMPUTE_OCCUPANCY_PRIORITY_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_COMPUTE_OCCUPANCY_PRIORITY_FEATURES_NV")
+                }
+                Self::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_COOPERATIVE_MATRIX_FEATURES_NV")
+                }
+                Self::COOPERATIVE_MATRIX_PROPERTIES_NV => Some("COOPERATIVE_MATRIX_PROPERTIES_NV"),
+                Self::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_PROPERTIES_NV => {
+                    Some("PHYSICAL_DEVICE_COOPERATIVE_MATRIX_PROPERTIES_NV")
+                }
+                Self::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_2_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_COOPERATIVE_MATRIX_2_FEATURES_NV")
+                }
+                Self::COOPERATIVE_MATRIX_FLEXIBLE_DIMENSIONS_PROPERTIES_NV => {
+                    Some("COOPERATIVE_MATRIX_FLEXIBLE_DIMENSIONS_PROPERTIES_NV")
+                }
+                Self::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_2_PROPERTIES_NV => {
+                    Some("PHYSICAL_DEVICE_COOPERATIVE_MATRIX_2_PROPERTIES_NV")
+                }
+                Self::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_DECODE_VECTOR_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_COOPERATIVE_MATRIX_DECODE_VECTOR_FEATURES_NV")
+                }
+                Self::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV")
+                }
+                Self::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV => {
+                    Some("PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV")
+                }
+                Self::COOPERATIVE_VECTOR_PROPERTIES_NV => Some("COOPERATIVE_VECTOR_PROPERTIES_NV"),
+                Self::CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV => Some("CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV"),
+                Self::PHYSICAL_DEVICE_COPY_MEMORY_INDIRECT_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_COPY_MEMORY_INDIRECT_FEATURES_NV")
+                }
+                Self::PHYSICAL_DEVICE_CORNER_SAMPLED_IMAGE_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_CORNER_SAMPLED_IMAGE_FEATURES_NV")
+                }
+                Self::PHYSICAL_DEVICE_COVERAGE_REDUCTION_MODE_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_COVERAGE_REDUCTION_MODE_FEATURES_NV")
+                }
+                Self::PIPELINE_COVERAGE_REDUCTION_STATE_CREATE_INFO_NV => {
+                    Some("PIPELINE_COVERAGE_REDUCTION_STATE_CREATE_INFO_NV")
+                }
+                Self::FRAMEBUFFER_MIXED_SAMPLES_COMBINATION_NV => Some("FRAMEBUFFER_MIXED_SAMPLES_COMBINATION_NV"),
+                #[cfg(feature = "provisional")]
+                Self::CUDA_MODULE_CREATE_INFO_NV => Some("CUDA_MODULE_CREATE_INFO_NV"),
+                #[cfg(feature = "provisional")]
+                Self::CUDA_FUNCTION_CREATE_INFO_NV => Some("CUDA_FUNCTION_CREATE_INFO_NV"),
+                #[cfg(feature = "provisional")]
+                Self::CUDA_LAUNCH_INFO_NV => Some("CUDA_LAUNCH_INFO_NV"),
+                #[cfg(feature = "provisional")]
+                Self::PHYSICAL_DEVICE_CUDA_KERNEL_LAUNCH_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_CUDA_KERNEL_LAUNCH_FEATURES_NV")
+                }
+                #[cfg(feature = "provisional")]
+                Self::PHYSICAL_DEVICE_CUDA_KERNEL_LAUNCH_PROPERTIES_NV => {
+                    Some("PHYSICAL_DEVICE_CUDA_KERNEL_LAUNCH_PROPERTIES_NV")
+                }
+                Self::DEDICATED_ALLOCATION_IMAGE_CREATE_INFO_NV => Some("DEDICATED_ALLOCATION_IMAGE_CREATE_INFO_NV"),
+                Self::DEDICATED_ALLOCATION_BUFFER_CREATE_INFO_NV => Some("DEDICATED_ALLOCATION_BUFFER_CREATE_INFO_NV"),
+                Self::DEDICATED_ALLOCATION_MEMORY_ALLOCATE_INFO_NV => {
+                    Some("DEDICATED_ALLOCATION_MEMORY_ALLOCATE_INFO_NV")
+                }
+                Self::PHYSICAL_DEVICE_DEDICATED_ALLOCATION_IMAGE_ALIASING_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_DEDICATED_ALLOCATION_IMAGE_ALIASING_FEATURES_NV")
+                }
+                Self::PHYSICAL_DEVICE_DESCRIPTOR_POOL_OVERALLOCATION_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_DESCRIPTOR_POOL_OVERALLOCATION_FEATURES_NV")
+                }
+                Self::CHECKPOINT_DATA_NV => Some("CHECKPOINT_DATA_NV"),
+                Self::QUEUE_FAMILY_CHECKPOINT_PROPERTIES_NV => Some("QUEUE_FAMILY_CHECKPOINT_PROPERTIES_NV"),
+                Self::QUEUE_FAMILY_CHECKPOINT_PROPERTIES_2_NV => Some("QUEUE_FAMILY_CHECKPOINT_PROPERTIES_2_NV"),
+                Self::CHECKPOINT_DATA_2_NV => Some("CHECKPOINT_DATA_2_NV"),
+                Self::PHYSICAL_DEVICE_DIAGNOSTICS_CONFIG_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_DIAGNOSTICS_CONFIG_FEATURES_NV")
+                }
+                Self::DEVICE_DIAGNOSTICS_CONFIG_CREATE_INFO_NV => Some("DEVICE_DIAGNOSTICS_CONFIG_CREATE_INFO_NV"),
+                Self::PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_PROPERTIES_NV => {
+                    Some("PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_PROPERTIES_NV")
+                }
+                Self::GRAPHICS_SHADER_GROUP_CREATE_INFO_NV => Some("GRAPHICS_SHADER_GROUP_CREATE_INFO_NV"),
+                Self::GRAPHICS_PIPELINE_SHADER_GROUPS_CREATE_INFO_NV => {
+                    Some("GRAPHICS_PIPELINE_SHADER_GROUPS_CREATE_INFO_NV")
+                }
+                Self::INDIRECT_COMMANDS_LAYOUT_TOKEN_NV => Some("INDIRECT_COMMANDS_LAYOUT_TOKEN_NV"),
+                Self::INDIRECT_COMMANDS_LAYOUT_CREATE_INFO_NV => Some("INDIRECT_COMMANDS_LAYOUT_CREATE_INFO_NV"),
+                Self::GENERATED_COMMANDS_INFO_NV => Some("GENERATED_COMMANDS_INFO_NV"),
+                Self::GENERATED_COMMANDS_MEMORY_REQUIREMENTS_INFO_NV => {
+                    Some("GENERATED_COMMANDS_MEMORY_REQUIREMENTS_INFO_NV")
+                }
+                Self::PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_FEATURES_NV")
+                }
+                Self::PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_COMPUTE_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_COMPUTE_FEATURES_NV")
+                }
+                Self::COMPUTE_PIPELINE_INDIRECT_BUFFER_INFO_NV => Some("COMPUTE_PIPELINE_INDIRECT_BUFFER_INFO_NV"),
+                Self::PIPELINE_INDIRECT_DEVICE_ADDRESS_INFO_NV => Some("PIPELINE_INDIRECT_DEVICE_ADDRESS_INFO_NV"),
+                #[cfg(feature = "provisional")]
+                Self::PHYSICAL_DEVICE_DISPLACEMENT_MICROMAP_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_DISPLACEMENT_MICROMAP_FEATURES_NV")
+                }
+                #[cfg(feature = "provisional")]
+                Self::PHYSICAL_DEVICE_DISPLACEMENT_MICROMAP_PROPERTIES_NV => {
+                    Some("PHYSICAL_DEVICE_DISPLACEMENT_MICROMAP_PROPERTIES_NV")
+                }
+                #[cfg(feature = "provisional")]
+                Self::ACCELERATION_STRUCTURE_TRIANGLES_DISPLACEMENT_MICROMAP_NV => {
+                    Some("ACCELERATION_STRUCTURE_TRIANGLES_DISPLACEMENT_MICROMAP_NV")
+                }
+                Self::DISPLAY_SURFACE_STEREO_CREATE_INFO_NV => Some("DISPLAY_SURFACE_STEREO_CREATE_INFO_NV"),
+                Self::DISPLAY_MODE_STEREO_PROPERTIES_NV => Some("DISPLAY_MODE_STEREO_PROPERTIES_NV"),
+                Self::PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_FEATURES_NV")
+                }
+                Self::PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_PROPERTIES_NV => {
+                    Some("PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_PROPERTIES_NV")
+                }
+                Self::EXTERNAL_COMPUTE_QUEUE_DEVICE_CREATE_INFO_NV => {
+                    Some("EXTERNAL_COMPUTE_QUEUE_DEVICE_CREATE_INFO_NV")
+                }
+                Self::EXTERNAL_COMPUTE_QUEUE_CREATE_INFO_NV => Some("EXTERNAL_COMPUTE_QUEUE_CREATE_INFO_NV"),
+                Self::EXTERNAL_COMPUTE_QUEUE_DATA_PARAMS_NV => Some("EXTERNAL_COMPUTE_QUEUE_DATA_PARAMS_NV"),
+                Self::PHYSICAL_DEVICE_EXTERNAL_COMPUTE_QUEUE_PROPERTIES_NV => {
+                    Some("PHYSICAL_DEVICE_EXTERNAL_COMPUTE_QUEUE_PROPERTIES_NV")
+                }
+                Self::EXTERNAL_MEMORY_IMAGE_CREATE_INFO_NV => Some("EXTERNAL_MEMORY_IMAGE_CREATE_INFO_NV"),
+                Self::EXPORT_MEMORY_ALLOCATE_INFO_NV => Some("EXPORT_MEMORY_ALLOCATE_INFO_NV"),
+                Self::MEMORY_GET_REMOTE_ADDRESS_INFO_NV => Some("MEMORY_GET_REMOTE_ADDRESS_INFO_NV"),
+                Self::PHYSICAL_DEVICE_EXTERNAL_MEMORY_RDMA_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_EXTERNAL_MEMORY_RDMA_FEATURES_NV")
+                }
+                Self::IMPORT_MEMORY_WIN32_HANDLE_INFO_NV => Some("IMPORT_MEMORY_WIN32_HANDLE_INFO_NV"),
+                Self::EXPORT_MEMORY_WIN32_HANDLE_INFO_NV => Some("EXPORT_MEMORY_WIN32_HANDLE_INFO_NV"),
+                Self::PIPELINE_COVERAGE_TO_COLOR_STATE_CREATE_INFO_NV => {
+                    Some("PIPELINE_COVERAGE_TO_COLOR_STATE_CREATE_INFO_NV")
+                }
+                Self::PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_ENUMS_PROPERTIES_NV => {
+                    Some("PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_ENUMS_PROPERTIES_NV")
+                }
+                Self::PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_ENUMS_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_ENUMS_FEATURES_NV")
+                }
+                Self::PIPELINE_FRAGMENT_SHADING_RATE_ENUM_STATE_CREATE_INFO_NV => {
+                    Some("PIPELINE_FRAGMENT_SHADING_RATE_ENUM_STATE_CREATE_INFO_NV")
+                }
+                Self::PIPELINE_COVERAGE_MODULATION_STATE_CREATE_INFO_NV => {
+                    Some("PIPELINE_COVERAGE_MODULATION_STATE_CREATE_INFO_NV")
+                }
+                Self::PHYSICAL_DEVICE_INHERITED_VIEWPORT_SCISSOR_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_INHERITED_VIEWPORT_SCISSOR_FEATURES_NV")
+                }
+                Self::COMMAND_BUFFER_INHERITANCE_VIEWPORT_SCISSOR_INFO_NV => {
+                    Some("COMMAND_BUFFER_INHERITANCE_VIEWPORT_SCISSOR_INFO_NV")
+                }
+                Self::PHYSICAL_DEVICE_LINEAR_COLOR_ATTACHMENT_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_LINEAR_COLOR_ATTACHMENT_FEATURES_NV")
+                }
+                Self::QUERY_LOW_LATENCY_SUPPORT_NV => Some("QUERY_LOW_LATENCY_SUPPORT_NV"),
+                Self::LATENCY_SLEEP_MODE_INFO_NV => Some("LATENCY_SLEEP_MODE_INFO_NV"),
+                Self::LATENCY_SLEEP_INFO_NV => Some("LATENCY_SLEEP_INFO_NV"),
+                Self::SET_LATENCY_MARKER_INFO_NV => Some("SET_LATENCY_MARKER_INFO_NV"),
+                Self::GET_LATENCY_MARKER_INFO_NV => Some("GET_LATENCY_MARKER_INFO_NV"),
+                Self::LATENCY_TIMINGS_FRAME_REPORT_NV => Some("LATENCY_TIMINGS_FRAME_REPORT_NV"),
+                Self::LATENCY_SUBMISSION_PRESENT_ID_NV => Some("LATENCY_SUBMISSION_PRESENT_ID_NV"),
+                Self::OUT_OF_BAND_QUEUE_TYPE_INFO_NV => Some("OUT_OF_BAND_QUEUE_TYPE_INFO_NV"),
+                Self::SWAPCHAIN_LATENCY_CREATE_INFO_NV => Some("SWAPCHAIN_LATENCY_CREATE_INFO_NV"),
+                Self::LATENCY_SURFACE_CAPABILITIES_NV => Some("LATENCY_SURFACE_CAPABILITIES_NV"),
+                Self::PHYSICAL_DEVICE_MESH_SHADER_FEATURES_NV => Some("PHYSICAL_DEVICE_MESH_SHADER_FEATURES_NV"),
+                Self::PHYSICAL_DEVICE_MESH_SHADER_PROPERTIES_NV => Some("PHYSICAL_DEVICE_MESH_SHADER_PROPERTIES_NV"),
+                Self::PHYSICAL_DEVICE_OPTICAL_FLOW_FEATURES_NV => Some("PHYSICAL_DEVICE_OPTICAL_FLOW_FEATURES_NV"),
+                Self::PHYSICAL_DEVICE_OPTICAL_FLOW_PROPERTIES_NV => Some("PHYSICAL_DEVICE_OPTICAL_FLOW_PROPERTIES_NV"),
+                Self::OPTICAL_FLOW_IMAGE_FORMAT_INFO_NV => Some("OPTICAL_FLOW_IMAGE_FORMAT_INFO_NV"),
+                Self::OPTICAL_FLOW_IMAGE_FORMAT_PROPERTIES_NV => Some("OPTICAL_FLOW_IMAGE_FORMAT_PROPERTIES_NV"),
+                Self::OPTICAL_FLOW_SESSION_CREATE_INFO_NV => Some("OPTICAL_FLOW_SESSION_CREATE_INFO_NV"),
+                Self::OPTICAL_FLOW_EXECUTE_INFO_NV => Some("OPTICAL_FLOW_EXECUTE_INFO_NV"),
+                Self::OPTICAL_FLOW_SESSION_CREATE_PRIVATE_DATA_INFO_NV => {
+                    Some("OPTICAL_FLOW_SESSION_CREATE_PRIVATE_DATA_INFO_NV")
+                }
+                Self::PHYSICAL_DEVICE_PARTITIONED_ACCELERATION_STRUCTURE_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_PARTITIONED_ACCELERATION_STRUCTURE_FEATURES_NV")
+                }
+                Self::PHYSICAL_DEVICE_PARTITIONED_ACCELERATION_STRUCTURE_PROPERTIES_NV => {
+                    Some("PHYSICAL_DEVICE_PARTITIONED_ACCELERATION_STRUCTURE_PROPERTIES_NV")
+                }
+                Self::WRITE_DESCRIPTOR_SET_PARTITIONED_ACCELERATION_STRUCTURE_NV => {
+                    Some("WRITE_DESCRIPTOR_SET_PARTITIONED_ACCELERATION_STRUCTURE_NV")
+                }
+                Self::PARTITIONED_ACCELERATION_STRUCTURE_INSTANCES_INPUT_NV => {
+                    Some("PARTITIONED_ACCELERATION_STRUCTURE_INSTANCES_INPUT_NV")
+                }
+                Self::BUILD_PARTITIONED_ACCELERATION_STRUCTURE_INFO_NV => {
+                    Some("BUILD_PARTITIONED_ACCELERATION_STRUCTURE_INFO_NV")
+                }
+                Self::PARTITIONED_ACCELERATION_STRUCTURE_FLAGS_NV => {
+                    Some("PARTITIONED_ACCELERATION_STRUCTURE_FLAGS_NV")
+                }
+                Self::PHYSICAL_DEVICE_PER_STAGE_DESCRIPTOR_SET_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_PER_STAGE_DESCRIPTOR_SET_FEATURES_NV")
+                }
+                Self::PHYSICAL_DEVICE_PRESENT_BARRIER_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_PRESENT_BARRIER_FEATURES_NV")
+                }
+                Self::SURFACE_CAPABILITIES_PRESENT_BARRIER_NV => Some("SURFACE_CAPABILITIES_PRESENT_BARRIER_NV"),
+                Self::SWAPCHAIN_PRESENT_BARRIER_CREATE_INFO_NV => Some("SWAPCHAIN_PRESENT_BARRIER_CREATE_INFO_NV"),
+                Self::SET_PRESENT_CONFIG_NV => Some("SET_PRESENT_CONFIG_NV"),
+                Self::PHYSICAL_DEVICE_PRESENT_METERING_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_PRESENT_METERING_FEATURES_NV")
+                }
+                Self::PHYSICAL_DEVICE_PRIVATE_DATA_BASE_HANDLE_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_PRIVATE_DATA_BASE_HANDLE_FEATURES_NV")
+                }
+                Self::PUSH_CONSTANT_BANK_INFO_NV => Some("PUSH_CONSTANT_BANK_INFO_NV"),
+                Self::PHYSICAL_DEVICE_PUSH_CONSTANT_BANK_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_PUSH_CONSTANT_BANK_FEATURES_NV")
+                }
+                Self::PHYSICAL_DEVICE_PUSH_CONSTANT_BANK_PROPERTIES_NV => {
+                    Some("PHYSICAL_DEVICE_PUSH_CONSTANT_BANK_PROPERTIES_NV")
+                }
+                Self::PHYSICAL_DEVICE_RAW_ACCESS_CHAINS_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_RAW_ACCESS_CHAINS_FEATURES_NV")
+                }
+                Self::RAY_TRACING_PIPELINE_CREATE_INFO_NV => Some("RAY_TRACING_PIPELINE_CREATE_INFO_NV"),
+                Self::ACCELERATION_STRUCTURE_CREATE_INFO_NV => Some("ACCELERATION_STRUCTURE_CREATE_INFO_NV"),
+                Self::GEOMETRY_NV => Some("GEOMETRY_NV"),
+                Self::GEOMETRY_TRIANGLES_NV => Some("GEOMETRY_TRIANGLES_NV"),
+                Self::GEOMETRY_AABB_NV => Some("GEOMETRY_AABB_NV"),
+                Self::BIND_ACCELERATION_STRUCTURE_MEMORY_INFO_NV => Some("BIND_ACCELERATION_STRUCTURE_MEMORY_INFO_NV"),
+                Self::WRITE_DESCRIPTOR_SET_ACCELERATION_STRUCTURE_NV => {
+                    Some("WRITE_DESCRIPTOR_SET_ACCELERATION_STRUCTURE_NV")
+                }
+                Self::ACCELERATION_STRUCTURE_MEMORY_REQUIREMENTS_INFO_NV => {
+                    Some("ACCELERATION_STRUCTURE_MEMORY_REQUIREMENTS_INFO_NV")
+                }
+                Self::PHYSICAL_DEVICE_RAY_TRACING_PROPERTIES_NV => Some("PHYSICAL_DEVICE_RAY_TRACING_PROPERTIES_NV"),
+                Self::RAY_TRACING_SHADER_GROUP_CREATE_INFO_NV => Some("RAY_TRACING_SHADER_GROUP_CREATE_INFO_NV"),
+                Self::ACCELERATION_STRUCTURE_INFO_NV => Some("ACCELERATION_STRUCTURE_INFO_NV"),
+                Self::PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_FEATURES_NV")
+                }
+                Self::PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_PROPERTIES_NV => {
+                    Some("PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_PROPERTIES_NV")
+                }
+                Self::PHYSICAL_DEVICE_RAY_TRACING_LINEAR_SWEPT_SPHERES_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_RAY_TRACING_LINEAR_SWEPT_SPHERES_FEATURES_NV")
+                }
+                Self::ACCELERATION_STRUCTURE_GEOMETRY_LINEAR_SWEPT_SPHERES_DATA_NV => {
+                    Some("ACCELERATION_STRUCTURE_GEOMETRY_LINEAR_SWEPT_SPHERES_DATA_NV")
+                }
+                Self::ACCELERATION_STRUCTURE_GEOMETRY_SPHERES_DATA_NV => {
+                    Some("ACCELERATION_STRUCTURE_GEOMETRY_SPHERES_DATA_NV")
+                }
+                Self::ACCELERATION_STRUCTURE_GEOMETRY_MOTION_TRIANGLES_DATA_NV => {
+                    Some("ACCELERATION_STRUCTURE_GEOMETRY_MOTION_TRIANGLES_DATA_NV")
+                }
+                Self::PHYSICAL_DEVICE_RAY_TRACING_MOTION_BLUR_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_RAY_TRACING_MOTION_BLUR_FEATURES_NV")
+                }
+                Self::ACCELERATION_STRUCTURE_MOTION_INFO_NV => Some("ACCELERATION_STRUCTURE_MOTION_INFO_NV"),
+                Self::PHYSICAL_DEVICE_RAY_TRACING_VALIDATION_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_RAY_TRACING_VALIDATION_FEATURES_NV")
+                }
+                Self::PHYSICAL_DEVICE_REPRESENTATIVE_FRAGMENT_TEST_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_REPRESENTATIVE_FRAGMENT_TEST_FEATURES_NV")
+                }
+                Self::PIPELINE_REPRESENTATIVE_FRAGMENT_TEST_STATE_CREATE_INFO_NV => {
+                    Some("PIPELINE_REPRESENTATIVE_FRAGMENT_TEST_STATE_CREATE_INFO_NV")
+                }
+                Self::PIPELINE_VIEWPORT_EXCLUSIVE_SCISSOR_STATE_CREATE_INFO_NV => {
+                    Some("PIPELINE_VIEWPORT_EXCLUSIVE_SCISSOR_STATE_CREATE_INFO_NV")
+                }
+                Self::PHYSICAL_DEVICE_EXCLUSIVE_SCISSOR_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_EXCLUSIVE_SCISSOR_FEATURES_NV")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT16_VECTOR_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT16_VECTOR_FEATURES_NV")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_IMAGE_FOOTPRINT_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_SHADER_IMAGE_FOOTPRINT_FEATURES_NV")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_SM_BUILTINS_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_SHADER_SM_BUILTINS_FEATURES_NV")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_SM_BUILTINS_PROPERTIES_NV => {
+                    Some("PHYSICAL_DEVICE_SHADER_SM_BUILTINS_PROPERTIES_NV")
+                }
+                Self::PIPELINE_VIEWPORT_SHADING_RATE_IMAGE_STATE_CREATE_INFO_NV => {
+                    Some("PIPELINE_VIEWPORT_SHADING_RATE_IMAGE_STATE_CREATE_INFO_NV")
+                }
+                Self::PHYSICAL_DEVICE_SHADING_RATE_IMAGE_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_SHADING_RATE_IMAGE_FEATURES_NV")
+                }
+                Self::PHYSICAL_DEVICE_SHADING_RATE_IMAGE_PROPERTIES_NV => {
+                    Some("PHYSICAL_DEVICE_SHADING_RATE_IMAGE_PROPERTIES_NV")
+                }
+                Self::PIPELINE_VIEWPORT_COARSE_SAMPLE_ORDER_STATE_CREATE_INFO_NV => {
+                    Some("PIPELINE_VIEWPORT_COARSE_SAMPLE_ORDER_STATE_CREATE_INFO_NV")
+                }
+                Self::PIPELINE_VIEWPORT_SWIZZLE_STATE_CREATE_INFO_NV => {
+                    Some("PIPELINE_VIEWPORT_SWIZZLE_STATE_CREATE_INFO_NV")
+                }
+                Self::WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO_NV => Some("WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO_NV"),
+                Self::NATIVE_BUFFER_USAGE_OHOS => Some("NATIVE_BUFFER_USAGE_OHOS"),
+                Self::NATIVE_BUFFER_PROPERTIES_OHOS => Some("NATIVE_BUFFER_PROPERTIES_OHOS"),
+                Self::NATIVE_BUFFER_FORMAT_PROPERTIES_OHOS => Some("NATIVE_BUFFER_FORMAT_PROPERTIES_OHOS"),
+                Self::IMPORT_NATIVE_BUFFER_INFO_OHOS => Some("IMPORT_NATIVE_BUFFER_INFO_OHOS"),
+                Self::MEMORY_GET_NATIVE_BUFFER_INFO_OHOS => Some("MEMORY_GET_NATIVE_BUFFER_INFO_OHOS"),
+                Self::EXTERNAL_FORMAT_OHOS => Some("EXTERNAL_FORMAT_OHOS"),
+                Self::SURFACE_CREATE_INFO_OHOS => Some("SURFACE_CREATE_INFO_OHOS"),
+                Self::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_CONVERSION_FEATURES_QCOM => {
+                    Some("PHYSICAL_DEVICE_COOPERATIVE_MATRIX_CONVERSION_FEATURES_QCOM")
+                }
+                Self::PHYSICAL_DEVICE_DATA_GRAPH_MODEL_FEATURES_QCOM => {
+                    Some("PHYSICAL_DEVICE_DATA_GRAPH_MODEL_FEATURES_QCOM")
+                }
+                Self::DATA_GRAPH_PIPELINE_BUILTIN_MODEL_CREATE_INFO_QCOM => {
+                    Some("DATA_GRAPH_PIPELINE_BUILTIN_MODEL_CREATE_INFO_QCOM")
+                }
+                Self::PHYSICAL_DEVICE_ELAPSED_TIMER_QUERY_FEATURES_QCOM => {
+                    Some("PHYSICAL_DEVICE_ELAPSED_TIMER_QUERY_FEATURES_QCOM")
+                }
+                Self::PHYSICAL_DEVICE_CUBIC_CLAMP_FEATURES_QCOM => Some("PHYSICAL_DEVICE_CUBIC_CLAMP_FEATURES_QCOM"),
+                Self::SAMPLER_CUBIC_WEIGHTS_CREATE_INFO_QCOM => Some("SAMPLER_CUBIC_WEIGHTS_CREATE_INFO_QCOM"),
+                Self::PHYSICAL_DEVICE_CUBIC_WEIGHTS_FEATURES_QCOM => {
+                    Some("PHYSICAL_DEVICE_CUBIC_WEIGHTS_FEATURES_QCOM")
+                }
+                Self::BLIT_IMAGE_CUBIC_WEIGHTS_INFO_QCOM => Some("BLIT_IMAGE_CUBIC_WEIGHTS_INFO_QCOM"),
+                Self::PHYSICAL_DEVICE_IMAGE_PROCESSING_FEATURES_QCOM => {
+                    Some("PHYSICAL_DEVICE_IMAGE_PROCESSING_FEATURES_QCOM")
+                }
+                Self::PHYSICAL_DEVICE_IMAGE_PROCESSING_PROPERTIES_QCOM => {
+                    Some("PHYSICAL_DEVICE_IMAGE_PROCESSING_PROPERTIES_QCOM")
+                }
+                Self::IMAGE_VIEW_SAMPLE_WEIGHT_CREATE_INFO_QCOM => Some("IMAGE_VIEW_SAMPLE_WEIGHT_CREATE_INFO_QCOM"),
+                Self::PHYSICAL_DEVICE_IMAGE_PROCESSING_2_FEATURES_QCOM => {
+                    Some("PHYSICAL_DEVICE_IMAGE_PROCESSING_2_FEATURES_QCOM")
+                }
+                Self::PHYSICAL_DEVICE_IMAGE_PROCESSING_2_PROPERTIES_QCOM => {
+                    Some("PHYSICAL_DEVICE_IMAGE_PROCESSING_2_PROPERTIES_QCOM")
+                }
+                Self::SAMPLER_BLOCK_MATCH_WINDOW_CREATE_INFO_QCOM => {
+                    Some("SAMPLER_BLOCK_MATCH_WINDOW_CREATE_INFO_QCOM")
+                }
+                Self::PHYSICAL_DEVICE_IMAGE_PROCESSING_3_FEATURES_QCOM => {
+                    Some("PHYSICAL_DEVICE_IMAGE_PROCESSING_3_FEATURES_QCOM")
+                }
+                Self::PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_RENDER_AREAS_FEATURES_QCOM => {
+                    Some("PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_RENDER_AREAS_FEATURES_QCOM")
+                }
+                Self::MULTIVIEW_PER_VIEW_RENDER_AREAS_RENDER_PASS_BEGIN_INFO_QCOM => {
+                    Some("MULTIVIEW_PER_VIEW_RENDER_AREAS_RENDER_PASS_BEGIN_INFO_QCOM")
+                }
+                Self::PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_VIEWPORTS_FEATURES_QCOM => {
+                    Some("PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_VIEWPORTS_FEATURES_QCOM")
+                }
+                Self::PERF_HINT_INFO_QCOM => Some("PERF_HINT_INFO_QCOM"),
+                Self::PHYSICAL_DEVICE_QUEUE_PERF_HINT_FEATURES_QCOM => {
+                    Some("PHYSICAL_DEVICE_QUEUE_PERF_HINT_FEATURES_QCOM")
+                }
+                Self::PHYSICAL_DEVICE_QUEUE_PERF_HINT_PROPERTIES_QCOM => {
+                    Some("PHYSICAL_DEVICE_QUEUE_PERF_HINT_PROPERTIES_QCOM")
+                }
+                Self::COMMAND_BUFFER_INHERITANCE_RENDER_PASS_TRANSFORM_INFO_QCOM => {
+                    Some("COMMAND_BUFFER_INHERITANCE_RENDER_PASS_TRANSFORM_INFO_QCOM")
+                }
+                Self::RENDER_PASS_TRANSFORM_BEGIN_INFO_QCOM => Some("RENDER_PASS_TRANSFORM_BEGIN_INFO_QCOM"),
+                Self::COPY_COMMAND_TRANSFORM_INFO_QCOM => Some("COPY_COMMAND_TRANSFORM_INFO_QCOM"),
+                Self::PHYSICAL_DEVICE_SHADER_MULTIPLE_WAIT_QUEUES_FEATURES_QCOM => {
+                    Some("PHYSICAL_DEVICE_SHADER_MULTIPLE_WAIT_QUEUES_FEATURES_QCOM")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_MULTIPLE_WAIT_QUEUES_PROPERTIES_QCOM => {
+                    Some("PHYSICAL_DEVICE_SHADER_MULTIPLE_WAIT_QUEUES_PROPERTIES_QCOM")
+                }
+                Self::PHYSICAL_DEVICE_TILE_MEMORY_HEAP_FEATURES_QCOM => {
+                    Some("PHYSICAL_DEVICE_TILE_MEMORY_HEAP_FEATURES_QCOM")
+                }
+                Self::PHYSICAL_DEVICE_TILE_MEMORY_HEAP_PROPERTIES_QCOM => {
+                    Some("PHYSICAL_DEVICE_TILE_MEMORY_HEAP_PROPERTIES_QCOM")
+                }
+                Self::TILE_MEMORY_REQUIREMENTS_QCOM => Some("TILE_MEMORY_REQUIREMENTS_QCOM"),
+                Self::TILE_MEMORY_BIND_INFO_QCOM => Some("TILE_MEMORY_BIND_INFO_QCOM"),
+                Self::TILE_MEMORY_SIZE_INFO_QCOM => Some("TILE_MEMORY_SIZE_INFO_QCOM"),
+                Self::PHYSICAL_DEVICE_TILE_PROPERTIES_FEATURES_QCOM => {
+                    Some("PHYSICAL_DEVICE_TILE_PROPERTIES_FEATURES_QCOM")
+                }
+                Self::TILE_PROPERTIES_QCOM => Some("TILE_PROPERTIES_QCOM"),
+                Self::PHYSICAL_DEVICE_TILE_SHADING_FEATURES_QCOM => Some("PHYSICAL_DEVICE_TILE_SHADING_FEATURES_QCOM"),
+                Self::PHYSICAL_DEVICE_TILE_SHADING_PROPERTIES_QCOM => {
+                    Some("PHYSICAL_DEVICE_TILE_SHADING_PROPERTIES_QCOM")
+                }
+                Self::RENDER_PASS_TILE_SHADING_CREATE_INFO_QCOM => Some("RENDER_PASS_TILE_SHADING_CREATE_INFO_QCOM"),
+                Self::PER_TILE_BEGIN_INFO_QCOM => Some("PER_TILE_BEGIN_INFO_QCOM"),
+                Self::PER_TILE_END_INFO_QCOM => Some("PER_TILE_END_INFO_QCOM"),
+                Self::DISPATCH_TILE_INFO_QCOM => Some("DISPATCH_TILE_INFO_QCOM"),
+                Self::PHYSICAL_DEVICE_YCBCR_DEGAMMA_FEATURES_QCOM => {
+                    Some("PHYSICAL_DEVICE_YCBCR_DEGAMMA_FEATURES_QCOM")
+                }
+                Self::SAMPLER_YCBCR_CONVERSION_YCBCR_DEGAMMA_CREATE_INFO_QCOM => {
+                    Some("SAMPLER_YCBCR_CONVERSION_YCBCR_DEGAMMA_CREATE_INFO_QCOM")
+                }
+                Self::SCREEN_BUFFER_PROPERTIES_QNX => Some("SCREEN_BUFFER_PROPERTIES_QNX"),
+                Self::SCREEN_BUFFER_FORMAT_PROPERTIES_QNX => Some("SCREEN_BUFFER_FORMAT_PROPERTIES_QNX"),
+                Self::IMPORT_SCREEN_BUFFER_INFO_QNX => Some("IMPORT_SCREEN_BUFFER_INFO_QNX"),
+                Self::EXTERNAL_FORMAT_QNX => Some("EXTERNAL_FORMAT_QNX"),
+                Self::PHYSICAL_DEVICE_EXTERNAL_MEMORY_SCREEN_BUFFER_FEATURES_QNX => {
+                    Some("PHYSICAL_DEVICE_EXTERNAL_MEMORY_SCREEN_BUFFER_FEATURES_QNX")
+                }
+                Self::SCREEN_SURFACE_CREATE_INFO_QNX => Some("SCREEN_SURFACE_CREATE_INFO_QNX"),
+                Self::PHYSICAL_DEVICE_AMIGO_PROFILING_FEATURES_SEC => {
+                    Some("PHYSICAL_DEVICE_AMIGO_PROFILING_FEATURES_SEC")
+                }
+                Self::AMIGO_PROFILING_SUBMIT_INFO_SEC => Some("AMIGO_PROFILING_SUBMIT_INFO_SEC"),
+                Self::PHYSICAL_DEVICE_PIPELINE_CACHE_INCREMENTAL_MODE_FEATURES_SEC => {
+                    Some("PHYSICAL_DEVICE_PIPELINE_CACHE_INCREMENTAL_MODE_FEATURES_SEC")
+                }
+                Self::PHYSICAL_DEVICE_THROTTLE_HINT_FEATURES_SEC => Some("PHYSICAL_DEVICE_THROTTLE_HINT_FEATURES_SEC"),
+                Self::THROTTLE_HINT_SUBMIT_INFO_SEC => Some("THROTTLE_HINT_SUBMIT_INFO_SEC"),
+                Self::UBM_SURFACE_CREATE_INFO_SEC => Some("UBM_SURFACE_CREATE_INFO_SEC"),
+                Self::PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_FEATURES_VALVE => {
+                    Some("PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_FEATURES_VALVE")
+                }
+                Self::PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_PROPERTIES_VALVE => {
+                    Some("PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_PROPERTIES_VALVE")
+                }
+                Self::BUFFER_DEVICE_ADDRESS_ALIGNMENT_ALLOCATE_INFO_VALVE => {
+                    Some("BUFFER_DEVICE_ADDRESS_ALIGNMENT_ALLOCATE_INFO_VALVE")
+                }
+                Self::PHYSICAL_DEVICE_DESCRIPTOR_SET_HOST_MAPPING_FEATURES_VALVE => {
+                    Some("PHYSICAL_DEVICE_DESCRIPTOR_SET_HOST_MAPPING_FEATURES_VALVE")
+                }
+                Self::DESCRIPTOR_SET_BINDING_REFERENCE_VALVE => Some("DESCRIPTOR_SET_BINDING_REFERENCE_VALVE"),
+                Self::DESCRIPTOR_SET_LAYOUT_HOST_MAPPING_INFO_VALVE => {
+                    Some("DESCRIPTOR_SET_LAYOUT_HOST_MAPPING_INFO_VALVE")
+                }
+                Self::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_LAYERED_FEATURES_VALVE => {
+                    Some("PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_LAYERED_FEATURES_VALVE")
+                }
+                Self::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_LAYERED_PROPERTIES_VALVE => {
+                    Some("PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_LAYERED_PROPERTIES_VALVE")
+                }
+                Self::PIPELINE_FRAGMENT_DENSITY_MAP_LAYERED_CREATE_INFO_VALVE => {
+                    Some("PIPELINE_FRAGMENT_DENSITY_MAP_LAYERED_CREATE_INFO_VALVE")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_MIXED_FLOAT_DOT_PRODUCT_FEATURES_VALVE => {
+                    Some("PHYSICAL_DEVICE_SHADER_MIXED_FLOAT_DOT_PRODUCT_FEATURES_VALVE")
+                }
+                Self::PHYSICAL_DEVICE_VIDEO_ENCODE_RGB_CONVERSION_FEATURES_VALVE => {
+                    Some("PHYSICAL_DEVICE_VIDEO_ENCODE_RGB_CONVERSION_FEATURES_VALVE")
+                }
+                Self::VIDEO_ENCODE_RGB_CONVERSION_CAPABILITIES_VALVE => {
+                    Some("VIDEO_ENCODE_RGB_CONVERSION_CAPABILITIES_VALVE")
+                }
+                Self::VIDEO_ENCODE_PROFILE_RGB_CONVERSION_INFO_VALVE => {
+                    Some("VIDEO_ENCODE_PROFILE_RGB_CONVERSION_INFO_VALVE")
+                }
+                Self::VIDEO_ENCODE_SESSION_RGB_CONVERSION_CREATE_INFO_VALVE => {
+                    Some("VIDEO_ENCODE_SESSION_RGB_CONVERSION_CREATE_INFO_VALVE")
+                }
+                Self::BIND_BUFFER_MEMORY_INFO => Some("BIND_BUFFER_MEMORY_INFO"),
+                Self::BIND_IMAGE_MEMORY_INFO => Some("BIND_IMAGE_MEMORY_INFO"),
+                Self::MEMORY_DEDICATED_REQUIREMENTS => Some("MEMORY_DEDICATED_REQUIREMENTS"),
+                Self::MEMORY_DEDICATED_ALLOCATE_INFO => Some("MEMORY_DEDICATED_ALLOCATE_INFO"),
+                Self::MEMORY_ALLOCATE_FLAGS_INFO => Some("MEMORY_ALLOCATE_FLAGS_INFO"),
+                Self::DEVICE_GROUP_COMMAND_BUFFER_BEGIN_INFO => Some("DEVICE_GROUP_COMMAND_BUFFER_BEGIN_INFO"),
+                Self::DEVICE_GROUP_SUBMIT_INFO => Some("DEVICE_GROUP_SUBMIT_INFO"),
+                Self::DEVICE_GROUP_BIND_SPARSE_INFO => Some("DEVICE_GROUP_BIND_SPARSE_INFO"),
+                Self::BIND_BUFFER_MEMORY_DEVICE_GROUP_INFO => Some("BIND_BUFFER_MEMORY_DEVICE_GROUP_INFO"),
+                Self::BIND_IMAGE_MEMORY_DEVICE_GROUP_INFO => Some("BIND_IMAGE_MEMORY_DEVICE_GROUP_INFO"),
+                Self::PHYSICAL_DEVICE_GROUP_PROPERTIES => Some("PHYSICAL_DEVICE_GROUP_PROPERTIES"),
+                Self::DEVICE_GROUP_DEVICE_CREATE_INFO => Some("DEVICE_GROUP_DEVICE_CREATE_INFO"),
+                Self::BUFFER_MEMORY_REQUIREMENTS_INFO_2 => Some("BUFFER_MEMORY_REQUIREMENTS_INFO_2"),
+                Self::IMAGE_MEMORY_REQUIREMENTS_INFO_2 => Some("IMAGE_MEMORY_REQUIREMENTS_INFO_2"),
+                Self::IMAGE_SPARSE_MEMORY_REQUIREMENTS_INFO_2 => Some("IMAGE_SPARSE_MEMORY_REQUIREMENTS_INFO_2"),
+                Self::MEMORY_REQUIREMENTS_2 => Some("MEMORY_REQUIREMENTS_2"),
+                Self::SPARSE_IMAGE_MEMORY_REQUIREMENTS_2 => Some("SPARSE_IMAGE_MEMORY_REQUIREMENTS_2"),
+                Self::PHYSICAL_DEVICE_FEATURES_2 => Some("PHYSICAL_DEVICE_FEATURES_2"),
+                Self::PHYSICAL_DEVICE_PROPERTIES_2 => Some("PHYSICAL_DEVICE_PROPERTIES_2"),
+                Self::FORMAT_PROPERTIES_2 => Some("FORMAT_PROPERTIES_2"),
+                Self::IMAGE_FORMAT_PROPERTIES_2 => Some("IMAGE_FORMAT_PROPERTIES_2"),
+                Self::PHYSICAL_DEVICE_IMAGE_FORMAT_INFO_2 => Some("PHYSICAL_DEVICE_IMAGE_FORMAT_INFO_2"),
+                Self::QUEUE_FAMILY_PROPERTIES_2 => Some("QUEUE_FAMILY_PROPERTIES_2"),
+                Self::PHYSICAL_DEVICE_MEMORY_PROPERTIES_2 => Some("PHYSICAL_DEVICE_MEMORY_PROPERTIES_2"),
+                Self::SPARSE_IMAGE_FORMAT_PROPERTIES_2 => Some("SPARSE_IMAGE_FORMAT_PROPERTIES_2"),
+                Self::PHYSICAL_DEVICE_SPARSE_IMAGE_FORMAT_INFO_2 => Some("PHYSICAL_DEVICE_SPARSE_IMAGE_FORMAT_INFO_2"),
+                Self::IMAGE_VIEW_USAGE_CREATE_INFO => Some("IMAGE_VIEW_USAGE_CREATE_INFO"),
+                Self::PROTECTED_SUBMIT_INFO => Some("PROTECTED_SUBMIT_INFO"),
+                Self::PHYSICAL_DEVICE_PROTECTED_MEMORY_FEATURES => Some("PHYSICAL_DEVICE_PROTECTED_MEMORY_FEATURES"),
+                Self::PHYSICAL_DEVICE_PROTECTED_MEMORY_PROPERTIES => {
+                    Some("PHYSICAL_DEVICE_PROTECTED_MEMORY_PROPERTIES")
+                }
+                Self::DEVICE_QUEUE_INFO_2 => Some("DEVICE_QUEUE_INFO_2"),
+                Self::PHYSICAL_DEVICE_EXTERNAL_IMAGE_FORMAT_INFO => Some("PHYSICAL_DEVICE_EXTERNAL_IMAGE_FORMAT_INFO"),
+                Self::EXTERNAL_IMAGE_FORMAT_PROPERTIES => Some("EXTERNAL_IMAGE_FORMAT_PROPERTIES"),
+                Self::PHYSICAL_DEVICE_EXTERNAL_BUFFER_INFO => Some("PHYSICAL_DEVICE_EXTERNAL_BUFFER_INFO"),
+                Self::EXTERNAL_BUFFER_PROPERTIES => Some("EXTERNAL_BUFFER_PROPERTIES"),
+                Self::PHYSICAL_DEVICE_ID_PROPERTIES => Some("PHYSICAL_DEVICE_ID_PROPERTIES"),
+                Self::EXTERNAL_MEMORY_BUFFER_CREATE_INFO => Some("EXTERNAL_MEMORY_BUFFER_CREATE_INFO"),
+                Self::EXTERNAL_MEMORY_IMAGE_CREATE_INFO => Some("EXTERNAL_MEMORY_IMAGE_CREATE_INFO"),
+                Self::EXPORT_MEMORY_ALLOCATE_INFO => Some("EXPORT_MEMORY_ALLOCATE_INFO"),
+                Self::PHYSICAL_DEVICE_EXTERNAL_FENCE_INFO => Some("PHYSICAL_DEVICE_EXTERNAL_FENCE_INFO"),
+                Self::EXTERNAL_FENCE_PROPERTIES => Some("EXTERNAL_FENCE_PROPERTIES"),
+                Self::EXPORT_FENCE_CREATE_INFO => Some("EXPORT_FENCE_CREATE_INFO"),
+                Self::EXPORT_SEMAPHORE_CREATE_INFO => Some("EXPORT_SEMAPHORE_CREATE_INFO"),
+                Self::PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_INFO => Some("PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_INFO"),
+                Self::EXTERNAL_SEMAPHORE_PROPERTIES => Some("EXTERNAL_SEMAPHORE_PROPERTIES"),
+                Self::PHYSICAL_DEVICE_SUBGROUP_PROPERTIES => Some("PHYSICAL_DEVICE_SUBGROUP_PROPERTIES"),
+                Self::PHYSICAL_DEVICE_16BIT_STORAGE_FEATURES => Some("PHYSICAL_DEVICE_16BIT_STORAGE_FEATURES"),
+                Self::PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES => Some("PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES"),
+                Self::DESCRIPTOR_UPDATE_TEMPLATE_CREATE_INFO => Some("DESCRIPTOR_UPDATE_TEMPLATE_CREATE_INFO"),
+                Self::PHYSICAL_DEVICE_MAINTENANCE_3_PROPERTIES => Some("PHYSICAL_DEVICE_MAINTENANCE_3_PROPERTIES"),
+                Self::DESCRIPTOR_SET_LAYOUT_SUPPORT => Some("DESCRIPTOR_SET_LAYOUT_SUPPORT"),
+                Self::SAMPLER_YCBCR_CONVERSION_CREATE_INFO => Some("SAMPLER_YCBCR_CONVERSION_CREATE_INFO"),
+                Self::SAMPLER_YCBCR_CONVERSION_INFO => Some("SAMPLER_YCBCR_CONVERSION_INFO"),
+                Self::BIND_IMAGE_PLANE_MEMORY_INFO => Some("BIND_IMAGE_PLANE_MEMORY_INFO"),
+                Self::IMAGE_PLANE_MEMORY_REQUIREMENTS_INFO => Some("IMAGE_PLANE_MEMORY_REQUIREMENTS_INFO"),
+                Self::PHYSICAL_DEVICE_SAMPLER_YCBCR_CONVERSION_FEATURES => {
+                    Some("PHYSICAL_DEVICE_SAMPLER_YCBCR_CONVERSION_FEATURES")
+                }
+                Self::SAMPLER_YCBCR_CONVERSION_IMAGE_FORMAT_PROPERTIES => {
+                    Some("SAMPLER_YCBCR_CONVERSION_IMAGE_FORMAT_PROPERTIES")
+                }
+                Self::DEVICE_GROUP_RENDER_PASS_BEGIN_INFO => Some("DEVICE_GROUP_RENDER_PASS_BEGIN_INFO"),
+                Self::PHYSICAL_DEVICE_POINT_CLIPPING_PROPERTIES => Some("PHYSICAL_DEVICE_POINT_CLIPPING_PROPERTIES"),
+                Self::RENDER_PASS_INPUT_ATTACHMENT_ASPECT_CREATE_INFO => {
+                    Some("RENDER_PASS_INPUT_ATTACHMENT_ASPECT_CREATE_INFO")
+                }
+                Self::PIPELINE_TESSELLATION_DOMAIN_ORIGIN_STATE_CREATE_INFO => {
+                    Some("PIPELINE_TESSELLATION_DOMAIN_ORIGIN_STATE_CREATE_INFO")
+                }
+                Self::RENDER_PASS_MULTIVIEW_CREATE_INFO => Some("RENDER_PASS_MULTIVIEW_CREATE_INFO"),
+                Self::PHYSICAL_DEVICE_MULTIVIEW_FEATURES => Some("PHYSICAL_DEVICE_MULTIVIEW_FEATURES"),
+                Self::PHYSICAL_DEVICE_MULTIVIEW_PROPERTIES => Some("PHYSICAL_DEVICE_MULTIVIEW_PROPERTIES"),
+                Self::PHYSICAL_DEVICE_SHADER_DRAW_PARAMETERS_FEATURES => {
+                    Some("PHYSICAL_DEVICE_SHADER_DRAW_PARAMETERS_FEATURES")
+                }
+                Self::PHYSICAL_DEVICE_DRIVER_PROPERTIES => Some("PHYSICAL_DEVICE_DRIVER_PROPERTIES"),
+                Self::IMAGE_FORMAT_LIST_CREATE_INFO => Some("IMAGE_FORMAT_LIST_CREATE_INFO"),
+                Self::PHYSICAL_DEVICE_VULKAN_MEMORY_MODEL_FEATURES => {
+                    Some("PHYSICAL_DEVICE_VULKAN_MEMORY_MODEL_FEATURES")
+                }
+                Self::PHYSICAL_DEVICE_HOST_QUERY_RESET_FEATURES => Some("PHYSICAL_DEVICE_HOST_QUERY_RESET_FEATURES"),
+                Self::PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_FEATURES => {
+                    Some("PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_FEATURES")
+                }
+                Self::PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_PROPERTIES => {
+                    Some("PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_PROPERTIES")
+                }
+                Self::SEMAPHORE_TYPE_CREATE_INFO => Some("SEMAPHORE_TYPE_CREATE_INFO"),
+                Self::TIMELINE_SEMAPHORE_SUBMIT_INFO => Some("TIMELINE_SEMAPHORE_SUBMIT_INFO"),
+                Self::SEMAPHORE_WAIT_INFO => Some("SEMAPHORE_WAIT_INFO"),
+                Self::SEMAPHORE_SIGNAL_INFO => Some("SEMAPHORE_SIGNAL_INFO"),
+                Self::PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES => {
+                    Some("PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES")
+                }
+                Self::BUFFER_DEVICE_ADDRESS_INFO => Some("BUFFER_DEVICE_ADDRESS_INFO"),
+                Self::BUFFER_OPAQUE_CAPTURE_ADDRESS_CREATE_INFO => Some("BUFFER_OPAQUE_CAPTURE_ADDRESS_CREATE_INFO"),
+                Self::MEMORY_OPAQUE_CAPTURE_ADDRESS_ALLOCATE_INFO => {
+                    Some("MEMORY_OPAQUE_CAPTURE_ADDRESS_ALLOCATE_INFO")
+                }
+                Self::DEVICE_MEMORY_OPAQUE_CAPTURE_ADDRESS_INFO => Some("DEVICE_MEMORY_OPAQUE_CAPTURE_ADDRESS_INFO"),
+                Self::PHYSICAL_DEVICE_8BIT_STORAGE_FEATURES => Some("PHYSICAL_DEVICE_8BIT_STORAGE_FEATURES"),
+                Self::PHYSICAL_DEVICE_SHADER_ATOMIC_INT64_FEATURES => {
+                    Some("PHYSICAL_DEVICE_SHADER_ATOMIC_INT64_FEATURES")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_FLOAT16_INT8_FEATURES => {
+                    Some("PHYSICAL_DEVICE_SHADER_FLOAT16_INT8_FEATURES")
+                }
+                Self::PHYSICAL_DEVICE_FLOAT_CONTROLS_PROPERTIES => Some("PHYSICAL_DEVICE_FLOAT_CONTROLS_PROPERTIES"),
+                Self::DESCRIPTOR_SET_LAYOUT_BINDING_FLAGS_CREATE_INFO => {
+                    Some("DESCRIPTOR_SET_LAYOUT_BINDING_FLAGS_CREATE_INFO")
+                }
+                Self::PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_FEATURES => {
+                    Some("PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_FEATURES")
+                }
+                Self::PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_PROPERTIES => {
+                    Some("PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_PROPERTIES")
+                }
+                Self::DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_ALLOCATE_INFO => {
+                    Some("DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_ALLOCATE_INFO")
+                }
+                Self::DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_LAYOUT_SUPPORT => {
+                    Some("DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_LAYOUT_SUPPORT")
+                }
+                Self::PHYSICAL_DEVICE_SCALAR_BLOCK_LAYOUT_FEATURES => {
+                    Some("PHYSICAL_DEVICE_SCALAR_BLOCK_LAYOUT_FEATURES")
+                }
+                Self::PHYSICAL_DEVICE_SAMPLER_FILTER_MINMAX_PROPERTIES => {
+                    Some("PHYSICAL_DEVICE_SAMPLER_FILTER_MINMAX_PROPERTIES")
+                }
+                Self::SAMPLER_REDUCTION_MODE_CREATE_INFO => Some("SAMPLER_REDUCTION_MODE_CREATE_INFO"),
+                Self::PHYSICAL_DEVICE_UNIFORM_BUFFER_STANDARD_LAYOUT_FEATURES => {
+                    Some("PHYSICAL_DEVICE_UNIFORM_BUFFER_STANDARD_LAYOUT_FEATURES")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_SUBGROUP_EXTENDED_TYPES_FEATURES => {
+                    Some("PHYSICAL_DEVICE_SHADER_SUBGROUP_EXTENDED_TYPES_FEATURES")
+                }
+                Self::ATTACHMENT_DESCRIPTION_2 => Some("ATTACHMENT_DESCRIPTION_2"),
+                Self::ATTACHMENT_REFERENCE_2 => Some("ATTACHMENT_REFERENCE_2"),
+                Self::SUBPASS_DESCRIPTION_2 => Some("SUBPASS_DESCRIPTION_2"),
+                Self::SUBPASS_DEPENDENCY_2 => Some("SUBPASS_DEPENDENCY_2"),
+                Self::RENDER_PASS_CREATE_INFO_2 => Some("RENDER_PASS_CREATE_INFO_2"),
+                Self::SUBPASS_BEGIN_INFO => Some("SUBPASS_BEGIN_INFO"),
+                Self::SUBPASS_END_INFO => Some("SUBPASS_END_INFO"),
+                Self::PHYSICAL_DEVICE_DEPTH_STENCIL_RESOLVE_PROPERTIES => {
+                    Some("PHYSICAL_DEVICE_DEPTH_STENCIL_RESOLVE_PROPERTIES")
+                }
+                Self::SUBPASS_DESCRIPTION_DEPTH_STENCIL_RESOLVE => Some("SUBPASS_DESCRIPTION_DEPTH_STENCIL_RESOLVE"),
+                Self::IMAGE_STENCIL_USAGE_CREATE_INFO => Some("IMAGE_STENCIL_USAGE_CREATE_INFO"),
+                Self::PHYSICAL_DEVICE_IMAGELESS_FRAMEBUFFER_FEATURES => {
+                    Some("PHYSICAL_DEVICE_IMAGELESS_FRAMEBUFFER_FEATURES")
+                }
+                Self::FRAMEBUFFER_ATTACHMENTS_CREATE_INFO => Some("FRAMEBUFFER_ATTACHMENTS_CREATE_INFO"),
+                Self::FRAMEBUFFER_ATTACHMENT_IMAGE_INFO => Some("FRAMEBUFFER_ATTACHMENT_IMAGE_INFO"),
+                Self::RENDER_PASS_ATTACHMENT_BEGIN_INFO => Some("RENDER_PASS_ATTACHMENT_BEGIN_INFO"),
+                Self::PHYSICAL_DEVICE_SEPARATE_DEPTH_STENCIL_LAYOUTS_FEATURES => {
+                    Some("PHYSICAL_DEVICE_SEPARATE_DEPTH_STENCIL_LAYOUTS_FEATURES")
+                }
+                Self::ATTACHMENT_REFERENCE_STENCIL_LAYOUT => Some("ATTACHMENT_REFERENCE_STENCIL_LAYOUT"),
+                Self::ATTACHMENT_DESCRIPTION_STENCIL_LAYOUT => Some("ATTACHMENT_DESCRIPTION_STENCIL_LAYOUT"),
+                Self::PHYSICAL_DEVICE_VULKAN_1_1_FEATURES => Some("PHYSICAL_DEVICE_VULKAN_1_1_FEATURES"),
+                Self::PHYSICAL_DEVICE_VULKAN_1_1_PROPERTIES => Some("PHYSICAL_DEVICE_VULKAN_1_1_PROPERTIES"),
+                Self::PHYSICAL_DEVICE_VULKAN_1_2_FEATURES => Some("PHYSICAL_DEVICE_VULKAN_1_2_FEATURES"),
+                Self::PHYSICAL_DEVICE_VULKAN_1_2_PROPERTIES => Some("PHYSICAL_DEVICE_VULKAN_1_2_PROPERTIES"),
+                Self::PHYSICAL_DEVICE_TOOL_PROPERTIES => Some("PHYSICAL_DEVICE_TOOL_PROPERTIES"),
+                Self::PHYSICAL_DEVICE_PRIVATE_DATA_FEATURES => Some("PHYSICAL_DEVICE_PRIVATE_DATA_FEATURES"),
+                Self::DEVICE_PRIVATE_DATA_CREATE_INFO => Some("DEVICE_PRIVATE_DATA_CREATE_INFO"),
+                Self::PRIVATE_DATA_SLOT_CREATE_INFO => Some("PRIVATE_DATA_SLOT_CREATE_INFO"),
+                Self::MEMORY_BARRIER_2 => Some("MEMORY_BARRIER_2"),
+                Self::BUFFER_MEMORY_BARRIER_2 => Some("BUFFER_MEMORY_BARRIER_2"),
+                Self::IMAGE_MEMORY_BARRIER_2 => Some("IMAGE_MEMORY_BARRIER_2"),
+                Self::DEPENDENCY_INFO => Some("DEPENDENCY_INFO"),
+                Self::SUBMIT_INFO_2 => Some("SUBMIT_INFO_2"),
+                Self::SEMAPHORE_SUBMIT_INFO => Some("SEMAPHORE_SUBMIT_INFO"),
+                Self::COMMAND_BUFFER_SUBMIT_INFO => Some("COMMAND_BUFFER_SUBMIT_INFO"),
+                Self::PHYSICAL_DEVICE_SYNCHRONIZATION_2_FEATURES => Some("PHYSICAL_DEVICE_SYNCHRONIZATION_2_FEATURES"),
+                Self::COPY_BUFFER_INFO_2 => Some("COPY_BUFFER_INFO_2"),
+                Self::COPY_IMAGE_INFO_2 => Some("COPY_IMAGE_INFO_2"),
+                Self::COPY_BUFFER_TO_IMAGE_INFO_2 => Some("COPY_BUFFER_TO_IMAGE_INFO_2"),
+                Self::COPY_IMAGE_TO_BUFFER_INFO_2 => Some("COPY_IMAGE_TO_BUFFER_INFO_2"),
+                Self::BUFFER_COPY_2 => Some("BUFFER_COPY_2"),
+                Self::IMAGE_COPY_2 => Some("IMAGE_COPY_2"),
+                Self::BUFFER_IMAGE_COPY_2 => Some("BUFFER_IMAGE_COPY_2"),
+                Self::PHYSICAL_DEVICE_TEXTURE_COMPRESSION_ASTC_HDR_FEATURES => {
+                    Some("PHYSICAL_DEVICE_TEXTURE_COMPRESSION_ASTC_HDR_FEATURES")
+                }
+                Self::FORMAT_PROPERTIES_3 => Some("FORMAT_PROPERTIES_3"),
+                Self::PHYSICAL_DEVICE_MAINTENANCE_4_FEATURES => Some("PHYSICAL_DEVICE_MAINTENANCE_4_FEATURES"),
+                Self::PHYSICAL_DEVICE_MAINTENANCE_4_PROPERTIES => Some("PHYSICAL_DEVICE_MAINTENANCE_4_PROPERTIES"),
+                Self::DEVICE_BUFFER_MEMORY_REQUIREMENTS => Some("DEVICE_BUFFER_MEMORY_REQUIREMENTS"),
+                Self::DEVICE_IMAGE_MEMORY_REQUIREMENTS => Some("DEVICE_IMAGE_MEMORY_REQUIREMENTS"),
+                Self::PIPELINE_CREATION_FEEDBACK_CREATE_INFO => Some("PIPELINE_CREATION_FEEDBACK_CREATE_INFO"),
+                Self::PHYSICAL_DEVICE_SHADER_TERMINATE_INVOCATION_FEATURES => {
+                    Some("PHYSICAL_DEVICE_SHADER_TERMINATE_INVOCATION_FEATURES")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_DEMOTE_TO_HELPER_INVOCATION_FEATURES => {
+                    Some("PHYSICAL_DEVICE_SHADER_DEMOTE_TO_HELPER_INVOCATION_FEATURES")
+                }
+                Self::PHYSICAL_DEVICE_PIPELINE_CREATION_CACHE_CONTROL_FEATURES => {
+                    Some("PHYSICAL_DEVICE_PIPELINE_CREATION_CACHE_CONTROL_FEATURES")
+                }
+                Self::PHYSICAL_DEVICE_ZERO_INITIALIZE_WORKGROUP_MEMORY_FEATURES => {
+                    Some("PHYSICAL_DEVICE_ZERO_INITIALIZE_WORKGROUP_MEMORY_FEATURES")
+                }
+                Self::PHYSICAL_DEVICE_IMAGE_ROBUSTNESS_FEATURES => Some("PHYSICAL_DEVICE_IMAGE_ROBUSTNESS_FEATURES"),
+                Self::PHYSICAL_DEVICE_SUBGROUP_SIZE_CONTROL_PROPERTIES => {
+                    Some("PHYSICAL_DEVICE_SUBGROUP_SIZE_CONTROL_PROPERTIES")
+                }
+                Self::PIPELINE_SHADER_STAGE_REQUIRED_SUBGROUP_SIZE_CREATE_INFO => {
+                    Some("PIPELINE_SHADER_STAGE_REQUIRED_SUBGROUP_SIZE_CREATE_INFO")
+                }
+                Self::PHYSICAL_DEVICE_SUBGROUP_SIZE_CONTROL_FEATURES => {
+                    Some("PHYSICAL_DEVICE_SUBGROUP_SIZE_CONTROL_FEATURES")
+                }
+                Self::PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_FEATURES => {
+                    Some("PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_FEATURES")
+                }
+                Self::PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_PROPERTIES => {
+                    Some("PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_PROPERTIES")
+                }
+                Self::WRITE_DESCRIPTOR_SET_INLINE_UNIFORM_BLOCK => Some("WRITE_DESCRIPTOR_SET_INLINE_UNIFORM_BLOCK"),
+                Self::DESCRIPTOR_POOL_INLINE_UNIFORM_BLOCK_CREATE_INFO => {
+                    Some("DESCRIPTOR_POOL_INLINE_UNIFORM_BLOCK_CREATE_INFO")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_INTEGER_DOT_PRODUCT_FEATURES => {
+                    Some("PHYSICAL_DEVICE_SHADER_INTEGER_DOT_PRODUCT_FEATURES")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_INTEGER_DOT_PRODUCT_PROPERTIES => {
+                    Some("PHYSICAL_DEVICE_SHADER_INTEGER_DOT_PRODUCT_PROPERTIES")
+                }
+                Self::PHYSICAL_DEVICE_TEXEL_BUFFER_ALIGNMENT_PROPERTIES => {
+                    Some("PHYSICAL_DEVICE_TEXEL_BUFFER_ALIGNMENT_PROPERTIES")
+                }
+                Self::BLIT_IMAGE_INFO_2 => Some("BLIT_IMAGE_INFO_2"),
+                Self::RESOLVE_IMAGE_INFO_2 => Some("RESOLVE_IMAGE_INFO_2"),
+                Self::IMAGE_BLIT_2 => Some("IMAGE_BLIT_2"),
+                Self::IMAGE_RESOLVE_2 => Some("IMAGE_RESOLVE_2"),
+                Self::RENDERING_INFO => Some("RENDERING_INFO"),
+                Self::RENDERING_ATTACHMENT_INFO => Some("RENDERING_ATTACHMENT_INFO"),
+                Self::PIPELINE_RENDERING_CREATE_INFO => Some("PIPELINE_RENDERING_CREATE_INFO"),
+                Self::PHYSICAL_DEVICE_DYNAMIC_RENDERING_FEATURES => Some("PHYSICAL_DEVICE_DYNAMIC_RENDERING_FEATURES"),
+                Self::COMMAND_BUFFER_INHERITANCE_RENDERING_INFO => Some("COMMAND_BUFFER_INHERITANCE_RENDERING_INFO"),
+                Self::PHYSICAL_DEVICE_VULKAN_1_3_FEATURES => Some("PHYSICAL_DEVICE_VULKAN_1_3_FEATURES"),
+                Self::PHYSICAL_DEVICE_VULKAN_1_3_PROPERTIES => Some("PHYSICAL_DEVICE_VULKAN_1_3_PROPERTIES"),
+                Self::DEVICE_QUEUE_GLOBAL_PRIORITY_CREATE_INFO => Some("DEVICE_QUEUE_GLOBAL_PRIORITY_CREATE_INFO"),
+                Self::PHYSICAL_DEVICE_GLOBAL_PRIORITY_QUERY_FEATURES => {
+                    Some("PHYSICAL_DEVICE_GLOBAL_PRIORITY_QUERY_FEATURES")
+                }
+                Self::QUEUE_FAMILY_GLOBAL_PRIORITY_PROPERTIES => Some("QUEUE_FAMILY_GLOBAL_PRIORITY_PROPERTIES"),
+                Self::PHYSICAL_DEVICE_INDEX_TYPE_UINT8_FEATURES => Some("PHYSICAL_DEVICE_INDEX_TYPE_UINT8_FEATURES"),
+                Self::MEMORY_MAP_INFO => Some("MEMORY_MAP_INFO"),
+                Self::MEMORY_UNMAP_INFO => Some("MEMORY_UNMAP_INFO"),
+                Self::PHYSICAL_DEVICE_MAINTENANCE_5_FEATURES => Some("PHYSICAL_DEVICE_MAINTENANCE_5_FEATURES"),
+                Self::PHYSICAL_DEVICE_MAINTENANCE_5_PROPERTIES => Some("PHYSICAL_DEVICE_MAINTENANCE_5_PROPERTIES"),
+                Self::DEVICE_IMAGE_SUBRESOURCE_INFO => Some("DEVICE_IMAGE_SUBRESOURCE_INFO"),
+                Self::SUBRESOURCE_LAYOUT_2 => Some("SUBRESOURCE_LAYOUT_2"),
+                Self::IMAGE_SUBRESOURCE_2 => Some("IMAGE_SUBRESOURCE_2"),
+                Self::BUFFER_USAGE_FLAGS_2_CREATE_INFO => Some("BUFFER_USAGE_FLAGS_2_CREATE_INFO"),
+                Self::PHYSICAL_DEVICE_MAINTENANCE_6_FEATURES => Some("PHYSICAL_DEVICE_MAINTENANCE_6_FEATURES"),
+                Self::PHYSICAL_DEVICE_MAINTENANCE_6_PROPERTIES => Some("PHYSICAL_DEVICE_MAINTENANCE_6_PROPERTIES"),
+                Self::BIND_MEMORY_STATUS => Some("BIND_MEMORY_STATUS"),
+                Self::PHYSICAL_DEVICE_HOST_IMAGE_COPY_FEATURES => Some("PHYSICAL_DEVICE_HOST_IMAGE_COPY_FEATURES"),
+                Self::PHYSICAL_DEVICE_HOST_IMAGE_COPY_PROPERTIES => Some("PHYSICAL_DEVICE_HOST_IMAGE_COPY_PROPERTIES"),
+                Self::MEMORY_TO_IMAGE_COPY => Some("MEMORY_TO_IMAGE_COPY"),
+                Self::IMAGE_TO_MEMORY_COPY => Some("IMAGE_TO_MEMORY_COPY"),
+                Self::COPY_IMAGE_TO_MEMORY_INFO => Some("COPY_IMAGE_TO_MEMORY_INFO"),
+                Self::COPY_MEMORY_TO_IMAGE_INFO => Some("COPY_MEMORY_TO_IMAGE_INFO"),
+                Self::HOST_IMAGE_LAYOUT_TRANSITION_INFO => Some("HOST_IMAGE_LAYOUT_TRANSITION_INFO"),
+                Self::COPY_IMAGE_TO_IMAGE_INFO => Some("COPY_IMAGE_TO_IMAGE_INFO"),
+                Self::SUBRESOURCE_HOST_MEMCPY_SIZE => Some("SUBRESOURCE_HOST_MEMCPY_SIZE"),
+                Self::HOST_IMAGE_COPY_DEVICE_PERFORMANCE_QUERY => Some("HOST_IMAGE_COPY_DEVICE_PERFORMANCE_QUERY"),
+                Self::PHYSICAL_DEVICE_SHADER_SUBGROUP_ROTATE_FEATURES => {
+                    Some("PHYSICAL_DEVICE_SHADER_SUBGROUP_ROTATE_FEATURES")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_FLOAT_CONTROLS_2_FEATURES => {
+                    Some("PHYSICAL_DEVICE_SHADER_FLOAT_CONTROLS_2_FEATURES")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_EXPECT_ASSUME_FEATURES => {
+                    Some("PHYSICAL_DEVICE_SHADER_EXPECT_ASSUME_FEATURES")
+                }
+                Self::PIPELINE_CREATE_FLAGS_2_CREATE_INFO => Some("PIPELINE_CREATE_FLAGS_2_CREATE_INFO"),
+                Self::PHYSICAL_DEVICE_PUSH_DESCRIPTOR_PROPERTIES => Some("PHYSICAL_DEVICE_PUSH_DESCRIPTOR_PROPERTIES"),
+                Self::BIND_DESCRIPTOR_SETS_INFO => Some("BIND_DESCRIPTOR_SETS_INFO"),
+                Self::PUSH_CONSTANTS_INFO => Some("PUSH_CONSTANTS_INFO"),
+                Self::PUSH_DESCRIPTOR_SET_INFO => Some("PUSH_DESCRIPTOR_SET_INFO"),
+                Self::PUSH_DESCRIPTOR_SET_WITH_TEMPLATE_INFO => Some("PUSH_DESCRIPTOR_SET_WITH_TEMPLATE_INFO"),
+                Self::PHYSICAL_DEVICE_PIPELINE_PROTECTED_ACCESS_FEATURES => {
+                    Some("PHYSICAL_DEVICE_PIPELINE_PROTECTED_ACCESS_FEATURES")
+                }
+                Self::PIPELINE_ROBUSTNESS_CREATE_INFO => Some("PIPELINE_ROBUSTNESS_CREATE_INFO"),
+                Self::PHYSICAL_DEVICE_PIPELINE_ROBUSTNESS_FEATURES => {
+                    Some("PHYSICAL_DEVICE_PIPELINE_ROBUSTNESS_FEATURES")
+                }
+                Self::PHYSICAL_DEVICE_PIPELINE_ROBUSTNESS_PROPERTIES => {
+                    Some("PHYSICAL_DEVICE_PIPELINE_ROBUSTNESS_PROPERTIES")
+                }
+                Self::PHYSICAL_DEVICE_LINE_RASTERIZATION_FEATURES => {
+                    Some("PHYSICAL_DEVICE_LINE_RASTERIZATION_FEATURES")
+                }
+                Self::PIPELINE_RASTERIZATION_LINE_STATE_CREATE_INFO => {
+                    Some("PIPELINE_RASTERIZATION_LINE_STATE_CREATE_INFO")
+                }
+                Self::PHYSICAL_DEVICE_LINE_RASTERIZATION_PROPERTIES => {
+                    Some("PHYSICAL_DEVICE_LINE_RASTERIZATION_PROPERTIES")
+                }
+                Self::PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_PROPERTIES => {
+                    Some("PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_PROPERTIES")
+                }
+                Self::PIPELINE_VERTEX_INPUT_DIVISOR_STATE_CREATE_INFO => {
+                    Some("PIPELINE_VERTEX_INPUT_DIVISOR_STATE_CREATE_INFO")
+                }
+                Self::PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_FEATURES => {
+                    Some("PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_FEATURES")
+                }
+                Self::RENDERING_AREA_INFO => Some("RENDERING_AREA_INFO"),
+                Self::PHYSICAL_DEVICE_DYNAMIC_RENDERING_LOCAL_READ_FEATURES => {
+                    Some("PHYSICAL_DEVICE_DYNAMIC_RENDERING_LOCAL_READ_FEATURES")
+                }
+                Self::RENDERING_ATTACHMENT_LOCATION_INFO => Some("RENDERING_ATTACHMENT_LOCATION_INFO"),
+                Self::RENDERING_INPUT_ATTACHMENT_INDEX_INFO => Some("RENDERING_INPUT_ATTACHMENT_INDEX_INFO"),
+                Self::PHYSICAL_DEVICE_VULKAN_1_4_FEATURES => Some("PHYSICAL_DEVICE_VULKAN_1_4_FEATURES"),
+                Self::PHYSICAL_DEVICE_VULKAN_1_4_PROPERTIES => Some("PHYSICAL_DEVICE_VULKAN_1_4_PROPERTIES"),
+                _ => None,
+            };
             if let Some(name) = name {
                 f.write_str(name)
             } else {
@@ -14607,8 +15186,7 @@ _ => None
         pub const SECONDARY_COMMAND_BUFFERS: Self = Self(1);
 
         // VK_EXT_nested_command_buffer
-        pub const INLINE_AND_SECONDARY_COMMAND_BUFFERS_EXT: Self =
-            Self::INLINE_AND_SECONDARY_COMMAND_BUFFERS_KHR;
+        pub const INLINE_AND_SECONDARY_COMMAND_BUFFERS_EXT: Self = Self::INLINE_AND_SECONDARY_COMMAND_BUFFERS_KHR;
 
         // VK_KHR_maintenance7
         pub const INLINE_AND_SECONDARY_COMMAND_BUFFERS_KHR: Self = Self(1000451000);
@@ -14619,9 +15197,7 @@ _ => None
             let name = match *self {
                 Self::INLINE => Some("INLINE"),
                 Self::SECONDARY_COMMAND_BUFFERS => Some("SECONDARY_COMMAND_BUFFERS"),
-                Self::INLINE_AND_SECONDARY_COMMAND_BUFFERS_KHR => {
-                    Some("INLINE_AND_SECONDARY_COMMAND_BUFFERS_KHR")
-                }
+                Self::INLINE_AND_SECONDARY_COMMAND_BUFFERS_KHR => Some("INLINE_AND_SECONDARY_COMMAND_BUFFERS_KHR"),
                 _ => None,
             };
             if let Some(name) = name {
@@ -14687,8 +15263,7 @@ _ => None
         pub const ERROR_UNKNOWN: Self = Self(-13);
 
         // VK_EXT_buffer_device_address
-        pub const ERROR_INVALID_DEVICE_ADDRESS_EXT: Self =
-            Self::ERROR_INVALID_OPAQUE_CAPTURE_ADDRESS;
+        pub const ERROR_INVALID_DEVICE_ADDRESS_EXT: Self = Self::ERROR_INVALID_OPAQUE_CAPTURE_ADDRESS;
 
         // VK_EXT_debug_report
         pub const ERROR_VALIDATION_FAILED_EXT: Self = Self::ERROR_VALIDATION_FAILED;
@@ -14720,8 +15295,7 @@ _ => None
         pub const ERROR_INCOMPATIBLE_SHADER_BINARY_EXT: Self = Self::INCOMPATIBLE_SHADER_BINARY_EXT;
 
         // VK_KHR_buffer_device_address
-        pub const ERROR_INVALID_OPAQUE_CAPTURE_ADDRESS_KHR: Self =
-            Self::ERROR_INVALID_OPAQUE_CAPTURE_ADDRESS;
+        pub const ERROR_INVALID_OPAQUE_CAPTURE_ADDRESS_KHR: Self = Self::ERROR_INVALID_OPAQUE_CAPTURE_ADDRESS;
 
         // VK_KHR_deferred_host_operations
         pub const THREAD_IDLE_KHR: Self = Self(1000268000);
@@ -14807,16 +15381,12 @@ _ => None
                 Self::ERROR_FORMAT_NOT_SUPPORTED => Some("ERROR_FORMAT_NOT_SUPPORTED"),
                 Self::ERROR_FRAGMENTED_POOL => Some("ERROR_FRAGMENTED_POOL"),
                 Self::ERROR_UNKNOWN => Some("ERROR_UNKNOWN"),
-                Self::ERROR_FULL_SCREEN_EXCLUSIVE_MODE_LOST_EXT => {
-                    Some("ERROR_FULL_SCREEN_EXCLUSIVE_MODE_LOST_EXT")
-                }
+                Self::ERROR_FULL_SCREEN_EXCLUSIVE_MODE_LOST_EXT => Some("ERROR_FULL_SCREEN_EXCLUSIVE_MODE_LOST_EXT"),
                 Self::ERROR_COMPRESSION_EXHAUSTED_EXT => Some("ERROR_COMPRESSION_EXHAUSTED_EXT"),
                 Self::ERROR_INVALID_DRM_FORMAT_MODIFIER_PLANE_LAYOUT_EXT => {
                     Some("ERROR_INVALID_DRM_FORMAT_MODIFIER_PLANE_LAYOUT_EXT")
                 }
-                Self::ERROR_PRESENT_TIMING_QUEUE_FULL_EXT => {
-                    Some("ERROR_PRESENT_TIMING_QUEUE_FULL_EXT")
-                }
+                Self::ERROR_PRESENT_TIMING_QUEUE_FULL_EXT => Some("ERROR_PRESENT_TIMING_QUEUE_FULL_EXT"),
                 Self::INCOMPATIBLE_SHADER_BINARY_EXT => Some("INCOMPATIBLE_SHADER_BINARY_EXT"),
                 Self::THREAD_IDLE_KHR => Some("THREAD_IDLE_KHR"),
                 Self::THREAD_DONE_KHR => Some("THREAD_DONE_KHR"),
@@ -14829,12 +15399,8 @@ _ => None
                 Self::ERROR_NATIVE_WINDOW_IN_USE_KHR => Some("ERROR_NATIVE_WINDOW_IN_USE_KHR"),
                 Self::SUBOPTIMAL_KHR => Some("SUBOPTIMAL_KHR"),
                 Self::ERROR_OUT_OF_DATE_KHR => Some("ERROR_OUT_OF_DATE_KHR"),
-                Self::ERROR_INVALID_VIDEO_STD_PARAMETERS_KHR => {
-                    Some("ERROR_INVALID_VIDEO_STD_PARAMETERS_KHR")
-                }
-                Self::ERROR_IMAGE_USAGE_NOT_SUPPORTED_KHR => {
-                    Some("ERROR_IMAGE_USAGE_NOT_SUPPORTED_KHR")
-                }
+                Self::ERROR_INVALID_VIDEO_STD_PARAMETERS_KHR => Some("ERROR_INVALID_VIDEO_STD_PARAMETERS_KHR"),
+                Self::ERROR_IMAGE_USAGE_NOT_SUPPORTED_KHR => Some("ERROR_IMAGE_USAGE_NOT_SUPPORTED_KHR"),
                 Self::ERROR_VIDEO_PICTURE_LAYOUT_NOT_SUPPORTED_KHR => {
                     Some("ERROR_VIDEO_PICTURE_LAYOUT_NOT_SUPPORTED_KHR")
                 }
@@ -14847,16 +15413,12 @@ _ => None
                 Self::ERROR_VIDEO_PROFILE_CODEC_NOT_SUPPORTED_KHR => {
                     Some("ERROR_VIDEO_PROFILE_CODEC_NOT_SUPPORTED_KHR")
                 }
-                Self::ERROR_VIDEO_STD_VERSION_NOT_SUPPORTED_KHR => {
-                    Some("ERROR_VIDEO_STD_VERSION_NOT_SUPPORTED_KHR")
-                }
+                Self::ERROR_VIDEO_STD_VERSION_NOT_SUPPORTED_KHR => Some("ERROR_VIDEO_STD_VERSION_NOT_SUPPORTED_KHR"),
                 Self::ERROR_INVALID_SHADER_NV => Some("ERROR_INVALID_SHADER_NV"),
                 Self::ERROR_VALIDATION_FAILED => Some("ERROR_VALIDATION_FAILED"),
                 Self::ERROR_OUT_OF_POOL_MEMORY => Some("ERROR_OUT_OF_POOL_MEMORY"),
                 Self::ERROR_INVALID_EXTERNAL_HANDLE => Some("ERROR_INVALID_EXTERNAL_HANDLE"),
-                Self::ERROR_INVALID_OPAQUE_CAPTURE_ADDRESS => {
-                    Some("ERROR_INVALID_OPAQUE_CAPTURE_ADDRESS")
-                }
+                Self::ERROR_INVALID_OPAQUE_CAPTURE_ADDRESS => Some("ERROR_INVALID_OPAQUE_CAPTURE_ADDRESS"),
                 Self::ERROR_FRAGMENTATION => Some("ERROR_FRAGMENTATION"),
                 Self::PIPELINE_COMPILE_REQUIRED => Some("PIPELINE_COMPILE_REQUIRED"),
                 Self::ERROR_NOT_PERMITTED => Some("ERROR_NOT_PERMITTED"),
@@ -15025,9 +15587,7 @@ _ => None
                 Self::STENCIL_COMPARE_MASK => Some("STENCIL_COMPARE_MASK"),
                 Self::STENCIL_WRITE_MASK => Some("STENCIL_WRITE_MASK"),
                 Self::STENCIL_REFERENCE => Some("STENCIL_REFERENCE"),
-                Self::ATTACHMENT_FEEDBACK_LOOP_ENABLE_EXT => {
-                    Some("ATTACHMENT_FEEDBACK_LOOP_ENABLE_EXT")
-                }
+                Self::ATTACHMENT_FEEDBACK_LOOP_ENABLE_EXT => Some("ATTACHMENT_FEEDBACK_LOOP_ENABLE_EXT"),
                 Self::COLOR_WRITE_ENABLE_EXT => Some("COLOR_WRITE_ENABLE_EXT"),
                 Self::DEPTH_CLAMP_RANGE_EXT => Some("DEPTH_CLAMP_RANGE_EXT"),
                 Self::DISCARD_RECTANGLE_EXT => Some("DISCARD_RECTANGLE_EXT"),
@@ -15047,41 +15607,29 @@ _ => None
                 Self::COLOR_WRITE_MASK_EXT => Some("COLOR_WRITE_MASK_EXT"),
                 Self::TESSELLATION_DOMAIN_ORIGIN_EXT => Some("TESSELLATION_DOMAIN_ORIGIN_EXT"),
                 Self::RASTERIZATION_STREAM_EXT => Some("RASTERIZATION_STREAM_EXT"),
-                Self::CONSERVATIVE_RASTERIZATION_MODE_EXT => {
-                    Some("CONSERVATIVE_RASTERIZATION_MODE_EXT")
-                }
-                Self::EXTRA_PRIMITIVE_OVERESTIMATION_SIZE_EXT => {
-                    Some("EXTRA_PRIMITIVE_OVERESTIMATION_SIZE_EXT")
-                }
+                Self::CONSERVATIVE_RASTERIZATION_MODE_EXT => Some("CONSERVATIVE_RASTERIZATION_MODE_EXT"),
+                Self::EXTRA_PRIMITIVE_OVERESTIMATION_SIZE_EXT => Some("EXTRA_PRIMITIVE_OVERESTIMATION_SIZE_EXT"),
                 Self::DEPTH_CLIP_ENABLE_EXT => Some("DEPTH_CLIP_ENABLE_EXT"),
                 Self::SAMPLE_LOCATIONS_ENABLE_EXT => Some("SAMPLE_LOCATIONS_ENABLE_EXT"),
                 Self::COLOR_BLEND_ADVANCED_EXT => Some("COLOR_BLEND_ADVANCED_EXT"),
                 Self::PROVOKING_VERTEX_MODE_EXT => Some("PROVOKING_VERTEX_MODE_EXT"),
                 Self::LINE_RASTERIZATION_MODE_EXT => Some("LINE_RASTERIZATION_MODE_EXT"),
                 Self::LINE_STIPPLE_ENABLE_EXT => Some("LINE_STIPPLE_ENABLE_EXT"),
-                Self::DEPTH_CLIP_NEGATIVE_ONE_TO_ONE_EXT => {
-                    Some("DEPTH_CLIP_NEGATIVE_ONE_TO_ONE_EXT")
-                }
+                Self::DEPTH_CLIP_NEGATIVE_ONE_TO_ONE_EXT => Some("DEPTH_CLIP_NEGATIVE_ONE_TO_ONE_EXT"),
                 Self::VIEWPORT_W_SCALING_ENABLE_NV => Some("VIEWPORT_W_SCALING_ENABLE_NV"),
                 Self::VIEWPORT_SWIZZLE_NV => Some("VIEWPORT_SWIZZLE_NV"),
                 Self::COVERAGE_TO_COLOR_ENABLE_NV => Some("COVERAGE_TO_COLOR_ENABLE_NV"),
                 Self::COVERAGE_TO_COLOR_LOCATION_NV => Some("COVERAGE_TO_COLOR_LOCATION_NV"),
                 Self::COVERAGE_MODULATION_MODE_NV => Some("COVERAGE_MODULATION_MODE_NV"),
-                Self::COVERAGE_MODULATION_TABLE_ENABLE_NV => {
-                    Some("COVERAGE_MODULATION_TABLE_ENABLE_NV")
-                }
+                Self::COVERAGE_MODULATION_TABLE_ENABLE_NV => Some("COVERAGE_MODULATION_TABLE_ENABLE_NV"),
                 Self::COVERAGE_MODULATION_TABLE_NV => Some("COVERAGE_MODULATION_TABLE_NV"),
                 Self::SHADING_RATE_IMAGE_ENABLE_NV => Some("SHADING_RATE_IMAGE_ENABLE_NV"),
-                Self::REPRESENTATIVE_FRAGMENT_TEST_ENABLE_NV => {
-                    Some("REPRESENTATIVE_FRAGMENT_TEST_ENABLE_NV")
-                }
+                Self::REPRESENTATIVE_FRAGMENT_TEST_ENABLE_NV => Some("REPRESENTATIVE_FRAGMENT_TEST_ENABLE_NV"),
                 Self::COVERAGE_REDUCTION_MODE_NV => Some("COVERAGE_REDUCTION_MODE_NV"),
                 Self::SAMPLE_LOCATIONS_EXT => Some("SAMPLE_LOCATIONS_EXT"),
                 Self::VERTEX_INPUT_EXT => Some("VERTEX_INPUT_EXT"),
                 Self::FRAGMENT_SHADING_RATE_KHR => Some("FRAGMENT_SHADING_RATE_KHR"),
-                Self::RAY_TRACING_PIPELINE_STACK_SIZE_KHR => {
-                    Some("RAY_TRACING_PIPELINE_STACK_SIZE_KHR")
-                }
+                Self::RAY_TRACING_PIPELINE_STACK_SIZE_KHR => Some("RAY_TRACING_PIPELINE_STACK_SIZE_KHR"),
                 Self::VIEWPORT_W_SCALING_NV => Some("VIEWPORT_W_SCALING_NV"),
                 Self::EXCLUSIVE_SCISSOR_ENABLE_NV => Some("EXCLUSIVE_SCISSOR_ENABLE_NV"),
                 Self::EXCLUSIVE_SCISSOR_NV => Some("EXCLUSIVE_SCISSOR_NV"),
@@ -15401,8 +15949,7 @@ _ => None
 
     impl fmt::Debug for FramebufferCreateFlags {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-            const KNOWN: &[(Flags, &str)] =
-                &[(FramebufferCreateFlagBits::IMAGELESS.0, "IMAGELESS")];
+            const KNOWN: &[(Flags, &str)] = &[(FramebufferCreateFlagBits::IMAGELESS.0, "IMAGELESS")];
             debug_flags(f, KNOWN, self.0)
         }
     }
@@ -15540,10 +16087,7 @@ _ => None
                     SamplerCreateFlagBits::NON_SEAMLESS_CUBE_MAP_EXT.0,
                     "NON_SEAMLESS_CUBE_MAP_EXT",
                 ),
-                (
-                    SamplerCreateFlagBits::IMAGE_PROCESSING_QCOM.0,
-                    "IMAGE_PROCESSING_QCOM",
-                ),
+                (SamplerCreateFlagBits::IMAGE_PROCESSING_QCOM.0, "IMAGE_PROCESSING_QCOM"),
             ];
             debug_flags(f, KNOWN, self.0)
         }
@@ -15572,13 +16116,9 @@ _ => None
     impl fmt::Debug for SamplerCreateFlagBits {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             let name = match *self {
-                Self::DESCRIPTOR_BUFFER_CAPTURE_REPLAY_EXT => {
-                    Some("DESCRIPTOR_BUFFER_CAPTURE_REPLAY_EXT")
-                }
+                Self::DESCRIPTOR_BUFFER_CAPTURE_REPLAY_EXT => Some("DESCRIPTOR_BUFFER_CAPTURE_REPLAY_EXT"),
                 Self::SUBSAMPLED_EXT => Some("SUBSAMPLED_EXT"),
-                Self::SUBSAMPLED_COARSE_RECONSTRUCTION_EXT => {
-                    Some("SUBSAMPLED_COARSE_RECONSTRUCTION_EXT")
-                }
+                Self::SUBSAMPLED_COARSE_RECONSTRUCTION_EXT => Some("SUBSAMPLED_COARSE_RECONSTRUCTION_EXT"),
                 Self::NON_SEAMLESS_CUBE_MAP_EXT => Some("NON_SEAMLESS_CUBE_MAP_EXT"),
                 Self::IMAGE_PROCESSING_QCOM => Some("IMAGE_PROCESSING_QCOM"),
                 _ => None,
@@ -15595,11 +16135,7 @@ _ => None
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct PipelineLayoutCreateFlags(Flags);
-    vk_bitflags_wrapped!(
-        PipelineLayoutCreateFlags,
-        Flags,
-        PipelineLayoutCreateFlagBits
-    );
+    vk_bitflags_wrapped!(PipelineLayoutCreateFlags, Flags, PipelineLayoutCreateFlagBits);
 
     impl fmt::Debug for PipelineLayoutCreateFlags {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -15608,10 +16144,7 @@ _ => None
                     PipelineLayoutCreateFlagBits::INDEPENDENT_SETS_EXT.0,
                     "INDEPENDENT_SETS_EXT",
                 ),
-                (
-                    PipelineLayoutCreateFlagBits::NO_TASK_SHADER_KHR.0,
-                    "NO_TASK_SHADER_KHR",
-                ),
+                (PipelineLayoutCreateFlagBits::NO_TASK_SHADER_KHR.0, "NO_TASK_SHADER_KHR"),
             ];
             debug_flags(f, KNOWN, self.0)
         }
@@ -15686,9 +16219,7 @@ _ => None
     impl fmt::Debug for PipelineCacheCreateFlagBits {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             let name = match *self {
-                Self::INTERNALLY_SYNCHRONIZED_MERGE_KHR => {
-                    Some("INTERNALLY_SYNCHRONIZED_MERGE_KHR")
-                }
+                Self::INTERNALLY_SYNCHRONIZED_MERGE_KHR => Some("INTERNALLY_SYNCHRONIZED_MERGE_KHR"),
                 Self::EXTERNALLY_SYNCHRONIZED => Some("EXTERNALLY_SYNCHRONIZED"),
                 _ => None,
             };
@@ -15713,8 +16244,14 @@ _ => None
     impl fmt::Debug for PipelineDepthStencilStateCreateFlags {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
-                (PipelineDepthStencilStateCreateFlagBits::RASTERIZATION_ORDER_ATTACHMENT_DEPTH_ACCESS_EXT.0, "RASTERIZATION_ORDER_ATTACHMENT_DEPTH_ACCESS_EXT"),
-                (PipelineDepthStencilStateCreateFlagBits::RASTERIZATION_ORDER_ATTACHMENT_STENCIL_ACCESS_EXT.0, "RASTERIZATION_ORDER_ATTACHMENT_STENCIL_ACCESS_EXT"),
+                (
+                    PipelineDepthStencilStateCreateFlagBits::RASTERIZATION_ORDER_ATTACHMENT_DEPTH_ACCESS_EXT.0,
+                    "RASTERIZATION_ORDER_ATTACHMENT_DEPTH_ACCESS_EXT",
+                ),
+                (
+                    PipelineDepthStencilStateCreateFlagBits::RASTERIZATION_ORDER_ATTACHMENT_STENCIL_ACCESS_EXT.0,
+                    "RASTERIZATION_ORDER_ATTACHMENT_STENCIL_ACCESS_EXT",
+                ),
             ];
             debug_flags(f, KNOWN, self.0)
         }
@@ -15795,8 +16332,7 @@ _ => None
 
     impl PipelineColorBlendStateCreateFlagBits {
         // VK_ARM_rasterization_order_attachment_access
-        pub const RASTERIZATION_ORDER_ATTACHMENT_ACCESS_ARM: Self =
-            Self::RASTERIZATION_ORDER_ATTACHMENT_ACCESS_EXT;
+        pub const RASTERIZATION_ORDER_ATTACHMENT_ACCESS_ARM: Self = Self::RASTERIZATION_ORDER_ATTACHMENT_ACCESS_EXT;
 
         // VK_EXT_rasterization_order_attachment_access
         pub const RASTERIZATION_ORDER_ATTACHMENT_ACCESS_EXT: Self = Self(1 << 0);
@@ -15805,9 +16341,7 @@ _ => None
     impl fmt::Debug for PipelineColorBlendStateCreateFlagBits {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             let name = match *self {
-                Self::RASTERIZATION_ORDER_ATTACHMENT_ACCESS_EXT => {
-                    Some("RASTERIZATION_ORDER_ATTACHMENT_ACCESS_EXT")
-                }
+                Self::RASTERIZATION_ORDER_ATTACHMENT_ACCESS_EXT => Some("RASTERIZATION_ORDER_ATTACHMENT_ACCESS_EXT"),
                 _ => None,
             };
             if let Some(name) = name {
@@ -15894,11 +16428,7 @@ _ => None
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct PipelineShaderStageCreateFlags(Flags);
-    vk_bitflags_wrapped!(
-        PipelineShaderStageCreateFlags,
-        Flags,
-        PipelineShaderStageCreateFlagBits
-    );
+    vk_bitflags_wrapped!(PipelineShaderStageCreateFlags, Flags, PipelineShaderStageCreateFlagBits);
 
     impl fmt::Debug for PipelineShaderStageCreateFlags {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -15950,11 +16480,7 @@ _ => None
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct DescriptorSetLayoutCreateFlags(Flags);
-    vk_bitflags_wrapped!(
-        DescriptorSetLayoutCreateFlags,
-        Flags,
-        DescriptorSetLayoutCreateFlagBits
-    );
+    vk_bitflags_wrapped!(DescriptorSetLayoutCreateFlags, Flags, DescriptorSetLayoutCreateFlagBits);
 
     impl fmt::Debug for DescriptorSetLayoutCreateFlags {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -15975,18 +16501,12 @@ _ => None
                     DescriptorSetLayoutCreateFlagBits::INDIRECT_BINDABLE_NV.0,
                     "INDIRECT_BINDABLE_NV",
                 ),
-                (
-                    DescriptorSetLayoutCreateFlagBits::PER_STAGE_NV.0,
-                    "PER_STAGE_NV",
-                ),
+                (DescriptorSetLayoutCreateFlagBits::PER_STAGE_NV.0, "PER_STAGE_NV"),
                 (
                     DescriptorSetLayoutCreateFlagBits::UPDATE_AFTER_BIND_POOL.0,
                     "UPDATE_AFTER_BIND_POOL",
                 ),
-                (
-                    DescriptorSetLayoutCreateFlagBits::PUSH_DESCRIPTOR.0,
-                    "PUSH_DESCRIPTOR",
-                ),
+                (DescriptorSetLayoutCreateFlagBits::PUSH_DESCRIPTOR.0, "PUSH_DESCRIPTOR"),
             ];
             debug_flags(f, KNOWN, self.0)
         }
@@ -16248,18 +16768,9 @@ _ => None
                 (MemoryPropertyFlagBits::HOST_VISIBLE.0, "HOST_VISIBLE"),
                 (MemoryPropertyFlagBits::HOST_COHERENT.0, "HOST_COHERENT"),
                 (MemoryPropertyFlagBits::HOST_CACHED.0, "HOST_CACHED"),
-                (
-                    MemoryPropertyFlagBits::LAZILY_ALLOCATED.0,
-                    "LAZILY_ALLOCATED",
-                ),
-                (
-                    MemoryPropertyFlagBits::DEVICE_COHERENT_AMD.0,
-                    "DEVICE_COHERENT_AMD",
-                ),
-                (
-                    MemoryPropertyFlagBits::DEVICE_UNCACHED_AMD.0,
-                    "DEVICE_UNCACHED_AMD",
-                ),
+                (MemoryPropertyFlagBits::LAZILY_ALLOCATED.0, "LAZILY_ALLOCATED"),
+                (MemoryPropertyFlagBits::DEVICE_COHERENT_AMD.0, "DEVICE_COHERENT_AMD"),
+                (MemoryPropertyFlagBits::DEVICE_UNCACHED_AMD.0, "DEVICE_UNCACHED_AMD"),
                 (MemoryPropertyFlagBits::RDMA_CAPABLE_NV.0, "RDMA_CAPABLE_NV"),
                 (MemoryPropertyFlagBits::PROTECTED.0, "PROTECTED"),
             ];
@@ -16383,30 +16894,15 @@ _ => None
     impl fmt::Debug for AccessFlags {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
-                (
-                    AccessFlagBits::INDIRECT_COMMAND_READ.0,
-                    "INDIRECT_COMMAND_READ",
-                ),
+                (AccessFlagBits::INDIRECT_COMMAND_READ.0, "INDIRECT_COMMAND_READ"),
                 (AccessFlagBits::INDEX_READ.0, "INDEX_READ"),
-                (
-                    AccessFlagBits::VERTEX_ATTRIBUTE_READ.0,
-                    "VERTEX_ATTRIBUTE_READ",
-                ),
+                (AccessFlagBits::VERTEX_ATTRIBUTE_READ.0, "VERTEX_ATTRIBUTE_READ"),
                 (AccessFlagBits::UNIFORM_READ.0, "UNIFORM_READ"),
-                (
-                    AccessFlagBits::INPUT_ATTACHMENT_READ.0,
-                    "INPUT_ATTACHMENT_READ",
-                ),
+                (AccessFlagBits::INPUT_ATTACHMENT_READ.0, "INPUT_ATTACHMENT_READ"),
                 (AccessFlagBits::SHADER_READ.0, "SHADER_READ"),
                 (AccessFlagBits::SHADER_WRITE.0, "SHADER_WRITE"),
-                (
-                    AccessFlagBits::COLOR_ATTACHMENT_READ.0,
-                    "COLOR_ATTACHMENT_READ",
-                ),
-                (
-                    AccessFlagBits::COLOR_ATTACHMENT_WRITE.0,
-                    "COLOR_ATTACHMENT_WRITE",
-                ),
+                (AccessFlagBits::COLOR_ATTACHMENT_READ.0, "COLOR_ATTACHMENT_READ"),
+                (AccessFlagBits::COLOR_ATTACHMENT_WRITE.0, "COLOR_ATTACHMENT_WRITE"),
                 (
                     AccessFlagBits::DEPTH_STENCIL_ATTACHMENT_READ.0,
                     "DEPTH_STENCIL_ATTACHMENT_READ",
@@ -16545,8 +17041,7 @@ _ => None
         pub const ACCELERATION_STRUCTURE_WRITE_NV: Self = Self::ACCELERATION_STRUCTURE_WRITE_KHR;
 
         // VK_NV_shading_rate_image
-        pub const SHADING_RATE_IMAGE_READ_NV: Self =
-            Self::FRAGMENT_SHADING_RATE_ATTACHMENT_READ_KHR;
+        pub const SHADING_RATE_IMAGE_READ_NV: Self = Self::FRAGMENT_SHADING_RATE_ATTACHMENT_READ_KHR;
     }
 
     impl fmt::Debug for AccessFlagBits {
@@ -16569,25 +17064,17 @@ _ => None
                 Self::HOST_WRITE => Some("HOST_WRITE"),
                 Self::MEMORY_READ => Some("MEMORY_READ"),
                 Self::MEMORY_WRITE => Some("MEMORY_WRITE"),
-                Self::COLOR_ATTACHMENT_READ_NONCOHERENT_EXT => {
-                    Some("COLOR_ATTACHMENT_READ_NONCOHERENT_EXT")
-                }
+                Self::COLOR_ATTACHMENT_READ_NONCOHERENT_EXT => Some("COLOR_ATTACHMENT_READ_NONCOHERENT_EXT"),
                 Self::CONDITIONAL_RENDERING_READ_EXT => Some("CONDITIONAL_RENDERING_READ_EXT"),
                 Self::COMMAND_PREPROCESS_READ_EXT => Some("COMMAND_PREPROCESS_READ_EXT"),
                 Self::COMMAND_PREPROCESS_WRITE_EXT => Some("COMMAND_PREPROCESS_WRITE_EXT"),
                 Self::FRAGMENT_DENSITY_MAP_READ_EXT => Some("FRAGMENT_DENSITY_MAP_READ_EXT"),
                 Self::TRANSFORM_FEEDBACK_WRITE_EXT => Some("TRANSFORM_FEEDBACK_WRITE_EXT"),
-                Self::TRANSFORM_FEEDBACK_COUNTER_READ_EXT => {
-                    Some("TRANSFORM_FEEDBACK_COUNTER_READ_EXT")
-                }
-                Self::TRANSFORM_FEEDBACK_COUNTER_WRITE_EXT => {
-                    Some("TRANSFORM_FEEDBACK_COUNTER_WRITE_EXT")
-                }
+                Self::TRANSFORM_FEEDBACK_COUNTER_READ_EXT => Some("TRANSFORM_FEEDBACK_COUNTER_READ_EXT"),
+                Self::TRANSFORM_FEEDBACK_COUNTER_WRITE_EXT => Some("TRANSFORM_FEEDBACK_COUNTER_WRITE_EXT"),
                 Self::ACCELERATION_STRUCTURE_READ_KHR => Some("ACCELERATION_STRUCTURE_READ_KHR"),
                 Self::ACCELERATION_STRUCTURE_WRITE_KHR => Some("ACCELERATION_STRUCTURE_WRITE_KHR"),
-                Self::FRAGMENT_SHADING_RATE_ATTACHMENT_READ_KHR => {
-                    Some("FRAGMENT_SHADING_RATE_ATTACHMENT_READ_KHR")
-                }
+                Self::FRAGMENT_SHADING_RATE_ATTACHMENT_READ_KHR => Some("FRAGMENT_SHADING_RATE_ATTACHMENT_READ_KHR"),
                 _ => None,
             };
             if let Some(name) = name {
@@ -16609,14 +17096,8 @@ _ => None
             const KNOWN: &[(Flags, &str)] = &[
                 (BufferUsageFlagBits::TRANSFER_SRC.0, "TRANSFER_SRC"),
                 (BufferUsageFlagBits::TRANSFER_DST.0, "TRANSFER_DST"),
-                (
-                    BufferUsageFlagBits::UNIFORM_TEXEL_BUFFER.0,
-                    "UNIFORM_TEXEL_BUFFER",
-                ),
-                (
-                    BufferUsageFlagBits::STORAGE_TEXEL_BUFFER.0,
-                    "STORAGE_TEXEL_BUFFER",
-                ),
+                (BufferUsageFlagBits::UNIFORM_TEXEL_BUFFER.0, "UNIFORM_TEXEL_BUFFER"),
+                (BufferUsageFlagBits::STORAGE_TEXEL_BUFFER.0, "STORAGE_TEXEL_BUFFER"),
                 (BufferUsageFlagBits::UNIFORM_BUFFER.0, "UNIFORM_BUFFER"),
                 (BufferUsageFlagBits::STORAGE_BUFFER.0, "STORAGE_BUFFER"),
                 (BufferUsageFlagBits::INDEX_BUFFER.0, "INDEX_BUFFER"),
@@ -16643,18 +17124,12 @@ _ => None
                     BufferUsageFlagBits::PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER_EXT.0,
                     "PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER_EXT",
                 ),
-                (
-                    BufferUsageFlagBits::DESCRIPTOR_HEAP_EXT.0,
-                    "DESCRIPTOR_HEAP_EXT",
-                ),
+                (BufferUsageFlagBits::DESCRIPTOR_HEAP_EXT.0, "DESCRIPTOR_HEAP_EXT"),
                 (
                     BufferUsageFlagBits::MICROMAP_BUILD_INPUT_READ_ONLY_EXT.0,
                     "MICROMAP_BUILD_INPUT_READ_ONLY_EXT",
                 ),
-                (
-                    BufferUsageFlagBits::MICROMAP_STORAGE_EXT.0,
-                    "MICROMAP_STORAGE_EXT",
-                ),
+                (BufferUsageFlagBits::MICROMAP_STORAGE_EXT.0, "MICROMAP_STORAGE_EXT"),
                 (
                     BufferUsageFlagBits::TRANSFORM_FEEDBACK_BUFFER_EXT.0,
                     "TRANSFORM_FEEDBACK_BUFFER_EXT",
@@ -16675,27 +17150,12 @@ _ => None
                     BufferUsageFlagBits::SHADER_BINDING_TABLE_KHR.0,
                     "SHADER_BINDING_TABLE_KHR",
                 ),
-                (
-                    BufferUsageFlagBits::VIDEO_DECODE_SRC_KHR.0,
-                    "VIDEO_DECODE_SRC_KHR",
-                ),
-                (
-                    BufferUsageFlagBits::VIDEO_DECODE_DST_KHR.0,
-                    "VIDEO_DECODE_DST_KHR",
-                ),
-                (
-                    BufferUsageFlagBits::VIDEO_ENCODE_DST_KHR.0,
-                    "VIDEO_ENCODE_DST_KHR",
-                ),
-                (
-                    BufferUsageFlagBits::VIDEO_ENCODE_SRC_KHR.0,
-                    "VIDEO_ENCODE_SRC_KHR",
-                ),
+                (BufferUsageFlagBits::VIDEO_DECODE_SRC_KHR.0, "VIDEO_DECODE_SRC_KHR"),
+                (BufferUsageFlagBits::VIDEO_DECODE_DST_KHR.0, "VIDEO_DECODE_DST_KHR"),
+                (BufferUsageFlagBits::VIDEO_ENCODE_DST_KHR.0, "VIDEO_ENCODE_DST_KHR"),
+                (BufferUsageFlagBits::VIDEO_ENCODE_SRC_KHR.0, "VIDEO_ENCODE_SRC_KHR"),
                 (BufferUsageFlagBits::TILE_MEMORY_QCOM.0, "TILE_MEMORY_QCOM"),
-                (
-                    BufferUsageFlagBits::SHADER_DEVICE_ADDRESS.0,
-                    "SHADER_DEVICE_ADDRESS",
-                ),
+                (BufferUsageFlagBits::SHADER_DEVICE_ADDRESS.0, "SHADER_DEVICE_ADDRESS"),
             ];
             debug_flags(f, KNOWN, self.0)
         }
@@ -16797,24 +17257,16 @@ _ => None
                 Self::CONDITIONAL_RENDERING_EXT => Some("CONDITIONAL_RENDERING_EXT"),
                 Self::SAMPLER_DESCRIPTOR_BUFFER_EXT => Some("SAMPLER_DESCRIPTOR_BUFFER_EXT"),
                 Self::RESOURCE_DESCRIPTOR_BUFFER_EXT => Some("RESOURCE_DESCRIPTOR_BUFFER_EXT"),
-                Self::PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER_EXT => {
-                    Some("PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER_EXT")
-                }
+                Self::PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER_EXT => Some("PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER_EXT"),
                 Self::DESCRIPTOR_HEAP_EXT => Some("DESCRIPTOR_HEAP_EXT"),
-                Self::MICROMAP_BUILD_INPUT_READ_ONLY_EXT => {
-                    Some("MICROMAP_BUILD_INPUT_READ_ONLY_EXT")
-                }
+                Self::MICROMAP_BUILD_INPUT_READ_ONLY_EXT => Some("MICROMAP_BUILD_INPUT_READ_ONLY_EXT"),
                 Self::MICROMAP_STORAGE_EXT => Some("MICROMAP_STORAGE_EXT"),
                 Self::TRANSFORM_FEEDBACK_BUFFER_EXT => Some("TRANSFORM_FEEDBACK_BUFFER_EXT"),
-                Self::TRANSFORM_FEEDBACK_COUNTER_BUFFER_EXT => {
-                    Some("TRANSFORM_FEEDBACK_COUNTER_BUFFER_EXT")
-                }
+                Self::TRANSFORM_FEEDBACK_COUNTER_BUFFER_EXT => Some("TRANSFORM_FEEDBACK_COUNTER_BUFFER_EXT"),
                 Self::ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY_KHR => {
                     Some("ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY_KHR")
                 }
-                Self::ACCELERATION_STRUCTURE_STORAGE_KHR => {
-                    Some("ACCELERATION_STRUCTURE_STORAGE_KHR")
-                }
+                Self::ACCELERATION_STRUCTURE_STORAGE_KHR => Some("ACCELERATION_STRUCTURE_STORAGE_KHR"),
                 Self::SHADER_BINDING_TABLE_KHR => Some("SHADER_BINDING_TABLE_KHR"),
                 Self::VIDEO_DECODE_SRC_KHR => Some("VIDEO_DECODE_SRC_KHR"),
                 Self::VIDEO_DECODE_DST_KHR => Some("VIDEO_DECODE_DST_KHR"),
@@ -16900,9 +17352,7 @@ _ => None
                 Self::SPARSE_BINDING => Some("SPARSE_BINDING"),
                 Self::SPARSE_RESIDENCY => Some("SPARSE_RESIDENCY"),
                 Self::SPARSE_ALIASED => Some("SPARSE_ALIASED"),
-                Self::DESCRIPTOR_BUFFER_CAPTURE_REPLAY_EXT => {
-                    Some("DESCRIPTOR_BUFFER_CAPTURE_REPLAY_EXT")
-                }
+                Self::DESCRIPTOR_BUFFER_CAPTURE_REPLAY_EXT => Some("DESCRIPTOR_BUFFER_CAPTURE_REPLAY_EXT"),
                 Self::VIDEO_PROFILE_INDEPENDENT_KHR => Some("VIDEO_PROFILE_INDEPENDENT_KHR"),
                 Self::PROTECTED => Some("PROTECTED"),
                 Self::DEVICE_ADDRESS_CAPTURE_REPLAY => Some("DEVICE_ADDRESS_CAPTURE_REPLAY"),
@@ -16931,10 +17381,7 @@ _ => None
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
                 (ShaderStageFlagBits::VERTEX.0, "VERTEX"),
-                (
-                    ShaderStageFlagBits::TESSELLATION_CONTROL.0,
-                    "TESSELLATION_CONTROL",
-                ),
+                (ShaderStageFlagBits::TESSELLATION_CONTROL.0, "TESSELLATION_CONTROL"),
                 (
                     ShaderStageFlagBits::TESSELLATION_EVALUATION.0,
                     "TESSELLATION_EVALUATION",
@@ -16944,14 +17391,8 @@ _ => None
                 (ShaderStageFlagBits::COMPUTE.0, "COMPUTE"),
                 (ShaderStageFlagBits::TASK_EXT.0, "TASK_EXT"),
                 (ShaderStageFlagBits::MESH_EXT.0, "MESH_EXT"),
-                (
-                    ShaderStageFlagBits::CLUSTER_CULLING_HUAWEI.0,
-                    "CLUSTER_CULLING_HUAWEI",
-                ),
-                (
-                    ShaderStageFlagBits::SUBPASS_SHADING_HUAWEI.0,
-                    "SUBPASS_SHADING_HUAWEI",
-                ),
+                (ShaderStageFlagBits::CLUSTER_CULLING_HUAWEI.0, "CLUSTER_CULLING_HUAWEI"),
+                (ShaderStageFlagBits::SUBPASS_SHADING_HUAWEI.0, "SUBPASS_SHADING_HUAWEI"),
                 (ShaderStageFlagBits::RAYGEN_KHR.0, "RAYGEN_KHR"),
                 (ShaderStageFlagBits::ANY_HIT_KHR.0, "ANY_HIT_KHR"),
                 (ShaderStageFlagBits::CLOSEST_HIT_KHR.0, "CLOSEST_HIT_KHR"),
@@ -17053,15 +17494,9 @@ _ => None
                     ImageUsageFlagBits::DEPTH_STENCIL_ATTACHMENT.0,
                     "DEPTH_STENCIL_ATTACHMENT",
                 ),
-                (
-                    ImageUsageFlagBits::TRANSIENT_ATTACHMENT.0,
-                    "TRANSIENT_ATTACHMENT",
-                ),
+                (ImageUsageFlagBits::TRANSIENT_ATTACHMENT.0, "TRANSIENT_ATTACHMENT"),
                 (ImageUsageFlagBits::INPUT_ATTACHMENT.0, "INPUT_ATTACHMENT"),
-                (
-                    ImageUsageFlagBits::TENSOR_ALIASING_ARM.0,
-                    "TENSOR_ALIASING_ARM",
-                ),
+                (ImageUsageFlagBits::TENSOR_ALIASING_ARM.0, "TENSOR_ALIASING_ARM"),
                 (
                     ImageUsageFlagBits::ATTACHMENT_FEEDBACK_LOOP_EXT.0,
                     "ATTACHMENT_FEEDBACK_LOOP_EXT",
@@ -17070,26 +17505,14 @@ _ => None
                     ImageUsageFlagBits::FRAGMENT_DENSITY_MAP_EXT.0,
                     "FRAGMENT_DENSITY_MAP_EXT",
                 ),
-                (
-                    ImageUsageFlagBits::INVOCATION_MASK_HUAWEI.0,
-                    "INVOCATION_MASK_HUAWEI",
-                ),
+                (ImageUsageFlagBits::INVOCATION_MASK_HUAWEI.0, "INVOCATION_MASK_HUAWEI"),
                 (
                     ImageUsageFlagBits::FRAGMENT_SHADING_RATE_ATTACHMENT_KHR.0,
                     "FRAGMENT_SHADING_RATE_ATTACHMENT_KHR",
                 ),
-                (
-                    ImageUsageFlagBits::VIDEO_DECODE_DST_KHR.0,
-                    "VIDEO_DECODE_DST_KHR",
-                ),
-                (
-                    ImageUsageFlagBits::VIDEO_DECODE_SRC_KHR.0,
-                    "VIDEO_DECODE_SRC_KHR",
-                ),
-                (
-                    ImageUsageFlagBits::VIDEO_DECODE_DPB_KHR.0,
-                    "VIDEO_DECODE_DPB_KHR",
-                ),
+                (ImageUsageFlagBits::VIDEO_DECODE_DST_KHR.0, "VIDEO_DECODE_DST_KHR"),
+                (ImageUsageFlagBits::VIDEO_DECODE_SRC_KHR.0, "VIDEO_DECODE_SRC_KHR"),
+                (ImageUsageFlagBits::VIDEO_DECODE_DPB_KHR.0, "VIDEO_DECODE_DPB_KHR"),
                 (
                     ImageUsageFlagBits::VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_KHR.0,
                     "VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_KHR",
@@ -17098,26 +17521,11 @@ _ => None
                     ImageUsageFlagBits::VIDEO_ENCODE_EMPHASIS_MAP_KHR.0,
                     "VIDEO_ENCODE_EMPHASIS_MAP_KHR",
                 ),
-                (
-                    ImageUsageFlagBits::VIDEO_ENCODE_DST_KHR.0,
-                    "VIDEO_ENCODE_DST_KHR",
-                ),
-                (
-                    ImageUsageFlagBits::VIDEO_ENCODE_SRC_KHR.0,
-                    "VIDEO_ENCODE_SRC_KHR",
-                ),
-                (
-                    ImageUsageFlagBits::VIDEO_ENCODE_DPB_KHR.0,
-                    "VIDEO_ENCODE_DPB_KHR",
-                ),
-                (
-                    ImageUsageFlagBits::SAMPLE_WEIGHT_QCOM.0,
-                    "SAMPLE_WEIGHT_QCOM",
-                ),
-                (
-                    ImageUsageFlagBits::SAMPLE_BLOCK_MATCH_QCOM.0,
-                    "SAMPLE_BLOCK_MATCH_QCOM",
-                ),
+                (ImageUsageFlagBits::VIDEO_ENCODE_DST_KHR.0, "VIDEO_ENCODE_DST_KHR"),
+                (ImageUsageFlagBits::VIDEO_ENCODE_SRC_KHR.0, "VIDEO_ENCODE_SRC_KHR"),
+                (ImageUsageFlagBits::VIDEO_ENCODE_DPB_KHR.0, "VIDEO_ENCODE_DPB_KHR"),
+                (ImageUsageFlagBits::SAMPLE_WEIGHT_QCOM.0, "SAMPLE_WEIGHT_QCOM"),
+                (ImageUsageFlagBits::SAMPLE_BLOCK_MATCH_QCOM.0, "SAMPLE_BLOCK_MATCH_QCOM"),
                 (ImageUsageFlagBits::TILE_MEMORY_QCOM.0, "TILE_MEMORY_QCOM"),
                 (ImageUsageFlagBits::HOST_TRANSFER.0, "HOST_TRANSFER"),
             ];
@@ -17208,15 +17616,11 @@ _ => None
                 Self::ATTACHMENT_FEEDBACK_LOOP_EXT => Some("ATTACHMENT_FEEDBACK_LOOP_EXT"),
                 Self::FRAGMENT_DENSITY_MAP_EXT => Some("FRAGMENT_DENSITY_MAP_EXT"),
                 Self::INVOCATION_MASK_HUAWEI => Some("INVOCATION_MASK_HUAWEI"),
-                Self::FRAGMENT_SHADING_RATE_ATTACHMENT_KHR => {
-                    Some("FRAGMENT_SHADING_RATE_ATTACHMENT_KHR")
-                }
+                Self::FRAGMENT_SHADING_RATE_ATTACHMENT_KHR => Some("FRAGMENT_SHADING_RATE_ATTACHMENT_KHR"),
                 Self::VIDEO_DECODE_DST_KHR => Some("VIDEO_DECODE_DST_KHR"),
                 Self::VIDEO_DECODE_SRC_KHR => Some("VIDEO_DECODE_SRC_KHR"),
                 Self::VIDEO_DECODE_DPB_KHR => Some("VIDEO_DECODE_DPB_KHR"),
-                Self::VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_KHR => {
-                    Some("VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_KHR")
-                }
+                Self::VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_KHR => Some("VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_KHR"),
                 Self::VIDEO_ENCODE_EMPHASIS_MAP_KHR => Some("VIDEO_ENCODE_EMPHASIS_MAP_KHR"),
                 Self::VIDEO_ENCODE_DST_KHR => Some("VIDEO_ENCODE_DST_KHR"),
                 Self::VIDEO_ENCODE_SRC_KHR => Some("VIDEO_ENCODE_SRC_KHR"),
@@ -17278,14 +17682,8 @@ _ => None
                     ImageCreateFlagBits::VIDEO_PROFILE_INDEPENDENT_KHR.0,
                     "VIDEO_PROFILE_INDEPENDENT_KHR",
                 ),
-                (
-                    ImageCreateFlagBits::CORNER_SAMPLED_NV.0,
-                    "CORNER_SAMPLED_NV",
-                ),
-                (
-                    ImageCreateFlagBits::_2D_ARRAY_COMPATIBLE.0,
-                    "_2D_ARRAY_COMPATIBLE",
-                ),
+                (ImageCreateFlagBits::CORNER_SAMPLED_NV.0, "CORNER_SAMPLED_NV"),
+                (ImageCreateFlagBits::_2D_ARRAY_COMPATIBLE.0, "_2D_ARRAY_COMPATIBLE"),
                 (
                     ImageCreateFlagBits::SPLIT_INSTANCE_BIND_REGIONS.0,
                     "SPLIT_INSTANCE_BIND_REGIONS",
@@ -17320,8 +17718,7 @@ _ => None
         /// Allows creating image views with cube type from the created image
         pub const CUBE_COMPATIBLE: Self = Self(1 << 4);
         // VK_EXT_descriptor_buffer
-        pub const DESCRIPTOR_BUFFER_CAPTURE_REPLAY_EXT: Self =
-            Self::DESCRIPTOR_HEAP_CAPTURE_REPLAY_EXT;
+        pub const DESCRIPTOR_BUFFER_CAPTURE_REPLAY_EXT: Self = Self::DESCRIPTOR_HEAP_CAPTURE_REPLAY_EXT;
 
         // VK_EXT_descriptor_heap
         pub const DESCRIPTOR_HEAP_CAPTURE_REPLAY_EXT: Self = Self(1 << 16);
@@ -17391,21 +17788,13 @@ _ => None
                 Self::SPARSE_ALIASED => Some("SPARSE_ALIASED"),
                 Self::MUTABLE_FORMAT => Some("MUTABLE_FORMAT"),
                 Self::CUBE_COMPATIBLE => Some("CUBE_COMPATIBLE"),
-                Self::DESCRIPTOR_HEAP_CAPTURE_REPLAY_EXT => {
-                    Some("DESCRIPTOR_HEAP_CAPTURE_REPLAY_EXT")
-                }
+                Self::DESCRIPTOR_HEAP_CAPTURE_REPLAY_EXT => Some("DESCRIPTOR_HEAP_CAPTURE_REPLAY_EXT"),
                 Self::SUBSAMPLED_EXT => Some("SUBSAMPLED_EXT"),
                 Self::FRAGMENT_DENSITY_MAP_OFFSET_EXT => Some("FRAGMENT_DENSITY_MAP_OFFSET_EXT"),
                 Self::_2D_VIEW_COMPATIBLE_EXT => Some("_2D_VIEW_COMPATIBLE_EXT"),
-                Self::MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_EXT => {
-                    Some("MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_EXT")
-                }
-                Self::SAMPLE_LOCATIONS_COMPATIBLE_DEPTH_EXT => {
-                    Some("SAMPLE_LOCATIONS_COMPATIBLE_DEPTH_EXT")
-                }
-                Self::ALIAS_SINGLE_LAYER_DESCRIPTOR_KHR => {
-                    Some("ALIAS_SINGLE_LAYER_DESCRIPTOR_KHR")
-                }
+                Self::MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_EXT => Some("MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_EXT"),
+                Self::SAMPLE_LOCATIONS_COMPATIBLE_DEPTH_EXT => Some("SAMPLE_LOCATIONS_COMPATIBLE_DEPTH_EXT"),
+                Self::ALIAS_SINGLE_LAYER_DESCRIPTOR_KHR => Some("ALIAS_SINGLE_LAYER_DESCRIPTOR_KHR"),
                 Self::VIDEO_PROFILE_INDEPENDENT_KHR => Some("VIDEO_PROFILE_INDEPENDENT_KHR"),
                 Self::CORNER_SAMPLED_NV => Some("CORNER_SAMPLED_NV"),
                 Self::_2D_ARRAY_COMPATIBLE => Some("_2D_ARRAY_COMPATIBLE"),
@@ -17470,13 +17859,9 @@ _ => None
     impl fmt::Debug for ImageViewCreateFlagBits {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             let name = match *self {
-                Self::DESCRIPTOR_BUFFER_CAPTURE_REPLAY_EXT => {
-                    Some("DESCRIPTOR_BUFFER_CAPTURE_REPLAY_EXT")
-                }
+                Self::DESCRIPTOR_BUFFER_CAPTURE_REPLAY_EXT => Some("DESCRIPTOR_BUFFER_CAPTURE_REPLAY_EXT"),
                 Self::FRAGMENT_DENSITY_MAP_DYNAMIC_EXT => Some("FRAGMENT_DENSITY_MAP_DYNAMIC_EXT"),
-                Self::FRAGMENT_DENSITY_MAP_DEFERRED_EXT => {
-                    Some("FRAGMENT_DENSITY_MAP_DEFERRED_EXT")
-                }
+                Self::FRAGMENT_DENSITY_MAP_DEFERRED_EXT => Some("FRAGMENT_DENSITY_MAP_DEFERRED_EXT"),
                 _ => None,
             };
             if let Some(name) = name {
@@ -17496,14 +17881,8 @@ _ => None
     impl fmt::Debug for PipelineCreateFlags {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
-                (
-                    PipelineCreateFlagBits::DISABLE_OPTIMIZATION.0,
-                    "DISABLE_OPTIMIZATION",
-                ),
-                (
-                    PipelineCreateFlagBits::ALLOW_DERIVATIVES.0,
-                    "ALLOW_DERIVATIVES",
-                ),
+                (PipelineCreateFlagBits::DISABLE_OPTIMIZATION.0, "DISABLE_OPTIMIZATION"),
+                (PipelineCreateFlagBits::ALLOW_DERIVATIVES.0, "ALLOW_DERIVATIVES"),
                 (PipelineCreateFlagBits::DERIVATIVE.0, "DERIVATIVE"),
                 (
                     PipelineCreateFlagBits::COLOR_ATTACHMENT_FEEDBACK_LOOP_EXT.0,
@@ -17513,10 +17892,7 @@ _ => None
                     PipelineCreateFlagBits::DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP_EXT.0,
                     "DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP_EXT",
                 ),
-                (
-                    PipelineCreateFlagBits::DESCRIPTOR_BUFFER_EXT.0,
-                    "DESCRIPTOR_BUFFER_EXT",
-                ),
+                (PipelineCreateFlagBits::DESCRIPTOR_BUFFER_EXT.0, "DESCRIPTOR_BUFFER_EXT"),
                 (
                     PipelineCreateFlagBits::RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT_EXT.0,
                     "RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT_EXT",
@@ -17574,19 +17950,13 @@ _ => None
                     PipelineCreateFlagBits::RAY_TRACING_SHADER_GROUP_HANDLE_CAPTURE_REPLAY_KHR.0,
                     "RAY_TRACING_SHADER_GROUP_HANDLE_CAPTURE_REPLAY_KHR",
                 ),
-                (
-                    PipelineCreateFlagBits::INDIRECT_BINDABLE_NV.0,
-                    "INDIRECT_BINDABLE_NV",
-                ),
+                (PipelineCreateFlagBits::INDIRECT_BINDABLE_NV.0, "INDIRECT_BINDABLE_NV"),
                 #[cfg(feature = "provisional")]
                 (
                     PipelineCreateFlagBits::RAY_TRACING_DISPLACEMENT_MICROMAP_NV.0,
                     "RAY_TRACING_DISPLACEMENT_MICROMAP_NV",
                 ),
-                (
-                    PipelineCreateFlagBits::DEFER_COMPILE_NV.0,
-                    "DEFER_COMPILE_NV",
-                ),
+                (PipelineCreateFlagBits::DEFER_COMPILE_NV.0, "DEFER_COMPILE_NV"),
                 (
                     PipelineCreateFlagBits::RAY_TRACING_ALLOW_MOTION_NV.0,
                     "RAY_TRACING_ALLOW_MOTION_NV",
@@ -17604,14 +17974,8 @@ _ => None
                     PipelineCreateFlagBits::EARLY_RETURN_ON_FAILURE.0,
                     "EARLY_RETURN_ON_FAILURE",
                 ),
-                (
-                    PipelineCreateFlagBits::NO_PROTECTED_ACCESS.0,
-                    "NO_PROTECTED_ACCESS",
-                ),
-                (
-                    PipelineCreateFlagBits::PROTECTED_ACCESS_ONLY.0,
-                    "PROTECTED_ACCESS_ONLY",
-                ),
+                (PipelineCreateFlagBits::NO_PROTECTED_ACCESS.0, "NO_PROTECTED_ACCESS"),
+                (PipelineCreateFlagBits::PROTECTED_ACCESS_ONLY.0, "PROTECTED_ACCESS_ONLY"),
             ];
             debug_flags(f, KNOWN, self.0)
         }
@@ -17646,8 +18010,7 @@ _ => None
         pub const RAY_TRACING_OPACITY_MICROMAP_EXT: Self = Self::RAY_TRACING_OPACITY_MICROMAP_KHR;
 
         // VK_EXT_pipeline_creation_cache_control
-        pub const FAIL_ON_PIPELINE_COMPILE_REQUIRED_EXT: Self =
-            Self::FAIL_ON_PIPELINE_COMPILE_REQUIRED;
+        pub const FAIL_ON_PIPELINE_COMPILE_REQUIRED_EXT: Self = Self::FAIL_ON_PIPELINE_COMPILE_REQUIRED;
         pub const EARLY_RETURN_ON_FAILURE_EXT: Self = Self::EARLY_RETURN_ON_FAILURE;
 
         // VK_EXT_pipeline_protected_access
@@ -17714,40 +18077,28 @@ _ => None
                 Self::DISABLE_OPTIMIZATION => Some("DISABLE_OPTIMIZATION"),
                 Self::ALLOW_DERIVATIVES => Some("ALLOW_DERIVATIVES"),
                 Self::DERIVATIVE => Some("DERIVATIVE"),
-                Self::COLOR_ATTACHMENT_FEEDBACK_LOOP_EXT => {
-                    Some("COLOR_ATTACHMENT_FEEDBACK_LOOP_EXT")
-                }
-                Self::DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP_EXT => {
-                    Some("DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP_EXT")
-                }
+                Self::COLOR_ATTACHMENT_FEEDBACK_LOOP_EXT => Some("COLOR_ATTACHMENT_FEEDBACK_LOOP_EXT"),
+                Self::DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP_EXT => Some("DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP_EXT"),
                 Self::DESCRIPTOR_BUFFER_EXT => Some("DESCRIPTOR_BUFFER_EXT"),
                 Self::RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT_EXT => {
                     Some("RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT_EXT")
                 }
                 Self::LINK_TIME_OPTIMIZATION_EXT => Some("LINK_TIME_OPTIMIZATION_EXT"),
-                Self::RETAIN_LINK_TIME_OPTIMIZATION_INFO_EXT => {
-                    Some("RETAIN_LINK_TIME_OPTIMIZATION_INFO_EXT")
-                }
+                Self::RETAIN_LINK_TIME_OPTIMIZATION_INFO_EXT => Some("RETAIN_LINK_TIME_OPTIMIZATION_INFO_EXT"),
                 Self::RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT_KHR => {
                     Some("RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT_KHR")
                 }
                 Self::RAY_TRACING_OPACITY_MICROMAP_KHR => Some("RAY_TRACING_OPACITY_MICROMAP_KHR"),
                 Self::CAPTURE_STATISTICS_KHR => Some("CAPTURE_STATISTICS_KHR"),
-                Self::CAPTURE_INTERNAL_REPRESENTATIONS_KHR => {
-                    Some("CAPTURE_INTERNAL_REPRESENTATIONS_KHR")
-                }
+                Self::CAPTURE_INTERNAL_REPRESENTATIONS_KHR => Some("CAPTURE_INTERNAL_REPRESENTATIONS_KHR"),
                 Self::LIBRARY_KHR => Some("LIBRARY_KHR"),
                 Self::RAY_TRACING_SKIP_TRIANGLES_KHR => Some("RAY_TRACING_SKIP_TRIANGLES_KHR"),
                 Self::RAY_TRACING_SKIP_AABBS_KHR => Some("RAY_TRACING_SKIP_AABBS_KHR"),
-                Self::RAY_TRACING_NO_NULL_ANY_HIT_SHADERS_KHR => {
-                    Some("RAY_TRACING_NO_NULL_ANY_HIT_SHADERS_KHR")
-                }
+                Self::RAY_TRACING_NO_NULL_ANY_HIT_SHADERS_KHR => Some("RAY_TRACING_NO_NULL_ANY_HIT_SHADERS_KHR"),
                 Self::RAY_TRACING_NO_NULL_CLOSEST_HIT_SHADERS_KHR => {
                     Some("RAY_TRACING_NO_NULL_CLOSEST_HIT_SHADERS_KHR")
                 }
-                Self::RAY_TRACING_NO_NULL_MISS_SHADERS_KHR => {
-                    Some("RAY_TRACING_NO_NULL_MISS_SHADERS_KHR")
-                }
+                Self::RAY_TRACING_NO_NULL_MISS_SHADERS_KHR => Some("RAY_TRACING_NO_NULL_MISS_SHADERS_KHR"),
                 Self::RAY_TRACING_NO_NULL_INTERSECTION_SHADERS_KHR => {
                     Some("RAY_TRACING_NO_NULL_INTERSECTION_SHADERS_KHR")
                 }
@@ -17756,16 +18107,12 @@ _ => None
                 }
                 Self::INDIRECT_BINDABLE_NV => Some("INDIRECT_BINDABLE_NV"),
                 #[cfg(feature = "provisional")]
-                Self::RAY_TRACING_DISPLACEMENT_MICROMAP_NV => {
-                    Some("RAY_TRACING_DISPLACEMENT_MICROMAP_NV")
-                }
+                Self::RAY_TRACING_DISPLACEMENT_MICROMAP_NV => Some("RAY_TRACING_DISPLACEMENT_MICROMAP_NV"),
                 Self::DEFER_COMPILE_NV => Some("DEFER_COMPILE_NV"),
                 Self::RAY_TRACING_ALLOW_MOTION_NV => Some("RAY_TRACING_ALLOW_MOTION_NV"),
                 Self::VIEW_INDEX_FROM_DEVICE_INDEX => Some("VIEW_INDEX_FROM_DEVICE_INDEX"),
                 Self::DISPATCH_BASE => Some("DISPATCH_BASE"),
-                Self::FAIL_ON_PIPELINE_COMPILE_REQUIRED => {
-                    Some("FAIL_ON_PIPELINE_COMPILE_REQUIRED")
-                }
+                Self::FAIL_ON_PIPELINE_COMPILE_REQUIRED => Some("FAIL_ON_PIPELINE_COMPILE_REQUIRED"),
                 Self::EARLY_RETURN_ON_FAILURE => Some("EARLY_RETURN_ON_FAILURE"),
                 Self::NO_PROTECTED_ACCESS => Some("NO_PROTECTED_ACCESS"),
                 Self::PROTECTED_ACCESS_ONLY => Some("PROTECTED_ACCESS_ONLY"),
@@ -17888,32 +18235,83 @@ _ => None
                 (FormatFeatureFlagBits::STORAGE_IMAGE_ATOMIC.0, "STORAGE_IMAGE_ATOMIC"),
                 (FormatFeatureFlagBits::UNIFORM_TEXEL_BUFFER.0, "UNIFORM_TEXEL_BUFFER"),
                 (FormatFeatureFlagBits::STORAGE_TEXEL_BUFFER.0, "STORAGE_TEXEL_BUFFER"),
-                (FormatFeatureFlagBits::STORAGE_TEXEL_BUFFER_ATOMIC.0, "STORAGE_TEXEL_BUFFER_ATOMIC"),
+                (
+                    FormatFeatureFlagBits::STORAGE_TEXEL_BUFFER_ATOMIC.0,
+                    "STORAGE_TEXEL_BUFFER_ATOMIC",
+                ),
                 (FormatFeatureFlagBits::VERTEX_BUFFER.0, "VERTEX_BUFFER"),
                 (FormatFeatureFlagBits::COLOR_ATTACHMENT.0, "COLOR_ATTACHMENT"),
-                (FormatFeatureFlagBits::COLOR_ATTACHMENT_BLEND.0, "COLOR_ATTACHMENT_BLEND"),
-                (FormatFeatureFlagBits::DEPTH_STENCIL_ATTACHMENT.0, "DEPTH_STENCIL_ATTACHMENT"),
+                (
+                    FormatFeatureFlagBits::COLOR_ATTACHMENT_BLEND.0,
+                    "COLOR_ATTACHMENT_BLEND",
+                ),
+                (
+                    FormatFeatureFlagBits::DEPTH_STENCIL_ATTACHMENT.0,
+                    "DEPTH_STENCIL_ATTACHMENT",
+                ),
                 (FormatFeatureFlagBits::BLIT_SRC.0, "BLIT_SRC"),
                 (FormatFeatureFlagBits::BLIT_DST.0, "BLIT_DST"),
-                (FormatFeatureFlagBits::SAMPLED_IMAGE_FILTER_LINEAR.0, "SAMPLED_IMAGE_FILTER_LINEAR"),
-                (FormatFeatureFlagBits::SAMPLED_IMAGE_FILTER_CUBIC_EXT.0, "SAMPLED_IMAGE_FILTER_CUBIC_EXT"),
-                (FormatFeatureFlagBits::FRAGMENT_DENSITY_MAP_EXT.0, "FRAGMENT_DENSITY_MAP_EXT"),
-                (FormatFeatureFlagBits::ACCELERATION_STRUCTURE_VERTEX_BUFFER_KHR.0, "ACCELERATION_STRUCTURE_VERTEX_BUFFER_KHR"),
-                (FormatFeatureFlagBits::FRAGMENT_SHADING_RATE_ATTACHMENT_KHR.0, "FRAGMENT_SHADING_RATE_ATTACHMENT_KHR"),
-                (FormatFeatureFlagBits::VIDEO_DECODE_OUTPUT_KHR.0, "VIDEO_DECODE_OUTPUT_KHR"),
+                (
+                    FormatFeatureFlagBits::SAMPLED_IMAGE_FILTER_LINEAR.0,
+                    "SAMPLED_IMAGE_FILTER_LINEAR",
+                ),
+                (
+                    FormatFeatureFlagBits::SAMPLED_IMAGE_FILTER_CUBIC_EXT.0,
+                    "SAMPLED_IMAGE_FILTER_CUBIC_EXT",
+                ),
+                (
+                    FormatFeatureFlagBits::FRAGMENT_DENSITY_MAP_EXT.0,
+                    "FRAGMENT_DENSITY_MAP_EXT",
+                ),
+                (
+                    FormatFeatureFlagBits::ACCELERATION_STRUCTURE_VERTEX_BUFFER_KHR.0,
+                    "ACCELERATION_STRUCTURE_VERTEX_BUFFER_KHR",
+                ),
+                (
+                    FormatFeatureFlagBits::FRAGMENT_SHADING_RATE_ATTACHMENT_KHR.0,
+                    "FRAGMENT_SHADING_RATE_ATTACHMENT_KHR",
+                ),
+                (
+                    FormatFeatureFlagBits::VIDEO_DECODE_OUTPUT_KHR.0,
+                    "VIDEO_DECODE_OUTPUT_KHR",
+                ),
                 (FormatFeatureFlagBits::VIDEO_DECODE_DPB_KHR.0, "VIDEO_DECODE_DPB_KHR"),
-                (FormatFeatureFlagBits::VIDEO_ENCODE_INPUT_KHR.0, "VIDEO_ENCODE_INPUT_KHR"),
+                (
+                    FormatFeatureFlagBits::VIDEO_ENCODE_INPUT_KHR.0,
+                    "VIDEO_ENCODE_INPUT_KHR",
+                ),
                 (FormatFeatureFlagBits::VIDEO_ENCODE_DPB_KHR.0, "VIDEO_ENCODE_DPB_KHR"),
                 (FormatFeatureFlagBits::TRANSFER_SRC.0, "TRANSFER_SRC"),
                 (FormatFeatureFlagBits::TRANSFER_DST.0, "TRANSFER_DST"),
-                (FormatFeatureFlagBits::MIDPOINT_CHROMA_SAMPLES.0, "MIDPOINT_CHROMA_SAMPLES"),
-                (FormatFeatureFlagBits::SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER.0, "SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER"),
-                (FormatFeatureFlagBits::SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER.0, "SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER"),
-                (FormatFeatureFlagBits::SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT.0, "SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT"),
-                (FormatFeatureFlagBits::SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE.0, "SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE"),
+                (
+                    FormatFeatureFlagBits::MIDPOINT_CHROMA_SAMPLES.0,
+                    "MIDPOINT_CHROMA_SAMPLES",
+                ),
+                (
+                    FormatFeatureFlagBits::SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER.0,
+                    "SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER",
+                ),
+                (
+                    FormatFeatureFlagBits::SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER.0,
+                    "SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER",
+                ),
+                (
+                    FormatFeatureFlagBits::SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT.0,
+                    "SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT",
+                ),
+                (
+                    FormatFeatureFlagBits::SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE.0,
+                    "SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE",
+                ),
                 (FormatFeatureFlagBits::DISJOINT.0, "DISJOINT"),
-                (FormatFeatureFlagBits::COSITED_CHROMA_SAMPLES.0, "COSITED_CHROMA_SAMPLES"),
-                (FormatFeatureFlagBits::SAMPLED_IMAGE_FILTER_MINMAX.0, "SAMPLED_IMAGE_FILTER_MINMAX"),
+                (
+                    FormatFeatureFlagBits::COSITED_CHROMA_SAMPLES.0,
+                    "COSITED_CHROMA_SAMPLES",
+                ),
+                (
+                    FormatFeatureFlagBits::SAMPLED_IMAGE_FILTER_MINMAX.0,
+                    "SAMPLED_IMAGE_FILTER_MINMAX",
+                ),
             ];
             debug_flags(f, KNOWN, self.0)
         }
@@ -17981,8 +18379,8 @@ _ => None
             Self::SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER;
         pub const SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_KHR: Self =
             Self::SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT;
-        pub const SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE_KHR:
-            Self = Self::SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE;
+        pub const SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE_KHR: Self =
+            Self::SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE;
         pub const DISJOINT_KHR: Self = Self::DISJOINT;
         pub const COSITED_CHROMA_SAMPLES_KHR: Self = Self::COSITED_CHROMA_SAMPLES;
 
@@ -18004,12 +18402,9 @@ _ => None
         /// Format can be used with linear filtering whilst color conversion is enabled
         pub const SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER: Self = Self(1 << 18);
         /// Format can have different chroma, min and mag filters
-        pub const SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER: Self =
-            Self(1 << 19);
-        pub const SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT: Self =
-            Self(1 << 20);
-        pub const SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE: Self =
-            Self(1 << 21);
+        pub const SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER: Self = Self(1 << 19);
+        pub const SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT: Self = Self(1 << 20);
+        pub const SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE: Self = Self(1 << 21);
         /// Format supports disjoint planes
         pub const DISJOINT: Self = Self(1 << 22);
         /// Format can have cosited rather than midpoint chroma samples
@@ -18038,12 +18433,8 @@ _ => None
                 Self::SAMPLED_IMAGE_FILTER_LINEAR => Some("SAMPLED_IMAGE_FILTER_LINEAR"),
                 Self::SAMPLED_IMAGE_FILTER_CUBIC_EXT => Some("SAMPLED_IMAGE_FILTER_CUBIC_EXT"),
                 Self::FRAGMENT_DENSITY_MAP_EXT => Some("FRAGMENT_DENSITY_MAP_EXT"),
-                Self::ACCELERATION_STRUCTURE_VERTEX_BUFFER_KHR => {
-                    Some("ACCELERATION_STRUCTURE_VERTEX_BUFFER_KHR")
-                }
-                Self::FRAGMENT_SHADING_RATE_ATTACHMENT_KHR => {
-                    Some("FRAGMENT_SHADING_RATE_ATTACHMENT_KHR")
-                }
+                Self::ACCELERATION_STRUCTURE_VERTEX_BUFFER_KHR => Some("ACCELERATION_STRUCTURE_VERTEX_BUFFER_KHR"),
+                Self::FRAGMENT_SHADING_RATE_ATTACHMENT_KHR => Some("FRAGMENT_SHADING_RATE_ATTACHMENT_KHR"),
                 Self::VIDEO_DECODE_OUTPUT_KHR => Some("VIDEO_DECODE_OUTPUT_KHR"),
                 Self::VIDEO_DECODE_DPB_KHR => Some("VIDEO_DECODE_DPB_KHR"),
                 Self::VIDEO_ENCODE_INPUT_KHR => Some("VIDEO_ENCODE_INPUT_KHR"),
@@ -18124,10 +18515,7 @@ _ => None
             const KNOWN: &[(Flags, &str)] = &[
                 (QueryResultFlagBits::_64.0, "_64"),
                 (QueryResultFlagBits::WAIT.0, "WAIT"),
-                (
-                    QueryResultFlagBits::WITH_AVAILABILITY.0,
-                    "WITH_AVAILABILITY",
-                ),
+                (QueryResultFlagBits::WITH_AVAILABILITY.0, "WITH_AVAILABILITY"),
                 (QueryResultFlagBits::PARTIAL.0, "PARTIAL"),
                 (QueryResultFlagBits::WITH_STATUS_KHR.0, "WITH_STATUS_KHR"),
             ];
@@ -18282,10 +18670,7 @@ _ => None
 
     impl fmt::Debug for CommandPoolResetFlags {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-            const KNOWN: &[(Flags, &str)] = &[(
-                CommandPoolResetFlagBits::RELEASE_RESOURCES.0,
-                "RELEASE_RESOURCES",
-            )];
+            const KNOWN: &[(Flags, &str)] = &[(CommandPoolResetFlagBits::RELEASE_RESOURCES.0, "RELEASE_RESOURCES")];
             debug_flags(f, KNOWN, self.0)
         }
     }
@@ -18322,10 +18707,7 @@ _ => None
 
     impl fmt::Debug for CommandBufferResetFlags {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-            const KNOWN: &[(Flags, &str)] = &[(
-                CommandBufferResetFlagBits::RELEASE_RESOURCES.0,
-                "RELEASE_RESOURCES",
-            )];
+            const KNOWN: &[(Flags, &str)] = &[(CommandBufferResetFlagBits::RELEASE_RESOURCES.0, "RELEASE_RESOURCES")];
             debug_flags(f, KNOWN, self.0)
         }
     }
@@ -18363,18 +18745,12 @@ _ => None
     impl fmt::Debug for CommandBufferUsageFlags {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
-                (
-                    CommandBufferUsageFlagBits::ONE_TIME_SUBMIT.0,
-                    "ONE_TIME_SUBMIT",
-                ),
+                (CommandBufferUsageFlagBits::ONE_TIME_SUBMIT.0, "ONE_TIME_SUBMIT"),
                 (
                     CommandBufferUsageFlagBits::RENDER_PASS_CONTINUE.0,
                     "RENDER_PASS_CONTINUE",
                 ),
-                (
-                    CommandBufferUsageFlagBits::SIMULTANEOUS_USE.0,
-                    "SIMULTANEOUS_USE",
-                ),
+                (CommandBufferUsageFlagBits::SIMULTANEOUS_USE.0, "SIMULTANEOUS_USE"),
             ];
             debug_flags(f, KNOWN, self.0)
         }
@@ -18412,11 +18788,7 @@ _ => None
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct QueryPipelineStatisticFlags(Flags);
-    vk_bitflags_wrapped!(
-        QueryPipelineStatisticFlags,
-        Flags,
-        QueryPipelineStatisticFlagBits
-    );
+    vk_bitflags_wrapped!(QueryPipelineStatisticFlags, Flags, QueryPipelineStatisticFlagBits);
 
     impl fmt::Debug for QueryPipelineStatisticFlags {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -18518,18 +18890,12 @@ _ => None
                 Self::CLIPPING_INVOCATIONS => Some("CLIPPING_INVOCATIONS"),
                 Self::CLIPPING_PRIMITIVES => Some("CLIPPING_PRIMITIVES"),
                 Self::FRAGMENT_SHADER_INVOCATIONS => Some("FRAGMENT_SHADER_INVOCATIONS"),
-                Self::TESSELLATION_CONTROL_SHADER_PATCHES => {
-                    Some("TESSELLATION_CONTROL_SHADER_PATCHES")
-                }
-                Self::TESSELLATION_EVALUATION_SHADER_INVOCATIONS => {
-                    Some("TESSELLATION_EVALUATION_SHADER_INVOCATIONS")
-                }
+                Self::TESSELLATION_CONTROL_SHADER_PATCHES => Some("TESSELLATION_CONTROL_SHADER_PATCHES"),
+                Self::TESSELLATION_EVALUATION_SHADER_INVOCATIONS => Some("TESSELLATION_EVALUATION_SHADER_INVOCATIONS"),
                 Self::COMPUTE_SHADER_INVOCATIONS => Some("COMPUTE_SHADER_INVOCATIONS"),
                 Self::TASK_SHADER_INVOCATIONS_EXT => Some("TASK_SHADER_INVOCATIONS_EXT"),
                 Self::MESH_SHADER_INVOCATIONS_EXT => Some("MESH_SHADER_INVOCATIONS_EXT"),
-                Self::CLUSTER_CULLING_SHADER_INVOCATIONS_HUAWEI => {
-                    Some("CLUSTER_CULLING_SHADER_INVOCATIONS_HUAWEI")
-                }
+                Self::CLUSTER_CULLING_SHADER_INVOCATIONS_HUAWEI => Some("CLUSTER_CULLING_SHADER_INVOCATIONS_HUAWEI"),
                 _ => None,
             };
             if let Some(name) = name {
@@ -18595,22 +18961,10 @@ _ => None
                 (ImageAspectFlagBits::DEPTH.0, "DEPTH"),
                 (ImageAspectFlagBits::STENCIL.0, "STENCIL"),
                 (ImageAspectFlagBits::METADATA.0, "METADATA"),
-                (
-                    ImageAspectFlagBits::MEMORY_PLANE_0_EXT.0,
-                    "MEMORY_PLANE_0_EXT",
-                ),
-                (
-                    ImageAspectFlagBits::MEMORY_PLANE_1_EXT.0,
-                    "MEMORY_PLANE_1_EXT",
-                ),
-                (
-                    ImageAspectFlagBits::MEMORY_PLANE_2_EXT.0,
-                    "MEMORY_PLANE_2_EXT",
-                ),
-                (
-                    ImageAspectFlagBits::MEMORY_PLANE_3_EXT.0,
-                    "MEMORY_PLANE_3_EXT",
-                ),
+                (ImageAspectFlagBits::MEMORY_PLANE_0_EXT.0, "MEMORY_PLANE_0_EXT"),
+                (ImageAspectFlagBits::MEMORY_PLANE_1_EXT.0, "MEMORY_PLANE_1_EXT"),
+                (ImageAspectFlagBits::MEMORY_PLANE_2_EXT.0, "MEMORY_PLANE_2_EXT"),
+                (ImageAspectFlagBits::MEMORY_PLANE_3_EXT.0, "MEMORY_PLANE_3_EXT"),
                 (ImageAspectFlagBits::PLANE_0.0, "PLANE_0"),
                 (ImageAspectFlagBits::PLANE_1.0, "PLANE_1"),
                 (ImageAspectFlagBits::PLANE_2.0, "PLANE_2"),
@@ -18716,14 +19070,8 @@ _ => None
     impl fmt::Debug for SparseImageFormatFlags {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
-                (
-                    SparseImageFormatFlagBits::SINGLE_MIPTAIL.0,
-                    "SINGLE_MIPTAIL",
-                ),
-                (
-                    SparseImageFormatFlagBits::ALIGNED_MIP_SIZE.0,
-                    "ALIGNED_MIP_SIZE",
-                ),
+                (SparseImageFormatFlagBits::SINGLE_MIPTAIL.0, "SINGLE_MIPTAIL"),
+                (SparseImageFormatFlagBits::ALIGNED_MIP_SIZE.0, "ALIGNED_MIP_SIZE"),
                 (
                     SparseImageFormatFlagBits::NONSTANDARD_BLOCK_SIZE.0,
                     "NONSTANDARD_BLOCK_SIZE",
@@ -18772,14 +19120,8 @@ _ => None
     impl fmt::Debug for SubpassDescriptionFlags {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
-                (
-                    SubpassDescriptionFlagBits::FRAGMENT_REGION_EXT.0,
-                    "FRAGMENT_REGION_EXT",
-                ),
-                (
-                    SubpassDescriptionFlagBits::CUSTOM_RESOLVE_EXT.0,
-                    "CUSTOM_RESOLVE_EXT",
-                ),
+                (SubpassDescriptionFlagBits::FRAGMENT_REGION_EXT.0, "FRAGMENT_REGION_EXT"),
+                (SubpassDescriptionFlagBits::CUSTOM_RESOLVE_EXT.0, "CUSTOM_RESOLVE_EXT"),
                 (
                     SubpassDescriptionFlagBits::ENABLE_LEGACY_DITHERING_EXT.0,
                     "ENABLE_LEGACY_DITHERING_EXT",
@@ -18907,14 +19249,8 @@ _ => None
                 ),
                 (PipelineStageFlagBits::GEOMETRY_SHADER.0, "GEOMETRY_SHADER"),
                 (PipelineStageFlagBits::FRAGMENT_SHADER.0, "FRAGMENT_SHADER"),
-                (
-                    PipelineStageFlagBits::EARLY_FRAGMENT_TESTS.0,
-                    "EARLY_FRAGMENT_TESTS",
-                ),
-                (
-                    PipelineStageFlagBits::LATE_FRAGMENT_TESTS.0,
-                    "LATE_FRAGMENT_TESTS",
-                ),
+                (PipelineStageFlagBits::EARLY_FRAGMENT_TESTS.0, "EARLY_FRAGMENT_TESTS"),
+                (PipelineStageFlagBits::LATE_FRAGMENT_TESTS.0, "LATE_FRAGMENT_TESTS"),
                 (
                     PipelineStageFlagBits::COLOR_ATTACHMENT_OUTPUT.0,
                     "COLOR_ATTACHMENT_OUTPUT",
@@ -19068,9 +19404,7 @@ _ => None
                 Self::MESH_SHADER_EXT => Some("MESH_SHADER_EXT"),
                 Self::TRANSFORM_FEEDBACK_EXT => Some("TRANSFORM_FEEDBACK_EXT"),
                 Self::ACCELERATION_STRUCTURE_BUILD_KHR => Some("ACCELERATION_STRUCTURE_BUILD_KHR"),
-                Self::FRAGMENT_SHADING_RATE_ATTACHMENT_KHR => {
-                    Some("FRAGMENT_SHADING_RATE_ATTACHMENT_KHR")
-                }
+                Self::FRAGMENT_SHADING_RATE_ATTACHMENT_KHR => Some("FRAGMENT_SHADING_RATE_ATTACHMENT_KHR"),
                 Self::RAY_TRACING_SHADER_KHR => Some("RAY_TRACING_SHADER_KHR"),
                 _ => None,
             };
@@ -19149,11 +19483,7 @@ _ => None
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct AttachmentDescriptionFlags(Flags);
-    vk_bitflags_wrapped!(
-        AttachmentDescriptionFlags,
-        Flags,
-        AttachmentDescriptionFlagBits
-    );
+    vk_bitflags_wrapped!(AttachmentDescriptionFlags, Flags, AttachmentDescriptionFlagBits);
 
     impl fmt::Debug for AttachmentDescriptionFlags {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -19189,12 +19519,8 @@ _ => None
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             let name = match *self {
                 Self::MAY_ALIAS => Some("MAY_ALIAS"),
-                Self::RESOLVE_SKIP_TRANSFER_FUNCTION_KHR => {
-                    Some("RESOLVE_SKIP_TRANSFER_FUNCTION_KHR")
-                }
-                Self::RESOLVE_ENABLE_TRANSFER_FUNCTION_KHR => {
-                    Some("RESOLVE_ENABLE_TRANSFER_FUNCTION_KHR")
-                }
+                Self::RESOLVE_SKIP_TRANSFER_FUNCTION_KHR => Some("RESOLVE_SKIP_TRANSFER_FUNCTION_KHR"),
+                Self::RESOLVE_ENABLE_TRANSFER_FUNCTION_KHR => Some("RESOLVE_ENABLE_TRANSFER_FUNCTION_KHR"),
                 _ => None,
             };
             if let Some(name) = name {
@@ -19266,10 +19592,7 @@ _ => None
 
     impl fmt::Debug for CullModeFlags {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-            const KNOWN: &[(Flags, &str)] = &[
-                (CullModeFlagBits::FRONT.0, "FRONT"),
-                (CullModeFlagBits::BACK.0, "BACK"),
-            ];
+            const KNOWN: &[(Flags, &str)] = &[(CullModeFlagBits::FRONT.0, "FRONT"), (CullModeFlagBits::BACK.0, "BACK")];
             debug_flags(f, KNOWN, self.0)
         }
     }
@@ -19303,11 +19626,7 @@ _ => None
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct DescriptorPoolCreateFlags(Flags);
-    vk_bitflags_wrapped!(
-        DescriptorPoolCreateFlags,
-        Flags,
-        DescriptorPoolCreateFlagBits
-    );
+    vk_bitflags_wrapped!(DescriptorPoolCreateFlags, Flags, DescriptorPoolCreateFlagBits);
 
     impl fmt::Debug for DescriptorPoolCreateFlags {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -19316,10 +19635,7 @@ _ => None
                     DescriptorPoolCreateFlagBits::FREE_DESCRIPTOR_SET.0,
                     "FREE_DESCRIPTOR_SET",
                 ),
-                (
-                    DescriptorPoolCreateFlagBits::HOST_ONLY_EXT.0,
-                    "HOST_ONLY_EXT",
-                ),
+                (DescriptorPoolCreateFlagBits::HOST_ONLY_EXT.0, "HOST_ONLY_EXT"),
                 (
                     DescriptorPoolCreateFlagBits::ALLOW_OVERALLOCATION_SETS_NV.0,
                     "ALLOW_OVERALLOCATION_SETS_NV",
@@ -19328,10 +19644,7 @@ _ => None
                     DescriptorPoolCreateFlagBits::ALLOW_OVERALLOCATION_POOLS_NV.0,
                     "ALLOW_OVERALLOCATION_POOLS_NV",
                 ),
-                (
-                    DescriptorPoolCreateFlagBits::UPDATE_AFTER_BIND.0,
-                    "UPDATE_AFTER_BIND",
-                ),
+                (DescriptorPoolCreateFlagBits::UPDATE_AFTER_BIND.0, "UPDATE_AFTER_BIND"),
             ];
             debug_flags(f, KNOWN, self.0)
         }
@@ -19407,10 +19720,7 @@ _ => None
                     DependencyFlagBits::QUEUE_FAMILY_OWNERSHIP_TRANSFER_USE_ALL_STAGES_KHR.0,
                     "QUEUE_FAMILY_OWNERSHIP_TRANSFER_USE_ALL_STAGES_KHR",
                 ),
-                (
-                    DependencyFlagBits::ASYMMETRIC_EVENT_KHR.0,
-                    "ASYMMETRIC_EVENT_KHR",
-                ),
+                (DependencyFlagBits::ASYMMETRIC_EVENT_KHR.0, "ASYMMETRIC_EVENT_KHR"),
                 (DependencyFlagBits::VIEW_LOCAL.0, "VIEW_LOCAL"),
                 (DependencyFlagBits::DEVICE_GROUP.0, "DEVICE_GROUP"),
             ];
@@ -19499,8 +19809,7 @@ _ => None
         allocation_scope: SystemAllocationScope,
     ) -> *mut c_void;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/PFN_vkFreeFunction.html>
-    pub type PFN_vkFreeFunction =
-        unsafe extern "system" fn(p_user_data: *mut c_void, p_memory: *mut c_void);
+    pub type PFN_vkFreeFunction = unsafe extern "system" fn(p_user_data: *mut c_void, p_memory: *mut c_void);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/PFN_vkVoidFunction.html>
     pub type PFN_vkVoidFunction = unsafe extern "system" fn();
 
@@ -19526,10 +19835,8 @@ _ => None
     pub type PFN_vkGetInstanceProcAddr =
         unsafe extern "system" fn(instance: Instance, p_name: *const c_char) -> PFN_vkVoidFunction;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceProperties.html>
-    pub type PFN_vkGetPhysicalDeviceProperties = unsafe extern "system" fn(
-        physical_device: PhysicalDevice,
-        p_properties: *mut PhysicalDeviceProperties,
-    );
+    pub type PFN_vkGetPhysicalDeviceProperties =
+        unsafe extern "system" fn(physical_device: PhysicalDevice, p_properties: *mut PhysicalDeviceProperties);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceQueueFamilyProperties.html>
     pub type PFN_vkGetPhysicalDeviceQueueFamilyProperties = unsafe extern "system" fn(
         physical_device: PhysicalDevice,
@@ -19542,10 +19849,8 @@ _ => None
         p_memory_properties: *mut PhysicalDeviceMemoryProperties,
     );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceFeatures.html>
-    pub type PFN_vkGetPhysicalDeviceFeatures = unsafe extern "system" fn(
-        physical_device: PhysicalDevice,
-        p_features: *mut PhysicalDeviceFeatures,
-    );
+    pub type PFN_vkGetPhysicalDeviceFeatures =
+        unsafe extern "system" fn(physical_device: PhysicalDevice, p_features: *mut PhysicalDeviceFeatures);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceFormatProperties.html>
     pub type PFN_vkGetPhysicalDeviceFormatProperties = unsafe extern "system" fn(
         physical_device: PhysicalDevice,
@@ -19561,8 +19866,7 @@ _ => None
         usage: ImageUsageFlags,
         flags: ImageCreateFlags,
         p_image_format_properties: *mut ImageFormatProperties,
-    )
-        -> vk::Result;
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCreateDevice.html>
     pub type PFN_vkCreateDevice = unsafe extern "system" fn(
         physical_device: PhysicalDevice,
@@ -19574,17 +19878,14 @@ _ => None
     pub type PFN_vkDestroyDevice =
         unsafe extern "system" fn(device: Device, p_allocator: *const AllocationCallbacks<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkEnumerateInstanceLayerProperties.html>
-    pub type PFN_vkEnumerateInstanceLayerProperties = unsafe extern "system" fn(
-        p_property_count: *mut u32,
-        p_properties: *mut LayerProperties,
-    ) -> vk::Result;
+    pub type PFN_vkEnumerateInstanceLayerProperties =
+        unsafe extern "system" fn(p_property_count: *mut u32, p_properties: *mut LayerProperties) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkEnumerateInstanceExtensionProperties.html>
     pub type PFN_vkEnumerateInstanceExtensionProperties = unsafe extern "system" fn(
         p_layer_name: *const c_char,
         p_property_count: *mut u32,
         p_properties: *mut ExtensionProperties,
-    )
-        -> vk::Result;
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkEnumerateDeviceLayerProperties.html>
     pub type PFN_vkEnumerateDeviceLayerProperties = unsafe extern "system" fn(
         physical_device: PhysicalDevice,
@@ -19597,15 +19898,10 @@ _ => None
         p_layer_name: *const c_char,
         p_property_count: *mut u32,
         p_properties: *mut ExtensionProperties,
-    )
-        -> vk::Result;
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetDeviceQueue.html>
-    pub type PFN_vkGetDeviceQueue = unsafe extern "system" fn(
-        device: Device,
-        queue_family_index: u32,
-        queue_index: u32,
-        p_queue: *mut Queue,
-    );
+    pub type PFN_vkGetDeviceQueue =
+        unsafe extern "system" fn(device: Device, queue_family_index: u32, queue_index: u32, p_queue: *mut Queue);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkQueueSubmit.html>
     pub type PFN_vkQueueSubmit = unsafe extern "system" fn(
         queue: Queue,
@@ -19625,11 +19921,8 @@ _ => None
         p_memory: *mut DeviceMemory,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkFreeMemory.html>
-    pub type PFN_vkFreeMemory = unsafe extern "system" fn(
-        device: Device,
-        memory: DeviceMemory,
-        p_allocator: *const AllocationCallbacks<'_>,
-    );
+    pub type PFN_vkFreeMemory =
+        unsafe extern "system" fn(device: Device, memory: DeviceMemory, p_allocator: *const AllocationCallbacks<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkMapMemory.html>
     pub type PFN_vkMapMemory = unsafe extern "system" fn(
         device: Device,
@@ -19654,17 +19947,11 @@ _ => None
         p_memory_ranges: *const MappedMemoryRange<'_>,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetDeviceMemoryCommitment.html>
-    pub type PFN_vkGetDeviceMemoryCommitment = unsafe extern "system" fn(
-        device: Device,
-        memory: DeviceMemory,
-        p_committed_memory_in_bytes: *mut DeviceSize,
-    );
+    pub type PFN_vkGetDeviceMemoryCommitment =
+        unsafe extern "system" fn(device: Device, memory: DeviceMemory, p_committed_memory_in_bytes: *mut DeviceSize);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetBufferMemoryRequirements.html>
-    pub type PFN_vkGetBufferMemoryRequirements = unsafe extern "system" fn(
-        device: Device,
-        buffer: Buffer,
-        p_memory_requirements: *mut MemoryRequirements,
-    );
+    pub type PFN_vkGetBufferMemoryRequirements =
+        unsafe extern "system" fn(device: Device, buffer: Buffer, p_memory_requirements: *mut MemoryRequirements);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkBindBufferMemory.html>
     pub type PFN_vkBindBufferMemory = unsafe extern "system" fn(
         device: Device,
@@ -19673,11 +19960,8 @@ _ => None
         memory_offset: DeviceSize,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetImageMemoryRequirements.html>
-    pub type PFN_vkGetImageMemoryRequirements = unsafe extern "system" fn(
-        device: Device,
-        image: Image,
-        p_memory_requirements: *mut MemoryRequirements,
-    );
+    pub type PFN_vkGetImageMemoryRequirements =
+        unsafe extern "system" fn(device: Device, image: Image, p_memory_requirements: *mut MemoryRequirements);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkBindImageMemory.html>
     pub type PFN_vkBindImageMemory = unsafe extern "system" fn(
         device: Device,
@@ -19718,20 +20002,13 @@ _ => None
         p_fence: *mut Fence,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkDestroyFence.html>
-    pub type PFN_vkDestroyFence = unsafe extern "system" fn(
-        device: Device,
-        fence: Fence,
-        p_allocator: *const AllocationCallbacks<'_>,
-    );
+    pub type PFN_vkDestroyFence =
+        unsafe extern "system" fn(device: Device, fence: Fence, p_allocator: *const AllocationCallbacks<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkResetFences.html>
-    pub type PFN_vkResetFences = unsafe extern "system" fn(
-        device: Device,
-        fence_count: u32,
-        p_fences: *const Fence,
-    ) -> vk::Result;
+    pub type PFN_vkResetFences =
+        unsafe extern "system" fn(device: Device, fence_count: u32, p_fences: *const Fence) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetFenceStatus.html>
-    pub type PFN_vkGetFenceStatus =
-        unsafe extern "system" fn(device: Device, fence: Fence) -> vk::Result;
+    pub type PFN_vkGetFenceStatus = unsafe extern "system" fn(device: Device, fence: Fence) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkWaitForFences.html>
     pub type PFN_vkWaitForFences = unsafe extern "system" fn(
         device: Device,
@@ -19748,11 +20025,8 @@ _ => None
         p_semaphore: *mut Semaphore,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkDestroySemaphore.html>
-    pub type PFN_vkDestroySemaphore = unsafe extern "system" fn(
-        device: Device,
-        semaphore: Semaphore,
-        p_allocator: *const AllocationCallbacks<'_>,
-    );
+    pub type PFN_vkDestroySemaphore =
+        unsafe extern "system" fn(device: Device, semaphore: Semaphore, p_allocator: *const AllocationCallbacks<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCreateEvent.html>
     pub type PFN_vkCreateEvent = unsafe extern "system" fn(
         device: Device,
@@ -19761,19 +20035,14 @@ _ => None
         p_event: *mut Event,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkDestroyEvent.html>
-    pub type PFN_vkDestroyEvent = unsafe extern "system" fn(
-        device: Device,
-        event: Event,
-        p_allocator: *const AllocationCallbacks<'_>,
-    );
+    pub type PFN_vkDestroyEvent =
+        unsafe extern "system" fn(device: Device, event: Event, p_allocator: *const AllocationCallbacks<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetEventStatus.html>
-    pub type PFN_vkGetEventStatus =
-        unsafe extern "system" fn(device: Device, event: Event) -> vk::Result;
+    pub type PFN_vkGetEventStatus = unsafe extern "system" fn(device: Device, event: Event) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkSetEvent.html>
     pub type PFN_vkSetEvent = unsafe extern "system" fn(device: Device, event: Event) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkResetEvent.html>
-    pub type PFN_vkResetEvent =
-        unsafe extern "system" fn(device: Device, event: Event) -> vk::Result;
+    pub type PFN_vkResetEvent = unsafe extern "system" fn(device: Device, event: Event) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCreateQueryPool.html>
     pub type PFN_vkCreateQueryPool = unsafe extern "system" fn(
         device: Device,
@@ -19782,11 +20051,8 @@ _ => None
         p_query_pool: *mut QueryPool,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkDestroyQueryPool.html>
-    pub type PFN_vkDestroyQueryPool = unsafe extern "system" fn(
-        device: Device,
-        query_pool: QueryPool,
-        p_allocator: *const AllocationCallbacks<'_>,
-    );
+    pub type PFN_vkDestroyQueryPool =
+        unsafe extern "system" fn(device: Device, query_pool: QueryPool, p_allocator: *const AllocationCallbacks<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetQueryPoolResults.html>
     pub type PFN_vkGetQueryPoolResults = unsafe extern "system" fn(
         device: Device,
@@ -19806,11 +20072,8 @@ _ => None
         p_buffer: *mut Buffer,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkDestroyBuffer.html>
-    pub type PFN_vkDestroyBuffer = unsafe extern "system" fn(
-        device: Device,
-        buffer: Buffer,
-        p_allocator: *const AllocationCallbacks<'_>,
-    );
+    pub type PFN_vkDestroyBuffer =
+        unsafe extern "system" fn(device: Device, buffer: Buffer, p_allocator: *const AllocationCallbacks<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCreateBufferView.html>
     pub type PFN_vkCreateBufferView = unsafe extern "system" fn(
         device: Device,
@@ -19819,11 +20082,8 @@ _ => None
         p_view: *mut BufferView,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkDestroyBufferView.html>
-    pub type PFN_vkDestroyBufferView = unsafe extern "system" fn(
-        device: Device,
-        buffer_view: BufferView,
-        p_allocator: *const AllocationCallbacks<'_>,
-    );
+    pub type PFN_vkDestroyBufferView =
+        unsafe extern "system" fn(device: Device, buffer_view: BufferView, p_allocator: *const AllocationCallbacks<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCreateImage.html>
     pub type PFN_vkCreateImage = unsafe extern "system" fn(
         device: Device,
@@ -19832,11 +20092,8 @@ _ => None
         p_image: *mut Image,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkDestroyImage.html>
-    pub type PFN_vkDestroyImage = unsafe extern "system" fn(
-        device: Device,
-        image: Image,
-        p_allocator: *const AllocationCallbacks<'_>,
-    );
+    pub type PFN_vkDestroyImage =
+        unsafe extern "system" fn(device: Device, image: Image, p_allocator: *const AllocationCallbacks<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetImageSubresourceLayout.html>
     pub type PFN_vkGetImageSubresourceLayout = unsafe extern "system" fn(
         device: Device,
@@ -19852,11 +20109,8 @@ _ => None
         p_view: *mut ImageView,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkDestroyImageView.html>
-    pub type PFN_vkDestroyImageView = unsafe extern "system" fn(
-        device: Device,
-        image_view: ImageView,
-        p_allocator: *const AllocationCallbacks<'_>,
-    );
+    pub type PFN_vkDestroyImageView =
+        unsafe extern "system" fn(device: Device, image_view: ImageView, p_allocator: *const AllocationCallbacks<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCreateShaderModule.html>
     pub type PFN_vkCreateShaderModule = unsafe extern "system" fn(
         device: Device,
@@ -19916,11 +20170,8 @@ _ => None
         p_pipelines: *mut Pipeline,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkDestroyPipeline.html>
-    pub type PFN_vkDestroyPipeline = unsafe extern "system" fn(
-        device: Device,
-        pipeline: Pipeline,
-        p_allocator: *const AllocationCallbacks<'_>,
-    );
+    pub type PFN_vkDestroyPipeline =
+        unsafe extern "system" fn(device: Device, pipeline: Pipeline, p_allocator: *const AllocationCallbacks<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCreatePipelineLayout.html>
     pub type PFN_vkCreatePipelineLayout = unsafe extern "system" fn(
         device: Device,
@@ -19942,11 +20193,8 @@ _ => None
         p_sampler: *mut Sampler,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkDestroySampler.html>
-    pub type PFN_vkDestroySampler = unsafe extern "system" fn(
-        device: Device,
-        sampler: Sampler,
-        p_allocator: *const AllocationCallbacks<'_>,
-    );
+    pub type PFN_vkDestroySampler =
+        unsafe extern "system" fn(device: Device, sampler: Sampler, p_allocator: *const AllocationCallbacks<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCreateDescriptorSetLayout.html>
     pub type PFN_vkCreateDescriptorSetLayout = unsafe extern "system" fn(
         device: Device,
@@ -20021,17 +20269,11 @@ _ => None
         p_render_pass: *mut RenderPass,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkDestroyRenderPass.html>
-    pub type PFN_vkDestroyRenderPass = unsafe extern "system" fn(
-        device: Device,
-        render_pass: RenderPass,
-        p_allocator: *const AllocationCallbacks<'_>,
-    );
+    pub type PFN_vkDestroyRenderPass =
+        unsafe extern "system" fn(device: Device, render_pass: RenderPass, p_allocator: *const AllocationCallbacks<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetRenderAreaGranularity.html>
-    pub type PFN_vkGetRenderAreaGranularity = unsafe extern "system" fn(
-        device: Device,
-        render_pass: RenderPass,
-        p_granularity: *mut Extent2D,
-    );
+    pub type PFN_vkGetRenderAreaGranularity =
+        unsafe extern "system" fn(device: Device, render_pass: RenderPass, p_granularity: *mut Extent2D);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCreateCommandPool.html>
     pub type PFN_vkCreateCommandPool = unsafe extern "system" fn(
         device: Device,
@@ -20070,13 +20312,10 @@ _ => None
         p_begin_info: *const CommandBufferBeginInfo<'_>,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkEndCommandBuffer.html>
-    pub type PFN_vkEndCommandBuffer =
-        unsafe extern "system" fn(command_buffer: CommandBuffer) -> vk::Result;
+    pub type PFN_vkEndCommandBuffer = unsafe extern "system" fn(command_buffer: CommandBuffer) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkResetCommandBuffer.html>
-    pub type PFN_vkResetCommandBuffer = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        flags: CommandBufferResetFlags,
-    ) -> vk::Result;
+    pub type PFN_vkResetCommandBuffer =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, flags: CommandBufferResetFlags) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdBindPipeline.html>
     pub type PFN_vkCmdBindPipeline = unsafe extern "system" fn(
         command_buffer: CommandBuffer,
@@ -20098,8 +20337,7 @@ _ => None
         p_scissors: *const Rect2D,
     );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetLineWidth.html>
-    pub type PFN_vkCmdSetLineWidth =
-        unsafe extern "system" fn(command_buffer: CommandBuffer, line_width: f32);
+    pub type PFN_vkCmdSetLineWidth = unsafe extern "system" fn(command_buffer: CommandBuffer, line_width: f32);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetDepthBias.html>
     pub type PFN_vkCmdSetDepthBias = unsafe extern "system" fn(
         command_buffer: CommandBuffer,
@@ -20111,29 +20349,17 @@ _ => None
     pub type PFN_vkCmdSetBlendConstants =
         unsafe extern "system" fn(command_buffer: CommandBuffer, blend_constants: *const [f32; 4]);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetDepthBounds.html>
-    pub type PFN_vkCmdSetDepthBounds = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        min_depth_bounds: f32,
-        max_depth_bounds: f32,
-    );
+    pub type PFN_vkCmdSetDepthBounds =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, min_depth_bounds: f32, max_depth_bounds: f32);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetStencilCompareMask.html>
-    pub type PFN_vkCmdSetStencilCompareMask = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        face_mask: StencilFaceFlags,
-        compare_mask: u32,
-    );
+    pub type PFN_vkCmdSetStencilCompareMask =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, face_mask: StencilFaceFlags, compare_mask: u32);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetStencilWriteMask.html>
-    pub type PFN_vkCmdSetStencilWriteMask = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        face_mask: StencilFaceFlags,
-        write_mask: u32,
-    );
+    pub type PFN_vkCmdSetStencilWriteMask =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, face_mask: StencilFaceFlags, write_mask: u32);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetStencilReference.html>
-    pub type PFN_vkCmdSetStencilReference = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        face_mask: StencilFaceFlags,
-        reference: u32,
-    );
+    pub type PFN_vkCmdSetStencilReference =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, face_mask: StencilFaceFlags, reference: u32);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdBindDescriptorSets.html>
     pub type PFN_vkCmdBindDescriptorSets = unsafe extern "system" fn(
         command_buffer: CommandBuffer,
@@ -20201,11 +20427,8 @@ _ => None
         group_count_z: u32,
     );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdDispatchIndirect.html>
-    pub type PFN_vkCmdDispatchIndirect = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        buffer: Buffer,
-        offset: DeviceSize,
-    );
+    pub type PFN_vkCmdDispatchIndirect =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, buffer: Buffer, offset: DeviceSize);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdCopyBuffer.html>
     pub type PFN_vkCmdCopyBuffer = unsafe extern "system" fn(
         command_buffer: CommandBuffer,
@@ -20306,17 +20529,11 @@ _ => None
         p_regions: *const ImageResolve,
     );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetEvent.html>
-    pub type PFN_vkCmdSetEvent = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        event: Event,
-        stage_mask: PipelineStageFlags,
-    );
+    pub type PFN_vkCmdSetEvent =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, event: Event, stage_mask: PipelineStageFlags);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdResetEvent.html>
-    pub type PFN_vkCmdResetEvent = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        event: Event,
-        stage_mask: PipelineStageFlags,
-    );
+    pub type PFN_vkCmdResetEvent =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, event: Event, stage_mask: PipelineStageFlags);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdWaitEvents.html>
     pub type PFN_vkCmdWaitEvents = unsafe extern "system" fn(
         command_buffer: CommandBuffer,
@@ -20395,8 +20612,7 @@ _ => None
         contents: SubpassContents,
     );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdNextSubpass.html>
-    pub type PFN_vkCmdNextSubpass =
-        unsafe extern "system" fn(command_buffer: CommandBuffer, contents: SubpassContents);
+    pub type PFN_vkCmdNextSubpass = unsafe extern "system" fn(command_buffer: CommandBuffer, contents: SubpassContents);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdEndRenderPass.html>
     pub type PFN_vkCmdEndRenderPass = unsafe extern "system" fn(command_buffer: CommandBuffer);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdExecuteCommands.html>
@@ -21043,12 +21259,9 @@ impl EntryFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                create_instance: transmute(
-                    load(c"vkCreateInstance").ok_or(MissingEntryPointError)?,
-                ),
+                create_instance: transmute(load(c"vkCreateInstance").ok_or(MissingEntryPointError)?),
                 enumerate_instance_extension_properties: transmute(
-                    load(c"vkEnumerateInstanceExtensionProperties")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkEnumerateInstanceExtensionProperties").ok_or(MissingEntryPointError)?,
                 ),
                 enumerate_instance_layer_properties: transmute(
                     load(c"vkEnumerateInstanceLayerProperties").ok_or(MissingEntryPointError)?,
@@ -21068,8 +21281,7 @@ impl EntryFn {
     ) -> crate::Result<Instance> {
         unsafe {
             let mut instance = core::mem::MaybeUninit::uninit();
-            let result =
-                (self.create_instance)(create_info, allocator.to_raw_ptr(), instance.as_mut_ptr());
+            let result = (self.create_instance)(create_info, allocator.to_raw_ptr(), instance.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(instance.assume_init()),
@@ -21118,8 +21330,7 @@ impl EntryFn {
     ) -> crate::Result<()> {
         unsafe {
             let call = |property_count, properties| {
-                let result =
-                    (self.enumerate_instance_layer_properties)(property_count, properties as _);
+                let result = (self.enumerate_instance_layer_properties)(property_count, properties as _);
 
                 match result {
                     VkResult::SUCCESS => Ok(()),
@@ -21152,8 +21363,7 @@ pub struct InstanceFn {
     create_device: PFN_vkCreateDevice,
     enumerate_device_extension_properties: PFN_vkEnumerateDeviceExtensionProperties,
     enumerate_device_layer_properties: PFN_vkEnumerateDeviceLayerProperties,
-    get_physical_device_sparse_image_format_properties:
-        PFN_vkGetPhysicalDeviceSparseImageFormatProperties,
+    get_physical_device_sparse_image_format_properties: PFN_vkGetPhysicalDeviceSparseImageFormatProperties,
 }
 
 impl LoadInstanceFn for InstanceFn {
@@ -21162,9 +21372,7 @@ impl LoadInstanceFn for InstanceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                destroy_instance: transmute(
-                    load(c"vkDestroyInstance").ok_or(MissingEntryPointError)?,
-                ),
+                destroy_instance: transmute(load(c"vkDestroyInstance").ok_or(MissingEntryPointError)?),
                 enumerate_physical_devices: transmute(
                     load(c"vkEnumeratePhysicalDevices").ok_or(MissingEntryPointError)?,
                 ),
@@ -21175,22 +21383,18 @@ impl LoadInstanceFn for InstanceFn {
                     load(c"vkGetPhysicalDeviceFormatProperties").ok_or(MissingEntryPointError)?,
                 ),
                 get_physical_device_image_format_properties: transmute(
-                    load(c"vkGetPhysicalDeviceImageFormatProperties")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceImageFormatProperties").ok_or(MissingEntryPointError)?,
                 ),
                 get_physical_device_properties: transmute(
                     load(c"vkGetPhysicalDeviceProperties").ok_or(MissingEntryPointError)?,
                 ),
                 get_physical_device_queue_family_properties: transmute(
-                    load(c"vkGetPhysicalDeviceQueueFamilyProperties")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceQueueFamilyProperties").ok_or(MissingEntryPointError)?,
                 ),
                 get_physical_device_memory_properties: transmute(
                     load(c"vkGetPhysicalDeviceMemoryProperties").ok_or(MissingEntryPointError)?,
                 ),
-                get_device_proc_addr: transmute(
-                    load(c"vkGetDeviceProcAddr").ok_or(MissingEntryPointError)?,
-                ),
+                get_device_proc_addr: transmute(load(c"vkGetDeviceProcAddr").ok_or(MissingEntryPointError)?),
                 create_device: transmute(load(c"vkCreateDevice").ok_or(MissingEntryPointError)?),
                 enumerate_device_extension_properties: transmute(
                     load(c"vkEnumerateDeviceExtensionProperties").ok_or(MissingEntryPointError)?,
@@ -21199,8 +21403,7 @@ impl LoadInstanceFn for InstanceFn {
                     load(c"vkEnumerateDeviceLayerProperties").ok_or(MissingEntryPointError)?,
                 ),
                 get_physical_device_sparse_image_format_properties: transmute(
-                    load(c"vkGetPhysicalDeviceSparseImageFormatProperties")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceSparseImageFormatProperties").ok_or(MissingEntryPointError)?,
                 ),
             })
         }
@@ -21210,11 +21413,7 @@ impl LoadInstanceFn for InstanceFn {
 impl InstanceFn {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkDestroyInstance.html>
     #[inline]
-    pub unsafe fn destroy_instance(
-        &self,
-        instance: Instance,
-        allocator: Option<&AllocationCallbacks<'_>>,
-    ) {
+    pub unsafe fn destroy_instance(&self, instance: Instance, allocator: Option<&AllocationCallbacks<'_>>) {
         unsafe { (self.destroy_instance)(instance, allocator.to_raw_ptr()) }
     }
 
@@ -21227,11 +21426,7 @@ impl InstanceFn {
     ) -> crate::Result<()> {
         unsafe {
             let call = |physical_device_count, physical_devices| {
-                let result = (self.enumerate_physical_devices)(
-                    instance,
-                    physical_device_count,
-                    physical_devices as _,
-                );
+                let result = (self.enumerate_physical_devices)(instance, physical_device_count, physical_devices as _);
 
                 match result {
                     VkResult::SUCCESS => Ok(()),
@@ -21252,10 +21447,7 @@ impl InstanceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceFeatures.html>
     #[inline]
-    pub unsafe fn get_physical_device_features(
-        &self,
-        physical_device: PhysicalDevice,
-    ) -> PhysicalDeviceFeatures {
+    pub unsafe fn get_physical_device_features(&self, physical_device: PhysicalDevice) -> PhysicalDeviceFeatures {
         unsafe {
             let mut features = core::mem::MaybeUninit::uninit();
             (self.get_physical_device_features)(physical_device, features.as_mut_ptr());
@@ -21272,11 +21464,7 @@ impl InstanceFn {
     ) -> FormatProperties {
         unsafe {
             let mut format_properties = core::mem::MaybeUninit::uninit();
-            (self.get_physical_device_format_properties)(
-                physical_device,
-                format,
-                format_properties.as_mut_ptr(),
-            );
+            (self.get_physical_device_format_properties)(physical_device, format, format_properties.as_mut_ptr());
             format_properties.assume_init()
         }
     }
@@ -21313,10 +21501,7 @@ impl InstanceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceProperties.html>
     #[inline]
-    pub unsafe fn get_physical_device_properties(
-        &self,
-        physical_device: PhysicalDevice,
-    ) -> PhysicalDeviceProperties {
+    pub unsafe fn get_physical_device_properties(&self, physical_device: PhysicalDevice) -> PhysicalDeviceProperties {
         unsafe {
             let mut properties = core::mem::MaybeUninit::uninit();
             (self.get_physical_device_properties)(physical_device, properties.as_mut_ptr());
@@ -21357,10 +21542,7 @@ impl InstanceFn {
     ) -> PhysicalDeviceMemoryProperties {
         unsafe {
             let mut memory_properties = core::mem::MaybeUninit::uninit();
-            (self.get_physical_device_memory_properties)(
-                physical_device,
-                memory_properties.as_mut_ptr(),
-            );
+            (self.get_physical_device_memory_properties)(physical_device, memory_properties.as_mut_ptr());
             memory_properties.assume_init()
         }
     }
@@ -21438,11 +21620,7 @@ impl InstanceFn {
     ) -> crate::Result<()> {
         unsafe {
             let call = |property_count, properties| {
-                let result = (self.enumerate_device_layer_properties)(
-                    physical_device,
-                    property_count,
-                    properties as _,
-                );
+                let result = (self.enumerate_device_layer_properties)(physical_device, property_count, properties as _);
 
                 match result {
                     VkResult::SUCCESS => Ok(()),
@@ -21627,17 +21805,11 @@ impl LoadDeviceFn for DeviceFn {
         unsafe {
             Ok(Self {
                 destroy_device: transmute(load(c"vkDestroyDevice").ok_or(MissingEntryPointError)?),
-                get_device_queue: transmute(
-                    load(c"vkGetDeviceQueue").ok_or(MissingEntryPointError)?,
-                ),
+                get_device_queue: transmute(load(c"vkGetDeviceQueue").ok_or(MissingEntryPointError)?),
                 queue_submit: transmute(load(c"vkQueueSubmit").ok_or(MissingEntryPointError)?),
                 queue_wait_idle: transmute(load(c"vkQueueWaitIdle").ok_or(MissingEntryPointError)?),
-                device_wait_idle: transmute(
-                    load(c"vkDeviceWaitIdle").ok_or(MissingEntryPointError)?,
-                ),
-                allocate_memory: transmute(
-                    load(c"vkAllocateMemory").ok_or(MissingEntryPointError)?,
-                ),
+                device_wait_idle: transmute(load(c"vkDeviceWaitIdle").ok_or(MissingEntryPointError)?),
+                allocate_memory: transmute(load(c"vkAllocateMemory").ok_or(MissingEntryPointError)?),
                 free_memory: transmute(load(c"vkFreeMemory").ok_or(MissingEntryPointError)?),
                 map_memory: transmute(load(c"vkMapMemory").ok_or(MissingEntryPointError)?),
                 unmap_memory: transmute(load(c"vkUnmapMemory").ok_or(MissingEntryPointError)?),
@@ -21650,12 +21822,8 @@ impl LoadDeviceFn for DeviceFn {
                 get_device_memory_commitment: transmute(
                     load(c"vkGetDeviceMemoryCommitment").ok_or(MissingEntryPointError)?,
                 ),
-                bind_buffer_memory: transmute(
-                    load(c"vkBindBufferMemory").ok_or(MissingEntryPointError)?,
-                ),
-                bind_image_memory: transmute(
-                    load(c"vkBindImageMemory").ok_or(MissingEntryPointError)?,
-                ),
+                bind_buffer_memory: transmute(load(c"vkBindBufferMemory").ok_or(MissingEntryPointError)?),
+                bind_image_memory: transmute(load(c"vkBindImageMemory").ok_or(MissingEntryPointError)?),
                 get_buffer_memory_requirements: transmute(
                     load(c"vkGetBufferMemoryRequirements").ok_or(MissingEntryPointError)?,
                 ),
@@ -21665,31 +21833,17 @@ impl LoadDeviceFn for DeviceFn {
                 get_image_sparse_memory_requirements: transmute(
                     load(c"vkGetImageSparseMemoryRequirements").ok_or(MissingEntryPointError)?,
                 ),
-                queue_bind_sparse: transmute(
-                    load(c"vkQueueBindSparse").ok_or(MissingEntryPointError)?,
-                ),
+                queue_bind_sparse: transmute(load(c"vkQueueBindSparse").ok_or(MissingEntryPointError)?),
                 create_fence: transmute(load(c"vkCreateFence").ok_or(MissingEntryPointError)?),
                 destroy_fence: transmute(load(c"vkDestroyFence").ok_or(MissingEntryPointError)?),
                 reset_fences: transmute(load(c"vkResetFences").ok_or(MissingEntryPointError)?),
-                get_fence_status: transmute(
-                    load(c"vkGetFenceStatus").ok_or(MissingEntryPointError)?,
-                ),
+                get_fence_status: transmute(load(c"vkGetFenceStatus").ok_or(MissingEntryPointError)?),
                 wait_for_fences: transmute(load(c"vkWaitForFences").ok_or(MissingEntryPointError)?),
-                create_semaphore: transmute(
-                    load(c"vkCreateSemaphore").ok_or(MissingEntryPointError)?,
-                ),
-                destroy_semaphore: transmute(
-                    load(c"vkDestroySemaphore").ok_or(MissingEntryPointError)?,
-                ),
-                create_query_pool: transmute(
-                    load(c"vkCreateQueryPool").ok_or(MissingEntryPointError)?,
-                ),
-                destroy_query_pool: transmute(
-                    load(c"vkDestroyQueryPool").ok_or(MissingEntryPointError)?,
-                ),
-                get_query_pool_results: transmute(
-                    load(c"vkGetQueryPoolResults").ok_or(MissingEntryPointError)?,
-                ),
+                create_semaphore: transmute(load(c"vkCreateSemaphore").ok_or(MissingEntryPointError)?),
+                destroy_semaphore: transmute(load(c"vkDestroySemaphore").ok_or(MissingEntryPointError)?),
+                create_query_pool: transmute(load(c"vkCreateQueryPool").ok_or(MissingEntryPointError)?),
+                destroy_query_pool: transmute(load(c"vkDestroyQueryPool").ok_or(MissingEntryPointError)?),
+                get_query_pool_results: transmute(load(c"vkGetQueryPoolResults").ok_or(MissingEntryPointError)?),
                 create_buffer: transmute(load(c"vkCreateBuffer").ok_or(MissingEntryPointError)?),
                 destroy_buffer: transmute(load(c"vkDestroyBuffer").ok_or(MissingEntryPointError)?),
                 create_image: transmute(load(c"vkCreateImage").ok_or(MissingEntryPointError)?),
@@ -21697,233 +21851,105 @@ impl LoadDeviceFn for DeviceFn {
                 get_image_subresource_layout: transmute(
                     load(c"vkGetImageSubresourceLayout").ok_or(MissingEntryPointError)?,
                 ),
-                create_image_view: transmute(
-                    load(c"vkCreateImageView").ok_or(MissingEntryPointError)?,
-                ),
-                destroy_image_view: transmute(
-                    load(c"vkDestroyImageView").ok_or(MissingEntryPointError)?,
-                ),
-                create_command_pool: transmute(
-                    load(c"vkCreateCommandPool").ok_or(MissingEntryPointError)?,
-                ),
-                destroy_command_pool: transmute(
-                    load(c"vkDestroyCommandPool").ok_or(MissingEntryPointError)?,
-                ),
-                reset_command_pool: transmute(
-                    load(c"vkResetCommandPool").ok_or(MissingEntryPointError)?,
-                ),
-                allocate_command_buffers: transmute(
-                    load(c"vkAllocateCommandBuffers").ok_or(MissingEntryPointError)?,
-                ),
-                free_command_buffers: transmute(
-                    load(c"vkFreeCommandBuffers").ok_or(MissingEntryPointError)?,
-                ),
-                begin_command_buffer: transmute(
-                    load(c"vkBeginCommandBuffer").ok_or(MissingEntryPointError)?,
-                ),
-                end_command_buffer: transmute(
-                    load(c"vkEndCommandBuffer").ok_or(MissingEntryPointError)?,
-                ),
-                reset_command_buffer: transmute(
-                    load(c"vkResetCommandBuffer").ok_or(MissingEntryPointError)?,
-                ),
+                create_image_view: transmute(load(c"vkCreateImageView").ok_or(MissingEntryPointError)?),
+                destroy_image_view: transmute(load(c"vkDestroyImageView").ok_or(MissingEntryPointError)?),
+                create_command_pool: transmute(load(c"vkCreateCommandPool").ok_or(MissingEntryPointError)?),
+                destroy_command_pool: transmute(load(c"vkDestroyCommandPool").ok_or(MissingEntryPointError)?),
+                reset_command_pool: transmute(load(c"vkResetCommandPool").ok_or(MissingEntryPointError)?),
+                allocate_command_buffers: transmute(load(c"vkAllocateCommandBuffers").ok_or(MissingEntryPointError)?),
+                free_command_buffers: transmute(load(c"vkFreeCommandBuffers").ok_or(MissingEntryPointError)?),
+                begin_command_buffer: transmute(load(c"vkBeginCommandBuffer").ok_or(MissingEntryPointError)?),
+                end_command_buffer: transmute(load(c"vkEndCommandBuffer").ok_or(MissingEntryPointError)?),
+                reset_command_buffer: transmute(load(c"vkResetCommandBuffer").ok_or(MissingEntryPointError)?),
                 cmd_copy_buffer: transmute(load(c"vkCmdCopyBuffer").ok_or(MissingEntryPointError)?),
                 cmd_copy_image: transmute(load(c"vkCmdCopyImage").ok_or(MissingEntryPointError)?),
-                cmd_copy_buffer_to_image: transmute(
-                    load(c"vkCmdCopyBufferToImage").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_copy_image_to_buffer: transmute(
-                    load(c"vkCmdCopyImageToBuffer").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_update_buffer: transmute(
-                    load(c"vkCmdUpdateBuffer").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_copy_buffer_to_image: transmute(load(c"vkCmdCopyBufferToImage").ok_or(MissingEntryPointError)?),
+                cmd_copy_image_to_buffer: transmute(load(c"vkCmdCopyImageToBuffer").ok_or(MissingEntryPointError)?),
+                cmd_update_buffer: transmute(load(c"vkCmdUpdateBuffer").ok_or(MissingEntryPointError)?),
                 cmd_fill_buffer: transmute(load(c"vkCmdFillBuffer").ok_or(MissingEntryPointError)?),
-                cmd_pipeline_barrier: transmute(
-                    load(c"vkCmdPipelineBarrier").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_pipeline_barrier: transmute(load(c"vkCmdPipelineBarrier").ok_or(MissingEntryPointError)?),
                 cmd_begin_query: transmute(load(c"vkCmdBeginQuery").ok_or(MissingEntryPointError)?),
                 cmd_end_query: transmute(load(c"vkCmdEndQuery").ok_or(MissingEntryPointError)?),
-                cmd_reset_query_pool: transmute(
-                    load(c"vkCmdResetQueryPool").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_write_timestamp: transmute(
-                    load(c"vkCmdWriteTimestamp").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_reset_query_pool: transmute(load(c"vkCmdResetQueryPool").ok_or(MissingEntryPointError)?),
+                cmd_write_timestamp: transmute(load(c"vkCmdWriteTimestamp").ok_or(MissingEntryPointError)?),
                 cmd_copy_query_pool_results: transmute(
                     load(c"vkCmdCopyQueryPoolResults").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_execute_commands: transmute(
-                    load(c"vkCmdExecuteCommands").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_execute_commands: transmute(load(c"vkCmdExecuteCommands").ok_or(MissingEntryPointError)?),
                 create_event: transmute(load(c"vkCreateEvent").ok_or(MissingEntryPointError)?),
                 destroy_event: transmute(load(c"vkDestroyEvent").ok_or(MissingEntryPointError)?),
-                get_event_status: transmute(
-                    load(c"vkGetEventStatus").ok_or(MissingEntryPointError)?,
-                ),
+                get_event_status: transmute(load(c"vkGetEventStatus").ok_or(MissingEntryPointError)?),
                 set_event: transmute(load(c"vkSetEvent").ok_or(MissingEntryPointError)?),
                 reset_event: transmute(load(c"vkResetEvent").ok_or(MissingEntryPointError)?),
-                create_buffer_view: transmute(
-                    load(c"vkCreateBufferView").ok_or(MissingEntryPointError)?,
-                ),
-                destroy_buffer_view: transmute(
-                    load(c"vkDestroyBufferView").ok_or(MissingEntryPointError)?,
-                ),
-                create_shader_module: transmute(
-                    load(c"vkCreateShaderModule").ok_or(MissingEntryPointError)?,
-                ),
-                destroy_shader_module: transmute(
-                    load(c"vkDestroyShaderModule").ok_or(MissingEntryPointError)?,
-                ),
-                create_pipeline_cache: transmute(
-                    load(c"vkCreatePipelineCache").ok_or(MissingEntryPointError)?,
-                ),
-                destroy_pipeline_cache: transmute(
-                    load(c"vkDestroyPipelineCache").ok_or(MissingEntryPointError)?,
-                ),
-                get_pipeline_cache_data: transmute(
-                    load(c"vkGetPipelineCacheData").ok_or(MissingEntryPointError)?,
-                ),
-                merge_pipeline_caches: transmute(
-                    load(c"vkMergePipelineCaches").ok_or(MissingEntryPointError)?,
-                ),
-                create_compute_pipelines: transmute(
-                    load(c"vkCreateComputePipelines").ok_or(MissingEntryPointError)?,
-                ),
-                destroy_pipeline: transmute(
-                    load(c"vkDestroyPipeline").ok_or(MissingEntryPointError)?,
-                ),
-                create_pipeline_layout: transmute(
-                    load(c"vkCreatePipelineLayout").ok_or(MissingEntryPointError)?,
-                ),
-                destroy_pipeline_layout: transmute(
-                    load(c"vkDestroyPipelineLayout").ok_or(MissingEntryPointError)?,
-                ),
+                create_buffer_view: transmute(load(c"vkCreateBufferView").ok_or(MissingEntryPointError)?),
+                destroy_buffer_view: transmute(load(c"vkDestroyBufferView").ok_or(MissingEntryPointError)?),
+                create_shader_module: transmute(load(c"vkCreateShaderModule").ok_or(MissingEntryPointError)?),
+                destroy_shader_module: transmute(load(c"vkDestroyShaderModule").ok_or(MissingEntryPointError)?),
+                create_pipeline_cache: transmute(load(c"vkCreatePipelineCache").ok_or(MissingEntryPointError)?),
+                destroy_pipeline_cache: transmute(load(c"vkDestroyPipelineCache").ok_or(MissingEntryPointError)?),
+                get_pipeline_cache_data: transmute(load(c"vkGetPipelineCacheData").ok_or(MissingEntryPointError)?),
+                merge_pipeline_caches: transmute(load(c"vkMergePipelineCaches").ok_or(MissingEntryPointError)?),
+                create_compute_pipelines: transmute(load(c"vkCreateComputePipelines").ok_or(MissingEntryPointError)?),
+                destroy_pipeline: transmute(load(c"vkDestroyPipeline").ok_or(MissingEntryPointError)?),
+                create_pipeline_layout: transmute(load(c"vkCreatePipelineLayout").ok_or(MissingEntryPointError)?),
+                destroy_pipeline_layout: transmute(load(c"vkDestroyPipelineLayout").ok_or(MissingEntryPointError)?),
                 create_sampler: transmute(load(c"vkCreateSampler").ok_or(MissingEntryPointError)?),
-                destroy_sampler: transmute(
-                    load(c"vkDestroySampler").ok_or(MissingEntryPointError)?,
-                ),
+                destroy_sampler: transmute(load(c"vkDestroySampler").ok_or(MissingEntryPointError)?),
                 create_descriptor_set_layout: transmute(
                     load(c"vkCreateDescriptorSetLayout").ok_or(MissingEntryPointError)?,
                 ),
                 destroy_descriptor_set_layout: transmute(
                     load(c"vkDestroyDescriptorSetLayout").ok_or(MissingEntryPointError)?,
                 ),
-                create_descriptor_pool: transmute(
-                    load(c"vkCreateDescriptorPool").ok_or(MissingEntryPointError)?,
-                ),
-                destroy_descriptor_pool: transmute(
-                    load(c"vkDestroyDescriptorPool").ok_or(MissingEntryPointError)?,
-                ),
-                reset_descriptor_pool: transmute(
-                    load(c"vkResetDescriptorPool").ok_or(MissingEntryPointError)?,
-                ),
-                allocate_descriptor_sets: transmute(
-                    load(c"vkAllocateDescriptorSets").ok_or(MissingEntryPointError)?,
-                ),
-                free_descriptor_sets: transmute(
-                    load(c"vkFreeDescriptorSets").ok_or(MissingEntryPointError)?,
-                ),
-                update_descriptor_sets: transmute(
-                    load(c"vkUpdateDescriptorSets").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_bind_pipeline: transmute(
-                    load(c"vkCmdBindPipeline").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_bind_descriptor_sets: transmute(
-                    load(c"vkCmdBindDescriptorSets").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_clear_color_image: transmute(
-                    load(c"vkCmdClearColorImage").ok_or(MissingEntryPointError)?,
-                ),
+                create_descriptor_pool: transmute(load(c"vkCreateDescriptorPool").ok_or(MissingEntryPointError)?),
+                destroy_descriptor_pool: transmute(load(c"vkDestroyDescriptorPool").ok_or(MissingEntryPointError)?),
+                reset_descriptor_pool: transmute(load(c"vkResetDescriptorPool").ok_or(MissingEntryPointError)?),
+                allocate_descriptor_sets: transmute(load(c"vkAllocateDescriptorSets").ok_or(MissingEntryPointError)?),
+                free_descriptor_sets: transmute(load(c"vkFreeDescriptorSets").ok_or(MissingEntryPointError)?),
+                update_descriptor_sets: transmute(load(c"vkUpdateDescriptorSets").ok_or(MissingEntryPointError)?),
+                cmd_bind_pipeline: transmute(load(c"vkCmdBindPipeline").ok_or(MissingEntryPointError)?),
+                cmd_bind_descriptor_sets: transmute(load(c"vkCmdBindDescriptorSets").ok_or(MissingEntryPointError)?),
+                cmd_clear_color_image: transmute(load(c"vkCmdClearColorImage").ok_or(MissingEntryPointError)?),
                 cmd_dispatch: transmute(load(c"vkCmdDispatch").ok_or(MissingEntryPointError)?),
-                cmd_dispatch_indirect: transmute(
-                    load(c"vkCmdDispatchIndirect").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_dispatch_indirect: transmute(load(c"vkCmdDispatchIndirect").ok_or(MissingEntryPointError)?),
                 cmd_set_event: transmute(load(c"vkCmdSetEvent").ok_or(MissingEntryPointError)?),
                 cmd_reset_event: transmute(load(c"vkCmdResetEvent").ok_or(MissingEntryPointError)?),
                 cmd_wait_events: transmute(load(c"vkCmdWaitEvents").ok_or(MissingEntryPointError)?),
-                cmd_push_constants: transmute(
-                    load(c"vkCmdPushConstants").ok_or(MissingEntryPointError)?,
-                ),
-                create_graphics_pipelines: transmute(
-                    load(c"vkCreateGraphicsPipelines").ok_or(MissingEntryPointError)?,
-                ),
-                create_framebuffer: transmute(
-                    load(c"vkCreateFramebuffer").ok_or(MissingEntryPointError)?,
-                ),
-                destroy_framebuffer: transmute(
-                    load(c"vkDestroyFramebuffer").ok_or(MissingEntryPointError)?,
-                ),
-                create_render_pass: transmute(
-                    load(c"vkCreateRenderPass").ok_or(MissingEntryPointError)?,
-                ),
-                destroy_render_pass: transmute(
-                    load(c"vkDestroyRenderPass").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_push_constants: transmute(load(c"vkCmdPushConstants").ok_or(MissingEntryPointError)?),
+                create_graphics_pipelines: transmute(load(c"vkCreateGraphicsPipelines").ok_or(MissingEntryPointError)?),
+                create_framebuffer: transmute(load(c"vkCreateFramebuffer").ok_or(MissingEntryPointError)?),
+                destroy_framebuffer: transmute(load(c"vkDestroyFramebuffer").ok_or(MissingEntryPointError)?),
+                create_render_pass: transmute(load(c"vkCreateRenderPass").ok_or(MissingEntryPointError)?),
+                destroy_render_pass: transmute(load(c"vkDestroyRenderPass").ok_or(MissingEntryPointError)?),
                 get_render_area_granularity: transmute(
                     load(c"vkGetRenderAreaGranularity").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_set_viewport: transmute(
-                    load(c"vkCmdSetViewport").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_set_viewport: transmute(load(c"vkCmdSetViewport").ok_or(MissingEntryPointError)?),
                 cmd_set_scissor: transmute(load(c"vkCmdSetScissor").ok_or(MissingEntryPointError)?),
-                cmd_set_line_width: transmute(
-                    load(c"vkCmdSetLineWidth").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_set_depth_bias: transmute(
-                    load(c"vkCmdSetDepthBias").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_set_blend_constants: transmute(
-                    load(c"vkCmdSetBlendConstants").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_set_depth_bounds: transmute(
-                    load(c"vkCmdSetDepthBounds").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_set_line_width: transmute(load(c"vkCmdSetLineWidth").ok_or(MissingEntryPointError)?),
+                cmd_set_depth_bias: transmute(load(c"vkCmdSetDepthBias").ok_or(MissingEntryPointError)?),
+                cmd_set_blend_constants: transmute(load(c"vkCmdSetBlendConstants").ok_or(MissingEntryPointError)?),
+                cmd_set_depth_bounds: transmute(load(c"vkCmdSetDepthBounds").ok_or(MissingEntryPointError)?),
                 cmd_set_stencil_compare_mask: transmute(
                     load(c"vkCmdSetStencilCompareMask").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_set_stencil_write_mask: transmute(
-                    load(c"vkCmdSetStencilWriteMask").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_set_stencil_reference: transmute(
-                    load(c"vkCmdSetStencilReference").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_bind_index_buffer: transmute(
-                    load(c"vkCmdBindIndexBuffer").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_bind_vertex_buffers: transmute(
-                    load(c"vkCmdBindVertexBuffers").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_set_stencil_write_mask: transmute(load(c"vkCmdSetStencilWriteMask").ok_or(MissingEntryPointError)?),
+                cmd_set_stencil_reference: transmute(load(c"vkCmdSetStencilReference").ok_or(MissingEntryPointError)?),
+                cmd_bind_index_buffer: transmute(load(c"vkCmdBindIndexBuffer").ok_or(MissingEntryPointError)?),
+                cmd_bind_vertex_buffers: transmute(load(c"vkCmdBindVertexBuffers").ok_or(MissingEntryPointError)?),
                 cmd_draw: transmute(load(c"vkCmdDraw").ok_or(MissingEntryPointError)?),
-                cmd_draw_indexed: transmute(
-                    load(c"vkCmdDrawIndexed").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_draw_indirect: transmute(
-                    load(c"vkCmdDrawIndirect").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_draw_indexed_indirect: transmute(
-                    load(c"vkCmdDrawIndexedIndirect").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_draw_indexed: transmute(load(c"vkCmdDrawIndexed").ok_or(MissingEntryPointError)?),
+                cmd_draw_indirect: transmute(load(c"vkCmdDrawIndirect").ok_or(MissingEntryPointError)?),
+                cmd_draw_indexed_indirect: transmute(load(c"vkCmdDrawIndexedIndirect").ok_or(MissingEntryPointError)?),
                 cmd_blit_image: transmute(load(c"vkCmdBlitImage").ok_or(MissingEntryPointError)?),
                 cmd_clear_depth_stencil_image: transmute(
                     load(c"vkCmdClearDepthStencilImage").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_clear_attachments: transmute(
-                    load(c"vkCmdClearAttachments").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_resolve_image: transmute(
-                    load(c"vkCmdResolveImage").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_begin_render_pass: transmute(
-                    load(c"vkCmdBeginRenderPass").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_next_subpass: transmute(
-                    load(c"vkCmdNextSubpass").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_end_render_pass: transmute(
-                    load(c"vkCmdEndRenderPass").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_clear_attachments: transmute(load(c"vkCmdClearAttachments").ok_or(MissingEntryPointError)?),
+                cmd_resolve_image: transmute(load(c"vkCmdResolveImage").ok_or(MissingEntryPointError)?),
+                cmd_begin_render_pass: transmute(load(c"vkCmdBeginRenderPass").ok_or(MissingEntryPointError)?),
+                cmd_next_subpass: transmute(load(c"vkCmdNextSubpass").ok_or(MissingEntryPointError)?),
+                cmd_end_render_pass: transmute(load(c"vkCmdEndRenderPass").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -21932,22 +21958,13 @@ impl LoadDeviceFn for DeviceFn {
 impl DeviceFn {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkDestroyDevice.html>
     #[inline]
-    pub unsafe fn destroy_device(
-        &self,
-        device: Device,
-        allocator: Option<&AllocationCallbacks<'_>>,
-    ) {
+    pub unsafe fn destroy_device(&self, device: Device, allocator: Option<&AllocationCallbacks<'_>>) {
         unsafe { (self.destroy_device)(device, allocator.to_raw_ptr()) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetDeviceQueue.html>
     #[inline]
-    pub unsafe fn get_device_queue(
-        &self,
-        device: Device,
-        queue_family_index: u32,
-        queue_index: u32,
-    ) -> Queue {
+    pub unsafe fn get_device_queue(&self, device: Device, queue_family_index: u32, queue_index: u32) -> Queue {
         unsafe {
             let mut queue = core::mem::MaybeUninit::uninit();
             (self.get_device_queue)(device, queue_family_index, queue_index, queue.as_mut_ptr());
@@ -21957,19 +21974,9 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkQueueSubmit.html>
     #[inline]
-    pub unsafe fn queue_submit(
-        &self,
-        queue: Queue,
-        submits: &[SubmitInfo<'_>],
-        fence: Fence,
-    ) -> crate::Result<()> {
+    pub unsafe fn queue_submit(&self, queue: Queue, submits: &[SubmitInfo<'_>], fence: Fence) -> crate::Result<()> {
         unsafe {
-            let result = (self.queue_submit)(
-                queue,
-                submits.len().try_into().unwrap(),
-                submits.as_ptr() as _,
-                fence,
-            );
+            let result = (self.queue_submit)(queue, submits.len().try_into().unwrap(), submits.as_ptr() as _, fence);
 
             match result {
                 VkResult::SUCCESS => Ok(()),
@@ -22014,12 +22021,7 @@ impl DeviceFn {
     ) -> crate::Result<DeviceMemory> {
         unsafe {
             let mut memory = core::mem::MaybeUninit::uninit();
-            let result = (self.allocate_memory)(
-                device,
-                allocate_info,
-                allocator.to_raw_ptr(),
-                memory.as_mut_ptr(),
-            );
+            let result = (self.allocate_memory)(device, allocate_info, allocator.to_raw_ptr(), memory.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(memory.assume_init()),
@@ -22110,18 +22112,10 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetDeviceMemoryCommitment.html>
     #[inline]
-    pub unsafe fn get_device_memory_commitment(
-        &self,
-        device: Device,
-        memory: DeviceMemory,
-    ) -> DeviceSize {
+    pub unsafe fn get_device_memory_commitment(&self, device: Device, memory: DeviceMemory) -> DeviceSize {
         unsafe {
             let mut committed_memory_in_bytes = core::mem::MaybeUninit::uninit();
-            (self.get_device_memory_commitment)(
-                device,
-                memory,
-                committed_memory_in_bytes.as_mut_ptr(),
-            );
+            (self.get_device_memory_commitment)(device, memory, committed_memory_in_bytes.as_mut_ptr());
             committed_memory_in_bytes.assume_init()
         }
     }
@@ -22166,11 +22160,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetBufferMemoryRequirements.html>
     #[inline]
-    pub unsafe fn get_buffer_memory_requirements(
-        &self,
-        device: Device,
-        buffer: Buffer,
-    ) -> MemoryRequirements {
+    pub unsafe fn get_buffer_memory_requirements(&self, device: Device, buffer: Buffer) -> MemoryRequirements {
         unsafe {
             let mut memory_requirements = core::mem::MaybeUninit::uninit();
             (self.get_buffer_memory_requirements)(device, buffer, memory_requirements.as_mut_ptr());
@@ -22180,11 +22170,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetImageMemoryRequirements.html>
     #[inline]
-    pub unsafe fn get_image_memory_requirements(
-        &self,
-        device: Device,
-        image: Image,
-    ) -> MemoryRequirements {
+    pub unsafe fn get_image_memory_requirements(&self, device: Device, image: Image) -> MemoryRequirements {
         unsafe {
             let mut memory_requirements = core::mem::MaybeUninit::uninit();
             (self.get_image_memory_requirements)(device, image, memory_requirements.as_mut_ptr());
@@ -22214,10 +22200,7 @@ impl DeviceFn {
             let capacity = len.try_into().expect("failed to convert `N` to usize");
             let sparse_memory_requirements_buf = sparse_memory_requirements.reserve(capacity);
             len = sparse_memory_requirements_buf.len().try_into().unwrap();
-            call(
-                &mut len,
-                sparse_memory_requirements_buf.as_mut_ptr() as *mut _,
-            );
+            call(&mut len, sparse_memory_requirements_buf.as_mut_ptr() as *mut _);
             sparse_memory_requirements.set_len(len.try_into().unwrap());
         }
     }
@@ -22255,12 +22238,7 @@ impl DeviceFn {
     ) -> crate::Result<Fence> {
         unsafe {
             let mut fence = core::mem::MaybeUninit::uninit();
-            let result = (self.create_fence)(
-                device,
-                create_info,
-                allocator.to_raw_ptr(),
-                fence.as_mut_ptr(),
-            );
+            let result = (self.create_fence)(device, create_info, allocator.to_raw_ptr(), fence.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(fence.assume_init()),
@@ -22271,12 +22249,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkDestroyFence.html>
     #[inline]
-    pub unsafe fn destroy_fence(
-        &self,
-        device: Device,
-        fence: Fence,
-        allocator: Option<&AllocationCallbacks<'_>>,
-    ) {
+    pub unsafe fn destroy_fence(&self, device: Device, fence: Fence, allocator: Option<&AllocationCallbacks<'_>>) {
         unsafe { (self.destroy_fence)(device, fence, allocator.to_raw_ptr()) }
     }
 
@@ -22284,11 +22257,7 @@ impl DeviceFn {
     #[inline]
     pub unsafe fn reset_fences(&self, device: Device, fences: &[Fence]) -> crate::Result<()> {
         unsafe {
-            let result = (self.reset_fences)(
-                device,
-                fences.len().try_into().unwrap(),
-                fences.as_ptr() as _,
-            );
+            let result = (self.reset_fences)(device, fences.len().try_into().unwrap(), fences.as_ptr() as _);
 
             match result {
                 VkResult::SUCCESS => Ok(()),
@@ -22345,12 +22314,7 @@ impl DeviceFn {
     ) -> crate::Result<Semaphore> {
         unsafe {
             let mut semaphore = core::mem::MaybeUninit::uninit();
-            let result = (self.create_semaphore)(
-                device,
-                create_info,
-                allocator.to_raw_ptr(),
-                semaphore.as_mut_ptr(),
-            );
+            let result = (self.create_semaphore)(device, create_info, allocator.to_raw_ptr(), semaphore.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(semaphore.assume_init()),
@@ -22380,12 +22344,7 @@ impl DeviceFn {
     ) -> crate::Result<QueryPool> {
         unsafe {
             let mut query_pool = core::mem::MaybeUninit::uninit();
-            let result = (self.create_query_pool)(
-                device,
-                create_info,
-                allocator.to_raw_ptr(),
-                query_pool.as_mut_ptr(),
-            );
+            let result = (self.create_query_pool)(device, create_info, allocator.to_raw_ptr(), query_pool.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(query_pool.assume_init()),
@@ -22446,12 +22405,7 @@ impl DeviceFn {
     ) -> crate::Result<Buffer> {
         unsafe {
             let mut buffer = core::mem::MaybeUninit::uninit();
-            let result = (self.create_buffer)(
-                device,
-                create_info,
-                allocator.to_raw_ptr(),
-                buffer.as_mut_ptr(),
-            );
+            let result = (self.create_buffer)(device, create_info, allocator.to_raw_ptr(), buffer.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(buffer.assume_init()),
@@ -22462,12 +22416,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkDestroyBuffer.html>
     #[inline]
-    pub unsafe fn destroy_buffer(
-        &self,
-        device: Device,
-        buffer: Buffer,
-        allocator: Option<&AllocationCallbacks<'_>>,
-    ) {
+    pub unsafe fn destroy_buffer(&self, device: Device, buffer: Buffer, allocator: Option<&AllocationCallbacks<'_>>) {
         unsafe { (self.destroy_buffer)(device, buffer, allocator.to_raw_ptr()) }
     }
 
@@ -22481,12 +22430,7 @@ impl DeviceFn {
     ) -> crate::Result<Image> {
         unsafe {
             let mut image = core::mem::MaybeUninit::uninit();
-            let result = (self.create_image)(
-                device,
-                create_info,
-                allocator.to_raw_ptr(),
-                image.as_mut_ptr(),
-            );
+            let result = (self.create_image)(device, create_info, allocator.to_raw_ptr(), image.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(image.assume_init()),
@@ -22497,12 +22441,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkDestroyImage.html>
     #[inline]
-    pub unsafe fn destroy_image(
-        &self,
-        device: Device,
-        image: Image,
-        allocator: Option<&AllocationCallbacks<'_>>,
-    ) {
+    pub unsafe fn destroy_image(&self, device: Device, image: Image, allocator: Option<&AllocationCallbacks<'_>>) {
         unsafe { (self.destroy_image)(device, image, allocator.to_raw_ptr()) }
     }
 
@@ -22531,12 +22470,7 @@ impl DeviceFn {
     ) -> crate::Result<ImageView> {
         unsafe {
             let mut view = core::mem::MaybeUninit::uninit();
-            let result = (self.create_image_view)(
-                device,
-                create_info,
-                allocator.to_raw_ptr(),
-                view.as_mut_ptr(),
-            );
+            let result = (self.create_image_view)(device, create_info, allocator.to_raw_ptr(), view.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(view.assume_init()),
@@ -22566,12 +22500,8 @@ impl DeviceFn {
     ) -> crate::Result<CommandPool> {
         unsafe {
             let mut command_pool = core::mem::MaybeUninit::uninit();
-            let result = (self.create_command_pool)(
-                device,
-                create_info,
-                allocator.to_raw_ptr(),
-                command_pool.as_mut_ptr(),
-            );
+            let result =
+                (self.create_command_pool)(device, create_info, allocator.to_raw_ptr(), command_pool.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(command_pool.assume_init()),
@@ -22618,11 +22548,7 @@ impl DeviceFn {
         command_buffers: &mut [CommandBuffer],
     ) -> crate::Result<()> {
         unsafe {
-            let result = (self.allocate_command_buffers)(
-                device,
-                allocate_info,
-                command_buffers.as_mut_ptr() as _,
-            );
+            let result = (self.allocate_command_buffers)(device, allocate_info, command_buffers.as_mut_ptr() as _);
 
             match result {
                 VkResult::SUCCESS => Ok(()),
@@ -22859,12 +22785,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdEndQuery.html>
     #[inline]
-    pub unsafe fn cmd_end_query(
-        &self,
-        command_buffer: CommandBuffer,
-        query_pool: QueryPool,
-        query: u32,
-    ) {
+    pub unsafe fn cmd_end_query(&self, command_buffer: CommandBuffer, query_pool: QueryPool, query: u32) {
         unsafe { (self.cmd_end_query)(command_buffer, query_pool, query) }
     }
 
@@ -22921,11 +22842,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdExecuteCommands.html>
     #[inline]
-    pub unsafe fn cmd_execute_commands(
-        &self,
-        command_buffer: CommandBuffer,
-        command_buffers: &[CommandBuffer],
-    ) {
+    pub unsafe fn cmd_execute_commands(&self, command_buffer: CommandBuffer, command_buffers: &[CommandBuffer]) {
         unsafe {
             (self.cmd_execute_commands)(
                 command_buffer,
@@ -22945,12 +22862,7 @@ impl DeviceFn {
     ) -> crate::Result<Event> {
         unsafe {
             let mut event = core::mem::MaybeUninit::uninit();
-            let result = (self.create_event)(
-                device,
-                create_info,
-                allocator.to_raw_ptr(),
-                event.as_mut_ptr(),
-            );
+            let result = (self.create_event)(device, create_info, allocator.to_raw_ptr(), event.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(event.assume_init()),
@@ -22961,12 +22873,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkDestroyEvent.html>
     #[inline]
-    pub unsafe fn destroy_event(
-        &self,
-        device: Device,
-        event: Event,
-        allocator: Option<&AllocationCallbacks<'_>>,
-    ) {
+    pub unsafe fn destroy_event(&self, device: Device, event: Event, allocator: Option<&AllocationCallbacks<'_>>) {
         unsafe { (self.destroy_event)(device, event, allocator.to_raw_ptr()) }
     }
 
@@ -23019,12 +22926,7 @@ impl DeviceFn {
     ) -> crate::Result<BufferView> {
         unsafe {
             let mut view = core::mem::MaybeUninit::uninit();
-            let result = (self.create_buffer_view)(
-                device,
-                create_info,
-                allocator.to_raw_ptr(),
-                view.as_mut_ptr(),
-            );
+            let result = (self.create_buffer_view)(device, create_info, allocator.to_raw_ptr(), view.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(view.assume_init()),
@@ -23054,12 +22956,8 @@ impl DeviceFn {
     ) -> crate::Result<ShaderModule> {
         unsafe {
             let mut shader_module = core::mem::MaybeUninit::uninit();
-            let result = (self.create_shader_module)(
-                device,
-                create_info,
-                allocator.to_raw_ptr(),
-                shader_module.as_mut_ptr(),
-            );
+            let result =
+                (self.create_shader_module)(device, create_info, allocator.to_raw_ptr(), shader_module.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(shader_module.assume_init()),
@@ -23089,12 +22987,8 @@ impl DeviceFn {
     ) -> crate::Result<PipelineCache> {
         unsafe {
             let mut pipeline_cache = core::mem::MaybeUninit::uninit();
-            let result = (self.create_pipeline_cache)(
-                device,
-                create_info,
-                allocator.to_raw_ptr(),
-                pipeline_cache.as_mut_ptr(),
-            );
+            let result =
+                (self.create_pipeline_cache)(device, create_info, allocator.to_raw_ptr(), pipeline_cache.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(pipeline_cache.assume_init()),
@@ -23124,8 +23018,7 @@ impl DeviceFn {
     ) -> crate::Result<()> {
         unsafe {
             let call = |data_size, data| {
-                let result =
-                    (self.get_pipeline_cache_data)(device, pipeline_cache, data_size, data as _);
+                let result = (self.get_pipeline_cache_data)(device, pipeline_cache, data_size, data as _);
 
                 match result {
                     VkResult::SUCCESS => Ok(()),
@@ -23251,12 +23144,7 @@ impl DeviceFn {
     ) -> crate::Result<Sampler> {
         unsafe {
             let mut sampler = core::mem::MaybeUninit::uninit();
-            let result = (self.create_sampler)(
-                device,
-                create_info,
-                allocator.to_raw_ptr(),
-                sampler.as_mut_ptr(),
-            );
+            let result = (self.create_sampler)(device, create_info, allocator.to_raw_ptr(), sampler.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(sampler.assume_init()),
@@ -23308,13 +23196,7 @@ impl DeviceFn {
         descriptor_set_layout: DescriptorSetLayout,
         allocator: Option<&AllocationCallbacks<'_>>,
     ) {
-        unsafe {
-            (self.destroy_descriptor_set_layout)(
-                device,
-                descriptor_set_layout,
-                allocator.to_raw_ptr(),
-            )
-        }
+        unsafe { (self.destroy_descriptor_set_layout)(device, descriptor_set_layout, allocator.to_raw_ptr()) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCreateDescriptorPool.html>
@@ -23379,11 +23261,7 @@ impl DeviceFn {
         descriptor_sets: &mut [DescriptorSet],
     ) -> crate::Result<()> {
         unsafe {
-            let result = (self.allocate_descriptor_sets)(
-                device,
-                allocate_info,
-                descriptor_sets.as_mut_ptr() as _,
-            );
+            let result = (self.allocate_descriptor_sets)(device, allocate_info, descriptor_sets.as_mut_ptr() as _);
 
             match result {
                 VkResult::SUCCESS => Ok(()),
@@ -23506,34 +23384,19 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdDispatchIndirect.html>
     #[inline]
-    pub unsafe fn cmd_dispatch_indirect(
-        &self,
-        command_buffer: CommandBuffer,
-        buffer: Buffer,
-        offset: DeviceSize,
-    ) {
+    pub unsafe fn cmd_dispatch_indirect(&self, command_buffer: CommandBuffer, buffer: Buffer, offset: DeviceSize) {
         unsafe { (self.cmd_dispatch_indirect)(command_buffer, buffer, offset) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetEvent.html>
     #[inline]
-    pub unsafe fn cmd_set_event(
-        &self,
-        command_buffer: CommandBuffer,
-        event: Event,
-        stage_mask: PipelineStageFlags,
-    ) {
+    pub unsafe fn cmd_set_event(&self, command_buffer: CommandBuffer, event: Event, stage_mask: PipelineStageFlags) {
         unsafe { (self.cmd_set_event)(command_buffer, event, stage_mask) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdResetEvent.html>
     #[inline]
-    pub unsafe fn cmd_reset_event(
-        &self,
-        command_buffer: CommandBuffer,
-        event: Event,
-        stage_mask: PipelineStageFlags,
-    ) {
+    pub unsafe fn cmd_reset_event(&self, command_buffer: CommandBuffer, event: Event, stage_mask: PipelineStageFlags) {
         unsafe { (self.cmd_reset_event)(command_buffer, event, stage_mask) }
     }
 
@@ -23626,12 +23489,8 @@ impl DeviceFn {
     ) -> crate::Result<Framebuffer> {
         unsafe {
             let mut framebuffer = core::mem::MaybeUninit::uninit();
-            let result = (self.create_framebuffer)(
-                device,
-                create_info,
-                allocator.to_raw_ptr(),
-                framebuffer.as_mut_ptr(),
-            );
+            let result =
+                (self.create_framebuffer)(device, create_info, allocator.to_raw_ptr(), framebuffer.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(framebuffer.assume_init()),
@@ -23661,12 +23520,8 @@ impl DeviceFn {
     ) -> crate::Result<RenderPass> {
         unsafe {
             let mut render_pass = core::mem::MaybeUninit::uninit();
-            let result = (self.create_render_pass)(
-                device,
-                create_info,
-                allocator.to_raw_ptr(),
-                render_pass.as_mut_ptr(),
-            );
+            let result =
+                (self.create_render_pass)(device, create_info, allocator.to_raw_ptr(), render_pass.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(render_pass.assume_init()),
@@ -23688,11 +23543,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetRenderAreaGranularity.html>
     #[inline]
-    pub unsafe fn get_render_area_granularity(
-        &self,
-        device: Device,
-        render_pass: RenderPass,
-    ) -> Extent2D {
+    pub unsafe fn get_render_area_granularity(&self, device: Device, render_pass: RenderPass) -> Extent2D {
         unsafe {
             let mut granularity = core::mem::MaybeUninit::uninit();
             (self.get_render_area_granularity)(device, render_pass, granularity.as_mut_ptr());
@@ -23702,12 +23553,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetViewport.html>
     #[inline]
-    pub unsafe fn cmd_set_viewport(
-        &self,
-        command_buffer: CommandBuffer,
-        first_viewport: u32,
-        viewports: &[Viewport],
-    ) {
+    pub unsafe fn cmd_set_viewport(&self, command_buffer: CommandBuffer, first_viewport: u32, viewports: &[Viewport]) {
         unsafe {
             (self.cmd_set_viewport)(
                 command_buffer,
@@ -23720,12 +23566,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetScissor.html>
     #[inline]
-    pub unsafe fn cmd_set_scissor(
-        &self,
-        command_buffer: CommandBuffer,
-        first_scissor: u32,
-        scissors: &[Rect2D],
-    ) {
+    pub unsafe fn cmd_set_scissor(&self, command_buffer: CommandBuffer, first_scissor: u32, scissors: &[Rect2D]) {
         unsafe {
             (self.cmd_set_scissor)(
                 command_buffer,
@@ -23763,11 +23604,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetBlendConstants.html>
     #[inline]
-    pub unsafe fn cmd_set_blend_constants(
-        &self,
-        command_buffer: CommandBuffer,
-        blend_constants: &[f32; 4],
-    ) {
+    pub unsafe fn cmd_set_blend_constants(&self, command_buffer: CommandBuffer, blend_constants: &[f32; 4]) {
         unsafe { (self.cmd_set_blend_constants)(command_buffer, blend_constants) }
     }
 
@@ -23915,9 +23752,7 @@ impl DeviceFn {
         draw_count: u32,
         stride: u32,
     ) {
-        unsafe {
-            (self.cmd_draw_indexed_indirect)(command_buffer, buffer, offset, draw_count, stride)
-        }
+        unsafe { (self.cmd_draw_indexed_indirect)(command_buffer, buffer, offset, draw_count, stride) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdBlitImage.html>
@@ -24024,11 +23859,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdNextSubpass.html>
     #[inline]
-    pub unsafe fn cmd_next_subpass(
-        &self,
-        command_buffer: CommandBuffer,
-        contents: SubpassContents,
-    ) {
+    pub unsafe fn cmd_next_subpass(&self, command_buffer: CommandBuffer, contents: SubpassContents) {
         unsafe { (self.cmd_next_subpass)(command_buffer, contents) }
     }
 

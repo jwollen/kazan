@@ -56,18 +56,12 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                create_private_data_slot: transmute(
-                    load(c"vkCreatePrivateDataSlotEXT").ok_or(MissingEntryPointError)?,
-                ),
+                create_private_data_slot: transmute(load(c"vkCreatePrivateDataSlotEXT").ok_or(MissingEntryPointError)?),
                 destroy_private_data_slot: transmute(
                     load(c"vkDestroyPrivateDataSlotEXT").ok_or(MissingEntryPointError)?,
                 ),
-                set_private_data: transmute(
-                    load(c"vkSetPrivateDataEXT").ok_or(MissingEntryPointError)?,
-                ),
-                get_private_data: transmute(
-                    load(c"vkGetPrivateDataEXT").ok_or(MissingEntryPointError)?,
-                ),
+                set_private_data: transmute(load(c"vkSetPrivateDataEXT").ok_or(MissingEntryPointError)?),
+                get_private_data: transmute(load(c"vkGetPrivateDataEXT").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -106,9 +100,7 @@ impl DeviceFn {
         private_data_slot: PrivateDataSlot,
         allocator: Option<&AllocationCallbacks<'_>>,
     ) {
-        unsafe {
-            (self.destroy_private_data_slot)(device, private_data_slot, allocator.to_raw_ptr())
-        }
+        unsafe { (self.destroy_private_data_slot)(device, private_data_slot, allocator.to_raw_ptr()) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkSetPrivateDataEXT.html>
@@ -122,13 +114,7 @@ impl DeviceFn {
         data: u64,
     ) -> crate::Result<()> {
         unsafe {
-            let result = (self.set_private_data)(
-                device,
-                object_type,
-                object_handle,
-                private_data_slot,
-                data,
-            );
+            let result = (self.set_private_data)(device, object_type, object_handle, private_data_slot, data);
 
             match result {
                 VkResult::SUCCESS => Ok(()),
@@ -148,13 +134,7 @@ impl DeviceFn {
     ) -> u64 {
         unsafe {
             let mut data = core::mem::MaybeUninit::uninit();
-            (self.get_private_data)(
-                device,
-                object_type,
-                object_handle,
-                private_data_slot,
-                data.as_mut_ptr(),
-            );
+            (self.get_private_data)(device, object_type, object_handle, private_data_slot, data.as_mut_ptr());
             data.assume_init()
         }
     }

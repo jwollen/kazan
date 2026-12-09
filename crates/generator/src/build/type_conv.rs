@@ -74,11 +74,7 @@ pub(crate) fn get_param_index(params: &[impl Param], param_name: &str) -> Option
 
 /// Classify a `len` attribute string (e.g. `"null-terminated"`, `"2"`, `"pCreateInfo->count"`)
 /// into a `LengthKind`.
-pub(crate) fn get_len_kind<'a>(
-    analysis: &'a Analysis,
-    params: &'a [impl Param],
-    len: &'static str,
-) -> LengthKind<'a> {
+pub(crate) fn get_len_kind<'a>(analysis: &'a Analysis, params: &'a [impl Param], len: &'static str) -> LengthKind<'a> {
     if len == "null-terminated" {
         LengthKind::NullTerminated
     } else if let Ok(len) = len.parse() {
@@ -178,10 +174,9 @@ fn resolve_base_type(analysis: &Analysis, name: &str, lifetime: Option<&str>) ->
     }
     let type_info = analysis.get_base_type_info(name);
     match type_info {
-        Some(info) if info.lifetime_param => RustType::named_with_lifetime(
-            rust_name.to_string(),
-            lifetime.unwrap_or("_").to_string(),
-        ),
+        Some(info) if info.lifetime_param => {
+            RustType::named_with_lifetime(rust_name.to_string(), lifetime.unwrap_or("_").to_string())
+        }
         _ => RustType::Named {
             name: Cow::Owned(rust_name.to_string()),
             lifetime: None,
@@ -195,9 +190,7 @@ fn resolve_base_type(analysis: &Analysis, name: &str, lifetime: Option<&str>) ->
 pub(crate) fn resolve_ctype(analysis: &Analysis, ty: &CType, lifetime: Option<&str>) -> RustType {
     match ty {
         CType::Base(base) => resolve_base_type(analysis, base.name, lifetime),
-        CType::Ptr {
-            pointee, is_const, ..
-        } => {
+        CType::Ptr { pointee, is_const, .. } => {
             let inner = resolve_ctype(analysis, pointee, lifetime);
             RustType::RawPtr {
                 mutable: !is_const,
@@ -248,28 +241,15 @@ fn convert_command_param(analysis: &Analysis, ty: &CType, role: &TypeRole) -> Ru
         unreachable!()
     };
 
-    let has_non_literal_len = *is_array
-        || len
-            .map(|l| !matches!(l, LengthKind::Literal(1)))
-            .unwrap_or(false);
+    let has_non_literal_len = *is_array || len.map(|l| !matches!(l, LengthKind::Literal(1))).unwrap_or(false);
 
     if has_non_literal_len {
-        return convert_command_param_with_length(
-            analysis,
-            ty,
-            *len,
-            *nullable,
-            *lifetime,
-            *array_kind,
-        );
+        return convert_command_param_with_length(analysis, ty, *len, *nullable, *lifetime, *array_kind);
     }
 
     let category = CTypeCategory::from_ctype(ty, analysis);
     match category {
-        CTypeCategory::OpaquePointer {
-            is_const,
-            pointee_name,
-        } => {
+        CTypeCategory::OpaquePointer { is_const, pointee_name } => {
             let inner = resolve_base_type(analysis, pointee_name, *lifetime);
             let rt = if is_const {
                 inner.into_raw_ptr(false)
@@ -350,10 +330,7 @@ fn convert_command_param_with_length(
             let rt = element.into_slice(None, !is_const);
             if nullable { rt.optional() } else { rt }
         }
-        CTypeCategory::OpaquePointer {
-            pointee_name,
-            is_const,
-        } => {
+        CTypeCategory::OpaquePointer { pointee_name, is_const } => {
             let inner = resolve_base_type(analysis, pointee_name, lifetime);
             let element = inner.into_raw_ptr(!is_const);
             let rt = element.into_slice(None, !is_const);
@@ -464,9 +441,7 @@ fn convert_setter_param_with_length(
 ) -> RustType {
     let category = CTypeCategory::from_ctype(ty, analysis);
     match category {
-        CTypeCategory::CharPointer { is_const } => {
-            RustType::CSTR.into_ref(Some("a".into()), !is_const)
-        }
+        CTypeCategory::CharPointer { is_const } => RustType::CSTR.into_ref(Some("a".into()), !is_const),
         CTypeCategory::OpaquePointer {
             pointee_name: "char",
             is_const,
@@ -478,10 +453,7 @@ fn convert_setter_param_with_length(
             pointee_name: "void",
             is_const,
         } => RustType::U8.into_slice(Some("a".into()), !is_const),
-        CTypeCategory::OpaquePointer {
-            pointee_name,
-            is_const,
-        } => {
+        CTypeCategory::OpaquePointer { pointee_name, is_const } => {
             // Check if this is T** where T is a known non-opaque struct → &[&T]
             let use_slice_of_refs = matches!(
                 ty,

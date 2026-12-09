@@ -32,27 +32,17 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceRepresentativeFragmentTestFeaturesNV")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "representative_fragment_test",
-                    &self.representative_fragment_test,
-                )
+                .field("representative_fragment_test", &self.representative_fragment_test)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceRepresentativeFragmentTestFeaturesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_REPRESENTATIVE_FRAGMENT_TEST_FEATURES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_REPRESENTATIVE_FRAGMENT_TEST_FEATURES_NV;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceRepresentativeFragmentTestFeaturesNV<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceRepresentativeFragmentTestFeaturesNV<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceRepresentativeFragmentTestFeaturesNV<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceRepresentativeFragmentTestFeaturesNV<'_> {}
 
     impl Default for PhysicalDeviceRepresentativeFragmentTestFeaturesNV<'_> {
         fn default() -> Self {
@@ -99,14 +89,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PipelineRepresentativeFragmentTestStateCreateInfoNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PIPELINE_REPRESENTATIVE_FRAGMENT_TEST_STATE_CREATE_INFO_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PIPELINE_REPRESENTATIVE_FRAGMENT_TEST_STATE_CREATE_INFO_NV;
     }
 
-    unsafe impl Extends<GraphicsPipelineCreateInfo<'_>>
-        for PipelineRepresentativeFragmentTestStateCreateInfoNV<'_>
-    {
-    }
+    unsafe impl Extends<GraphicsPipelineCreateInfo<'_>> for PipelineRepresentativeFragmentTestStateCreateInfoNV<'_> {}
 
     impl Default for PipelineRepresentativeFragmentTestStateCreateInfoNV<'_> {
         fn default() -> Self {
@@ -121,10 +107,7 @@ pub(super) mod defs {
 
     impl<'a> PipelineRepresentativeFragmentTestStateCreateInfoNV<'a> {
         #[inline]
-        pub fn representative_fragment_test_enable(
-            mut self,
-            representative_fragment_test_enable: bool,
-        ) -> Self {
+        pub fn representative_fragment_test_enable(mut self, representative_fragment_test_enable: bool) -> Self {
             self.representative_fragment_test_enable = representative_fragment_test_enable.into();
             self
         }
@@ -142,17 +125,13 @@ pub(super) mod ffi {
         PipelineRepresentativeFragmentTestStateCreateInfoNV<'static>;
     impl PhysicalDeviceRepresentativeFragmentTestFeaturesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceRepresentativeFragmentTestFeaturesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceRepresentativeFragmentTestFeaturesNV {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PipelineRepresentativeFragmentTestStateCreateInfoNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPipelineRepresentativeFragmentTestStateCreateInfoNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPipelineRepresentativeFragmentTestStateCreateInfoNV {
             unsafe { core::mem::transmute(self) }
         }
     }

@@ -18,14 +18,11 @@ pub(super) mod defs {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkVertexInputBindingDivisorDescriptionKHR.html>
     pub type VertexInputBindingDivisorDescriptionKHR = VertexInputBindingDivisorDescription;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPipelineVertexInputDivisorStateCreateInfoKHR.html>
-    pub type PipelineVertexInputDivisorStateCreateInfoKHR<'a> =
-        PipelineVertexInputDivisorStateCreateInfo<'a>;
+    pub type PipelineVertexInputDivisorStateCreateInfoKHR<'a> = PipelineVertexInputDivisorStateCreateInfo<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceVertexAttributeDivisorPropertiesKHR.html>
-    pub type PhysicalDeviceVertexAttributeDivisorPropertiesKHR<'a> =
-        PhysicalDeviceVertexAttributeDivisorProperties<'a>;
+    pub type PhysicalDeviceVertexAttributeDivisorPropertiesKHR<'a> = PhysicalDeviceVertexAttributeDivisorProperties<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceVertexAttributeDivisorFeaturesKHR.html>
-    pub type PhysicalDeviceVertexAttributeDivisorFeaturesKHR<'a> =
-        PhysicalDeviceVertexAttributeDivisorFeatures<'a>;
+    pub type PhysicalDeviceVertexAttributeDivisorFeaturesKHR<'a> = PhysicalDeviceVertexAttributeDivisorFeatures<'a>;
 }
 
 #[cfg(feature = "ffi")]
@@ -34,8 +31,7 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkVertexInputBindingDivisorDescriptionKHR = VertexInputBindingDivisorDescriptionKHR;
-    pub type VkPipelineVertexInputDivisorStateCreateInfoKHR =
-        PipelineVertexInputDivisorStateCreateInfoKHR<'static>;
+    pub type VkPipelineVertexInputDivisorStateCreateInfoKHR = PipelineVertexInputDivisorStateCreateInfoKHR<'static>;
     pub type VkPhysicalDeviceVertexAttributeDivisorPropertiesKHR =
         PhysicalDeviceVertexAttributeDivisorPropertiesKHR<'static>;
     pub type VkPhysicalDeviceVertexAttributeDivisorFeaturesKHR =

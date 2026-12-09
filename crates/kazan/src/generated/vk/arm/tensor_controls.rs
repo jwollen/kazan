@@ -38,22 +38,10 @@ pub(super) mod defs {
             f.debug_struct("TensorExplicitTilingFormatPropertiesARM")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "brick16_tiling_tensor_features",
-                    &self.brick16_tiling_tensor_features,
-                )
-                .field(
-                    "brick8_tiling_tensor_features",
-                    &self.brick8_tiling_tensor_features,
-                )
-                .field(
-                    "brick4_tiling_tensor_features",
-                    &self.brick4_tiling_tensor_features,
-                )
-                .field(
-                    "block_u_tiling_tensor_features",
-                    &self.block_u_tiling_tensor_features,
-                )
+                .field("brick16_tiling_tensor_features", &self.brick16_tiling_tensor_features)
+                .field("brick8_tiling_tensor_features", &self.brick8_tiling_tensor_features)
+                .field("brick4_tiling_tensor_features", &self.brick4_tiling_tensor_features)
+                .field("block_u_tiling_tensor_features", &self.block_u_tiling_tensor_features)
                 .field(
                     "block_u64k_tiling_tensor_features",
                     &self.block_u64k_tiling_tensor_features,
@@ -63,8 +51,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for TensorExplicitTilingFormatPropertiesARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::TENSOR_EXPLICIT_TILING_FORMAT_PROPERTIES_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::TENSOR_EXPLICIT_TILING_FORMAT_PROPERTIES_ARM;
     }
 
     unsafe impl Extends<FormatProperties2<'_>> for TensorExplicitTilingFormatPropertiesARM<'_> {}
@@ -86,37 +73,25 @@ pub(super) mod defs {
 
     impl<'a> TensorExplicitTilingFormatPropertiesARM<'a> {
         #[inline]
-        pub fn brick16_tiling_tensor_features(
-            mut self,
-            brick16_tiling_tensor_features: FormatFeatureFlags2,
-        ) -> Self {
+        pub fn brick16_tiling_tensor_features(mut self, brick16_tiling_tensor_features: FormatFeatureFlags2) -> Self {
             self.brick16_tiling_tensor_features = brick16_tiling_tensor_features;
             self
         }
 
         #[inline]
-        pub fn brick8_tiling_tensor_features(
-            mut self,
-            brick8_tiling_tensor_features: FormatFeatureFlags2,
-        ) -> Self {
+        pub fn brick8_tiling_tensor_features(mut self, brick8_tiling_tensor_features: FormatFeatureFlags2) -> Self {
             self.brick8_tiling_tensor_features = brick8_tiling_tensor_features;
             self
         }
 
         #[inline]
-        pub fn brick4_tiling_tensor_features(
-            mut self,
-            brick4_tiling_tensor_features: FormatFeatureFlags2,
-        ) -> Self {
+        pub fn brick4_tiling_tensor_features(mut self, brick4_tiling_tensor_features: FormatFeatureFlags2) -> Self {
             self.brick4_tiling_tensor_features = brick4_tiling_tensor_features;
             self
         }
 
         #[inline]
-        pub fn block_u_tiling_tensor_features(
-            mut self,
-            block_u_tiling_tensor_features: FormatFeatureFlags2,
-        ) -> Self {
+        pub fn block_u_tiling_tensor_features(mut self, block_u_tiling_tensor_features: FormatFeatureFlags2) -> Self {
             self.block_u_tiling_tensor_features = block_u_tiling_tensor_features;
             self
         }
@@ -172,10 +147,7 @@ pub(super) mod defs {
 
     impl<'a> TensorRollingBackingCreateInfoARM<'a> {
         #[inline]
-        pub fn wraps(
-            mut self,
-            wraps: [u32; MAX_TENSOR_CREATE_INFO_ROLLING_BACKING_WRAP_COUNT_ARM as usize],
-        ) -> Self {
+        pub fn wraps(mut self, wraps: [u32; MAX_TENSOR_CREATE_INFO_ROLLING_BACKING_WRAP_COUNT_ARM as usize]) -> Self {
             self.wraps = wraps;
             self
         }
@@ -187,8 +159,7 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkTensorExplicitTilingFormatPropertiesARM =
-        TensorExplicitTilingFormatPropertiesARM<'static>;
+    pub type VkTensorExplicitTilingFormatPropertiesARM = TensorExplicitTilingFormatPropertiesARM<'static>;
     pub type VkTensorRollingBackingCreateInfoARM = TensorRollingBackingCreateInfoARM<'static>;
     impl TensorExplicitTilingFormatPropertiesARM<'_> {
         #[inline]

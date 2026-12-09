@@ -40,14 +40,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceTransformFeedbackFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceTransformFeedbackFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceTransformFeedbackFeaturesEXT<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceTransformFeedbackFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceTransformFeedbackFeaturesEXT<'_> {
@@ -102,14 +98,8 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceTransformFeedbackPropertiesEXT")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "max_transform_feedback_streams",
-                    &self.max_transform_feedback_streams,
-                )
-                .field(
-                    "max_transform_feedback_buffers",
-                    &self.max_transform_feedback_buffers,
-                )
+                .field("max_transform_feedback_streams", &self.max_transform_feedback_streams)
+                .field("max_transform_feedback_buffers", &self.max_transform_feedback_buffers)
                 .field(
                     "max_transform_feedback_buffer_size",
                     &self.max_transform_feedback_buffer_size,
@@ -126,10 +116,7 @@ pub(super) mod defs {
                     "max_transform_feedback_buffer_data_stride",
                     &self.max_transform_feedback_buffer_data_stride,
                 )
-                .field(
-                    "transform_feedback_queries",
-                    &self.transform_feedback_queries,
-                )
+                .field("transform_feedback_queries", &self.transform_feedback_queries)
                 .field(
                     "transform_feedback_streams_lines_triangles",
                     &self.transform_feedback_streams_lines_triangles,
@@ -144,14 +131,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceTransformFeedbackPropertiesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_PROPERTIES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_PROPERTIES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceTransformFeedbackPropertiesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceTransformFeedbackPropertiesEXT<'_> {}
 
     impl Default for PhysicalDeviceTransformFeedbackPropertiesEXT<'_> {
         fn default() -> Self {
@@ -175,46 +158,31 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceTransformFeedbackPropertiesEXT<'a> {
         #[inline]
-        pub fn max_transform_feedback_streams(
-            mut self,
-            max_transform_feedback_streams: u32,
-        ) -> Self {
+        pub fn max_transform_feedback_streams(mut self, max_transform_feedback_streams: u32) -> Self {
             self.max_transform_feedback_streams = max_transform_feedback_streams;
             self
         }
 
         #[inline]
-        pub fn max_transform_feedback_buffers(
-            mut self,
-            max_transform_feedback_buffers: u32,
-        ) -> Self {
+        pub fn max_transform_feedback_buffers(mut self, max_transform_feedback_buffers: u32) -> Self {
             self.max_transform_feedback_buffers = max_transform_feedback_buffers;
             self
         }
 
         #[inline]
-        pub fn max_transform_feedback_buffer_size(
-            mut self,
-            max_transform_feedback_buffer_size: DeviceSize,
-        ) -> Self {
+        pub fn max_transform_feedback_buffer_size(mut self, max_transform_feedback_buffer_size: DeviceSize) -> Self {
             self.max_transform_feedback_buffer_size = max_transform_feedback_buffer_size;
             self
         }
 
         #[inline]
-        pub fn max_transform_feedback_stream_data_size(
-            mut self,
-            max_transform_feedback_stream_data_size: u32,
-        ) -> Self {
+        pub fn max_transform_feedback_stream_data_size(mut self, max_transform_feedback_stream_data_size: u32) -> Self {
             self.max_transform_feedback_stream_data_size = max_transform_feedback_stream_data_size;
             self
         }
 
         #[inline]
-        pub fn max_transform_feedback_buffer_data_size(
-            mut self,
-            max_transform_feedback_buffer_data_size: u32,
-        ) -> Self {
+        pub fn max_transform_feedback_buffer_data_size(mut self, max_transform_feedback_buffer_data_size: u32) -> Self {
             self.max_transform_feedback_buffer_data_size = max_transform_feedback_buffer_data_size;
             self
         }
@@ -224,8 +192,7 @@ pub(super) mod defs {
             mut self,
             max_transform_feedback_buffer_data_stride: u32,
         ) -> Self {
-            self.max_transform_feedback_buffer_data_stride =
-                max_transform_feedback_buffer_data_stride;
+            self.max_transform_feedback_buffer_data_stride = max_transform_feedback_buffer_data_stride;
             self
         }
 
@@ -240,8 +207,7 @@ pub(super) mod defs {
             mut self,
             transform_feedback_streams_lines_triangles: bool,
         ) -> Self {
-            self.transform_feedback_streams_lines_triangles =
-                transform_feedback_streams_lines_triangles.into();
+            self.transform_feedback_streams_lines_triangles = transform_feedback_streams_lines_triangles.into();
             self
         }
 
@@ -250,8 +216,7 @@ pub(super) mod defs {
             mut self,
             transform_feedback_rasterization_stream_select: bool,
         ) -> Self {
-            self.transform_feedback_rasterization_stream_select =
-                transform_feedback_rasterization_stream_select.into();
+            self.transform_feedback_rasterization_stream_select = transform_feedback_rasterization_stream_select.into();
             self
         }
 
@@ -287,14 +252,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PipelineRasterizationStateStreamCreateInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PIPELINE_RASTERIZATION_STATE_STREAM_CREATE_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PIPELINE_RASTERIZATION_STATE_STREAM_CREATE_INFO_EXT;
     }
 
-    unsafe impl Extends<PipelineRasterizationStateCreateInfo<'_>>
-        for PipelineRasterizationStateStreamCreateInfoEXT<'_>
-    {
-    }
+    unsafe impl Extends<PipelineRasterizationStateCreateInfo<'_>> for PipelineRasterizationStateStreamCreateInfoEXT<'_> {}
 
     impl Default for PipelineRasterizationStateStreamCreateInfoEXT<'_> {
         fn default() -> Self {
@@ -368,12 +329,8 @@ pub(super) mod defs {
         index: u32,
     );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdEndQueryIndexedEXT.html>
-    pub type PFN_vkCmdEndQueryIndexedEXT = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        query_pool: QueryPool,
-        query: u32,
-        index: u32,
-    );
+    pub type PFN_vkCmdEndQueryIndexedEXT =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, query_pool: QueryPool, query: u32, index: u32);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdDrawIndirectByteCountEXT.html>
     pub type PFN_vkCmdDrawIndirectByteCountEXT = unsafe extern "system" fn(
         command_buffer: CommandBuffer,
@@ -391,35 +348,25 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceTransformFeedbackFeaturesEXT =
-        PhysicalDeviceTransformFeedbackFeaturesEXT<'static>;
-    pub type VkPhysicalDeviceTransformFeedbackPropertiesEXT =
-        PhysicalDeviceTransformFeedbackPropertiesEXT<'static>;
-    pub type VkPipelineRasterizationStateStreamCreateInfoEXT =
-        PipelineRasterizationStateStreamCreateInfoEXT<'static>;
-    pub type VkPipelineRasterizationStateStreamCreateFlagsEXT =
-        PipelineRasterizationStateStreamCreateFlagsEXT;
+    pub type VkPhysicalDeviceTransformFeedbackFeaturesEXT = PhysicalDeviceTransformFeedbackFeaturesEXT<'static>;
+    pub type VkPhysicalDeviceTransformFeedbackPropertiesEXT = PhysicalDeviceTransformFeedbackPropertiesEXT<'static>;
+    pub type VkPipelineRasterizationStateStreamCreateInfoEXT = PipelineRasterizationStateStreamCreateInfoEXT<'static>;
+    pub type VkPipelineRasterizationStateStreamCreateFlagsEXT = PipelineRasterizationStateStreamCreateFlagsEXT;
     impl PhysicalDeviceTransformFeedbackFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceTransformFeedbackFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceTransformFeedbackFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceTransformFeedbackPropertiesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceTransformFeedbackPropertiesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceTransformFeedbackPropertiesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PipelineRasterizationStateStreamCreateInfoEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPipelineRasterizationStateStreamCreateInfoEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPipelineRasterizationStateStreamCreateInfoEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -449,12 +396,8 @@ impl LoadDeviceFn for DeviceFn {
                 cmd_end_transform_feedback: transmute(
                     load(c"vkCmdEndTransformFeedbackEXT").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_begin_query_indexed: transmute(
-                    load(c"vkCmdBeginQueryIndexedEXT").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_end_query_indexed: transmute(
-                    load(c"vkCmdEndQueryIndexedEXT").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_begin_query_indexed: transmute(load(c"vkCmdBeginQueryIndexedEXT").ok_or(MissingEntryPointError)?),
+                cmd_end_query_indexed: transmute(load(c"vkCmdEndQueryIndexedEXT").ok_or(MissingEntryPointError)?),
                 cmd_draw_indirect_byte_count: transmute(
                     load(c"vkCmdDrawIndirectByteCountEXT").ok_or(MissingEntryPointError)?,
                 ),
@@ -499,17 +442,12 @@ impl DeviceFn {
     ) {
         unsafe {
             assert!(
-                counter_buffer_offsets
-                    .is_none_or(|s| s.len() == counter_buffers.as_ref().map_or(0, SliceOrLen::len))
+                counter_buffer_offsets.is_none_or(|s| s.len() == counter_buffers.as_ref().map_or(0, SliceOrLen::len))
             );
             (self.cmd_begin_transform_feedback)(
                 command_buffer,
                 first_counter_buffer,
-                counter_buffers
-                    .as_ref()
-                    .map_or(0, SliceOrLen::len)
-                    .try_into()
-                    .unwrap(),
+                counter_buffers.as_ref().map_or(0, SliceOrLen::len).try_into().unwrap(),
                 counter_buffers.to_raw_ptr(),
                 counter_buffer_offsets.to_raw_ptr(),
             )
@@ -527,17 +465,12 @@ impl DeviceFn {
     ) {
         unsafe {
             assert!(
-                counter_buffer_offsets
-                    .is_none_or(|s| s.len() == counter_buffers.as_ref().map_or(0, SliceOrLen::len))
+                counter_buffer_offsets.is_none_or(|s| s.len() == counter_buffers.as_ref().map_or(0, SliceOrLen::len))
             );
             (self.cmd_end_transform_feedback)(
                 command_buffer,
                 first_counter_buffer,
-                counter_buffers
-                    .as_ref()
-                    .map_or(0, SliceOrLen::len)
-                    .try_into()
-                    .unwrap(),
+                counter_buffers.as_ref().map_or(0, SliceOrLen::len).try_into().unwrap(),
                 counter_buffers.to_raw_ptr(),
                 counter_buffer_offsets.to_raw_ptr(),
             )

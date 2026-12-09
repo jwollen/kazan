@@ -35,10 +35,7 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("shader_b_float16_type", &self.shader_b_float16_type)
-                .field(
-                    "shader_b_float16_dot_product",
-                    &self.shader_b_float16_dot_product,
-                )
+                .field("shader_b_float16_dot_product", &self.shader_b_float16_dot_product)
                 .field(
                     "shader_b_float16_cooperative_matrix",
                     &self.shader_b_float16_cooperative_matrix,
@@ -48,8 +45,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderBfloat16FeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_BFLOAT16_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_BFLOAT16_FEATURES_KHR;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceShaderBfloat16FeaturesKHR<'_> {}
@@ -82,10 +78,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn shader_b_float16_cooperative_matrix(
-            mut self,
-            shader_b_float16_cooperative_matrix: bool,
-        ) -> Self {
+        pub fn shader_b_float16_cooperative_matrix(mut self, shader_b_float16_cooperative_matrix: bool) -> Self {
             self.shader_b_float16_cooperative_matrix = shader_b_float16_cooperative_matrix.into();
             self
         }
@@ -97,8 +90,7 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceShaderBfloat16FeaturesKHR =
-        PhysicalDeviceShaderBfloat16FeaturesKHR<'static>;
+    pub type VkPhysicalDeviceShaderBfloat16FeaturesKHR = PhysicalDeviceShaderBfloat16FeaturesKHR<'static>;
     impl PhysicalDeviceShaderBfloat16FeaturesKHR<'_> {
         #[inline]
         pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceShaderBfloat16FeaturesKHR {

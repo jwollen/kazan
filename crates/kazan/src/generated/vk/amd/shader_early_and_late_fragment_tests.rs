@@ -40,21 +40,13 @@ pub(super) mod defs {
         }
     }
 
-    unsafe impl<'a> TaggedStructure<'a>
-        for PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMD<'a>
-    {
+    unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMD<'a> {
         const STRUCTURE_TYPE: StructureType =
             StructureType::PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_AMD;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMD<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMD<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMD<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMD<'_> {}
 
     impl Default for PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMD<'_> {
         fn default() -> Self {
@@ -69,10 +61,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMD<'a> {
         #[inline]
-        pub fn shader_early_and_late_fragment_tests(
-            mut self,
-            shader_early_and_late_fragment_tests: bool,
-        ) -> Self {
+        pub fn shader_early_and_late_fragment_tests(mut self, shader_early_and_late_fragment_tests: bool) -> Self {
             self.shader_early_and_late_fragment_tests = shader_early_and_late_fragment_tests.into();
             self
         }
@@ -88,9 +77,7 @@ pub(super) mod ffi {
         PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMD<'static>;
     impl PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMD<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMD {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMD {
             unsafe { core::mem::transmute(self) }
         }
     }

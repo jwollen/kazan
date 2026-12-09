@@ -209,27 +209,19 @@ pub(super) mod defs {
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkDebugMarkerSetObjectNameEXT.html>
-    pub type PFN_vkDebugMarkerSetObjectNameEXT = unsafe extern "system" fn(
-        device: Device,
-        p_name_info: *const DebugMarkerObjectNameInfoEXT<'_>,
-    ) -> vk::Result;
+    pub type PFN_vkDebugMarkerSetObjectNameEXT =
+        unsafe extern "system" fn(device: Device, p_name_info: *const DebugMarkerObjectNameInfoEXT<'_>) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkDebugMarkerSetObjectTagEXT.html>
-    pub type PFN_vkDebugMarkerSetObjectTagEXT = unsafe extern "system" fn(
-        device: Device,
-        p_tag_info: *const DebugMarkerObjectTagInfoEXT<'_>,
-    ) -> vk::Result;
+    pub type PFN_vkDebugMarkerSetObjectTagEXT =
+        unsafe extern "system" fn(device: Device, p_tag_info: *const DebugMarkerObjectTagInfoEXT<'_>) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdDebugMarkerBeginEXT.html>
-    pub type PFN_vkCmdDebugMarkerBeginEXT = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_marker_info: *const DebugMarkerMarkerInfoEXT<'_>,
-    );
+    pub type PFN_vkCmdDebugMarkerBeginEXT =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_marker_info: *const DebugMarkerMarkerInfoEXT<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdDebugMarkerEndEXT.html>
     pub type PFN_vkCmdDebugMarkerEndEXT = unsafe extern "system" fn(command_buffer: CommandBuffer);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdDebugMarkerInsertEXT.html>
-    pub type PFN_vkCmdDebugMarkerInsertEXT = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_marker_info: *const DebugMarkerMarkerInfoEXT<'_>,
-    );
+    pub type PFN_vkCmdDebugMarkerInsertEXT =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_marker_info: *const DebugMarkerMarkerInfoEXT<'_>);
 }
 
 #[cfg(feature = "ffi")]
@@ -280,15 +272,9 @@ impl LoadDeviceFn for DeviceFn {
                 debug_marker_set_object_name: transmute(
                     load(c"vkDebugMarkerSetObjectNameEXT").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_debug_marker_begin: transmute(
-                    load(c"vkCmdDebugMarkerBeginEXT").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_debug_marker_end: transmute(
-                    load(c"vkCmdDebugMarkerEndEXT").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_debug_marker_insert: transmute(
-                    load(c"vkCmdDebugMarkerInsertEXT").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_debug_marker_begin: transmute(load(c"vkCmdDebugMarkerBeginEXT").ok_or(MissingEntryPointError)?),
+                cmd_debug_marker_end: transmute(load(c"vkCmdDebugMarkerEndEXT").ok_or(MissingEntryPointError)?),
+                cmd_debug_marker_insert: transmute(load(c"vkCmdDebugMarkerInsertEXT").ok_or(MissingEntryPointError)?),
             })
         }
     }

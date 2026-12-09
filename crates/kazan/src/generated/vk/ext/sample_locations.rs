@@ -59,10 +59,7 @@ pub(super) mod defs {
             f.debug_struct("SampleLocationsInfoEXT")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "sample_locations_per_pixel",
-                    &self.sample_locations_per_pixel,
-                )
+                .field("sample_locations_per_pixel", &self.sample_locations_per_pixel)
                 .field("sample_location_grid_size", &self.sample_location_grid_size)
                 .field("sample_locations_count", &self.sample_locations_count)
                 .field("p_sample_locations", &self.p_sample_locations)
@@ -93,10 +90,7 @@ pub(super) mod defs {
 
     impl<'a> SampleLocationsInfoEXT<'a> {
         #[inline]
-        pub fn sample_locations_per_pixel(
-            mut self,
-            sample_locations_per_pixel: SampleCountFlagBits,
-        ) -> Self {
+        pub fn sample_locations_per_pixel(mut self, sample_locations_per_pixel: SampleCountFlagBits) -> Self {
             self.sample_locations_per_pixel = sample_locations_per_pixel;
             self
         }
@@ -153,10 +147,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn sample_locations_info(
-            mut self,
-            sample_locations_info: SampleLocationsInfoEXT<'a>,
-        ) -> Self {
+        pub fn sample_locations_info(mut self, sample_locations_info: SampleLocationsInfoEXT<'a>) -> Self {
             self.sample_locations_info = sample_locations_info;
             self
         }
@@ -200,10 +191,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn sample_locations_info(
-            mut self,
-            sample_locations_info: SampleLocationsInfoEXT<'a>,
-        ) -> Self {
+        pub fn sample_locations_info(mut self, sample_locations_info: SampleLocationsInfoEXT<'a>) -> Self {
             self.sample_locations_info = sample_locations_info;
             self
         }
@@ -241,17 +229,13 @@ pub(super) mod defs {
                     "post_subpass_sample_locations_count",
                     &self.post_subpass_sample_locations_count,
                 )
-                .field(
-                    "p_post_subpass_sample_locations",
-                    &self.p_post_subpass_sample_locations,
-                )
+                .field("p_post_subpass_sample_locations", &self.p_post_subpass_sample_locations)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for RenderPassSampleLocationsBeginInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::RENDER_PASS_SAMPLE_LOCATIONS_BEGIN_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::RENDER_PASS_SAMPLE_LOCATIONS_BEGIN_INFO_EXT;
     }
 
     unsafe impl Extends<RenderPassBeginInfo<'_>> for RenderPassSampleLocationsBeginInfoEXT<'_> {}
@@ -276,12 +260,9 @@ pub(super) mod defs {
             mut self,
             attachment_initial_sample_locations: &'a [AttachmentSampleLocationsEXT<'_>],
         ) -> Self {
-            self.attachment_initial_sample_locations_count = attachment_initial_sample_locations
-                .len()
-                .try_into()
-                .unwrap();
-            self.p_attachment_initial_sample_locations =
-                attachment_initial_sample_locations.as_ptr() as _;
+            self.attachment_initial_sample_locations_count =
+                attachment_initial_sample_locations.len().try_into().unwrap();
+            self.p_attachment_initial_sample_locations = attachment_initial_sample_locations.as_ptr() as _;
             self
         }
 
@@ -290,8 +271,7 @@ pub(super) mod defs {
             mut self,
             post_subpass_sample_locations: &'a [SubpassSampleLocationsEXT<'_>],
         ) -> Self {
-            self.post_subpass_sample_locations_count =
-                post_subpass_sample_locations.len().try_into().unwrap();
+            self.post_subpass_sample_locations_count = post_subpass_sample_locations.len().try_into().unwrap();
             self.p_post_subpass_sample_locations = post_subpass_sample_locations.as_ptr() as _;
             self
         }
@@ -322,14 +302,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PipelineSampleLocationsStateCreateInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PIPELINE_SAMPLE_LOCATIONS_STATE_CREATE_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PIPELINE_SAMPLE_LOCATIONS_STATE_CREATE_INFO_EXT;
     }
 
-    unsafe impl Extends<PipelineMultisampleStateCreateInfo<'_>>
-        for PipelineSampleLocationsStateCreateInfoEXT<'_>
-    {
-    }
+    unsafe impl Extends<PipelineMultisampleStateCreateInfo<'_>> for PipelineSampleLocationsStateCreateInfoEXT<'_> {}
 
     impl Default for PipelineSampleLocationsStateCreateInfoEXT<'_> {
         fn default() -> Self {
@@ -351,10 +327,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn sample_locations_info(
-            mut self,
-            sample_locations_info: SampleLocationsInfoEXT<'a>,
-        ) -> Self {
+        pub fn sample_locations_info(mut self, sample_locations_info: SampleLocationsInfoEXT<'a>) -> Self {
             self.sample_locations_info = sample_locations_info;
             self
         }
@@ -381,36 +354,23 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceSampleLocationsPropertiesEXT")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "sample_location_sample_counts",
-                    &self.sample_location_sample_counts,
-                )
-                .field(
-                    "max_sample_location_grid_size",
-                    &self.max_sample_location_grid_size,
-                )
+                .field("sample_location_sample_counts", &self.sample_location_sample_counts)
+                .field("max_sample_location_grid_size", &self.max_sample_location_grid_size)
                 .field(
                     "sample_location_coordinate_range",
                     &self.sample_location_coordinate_range,
                 )
-                .field(
-                    "sample_location_sub_pixel_bits",
-                    &self.sample_location_sub_pixel_bits,
-                )
+                .field("sample_location_sub_pixel_bits", &self.sample_location_sub_pixel_bits)
                 .field("variable_sample_locations", &self.variable_sample_locations)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceSampleLocationsPropertiesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SAMPLE_LOCATIONS_PROPERTIES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SAMPLE_LOCATIONS_PROPERTIES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceSampleLocationsPropertiesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceSampleLocationsPropertiesEXT<'_> {}
 
     impl Default for PhysicalDeviceSampleLocationsPropertiesEXT<'_> {
         fn default() -> Self {
@@ -429,37 +389,25 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceSampleLocationsPropertiesEXT<'a> {
         #[inline]
-        pub fn sample_location_sample_counts(
-            mut self,
-            sample_location_sample_counts: SampleCountFlags,
-        ) -> Self {
+        pub fn sample_location_sample_counts(mut self, sample_location_sample_counts: SampleCountFlags) -> Self {
             self.sample_location_sample_counts = sample_location_sample_counts;
             self
         }
 
         #[inline]
-        pub fn max_sample_location_grid_size(
-            mut self,
-            max_sample_location_grid_size: Extent2D,
-        ) -> Self {
+        pub fn max_sample_location_grid_size(mut self, max_sample_location_grid_size: Extent2D) -> Self {
             self.max_sample_location_grid_size = max_sample_location_grid_size;
             self
         }
 
         #[inline]
-        pub fn sample_location_coordinate_range(
-            mut self,
-            sample_location_coordinate_range: [f32; 2],
-        ) -> Self {
+        pub fn sample_location_coordinate_range(mut self, sample_location_coordinate_range: [f32; 2]) -> Self {
             self.sample_location_coordinate_range = sample_location_coordinate_range;
             self
         }
 
         #[inline]
-        pub fn sample_location_sub_pixel_bits(
-            mut self,
-            sample_location_sub_pixel_bits: u32,
-        ) -> Self {
+        pub fn sample_location_sub_pixel_bits(mut self, sample_location_sub_pixel_bits: u32) -> Self {
             self.sample_location_sub_pixel_bits = sample_location_sub_pixel_bits;
             self
         }
@@ -488,10 +436,7 @@ pub(super) mod defs {
             f.debug_struct("MultisamplePropertiesEXT")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "max_sample_location_grid_size",
-                    &self.max_sample_location_grid_size,
-                )
+                .field("max_sample_location_grid_size", &self.max_sample_location_grid_size)
                 .finish()
         }
     }
@@ -513,10 +458,7 @@ pub(super) mod defs {
 
     impl<'a> MultisamplePropertiesEXT<'a> {
         #[inline]
-        pub fn max_sample_location_grid_size(
-            mut self,
-            max_sample_location_grid_size: Extent2D,
-        ) -> Self {
+        pub fn max_sample_location_grid_size(mut self, max_sample_location_grid_size: Extent2D) -> Self {
             self.max_sample_location_grid_size = max_sample_location_grid_size;
             self
         }
@@ -544,12 +486,9 @@ pub(super) mod ffi {
     pub type VkSampleLocationsInfoEXT = SampleLocationsInfoEXT<'static>;
     pub type VkAttachmentSampleLocationsEXT = AttachmentSampleLocationsEXT<'static>;
     pub type VkSubpassSampleLocationsEXT = SubpassSampleLocationsEXT<'static>;
-    pub type VkRenderPassSampleLocationsBeginInfoEXT =
-        RenderPassSampleLocationsBeginInfoEXT<'static>;
-    pub type VkPipelineSampleLocationsStateCreateInfoEXT =
-        PipelineSampleLocationsStateCreateInfoEXT<'static>;
-    pub type VkPhysicalDeviceSampleLocationsPropertiesEXT =
-        PhysicalDeviceSampleLocationsPropertiesEXT<'static>;
+    pub type VkRenderPassSampleLocationsBeginInfoEXT = RenderPassSampleLocationsBeginInfoEXT<'static>;
+    pub type VkPipelineSampleLocationsStateCreateInfoEXT = PipelineSampleLocationsStateCreateInfoEXT<'static>;
+    pub type VkPhysicalDeviceSampleLocationsPropertiesEXT = PhysicalDeviceSampleLocationsPropertiesEXT<'static>;
     pub type VkMultisamplePropertiesEXT = MultisamplePropertiesEXT<'static>;
     impl SampleLocationsInfoEXT<'_> {
         #[inline]
@@ -583,9 +522,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceSampleLocationsPropertiesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceSampleLocationsPropertiesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceSampleLocationsPropertiesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -608,8 +545,7 @@ impl LoadInstanceFn for InstanceFn {
         unsafe {
             Ok(Self {
                 get_physical_device_multisample_properties: transmute(
-                    load(c"vkGetPhysicalDeviceMultisamplePropertiesEXT")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceMultisamplePropertiesEXT").ok_or(MissingEntryPointError)?,
                 ),
             })
         }
@@ -625,13 +561,7 @@ impl InstanceFn {
         samples: SampleCountFlagBits,
         multisample_properties: &mut MultisamplePropertiesEXT<'_>,
     ) {
-        unsafe {
-            (self.get_physical_device_multisample_properties)(
-                physical_device,
-                samples,
-                multisample_properties,
-            )
-        }
+        unsafe { (self.get_physical_device_multisample_properties)(physical_device, samples, multisample_properties) }
     }
 }
 
@@ -645,9 +575,7 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                cmd_set_sample_locations: transmute(
-                    load(c"vkCmdSetSampleLocationsEXT").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_set_sample_locations: transmute(load(c"vkCmdSetSampleLocationsEXT").ok_or(MissingEntryPointError)?),
             })
         }
     }

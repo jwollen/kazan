@@ -49,8 +49,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceMeshShaderFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_MESH_SHADER_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_MESH_SHADER_FEATURES_EXT;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceMeshShaderFeaturesEXT<'_> {}
@@ -95,8 +94,7 @@ pub(super) mod defs {
             mut self,
             primitive_fragment_shading_rate_mesh_shader: bool,
         ) -> Self {
-            self.primitive_fragment_shading_rate_mesh_shader =
-                primitive_fragment_shading_rate_mesh_shader.into();
+            self.primitive_fragment_shading_rate_mesh_shader = primitive_fragment_shading_rate_mesh_shader.into();
             self
         }
 
@@ -151,65 +149,35 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceMeshShaderPropertiesEXT")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "max_task_work_group_total_count",
-                    &self.max_task_work_group_total_count,
-                )
+                .field("max_task_work_group_total_count", &self.max_task_work_group_total_count)
                 .field("max_task_work_group_count", &self.max_task_work_group_count)
-                .field(
-                    "max_task_work_group_invocations",
-                    &self.max_task_work_group_invocations,
-                )
+                .field("max_task_work_group_invocations", &self.max_task_work_group_invocations)
                 .field("max_task_work_group_size", &self.max_task_work_group_size)
                 .field("max_task_payload_size", &self.max_task_payload_size)
-                .field(
-                    "max_task_shared_memory_size",
-                    &self.max_task_shared_memory_size,
-                )
+                .field("max_task_shared_memory_size", &self.max_task_shared_memory_size)
                 .field(
                     "max_task_payload_and_shared_memory_size",
                     &self.max_task_payload_and_shared_memory_size,
                 )
-                .field(
-                    "max_mesh_work_group_total_count",
-                    &self.max_mesh_work_group_total_count,
-                )
+                .field("max_mesh_work_group_total_count", &self.max_mesh_work_group_total_count)
                 .field("max_mesh_work_group_count", &self.max_mesh_work_group_count)
-                .field(
-                    "max_mesh_work_group_invocations",
-                    &self.max_mesh_work_group_invocations,
-                )
+                .field("max_mesh_work_group_invocations", &self.max_mesh_work_group_invocations)
                 .field("max_mesh_work_group_size", &self.max_mesh_work_group_size)
-                .field(
-                    "max_mesh_shared_memory_size",
-                    &self.max_mesh_shared_memory_size,
-                )
+                .field("max_mesh_shared_memory_size", &self.max_mesh_shared_memory_size)
                 .field(
                     "max_mesh_payload_and_shared_memory_size",
                     &self.max_mesh_payload_and_shared_memory_size,
                 )
-                .field(
-                    "max_mesh_output_memory_size",
-                    &self.max_mesh_output_memory_size,
-                )
+                .field("max_mesh_output_memory_size", &self.max_mesh_output_memory_size)
                 .field(
                     "max_mesh_payload_and_output_memory_size",
                     &self.max_mesh_payload_and_output_memory_size,
                 )
-                .field(
-                    "max_mesh_output_components",
-                    &self.max_mesh_output_components,
-                )
+                .field("max_mesh_output_components", &self.max_mesh_output_components)
                 .field("max_mesh_output_vertices", &self.max_mesh_output_vertices)
-                .field(
-                    "max_mesh_output_primitives",
-                    &self.max_mesh_output_primitives,
-                )
+                .field("max_mesh_output_primitives", &self.max_mesh_output_primitives)
                 .field("max_mesh_output_layers", &self.max_mesh_output_layers)
-                .field(
-                    "max_mesh_multiview_view_count",
-                    &self.max_mesh_multiview_view_count,
-                )
+                .field("max_mesh_multiview_view_count", &self.max_mesh_multiview_view_count)
                 .field(
                     "mesh_output_per_vertex_granularity",
                     &self.mesh_output_per_vertex_granularity,
@@ -234,10 +202,7 @@ pub(super) mod defs {
                     "prefers_local_invocation_primitive_output",
                     &self.prefers_local_invocation_primitive_output,
                 )
-                .field(
-                    "prefers_compact_vertex_output",
-                    &self.prefers_compact_vertex_output,
-                )
+                .field("prefers_compact_vertex_output", &self.prefers_compact_vertex_output)
                 .field(
                     "prefers_compact_primitive_output",
                     &self.prefers_compact_primitive_output,
@@ -247,8 +212,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceMeshShaderPropertiesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_MESH_SHADER_PROPERTIES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_MESH_SHADER_PROPERTIES_EXT;
     }
 
     unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceMeshShaderPropertiesEXT<'_> {}
@@ -293,10 +257,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceMeshShaderPropertiesEXT<'a> {
         #[inline]
-        pub fn max_task_work_group_total_count(
-            mut self,
-            max_task_work_group_total_count: u32,
-        ) -> Self {
+        pub fn max_task_work_group_total_count(mut self, max_task_work_group_total_count: u32) -> Self {
             self.max_task_work_group_total_count = max_task_work_group_total_count;
             self
         }
@@ -308,10 +269,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn max_task_work_group_invocations(
-            mut self,
-            max_task_work_group_invocations: u32,
-        ) -> Self {
+        pub fn max_task_work_group_invocations(mut self, max_task_work_group_invocations: u32) -> Self {
             self.max_task_work_group_invocations = max_task_work_group_invocations;
             self
         }
@@ -335,19 +293,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn max_task_payload_and_shared_memory_size(
-            mut self,
-            max_task_payload_and_shared_memory_size: u32,
-        ) -> Self {
+        pub fn max_task_payload_and_shared_memory_size(mut self, max_task_payload_and_shared_memory_size: u32) -> Self {
             self.max_task_payload_and_shared_memory_size = max_task_payload_and_shared_memory_size;
             self
         }
 
         #[inline]
-        pub fn max_mesh_work_group_total_count(
-            mut self,
-            max_mesh_work_group_total_count: u32,
-        ) -> Self {
+        pub fn max_mesh_work_group_total_count(mut self, max_mesh_work_group_total_count: u32) -> Self {
             self.max_mesh_work_group_total_count = max_mesh_work_group_total_count;
             self
         }
@@ -359,10 +311,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn max_mesh_work_group_invocations(
-            mut self,
-            max_mesh_work_group_invocations: u32,
-        ) -> Self {
+        pub fn max_mesh_work_group_invocations(mut self, max_mesh_work_group_invocations: u32) -> Self {
             self.max_mesh_work_group_invocations = max_mesh_work_group_invocations;
             self
         }
@@ -380,10 +329,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn max_mesh_payload_and_shared_memory_size(
-            mut self,
-            max_mesh_payload_and_shared_memory_size: u32,
-        ) -> Self {
+        pub fn max_mesh_payload_and_shared_memory_size(mut self, max_mesh_payload_and_shared_memory_size: u32) -> Self {
             self.max_mesh_payload_and_shared_memory_size = max_mesh_payload_and_shared_memory_size;
             self
         }
@@ -395,10 +341,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn max_mesh_payload_and_output_memory_size(
-            mut self,
-            max_mesh_payload_and_output_memory_size: u32,
-        ) -> Self {
+        pub fn max_mesh_payload_and_output_memory_size(mut self, max_mesh_payload_and_output_memory_size: u32) -> Self {
             self.max_mesh_payload_and_output_memory_size = max_mesh_payload_and_output_memory_size;
             self
         }
@@ -434,19 +377,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn mesh_output_per_vertex_granularity(
-            mut self,
-            mesh_output_per_vertex_granularity: u32,
-        ) -> Self {
+        pub fn mesh_output_per_vertex_granularity(mut self, mesh_output_per_vertex_granularity: u32) -> Self {
             self.mesh_output_per_vertex_granularity = mesh_output_per_vertex_granularity;
             self
         }
 
         #[inline]
-        pub fn mesh_output_per_primitive_granularity(
-            mut self,
-            mesh_output_per_primitive_granularity: u32,
-        ) -> Self {
+        pub fn mesh_output_per_primitive_granularity(mut self, mesh_output_per_primitive_granularity: u32) -> Self {
             self.mesh_output_per_primitive_granularity = mesh_output_per_primitive_granularity;
             self
         }
@@ -456,8 +393,7 @@ pub(super) mod defs {
             mut self,
             max_preferred_task_work_group_invocations: u32,
         ) -> Self {
-            self.max_preferred_task_work_group_invocations =
-                max_preferred_task_work_group_invocations;
+            self.max_preferred_task_work_group_invocations = max_preferred_task_work_group_invocations;
             self
         }
 
@@ -466,18 +402,13 @@ pub(super) mod defs {
             mut self,
             max_preferred_mesh_work_group_invocations: u32,
         ) -> Self {
-            self.max_preferred_mesh_work_group_invocations =
-                max_preferred_mesh_work_group_invocations;
+            self.max_preferred_mesh_work_group_invocations = max_preferred_mesh_work_group_invocations;
             self
         }
 
         #[inline]
-        pub fn prefers_local_invocation_vertex_output(
-            mut self,
-            prefers_local_invocation_vertex_output: bool,
-        ) -> Self {
-            self.prefers_local_invocation_vertex_output =
-                prefers_local_invocation_vertex_output.into();
+        pub fn prefers_local_invocation_vertex_output(mut self, prefers_local_invocation_vertex_output: bool) -> Self {
+            self.prefers_local_invocation_vertex_output = prefers_local_invocation_vertex_output.into();
             self
         }
 
@@ -486,25 +417,18 @@ pub(super) mod defs {
             mut self,
             prefers_local_invocation_primitive_output: bool,
         ) -> Self {
-            self.prefers_local_invocation_primitive_output =
-                prefers_local_invocation_primitive_output.into();
+            self.prefers_local_invocation_primitive_output = prefers_local_invocation_primitive_output.into();
             self
         }
 
         #[inline]
-        pub fn prefers_compact_vertex_output(
-            mut self,
-            prefers_compact_vertex_output: bool,
-        ) -> Self {
+        pub fn prefers_compact_vertex_output(mut self, prefers_compact_vertex_output: bool) -> Self {
             self.prefers_compact_vertex_output = prefers_compact_vertex_output.into();
             self
         }
 
         #[inline]
-        pub fn prefers_compact_primitive_output(
-            mut self,
-            prefers_compact_primitive_output: bool,
-        ) -> Self {
+        pub fn prefers_compact_primitive_output(mut self, prefers_compact_primitive_output: bool) -> Self {
             self.prefers_compact_primitive_output = prefers_compact_primitive_output.into();
             self
         }
@@ -574,8 +498,7 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkPhysicalDeviceMeshShaderFeaturesEXT = PhysicalDeviceMeshShaderFeaturesEXT<'static>;
-    pub type VkPhysicalDeviceMeshShaderPropertiesEXT =
-        PhysicalDeviceMeshShaderPropertiesEXT<'static>;
+    pub type VkPhysicalDeviceMeshShaderPropertiesEXT = PhysicalDeviceMeshShaderPropertiesEXT<'static>;
     pub type VkDrawMeshTasksIndirectCommandEXT = DrawMeshTasksIndirectCommandEXT;
     impl PhysicalDeviceMeshShaderFeaturesEXT<'_> {
         #[inline]
@@ -603,15 +526,11 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                cmd_draw_mesh_tasks: transmute(
-                    load(c"vkCmdDrawMeshTasksEXT").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_draw_mesh_tasks: transmute(load(c"vkCmdDrawMeshTasksEXT").ok_or(MissingEntryPointError)?),
                 cmd_draw_mesh_tasks_indirect: transmute(
                     load(c"vkCmdDrawMeshTasksIndirectEXT").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_draw_mesh_tasks_indirect_count: transmute(load(
-                    c"vkCmdDrawMeshTasksIndirectCountEXT",
-                )),
+                cmd_draw_mesh_tasks_indirect_count: transmute(load(c"vkCmdDrawMeshTasksIndirectCountEXT")),
             })
         }
     }
@@ -627,9 +546,7 @@ impl DeviceFn {
         group_count_y: u32,
         group_count_z: u32,
     ) {
-        unsafe {
-            (self.cmd_draw_mesh_tasks)(command_buffer, group_count_x, group_count_y, group_count_z)
-        }
+        unsafe { (self.cmd_draw_mesh_tasks)(command_buffer, group_count_x, group_count_y, group_count_z) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdDrawMeshTasksIndirectEXT.html>
@@ -642,9 +559,7 @@ impl DeviceFn {
         draw_count: u32,
         stride: u32,
     ) {
-        unsafe {
-            (self.cmd_draw_mesh_tasks_indirect)(command_buffer, buffer, offset, draw_count, stride)
-        }
+        unsafe { (self.cmd_draw_mesh_tasks_indirect)(command_buffer, buffer, offset, draw_count, stride) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdDrawMeshTasksIndirectCountEXT.html>

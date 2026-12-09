@@ -34,10 +34,7 @@ pub(super) mod defs {
             f.debug_struct("DepthBiasInfoEXT")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "depth_bias_constant_factor",
-                    &self.depth_bias_constant_factor,
-                )
+                .field("depth_bias_constant_factor", &self.depth_bias_constant_factor)
                 .field("depth_bias_clamp", &self.depth_bias_clamp)
                 .field("depth_bias_slope_factor", &self.depth_bias_slope_factor)
                 .finish()
@@ -110,10 +107,7 @@ pub(super) mod defs {
     }
 
     unsafe impl Extends<DepthBiasInfoEXT<'_>> for DepthBiasRepresentationInfoEXT<'_> {}
-    unsafe impl Extends<PipelineRasterizationStateCreateInfo<'_>>
-        for DepthBiasRepresentationInfoEXT<'_>
-    {
-    }
+    unsafe impl Extends<PipelineRasterizationStateCreateInfo<'_>> for DepthBiasRepresentationInfoEXT<'_> {}
 
     impl Default for DepthBiasRepresentationInfoEXT<'_> {
         fn default() -> Self {
@@ -129,10 +123,7 @@ pub(super) mod defs {
 
     impl<'a> DepthBiasRepresentationInfoEXT<'a> {
         #[inline]
-        pub fn depth_bias_representation(
-            mut self,
-            depth_bias_representation: DepthBiasRepresentationEXT,
-        ) -> Self {
+        pub fn depth_bias_representation(mut self, depth_bias_representation: DepthBiasRepresentationEXT) -> Self {
             self.depth_bias_representation = depth_bias_representation;
             self
         }
@@ -176,8 +167,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceDepthBiasControlFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_DEPTH_BIAS_CONTROL_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_DEPTH_BIAS_CONTROL_FEATURES_EXT;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceDepthBiasControlFeaturesEXT<'_> {}
@@ -250,12 +240,8 @@ pub(super) mod defs {
     impl fmt::Debug for DepthBiasRepresentationEXT {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             let name = match *self {
-                Self::LEAST_REPRESENTABLE_VALUE_FORMAT_EXT => {
-                    Some("LEAST_REPRESENTABLE_VALUE_FORMAT_EXT")
-                }
-                Self::LEAST_REPRESENTABLE_VALUE_FORCE_UNORM_EXT => {
-                    Some("LEAST_REPRESENTABLE_VALUE_FORCE_UNORM_EXT")
-                }
+                Self::LEAST_REPRESENTABLE_VALUE_FORMAT_EXT => Some("LEAST_REPRESENTABLE_VALUE_FORMAT_EXT"),
+                Self::LEAST_REPRESENTABLE_VALUE_FORCE_UNORM_EXT => Some("LEAST_REPRESENTABLE_VALUE_FORCE_UNORM_EXT"),
                 Self::FLOAT_EXT => Some("FLOAT_EXT"),
                 _ => None,
             };
@@ -268,10 +254,8 @@ pub(super) mod defs {
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetDepthBias2EXT.html>
-    pub type PFN_vkCmdSetDepthBias2EXT = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_depth_bias_info: *const DepthBiasInfoEXT<'_>,
-    );
+    pub type PFN_vkCmdSetDepthBias2EXT =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_depth_bias_info: *const DepthBiasInfoEXT<'_>);
 }
 
 #[cfg(feature = "ffi")]
@@ -281,8 +265,7 @@ pub(super) mod ffi {
 
     pub type VkDepthBiasInfoEXT = DepthBiasInfoEXT<'static>;
     pub type VkDepthBiasRepresentationInfoEXT = DepthBiasRepresentationInfoEXT<'static>;
-    pub type VkPhysicalDeviceDepthBiasControlFeaturesEXT =
-        PhysicalDeviceDepthBiasControlFeaturesEXT<'static>;
+    pub type VkPhysicalDeviceDepthBiasControlFeaturesEXT = PhysicalDeviceDepthBiasControlFeaturesEXT<'static>;
     pub type VkDepthBiasRepresentationEXT = DepthBiasRepresentationEXT;
     impl DepthBiasInfoEXT<'_> {
         #[inline]
@@ -314,9 +297,7 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                cmd_set_depth_bias2: transmute(
-                    load(c"vkCmdSetDepthBias2EXT").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_set_depth_bias2: transmute(load(c"vkCmdSetDepthBias2EXT").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -325,11 +306,7 @@ impl LoadDeviceFn for DeviceFn {
 impl DeviceFn {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetDepthBias2EXT.html>
     #[inline]
-    pub unsafe fn cmd_set_depth_bias2(
-        &self,
-        command_buffer: CommandBuffer,
-        depth_bias_info: &DepthBiasInfoEXT<'_>,
-    ) {
+    pub unsafe fn cmd_set_depth_bias2(&self, command_buffer: CommandBuffer, depth_bias_info: &DepthBiasInfoEXT<'_>) {
         unsafe { (self.cmd_set_depth_bias2)(command_buffer, depth_bias_info) }
     }
 }
