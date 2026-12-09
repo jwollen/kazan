@@ -40,21 +40,13 @@ pub(super) mod defs {
         }
     }
 
-    unsafe impl<'a> TaggedStructure<'a>
-        for PhysicalDeviceShaderSubgroupUniformControlFlowFeaturesKHR<'a>
-    {
+    unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderSubgroupUniformControlFlowFeaturesKHR<'a> {
         const STRUCTURE_TYPE: StructureType =
             StructureType::PHYSICAL_DEVICE_SHADER_SUBGROUP_UNIFORM_CONTROL_FLOW_FEATURES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceShaderSubgroupUniformControlFlowFeaturesKHR<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceShaderSubgroupUniformControlFlowFeaturesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceShaderSubgroupUniformControlFlowFeaturesKHR<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceShaderSubgroupUniformControlFlowFeaturesKHR<'_> {}
 
     impl Default for PhysicalDeviceShaderSubgroupUniformControlFlowFeaturesKHR<'_> {
         fn default() -> Self {
@@ -69,10 +61,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceShaderSubgroupUniformControlFlowFeaturesKHR<'a> {
         #[inline]
-        pub fn shader_subgroup_uniform_control_flow(
-            mut self,
-            shader_subgroup_uniform_control_flow: bool,
-        ) -> Self {
+        pub fn shader_subgroup_uniform_control_flow(mut self, shader_subgroup_uniform_control_flow: bool) -> Self {
             self.shader_subgroup_uniform_control_flow = shader_subgroup_uniform_control_flow.into();
             self
         }
@@ -88,9 +77,7 @@ pub(super) mod ffi {
         PhysicalDeviceShaderSubgroupUniformControlFlowFeaturesKHR<'static>;
     impl PhysicalDeviceShaderSubgroupUniformControlFlowFeaturesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceShaderSubgroupUniformControlFlowFeaturesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceShaderSubgroupUniformControlFlowFeaturesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }

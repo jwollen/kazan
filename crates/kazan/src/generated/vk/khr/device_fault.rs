@@ -79,10 +79,7 @@ pub(super) mod defs {
 
     impl DeviceFaultVendorInfoKHR {
         #[inline]
-        pub fn description(
-            mut self,
-            description: &CStr,
-        ) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
+        pub fn description(mut self, description: &CStr) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
             self.description.write_c_str(description)?;
             Ok(self)
         }
@@ -166,10 +163,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn description(
-            mut self,
-            description: &CStr,
-        ) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
+        pub fn description(mut self, description: &CStr) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
             self.description.write_c_str(description)?;
             Ok(self)
         }
@@ -181,10 +175,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn instruction_address_info(
-            mut self,
-            instruction_address_info: DeviceFaultAddressInfoKHR,
-        ) -> Self {
+        pub fn instruction_address_info(mut self, instruction_address_info: DeviceFaultAddressInfoKHR) -> Self {
             self.instruction_address_info = instruction_address_info;
             self
         }
@@ -290,10 +281,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn header_version(
-            mut self,
-            header_version: DeviceFaultVendorBinaryHeaderVersionKHR,
-        ) -> Self {
+        pub fn header_version(mut self, header_version: DeviceFaultVendorBinaryHeaderVersionKHR) -> Self {
             self.header_version = header_version;
             self
         }
@@ -317,10 +305,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn pipeline_cache_uuid(
-            mut self,
-            pipeline_cache_uuid: [u8; UUID_SIZE as usize],
-        ) -> Self {
+        pub fn pipeline_cache_uuid(mut self, pipeline_cache_uuid: [u8; UUID_SIZE as usize]) -> Self {
             self.pipeline_cache_uuid = pipeline_cache_uuid;
             self
         }
@@ -377,14 +362,8 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("device_fault", &self.device_fault)
-                .field(
-                    "device_fault_vendor_binary",
-                    &self.device_fault_vendor_binary,
-                )
-                .field(
-                    "device_fault_report_masked",
-                    &self.device_fault_report_masked,
-                )
+                .field("device_fault_vendor_binary", &self.device_fault_vendor_binary)
+                .field("device_fault_report_masked", &self.device_fault_report_masked)
                 .field(
                     "device_fault_device_lost_on_masked",
                     &self.device_fault_device_lost_on_masked,
@@ -434,10 +413,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn device_fault_device_lost_on_masked(
-            mut self,
-            device_fault_device_lost_on_masked: bool,
-        ) -> Self {
+        pub fn device_fault_device_lost_on_masked(mut self, device_fault_device_lost_on_masked: bool) -> Self {
             self.device_fault_device_lost_on_masked = device_fault_device_lost_on_masked.into();
             self
         }
@@ -585,10 +561,7 @@ pub(super) mod defs {
     impl fmt::Debug for DeviceFaultFlagsKHR {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
-                (
-                    DeviceFaultFlagBitsKHR::FLAG_DEVICE_LOST_KHR.0,
-                    "FLAG_DEVICE_LOST_KHR",
-                ),
+                (DeviceFaultFlagBitsKHR::FLAG_DEVICE_LOST_KHR.0, "FLAG_DEVICE_LOST_KHR"),
                 (
                     DeviceFaultFlagBitsKHR::FLAG_MEMORY_ADDRESS_KHR.0,
                     "FLAG_MEMORY_ADDRESS_KHR",
@@ -602,10 +575,7 @@ pub(super) mod defs {
                     DeviceFaultFlagBitsKHR::FLAG_WATCHDOG_TIMEOUT_KHR.0,
                     "FLAG_WATCHDOG_TIMEOUT_KHR",
                 ),
-                (
-                    DeviceFaultFlagBitsKHR::FLAG_OVERFLOW_KHR.0,
-                    "FLAG_OVERFLOW_KHR",
-                ),
+                (DeviceFaultFlagBitsKHR::FLAG_OVERFLOW_KHR.0, "FLAG_OVERFLOW_KHR"),
             ];
             debug_flags(f, KNOWN, self.0)
         }
@@ -652,10 +622,8 @@ pub(super) mod defs {
         p_fault_info: *mut DeviceFaultInfoKHR<'_>,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetDeviceFaultDebugInfoKHR.html>
-    pub type PFN_vkGetDeviceFaultDebugInfoKHR = unsafe extern "system" fn(
-        device: Device,
-        p_debug_info: *mut DeviceFaultDebugInfoKHR<'_>,
-    ) -> vk::Result;
+    pub type PFN_vkGetDeviceFaultDebugInfoKHR =
+        unsafe extern "system" fn(device: Device, p_debug_info: *mut DeviceFaultDebugInfoKHR<'_>) -> vk::Result;
 }
 
 #[cfg(feature = "ffi")]
@@ -667,8 +635,7 @@ pub(super) mod ffi {
     pub type VkDeviceFaultVendorInfoKHR = DeviceFaultVendorInfoKHR;
     pub type VkDeviceFaultInfoKHR = DeviceFaultInfoKHR<'static>;
     pub type VkDeviceFaultDebugInfoKHR = DeviceFaultDebugInfoKHR<'static>;
-    pub type VkDeviceFaultVendorBinaryHeaderVersionOneKHR =
-        DeviceFaultVendorBinaryHeaderVersionOneKHR;
+    pub type VkDeviceFaultVendorBinaryHeaderVersionOneKHR = DeviceFaultVendorBinaryHeaderVersionOneKHR;
     pub type VkPhysicalDeviceFaultFeaturesKHR = PhysicalDeviceFaultFeaturesKHR<'static>;
     pub type VkPhysicalDeviceFaultPropertiesKHR = PhysicalDeviceFaultPropertiesKHR<'static>;
     pub type VkDeviceFaultAddressTypeKHR = DeviceFaultAddressTypeKHR;
@@ -712,9 +679,7 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                get_device_fault_reports: transmute(
-                    load(c"vkGetDeviceFaultReportsKHR").ok_or(MissingEntryPointError)?,
-                ),
+                get_device_fault_reports: transmute(load(c"vkGetDeviceFaultReportsKHR").ok_or(MissingEntryPointError)?),
                 get_device_fault_debug_info: transmute(
                     load(c"vkGetDeviceFaultDebugInfoKHR").ok_or(MissingEntryPointError)?,
                 ),
@@ -734,8 +699,7 @@ impl DeviceFn {
     ) -> crate::Result<()> {
         unsafe {
             let call = |fault_counts, fault_info| {
-                let result =
-                    (self.get_device_fault_reports)(device, timeout, fault_counts, fault_info as _);
+                let result = (self.get_device_fault_reports)(device, timeout, fault_counts, fault_info as _);
 
                 match result {
                     VkResult::SUCCESS => Ok(()),

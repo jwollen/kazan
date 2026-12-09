@@ -34,17 +34,13 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("cooperative_vector", &self.cooperative_vector)
-                .field(
-                    "cooperative_vector_training",
-                    &self.cooperative_vector_training,
-                )
+                .field("cooperative_vector_training", &self.cooperative_vector_training)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceCooperativeVectorFeaturesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceCooperativeVectorFeaturesNV<'_> {}
@@ -207,14 +203,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceCooperativeVectorPropertiesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceCooperativeVectorPropertiesNV<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceCooperativeVectorPropertiesNV<'_> {}
 
     impl Default for PhysicalDeviceCooperativeVectorPropertiesNV<'_> {
         fn default() -> Self {
@@ -261,10 +253,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn max_cooperative_vector_components(
-            mut self,
-            max_cooperative_vector_components: u32,
-        ) -> Self {
+        pub fn max_cooperative_vector_components(mut self, max_cooperative_vector_components: u32) -> Self {
             self.max_cooperative_vector_components = max_cooperative_vector_components;
             self
         }
@@ -315,8 +304,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for ConvertCooperativeVectorMatrixInfoNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV;
     }
 
     impl Default for ConvertCooperativeVectorMatrixInfoNV<'_> {
@@ -454,12 +442,11 @@ pub(super) mod defs {
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceCooperativeVectorPropertiesNV.html>
-    pub type PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesNV =
-        unsafe extern "system" fn(
-            physical_device: PhysicalDevice,
-            p_property_count: *mut u32,
-            p_properties: *mut CooperativeVectorPropertiesNV<'_>,
-        ) -> vk::Result;
+    pub type PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesNV = unsafe extern "system" fn(
+        physical_device: PhysicalDevice,
+        p_property_count: *mut u32,
+        p_properties: *mut CooperativeVectorPropertiesNV<'_>,
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkConvertCooperativeVectorMatrixNV.html>
     pub type PFN_vkConvertCooperativeVectorMatrixNV = unsafe extern "system" fn(
         device: Device,
@@ -478,11 +465,9 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceCooperativeVectorFeaturesNV =
-        PhysicalDeviceCooperativeVectorFeaturesNV<'static>;
+    pub type VkPhysicalDeviceCooperativeVectorFeaturesNV = PhysicalDeviceCooperativeVectorFeaturesNV<'static>;
     pub type VkCooperativeVectorPropertiesNV = CooperativeVectorPropertiesNV<'static>;
-    pub type VkPhysicalDeviceCooperativeVectorPropertiesNV =
-        PhysicalDeviceCooperativeVectorPropertiesNV<'static>;
+    pub type VkPhysicalDeviceCooperativeVectorPropertiesNV = PhysicalDeviceCooperativeVectorPropertiesNV<'static>;
     pub type VkConvertCooperativeVectorMatrixInfoNV = ConvertCooperativeVectorMatrixInfoNV<'static>;
     pub type VkCooperativeVectorMatrixLayoutNV = CooperativeVectorMatrixLayoutNV;
     impl PhysicalDeviceCooperativeVectorFeaturesNV<'_> {
@@ -499,9 +484,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceCooperativeVectorPropertiesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceCooperativeVectorPropertiesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceCooperativeVectorPropertiesNV {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -514,8 +497,7 @@ pub(super) mod ffi {
 }
 
 pub struct InstanceFn {
-    get_physical_device_cooperative_vector_properties:
-        PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesNV,
+    get_physical_device_cooperative_vector_properties: PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesNV,
 }
 
 impl LoadInstanceFn for InstanceFn {
@@ -525,8 +507,7 @@ impl LoadInstanceFn for InstanceFn {
         unsafe {
             Ok(Self {
                 get_physical_device_cooperative_vector_properties: transmute(
-                    load(c"vkGetPhysicalDeviceCooperativeVectorPropertiesNV")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceCooperativeVectorPropertiesNV").ok_or(MissingEntryPointError)?,
                 ),
             })
         }

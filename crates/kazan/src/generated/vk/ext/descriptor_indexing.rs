@@ -16,14 +16,11 @@ pub(super) mod defs {
     use core::ptr;
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceDescriptorIndexingFeaturesEXT.html>
-    pub type PhysicalDeviceDescriptorIndexingFeaturesEXT<'a> =
-        PhysicalDeviceDescriptorIndexingFeatures<'a>;
+    pub type PhysicalDeviceDescriptorIndexingFeaturesEXT<'a> = PhysicalDeviceDescriptorIndexingFeatures<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceDescriptorIndexingPropertiesEXT.html>
-    pub type PhysicalDeviceDescriptorIndexingPropertiesEXT<'a> =
-        PhysicalDeviceDescriptorIndexingProperties<'a>;
+    pub type PhysicalDeviceDescriptorIndexingPropertiesEXT<'a> = PhysicalDeviceDescriptorIndexingProperties<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkDescriptorSetLayoutBindingFlagsCreateInfoEXT.html>
-    pub type DescriptorSetLayoutBindingFlagsCreateInfoEXT<'a> =
-        DescriptorSetLayoutBindingFlagsCreateInfo<'a>;
+    pub type DescriptorSetLayoutBindingFlagsCreateInfoEXT<'a> = DescriptorSetLayoutBindingFlagsCreateInfo<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkDescriptorSetVariableDescriptorCountAllocateInfoEXT.html>
     pub type DescriptorSetVariableDescriptorCountAllocateInfoEXT<'a> =
         DescriptorSetVariableDescriptorCountAllocateInfo<'a>;
@@ -39,12 +36,9 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceDescriptorIndexingFeaturesEXT =
-        PhysicalDeviceDescriptorIndexingFeaturesEXT<'static>;
-    pub type VkPhysicalDeviceDescriptorIndexingPropertiesEXT =
-        PhysicalDeviceDescriptorIndexingPropertiesEXT<'static>;
-    pub type VkDescriptorSetLayoutBindingFlagsCreateInfoEXT =
-        DescriptorSetLayoutBindingFlagsCreateInfoEXT<'static>;
+    pub type VkPhysicalDeviceDescriptorIndexingFeaturesEXT = PhysicalDeviceDescriptorIndexingFeaturesEXT<'static>;
+    pub type VkPhysicalDeviceDescriptorIndexingPropertiesEXT = PhysicalDeviceDescriptorIndexingPropertiesEXT<'static>;
+    pub type VkDescriptorSetLayoutBindingFlagsCreateInfoEXT = DescriptorSetLayoutBindingFlagsCreateInfoEXT<'static>;
     pub type VkDescriptorSetVariableDescriptorCountAllocateInfoEXT =
         DescriptorSetVariableDescriptorCountAllocateInfoEXT<'static>;
     pub type VkDescriptorSetVariableDescriptorCountLayoutSupportEXT =

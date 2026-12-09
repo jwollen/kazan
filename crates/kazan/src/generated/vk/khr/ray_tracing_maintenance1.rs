@@ -39,10 +39,7 @@ pub(super) mod defs {
 
     impl TraceRaysIndirectCommand2KHR {
         #[inline]
-        pub fn raygen_shader_record_address(
-            mut self,
-            raygen_shader_record_address: DeviceAddress,
-        ) -> Self {
+        pub fn raygen_shader_record_address(mut self, raygen_shader_record_address: DeviceAddress) -> Self {
             self.raygen_shader_record_address = raygen_shader_record_address;
             self
         }
@@ -54,55 +51,37 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn miss_shader_binding_table_address(
-            mut self,
-            miss_shader_binding_table_address: DeviceAddress,
-        ) -> Self {
+        pub fn miss_shader_binding_table_address(mut self, miss_shader_binding_table_address: DeviceAddress) -> Self {
             self.miss_shader_binding_table_address = miss_shader_binding_table_address;
             self
         }
 
         #[inline]
-        pub fn miss_shader_binding_table_size(
-            mut self,
-            miss_shader_binding_table_size: DeviceSize,
-        ) -> Self {
+        pub fn miss_shader_binding_table_size(mut self, miss_shader_binding_table_size: DeviceSize) -> Self {
             self.miss_shader_binding_table_size = miss_shader_binding_table_size;
             self
         }
 
         #[inline]
-        pub fn miss_shader_binding_table_stride(
-            mut self,
-            miss_shader_binding_table_stride: DeviceSize,
-        ) -> Self {
+        pub fn miss_shader_binding_table_stride(mut self, miss_shader_binding_table_stride: DeviceSize) -> Self {
             self.miss_shader_binding_table_stride = miss_shader_binding_table_stride;
             self
         }
 
         #[inline]
-        pub fn hit_shader_binding_table_address(
-            mut self,
-            hit_shader_binding_table_address: DeviceAddress,
-        ) -> Self {
+        pub fn hit_shader_binding_table_address(mut self, hit_shader_binding_table_address: DeviceAddress) -> Self {
             self.hit_shader_binding_table_address = hit_shader_binding_table_address;
             self
         }
 
         #[inline]
-        pub fn hit_shader_binding_table_size(
-            mut self,
-            hit_shader_binding_table_size: DeviceSize,
-        ) -> Self {
+        pub fn hit_shader_binding_table_size(mut self, hit_shader_binding_table_size: DeviceSize) -> Self {
             self.hit_shader_binding_table_size = hit_shader_binding_table_size;
             self
         }
 
         #[inline]
-        pub fn hit_shader_binding_table_stride(
-            mut self,
-            hit_shader_binding_table_stride: DeviceSize,
-        ) -> Self {
+        pub fn hit_shader_binding_table_stride(mut self, hit_shader_binding_table_stride: DeviceSize) -> Self {
             self.hit_shader_binding_table_stride = hit_shader_binding_table_stride;
             self
         }
@@ -117,10 +96,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn callable_shader_binding_table_size(
-            mut self,
-            callable_shader_binding_table_size: DeviceSize,
-        ) -> Self {
+        pub fn callable_shader_binding_table_size(mut self, callable_shader_binding_table_size: DeviceSize) -> Self {
             self.callable_shader_binding_table_size = callable_shader_binding_table_size;
             self
         }
@@ -181,14 +157,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceRayTracingMaintenance1FeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_RAY_TRACING_MAINTENANCE_1_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_RAY_TRACING_MAINTENANCE_1_FEATURES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceRayTracingMaintenance1FeaturesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceRayTracingMaintenance1FeaturesKHR<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceRayTracingMaintenance1FeaturesKHR<'_> {}
 
     impl Default for PhysicalDeviceRayTracingMaintenance1FeaturesKHR<'_> {
@@ -215,17 +187,14 @@ pub(super) mod defs {
             mut self,
             ray_tracing_pipeline_trace_rays_indirect2: bool,
         ) -> Self {
-            self.ray_tracing_pipeline_trace_rays_indirect2 =
-                ray_tracing_pipeline_trace_rays_indirect2.into();
+            self.ray_tracing_pipeline_trace_rays_indirect2 = ray_tracing_pipeline_trace_rays_indirect2.into();
             self
         }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdTraceRaysIndirect2KHR.html>
-    pub type PFN_vkCmdTraceRaysIndirect2KHR = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        indirect_device_address: DeviceAddress,
-    );
+    pub type PFN_vkCmdTraceRaysIndirect2KHR =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, indirect_device_address: DeviceAddress);
 }
 
 #[cfg(feature = "ffi")]
@@ -238,9 +207,7 @@ pub(super) mod ffi {
         PhysicalDeviceRayTracingMaintenance1FeaturesKHR<'static>;
     impl PhysicalDeviceRayTracingMaintenance1FeaturesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceRayTracingMaintenance1FeaturesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceRayTracingMaintenance1FeaturesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }

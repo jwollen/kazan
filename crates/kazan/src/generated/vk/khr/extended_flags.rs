@@ -94,10 +94,7 @@ pub(super) mod defs {
     unsafe impl Extends<FramebufferAttachmentImageInfo<'_>> for ImageUsageFlags2CreateInfoKHR<'_> {}
     unsafe impl Extends<ImageCreateInfo<'_>> for ImageUsageFlags2CreateInfoKHR<'_> {}
     unsafe impl Extends<PhysicalDeviceImageFormatInfo2<'_>> for ImageUsageFlags2CreateInfoKHR<'_> {}
-    unsafe impl Extends<PhysicalDeviceSparseImageFormatInfo2<'_>>
-        for ImageUsageFlags2CreateInfoKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceSparseImageFormatInfo2<'_>> for ImageUsageFlags2CreateInfoKHR<'_> {}
     unsafe impl Extends<PhysicalDeviceVideoFormatInfoKHR<'_>> for ImageUsageFlags2CreateInfoKHR<'_> {}
     unsafe impl Extends<SurfaceCapabilities2KHR<'_>> for ImageUsageFlags2CreateInfoKHR<'_> {}
     unsafe impl Extends<SwapchainCreateInfoKHR<'_>> for ImageUsageFlags2CreateInfoKHR<'_> {}
@@ -148,8 +145,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for SharedPresentSurfaceCapabilities2KHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::SHARED_PRESENT_SURFACE_CAPABILITIES_2_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::SHARED_PRESENT_SURFACE_CAPABILITIES_2_KHR;
     }
 
     unsafe impl Extends<SurfaceCapabilities2KHR<'_>> for SharedPresentSurfaceCapabilities2KHR<'_> {}
@@ -294,8 +290,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceExtendedFlagsFeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_EXTENDED_FLAGS_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_EXTENDED_FLAGS_FEATURES_KHR;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceExtendedFlagsFeaturesKHR<'_> {}
@@ -367,19 +362,13 @@ pub(super) mod defs {
 
     impl<'a> FormatProperties4KHR<'a> {
         #[inline]
-        pub fn linear_tiling_features(
-            mut self,
-            linear_tiling_features: FormatFeatureFlags4KHR,
-        ) -> Self {
+        pub fn linear_tiling_features(mut self, linear_tiling_features: FormatFeatureFlags4KHR) -> Self {
             self.linear_tiling_features = linear_tiling_features;
             self
         }
 
         #[inline]
-        pub fn optimal_tiling_features(
-            mut self,
-            optimal_tiling_features: FormatFeatureFlags4KHR,
-        ) -> Self {
+        pub fn optimal_tiling_features(mut self, optimal_tiling_features: FormatFeatureFlags4KHR) -> Self {
             self.optimal_tiling_features = optimal_tiling_features;
             self
         }
@@ -433,20 +422,11 @@ pub(super) mod defs {
     impl fmt::Debug for ImageUsageFlags2KHR {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags64, &str)] = &[
-                (
-                    ImageUsageFlagBits2KHR::TRANSFER_SRC_KHR.0,
-                    "TRANSFER_SRC_KHR",
-                ),
-                (
-                    ImageUsageFlagBits2KHR::TRANSFER_DST_KHR.0,
-                    "TRANSFER_DST_KHR",
-                ),
+                (ImageUsageFlagBits2KHR::TRANSFER_SRC_KHR.0, "TRANSFER_SRC_KHR"),
+                (ImageUsageFlagBits2KHR::TRANSFER_DST_KHR.0, "TRANSFER_DST_KHR"),
                 (ImageUsageFlagBits2KHR::SAMPLED_KHR.0, "SAMPLED_KHR"),
                 (ImageUsageFlagBits2KHR::STORAGE_KHR.0, "STORAGE_KHR"),
-                (
-                    ImageUsageFlagBits2KHR::COLOR_ATTACHMENT_KHR.0,
-                    "COLOR_ATTACHMENT_KHR",
-                ),
+                (ImageUsageFlagBits2KHR::COLOR_ATTACHMENT_KHR.0, "COLOR_ATTACHMENT_KHR"),
                 (
                     ImageUsageFlagBits2KHR::DEPTH_STENCIL_ATTACHMENT_KHR.0,
                     "DEPTH_STENCIL_ATTACHMENT_KHR",
@@ -455,10 +435,7 @@ pub(super) mod defs {
                     ImageUsageFlagBits2KHR::TRANSIENT_ATTACHMENT_KHR.0,
                     "TRANSIENT_ATTACHMENT_KHR",
                 ),
-                (
-                    ImageUsageFlagBits2KHR::INPUT_ATTACHMENT_KHR.0,
-                    "INPUT_ATTACHMENT_KHR",
-                ),
+                (ImageUsageFlagBits2KHR::INPUT_ATTACHMENT_KHR.0, "INPUT_ATTACHMENT_KHR"),
                 (
                     ImageUsageFlagBits2KHR::FRAGMENT_SHADING_RATE_ATTACHMENT_KHR.0,
                     "FRAGMENT_SHADING_RATE_ATTACHMENT_KHR",
@@ -467,30 +444,12 @@ pub(super) mod defs {
                     ImageUsageFlagBits2KHR::FRAGMENT_DENSITY_MAP_EXT.0,
                     "FRAGMENT_DENSITY_MAP_EXT",
                 ),
-                (
-                    ImageUsageFlagBits2KHR::VIDEO_DECODE_DST_KHR.0,
-                    "VIDEO_DECODE_DST_KHR",
-                ),
-                (
-                    ImageUsageFlagBits2KHR::VIDEO_DECODE_SRC_KHR.0,
-                    "VIDEO_DECODE_SRC_KHR",
-                ),
-                (
-                    ImageUsageFlagBits2KHR::VIDEO_DECODE_DPB_KHR.0,
-                    "VIDEO_DECODE_DPB_KHR",
-                ),
-                (
-                    ImageUsageFlagBits2KHR::VIDEO_ENCODE_DST_KHR.0,
-                    "VIDEO_ENCODE_DST_KHR",
-                ),
-                (
-                    ImageUsageFlagBits2KHR::VIDEO_ENCODE_SRC_KHR.0,
-                    "VIDEO_ENCODE_SRC_KHR",
-                ),
-                (
-                    ImageUsageFlagBits2KHR::VIDEO_ENCODE_DPB_KHR.0,
-                    "VIDEO_ENCODE_DPB_KHR",
-                ),
+                (ImageUsageFlagBits2KHR::VIDEO_DECODE_DST_KHR.0, "VIDEO_DECODE_DST_KHR"),
+                (ImageUsageFlagBits2KHR::VIDEO_DECODE_SRC_KHR.0, "VIDEO_DECODE_SRC_KHR"),
+                (ImageUsageFlagBits2KHR::VIDEO_DECODE_DPB_KHR.0, "VIDEO_DECODE_DPB_KHR"),
+                (ImageUsageFlagBits2KHR::VIDEO_ENCODE_DST_KHR.0, "VIDEO_ENCODE_DST_KHR"),
+                (ImageUsageFlagBits2KHR::VIDEO_ENCODE_SRC_KHR.0, "VIDEO_ENCODE_SRC_KHR"),
+                (ImageUsageFlagBits2KHR::VIDEO_ENCODE_DPB_KHR.0, "VIDEO_ENCODE_DPB_KHR"),
                 (
                     ImageUsageFlagBits2KHR::INVOCATION_MASK_HUAWEI.0,
                     "INVOCATION_MASK_HUAWEI",
@@ -499,22 +458,13 @@ pub(super) mod defs {
                     ImageUsageFlagBits2KHR::ATTACHMENT_FEEDBACK_LOOP_EXT.0,
                     "ATTACHMENT_FEEDBACK_LOOP_EXT",
                 ),
-                (
-                    ImageUsageFlagBits2KHR::SAMPLE_WEIGHT_QCOM.0,
-                    "SAMPLE_WEIGHT_QCOM",
-                ),
+                (ImageUsageFlagBits2KHR::SAMPLE_WEIGHT_QCOM.0, "SAMPLE_WEIGHT_QCOM"),
                 (
                     ImageUsageFlagBits2KHR::SAMPLE_BLOCK_MATCH_QCOM.0,
                     "SAMPLE_BLOCK_MATCH_QCOM",
                 ),
-                (
-                    ImageUsageFlagBits2KHR::HOST_TRANSFER_KHR.0,
-                    "HOST_TRANSFER_KHR",
-                ),
-                (
-                    ImageUsageFlagBits2KHR::TENSOR_ALIASING_ARM.0,
-                    "TENSOR_ALIASING_ARM",
-                ),
+                (ImageUsageFlagBits2KHR::HOST_TRANSFER_KHR.0, "HOST_TRANSFER_KHR"),
+                (ImageUsageFlagBits2KHR::TENSOR_ALIASING_ARM.0, "TENSOR_ALIASING_ARM"),
                 (
                     ImageUsageFlagBits2KHR::VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_KHR.0,
                     "VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_KHR",
@@ -523,10 +473,7 @@ pub(super) mod defs {
                     ImageUsageFlagBits2KHR::VIDEO_ENCODE_EMPHASIS_MAP_KHR.0,
                     "VIDEO_ENCODE_EMPHASIS_MAP_KHR",
                 ),
-                (
-                    ImageUsageFlagBits2KHR::TILE_MEMORY_QCOM.0,
-                    "TILE_MEMORY_QCOM",
-                ),
+                (ImageUsageFlagBits2KHR::TILE_MEMORY_QCOM.0, "TILE_MEMORY_QCOM"),
             ];
             debug_flags(f, KNOWN, self.0)
         }
@@ -577,9 +524,7 @@ pub(super) mod defs {
                 Self::DEPTH_STENCIL_ATTACHMENT_KHR => Some("DEPTH_STENCIL_ATTACHMENT_KHR"),
                 Self::TRANSIENT_ATTACHMENT_KHR => Some("TRANSIENT_ATTACHMENT_KHR"),
                 Self::INPUT_ATTACHMENT_KHR => Some("INPUT_ATTACHMENT_KHR"),
-                Self::FRAGMENT_SHADING_RATE_ATTACHMENT_KHR => {
-                    Some("FRAGMENT_SHADING_RATE_ATTACHMENT_KHR")
-                }
+                Self::FRAGMENT_SHADING_RATE_ATTACHMENT_KHR => Some("FRAGMENT_SHADING_RATE_ATTACHMENT_KHR"),
                 Self::FRAGMENT_DENSITY_MAP_EXT => Some("FRAGMENT_DENSITY_MAP_EXT"),
                 Self::VIDEO_DECODE_DST_KHR => Some("VIDEO_DECODE_DST_KHR"),
                 Self::VIDEO_DECODE_SRC_KHR => Some("VIDEO_DECODE_SRC_KHR"),
@@ -593,9 +538,7 @@ pub(super) mod defs {
                 Self::SAMPLE_BLOCK_MATCH_QCOM => Some("SAMPLE_BLOCK_MATCH_QCOM"),
                 Self::HOST_TRANSFER_KHR => Some("HOST_TRANSFER_KHR"),
                 Self::TENSOR_ALIASING_ARM => Some("TENSOR_ALIASING_ARM"),
-                Self::VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_KHR => {
-                    Some("VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_KHR")
-                }
+                Self::VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_KHR => Some("VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_KHR"),
                 Self::VIDEO_ENCODE_EMPHASIS_MAP_KHR => Some("VIDEO_ENCODE_EMPHASIS_MAP_KHR"),
                 Self::TILE_MEMORY_QCOM => Some("TILE_MEMORY_QCOM"),
                 _ => None,
@@ -617,26 +560,11 @@ pub(super) mod defs {
     impl fmt::Debug for ImageCreateFlags2KHR {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags64, &str)] = &[
-                (
-                    ImageCreateFlagBits2KHR::SPARSE_BINDING_KHR.0,
-                    "SPARSE_BINDING_KHR",
-                ),
-                (
-                    ImageCreateFlagBits2KHR::SPARSE_RESIDENCY_KHR.0,
-                    "SPARSE_RESIDENCY_KHR",
-                ),
-                (
-                    ImageCreateFlagBits2KHR::SPARSE_ALIASED_KHR.0,
-                    "SPARSE_ALIASED_KHR",
-                ),
-                (
-                    ImageCreateFlagBits2KHR::MUTABLE_FORMAT_KHR.0,
-                    "MUTABLE_FORMAT_KHR",
-                ),
-                (
-                    ImageCreateFlagBits2KHR::CUBE_COMPATIBLE_KHR.0,
-                    "CUBE_COMPATIBLE_KHR",
-                ),
+                (ImageCreateFlagBits2KHR::SPARSE_BINDING_KHR.0, "SPARSE_BINDING_KHR"),
+                (ImageCreateFlagBits2KHR::SPARSE_RESIDENCY_KHR.0, "SPARSE_RESIDENCY_KHR"),
+                (ImageCreateFlagBits2KHR::SPARSE_ALIASED_KHR.0, "SPARSE_ALIASED_KHR"),
+                (ImageCreateFlagBits2KHR::MUTABLE_FORMAT_KHR.0, "MUTABLE_FORMAT_KHR"),
+                (ImageCreateFlagBits2KHR::CUBE_COMPATIBLE_KHR.0, "CUBE_COMPATIBLE_KHR"),
                 (
                     ImageCreateFlagBits2KHR::_2D_ARRAY_COMPATIBLE_KHR.0,
                     "_2D_ARRAY_COMPATIBLE_KHR",
@@ -649,10 +577,7 @@ pub(super) mod defs {
                     ImageCreateFlagBits2KHR::BLOCK_TEXEL_VIEW_COMPATIBLE_KHR.0,
                     "BLOCK_TEXEL_VIEW_COMPATIBLE_KHR",
                 ),
-                (
-                    ImageCreateFlagBits2KHR::EXTENDED_USAGE_KHR.0,
-                    "EXTENDED_USAGE_KHR",
-                ),
+                (ImageCreateFlagBits2KHR::EXTENDED_USAGE_KHR.0, "EXTENDED_USAGE_KHR"),
                 (ImageCreateFlagBits2KHR::DISJOINT_KHR.0, "DISJOINT_KHR"),
                 (ImageCreateFlagBits2KHR::ALIAS_KHR.0, "ALIAS_KHR"),
                 (ImageCreateFlagBits2KHR::PROTECTED_KHR.0, "PROTECTED_KHR"),
@@ -660,10 +585,7 @@ pub(super) mod defs {
                     ImageCreateFlagBits2KHR::SAMPLE_LOCATIONS_COMPATIBLE_DEPTH_EXT.0,
                     "SAMPLE_LOCATIONS_COMPATIBLE_DEPTH_EXT",
                 ),
-                (
-                    ImageCreateFlagBits2KHR::CORNER_SAMPLED_NV.0,
-                    "CORNER_SAMPLED_NV",
-                ),
+                (ImageCreateFlagBits2KHR::CORNER_SAMPLED_NV.0, "CORNER_SAMPLED_NV"),
                 (ImageCreateFlagBits2KHR::SUBSAMPLED_EXT.0, "SUBSAMPLED_EXT"),
                 (
                     ImageCreateFlagBits2KHR::FRAGMENT_DENSITY_MAP_OFFSET_EXT.0,
@@ -741,23 +663,15 @@ pub(super) mod defs {
                 Self::DISJOINT_KHR => Some("DISJOINT_KHR"),
                 Self::ALIAS_KHR => Some("ALIAS_KHR"),
                 Self::PROTECTED_KHR => Some("PROTECTED_KHR"),
-                Self::SAMPLE_LOCATIONS_COMPATIBLE_DEPTH_EXT => {
-                    Some("SAMPLE_LOCATIONS_COMPATIBLE_DEPTH_EXT")
-                }
+                Self::SAMPLE_LOCATIONS_COMPATIBLE_DEPTH_EXT => Some("SAMPLE_LOCATIONS_COMPATIBLE_DEPTH_EXT"),
                 Self::CORNER_SAMPLED_NV => Some("CORNER_SAMPLED_NV"),
                 Self::SUBSAMPLED_EXT => Some("SUBSAMPLED_EXT"),
                 Self::FRAGMENT_DENSITY_MAP_OFFSET_EXT => Some("FRAGMENT_DENSITY_MAP_OFFSET_EXT"),
-                Self::DESCRIPTOR_BUFFER_CAPTURE_REPLAY_EXT => {
-                    Some("DESCRIPTOR_BUFFER_CAPTURE_REPLAY_EXT")
-                }
+                Self::DESCRIPTOR_BUFFER_CAPTURE_REPLAY_EXT => Some("DESCRIPTOR_BUFFER_CAPTURE_REPLAY_EXT"),
                 Self::_2D_VIEW_COMPATIBLE_EXT => Some("_2D_VIEW_COMPATIBLE_EXT"),
-                Self::MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_EXT => {
-                    Some("MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_EXT")
-                }
+                Self::MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_EXT => Some("MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_EXT"),
                 Self::VIDEO_PROFILE_INDEPENDENT_KHR => Some("VIDEO_PROFILE_INDEPENDENT_KHR"),
-                Self::ALIAS_SINGLE_LAYER_DESCRIPTOR_KHR => {
-                    Some("ALIAS_SINGLE_LAYER_DESCRIPTOR_KHR")
-                }
+                Self::ALIAS_SINGLE_LAYER_DESCRIPTOR_KHR => Some("ALIAS_SINGLE_LAYER_DESCRIPTOR_KHR"),
                 _ => None,
             };
             if let Some(name) = name {
@@ -779,8 +693,7 @@ pub(super) mod ffi {
     pub type VkSharedPresentSurfaceCapabilities2KHR = SharedPresentSurfaceCapabilities2KHR<'static>;
     pub type VkImageViewUsage2CreateInfoKHR = ImageViewUsage2CreateInfoKHR<'static>;
     pub type VkImageStencilUsage2CreateInfoKHR = ImageStencilUsage2CreateInfoKHR<'static>;
-    pub type VkPhysicalDeviceExtendedFlagsFeaturesKHR =
-        PhysicalDeviceExtendedFlagsFeaturesKHR<'static>;
+    pub type VkPhysicalDeviceExtendedFlagsFeaturesKHR = PhysicalDeviceExtendedFlagsFeaturesKHR<'static>;
     pub type VkFormatProperties4KHR = FormatProperties4KHR<'static>;
     pub type VkFormatFeatureFlags4KHR = FormatFeatureFlags4KHR;
     pub type VkFormatFeatureFlagBits4KHR = FormatFeatureFlagBits4KHR;

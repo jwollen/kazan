@@ -16,10 +16,8 @@ pub(super) mod defs {
     use core::ptr;
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkReleaseDisplayEXT.html>
-    pub type PFN_vkReleaseDisplayEXT = unsafe extern "system" fn(
-        physical_device: PhysicalDevice,
-        display: DisplayKHR,
-    ) -> vk::Result;
+    pub type PFN_vkReleaseDisplayEXT =
+        unsafe extern "system" fn(physical_device: PhysicalDevice, display: DisplayKHR) -> vk::Result;
 }
 
 pub struct InstanceFn {
@@ -32,9 +30,7 @@ impl LoadInstanceFn for InstanceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                release_display: transmute(
-                    load(c"vkReleaseDisplayEXT").ok_or(MissingEntryPointError)?,
-                ),
+                release_display: transmute(load(c"vkReleaseDisplayEXT").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -43,11 +39,7 @@ impl LoadInstanceFn for InstanceFn {
 impl InstanceFn {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkReleaseDisplayEXT.html>
     #[inline]
-    pub unsafe fn release_display(
-        &self,
-        physical_device: PhysicalDevice,
-        display: DisplayKHR,
-    ) -> crate::Result<()> {
+    pub unsafe fn release_display(&self, physical_device: PhysicalDevice, display: DisplayKHR) -> crate::Result<()> {
         unsafe {
             let result = (self.release_display)(physical_device, display);
 

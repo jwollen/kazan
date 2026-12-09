@@ -94,8 +94,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDevicePresentMeteringFeaturesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_PRESENT_METERING_FEATURES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_PRESENT_METERING_FEATURES_NV;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDevicePresentMeteringFeaturesNV<'_> {}
@@ -127,8 +126,7 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkSetPresentConfigNV = SetPresentConfigNV<'static>;
-    pub type VkPhysicalDevicePresentMeteringFeaturesNV =
-        PhysicalDevicePresentMeteringFeaturesNV<'static>;
+    pub type VkPhysicalDevicePresentMeteringFeaturesNV = PhysicalDevicePresentMeteringFeaturesNV<'static>;
     impl SetPresentConfigNV<'_> {
         #[inline]
         pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkSetPresentConfigNV {

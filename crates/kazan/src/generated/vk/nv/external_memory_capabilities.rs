@@ -29,19 +29,13 @@ pub(super) mod defs {
 
     impl ExternalImageFormatPropertiesNV {
         #[inline]
-        pub fn image_format_properties(
-            mut self,
-            image_format_properties: ImageFormatProperties,
-        ) -> Self {
+        pub fn image_format_properties(mut self, image_format_properties: ImageFormatProperties) -> Self {
             self.image_format_properties = image_format_properties;
             self
         }
 
         #[inline]
-        pub fn external_memory_features(
-            mut self,
-            external_memory_features: ExternalMemoryFeatureFlagsNV,
-        ) -> Self {
+        pub fn external_memory_features(mut self, external_memory_features: ExternalMemoryFeatureFlagsNV) -> Self {
             self.external_memory_features = external_memory_features;
             self
         }
@@ -56,10 +50,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn compatible_handle_types(
-            mut self,
-            compatible_handle_types: ExternalMemoryHandleTypeFlagsNV,
-        ) -> Self {
+        pub fn compatible_handle_types(mut self, compatible_handle_types: ExternalMemoryHandleTypeFlagsNV) -> Self {
             self.compatible_handle_types = compatible_handle_types;
             self
         }
@@ -78,18 +69,12 @@ pub(super) mod defs {
     impl fmt::Debug for ExternalMemoryHandleTypeFlagsNV {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
-                (
-                    ExternalMemoryHandleTypeFlagBitsNV::OPAQUE_WIN32_NV.0,
-                    "OPAQUE_WIN32_NV",
-                ),
+                (ExternalMemoryHandleTypeFlagBitsNV::OPAQUE_WIN32_NV.0, "OPAQUE_WIN32_NV"),
                 (
                     ExternalMemoryHandleTypeFlagBitsNV::OPAQUE_WIN32_KMT_NV.0,
                     "OPAQUE_WIN32_KMT_NV",
                 ),
-                (
-                    ExternalMemoryHandleTypeFlagBitsNV::D3D11_IMAGE_NV.0,
-                    "D3D11_IMAGE_NV",
-                ),
+                (ExternalMemoryHandleTypeFlagBitsNV::D3D11_IMAGE_NV.0, "D3D11_IMAGE_NV"),
                 (
                     ExternalMemoryHandleTypeFlagBitsNV::D3D11_IMAGE_KMT_NV.0,
                     "D3D11_IMAGE_KMT_NV",
@@ -132,11 +117,7 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct ExternalMemoryFeatureFlagsNV(Flags);
-    vk_bitflags_wrapped!(
-        ExternalMemoryFeatureFlagsNV,
-        Flags,
-        ExternalMemoryFeatureFlagBitsNV
-    );
+    vk_bitflags_wrapped!(ExternalMemoryFeatureFlagsNV, Flags, ExternalMemoryFeatureFlagBitsNV);
 
     impl fmt::Debug for ExternalMemoryFeatureFlagsNV {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -145,14 +126,8 @@ pub(super) mod defs {
                     ExternalMemoryFeatureFlagBitsNV::DEDICATED_ONLY_NV.0,
                     "DEDICATED_ONLY_NV",
                 ),
-                (
-                    ExternalMemoryFeatureFlagBitsNV::EXPORTABLE_NV.0,
-                    "EXPORTABLE_NV",
-                ),
-                (
-                    ExternalMemoryFeatureFlagBitsNV::IMPORTABLE_NV.0,
-                    "IMPORTABLE_NV",
-                ),
+                (ExternalMemoryFeatureFlagBitsNV::EXPORTABLE_NV.0, "EXPORTABLE_NV"),
+                (ExternalMemoryFeatureFlagBitsNV::IMPORTABLE_NV.0, "IMPORTABLE_NV"),
             ];
             debug_flags(f, KNOWN, self.0)
         }
@@ -186,17 +161,16 @@ pub(super) mod defs {
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceExternalImageFormatPropertiesNV.html>
-    pub type PFN_vkGetPhysicalDeviceExternalImageFormatPropertiesNV =
-        unsafe extern "system" fn(
-            physical_device: PhysicalDevice,
-            format: Format,
-            ty: ImageType,
-            tiling: ImageTiling,
-            usage: ImageUsageFlags,
-            flags: ImageCreateFlags,
-            external_handle_type: ExternalMemoryHandleTypeFlagsNV,
-            p_external_image_format_properties: *mut ExternalImageFormatPropertiesNV,
-        ) -> vk::Result;
+    pub type PFN_vkGetPhysicalDeviceExternalImageFormatPropertiesNV = unsafe extern "system" fn(
+        physical_device: PhysicalDevice,
+        format: Format,
+        ty: ImageType,
+        tiling: ImageTiling,
+        usage: ImageUsageFlags,
+        flags: ImageCreateFlags,
+        external_handle_type: ExternalMemoryHandleTypeFlagsNV,
+        p_external_image_format_properties: *mut ExternalImageFormatPropertiesNV,
+    ) -> vk::Result;
 }
 
 #[cfg(feature = "ffi")]
@@ -212,8 +186,7 @@ pub(super) mod ffi {
 }
 
 pub struct InstanceFn {
-    get_physical_device_external_image_format_properties:
-        PFN_vkGetPhysicalDeviceExternalImageFormatPropertiesNV,
+    get_physical_device_external_image_format_properties: PFN_vkGetPhysicalDeviceExternalImageFormatPropertiesNV,
 }
 
 impl LoadInstanceFn for InstanceFn {
@@ -223,8 +196,7 @@ impl LoadInstanceFn for InstanceFn {
         unsafe {
             Ok(Self {
                 get_physical_device_external_image_format_properties: transmute(
-                    load(c"vkGetPhysicalDeviceExternalImageFormatPropertiesNV")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceExternalImageFormatPropertiesNV").ok_or(MissingEntryPointError)?,
                 ),
             })
         }

@@ -35,10 +35,7 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("image_gather_linear", &self.image_gather_linear)
-                .field(
-                    "image_gather_extended_modes",
-                    &self.image_gather_extended_modes,
-                )
+                .field("image_gather_extended_modes", &self.image_gather_extended_modes)
                 .field(
                     "block_match_extended_clamp_to_edge",
                     &self.block_match_extended_clamp_to_edge,
@@ -48,14 +45,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceImageProcessing3FeaturesQCOM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_IMAGE_PROCESSING_3_FEATURES_QCOM;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_IMAGE_PROCESSING_3_FEATURES_QCOM;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceImageProcessing3FeaturesQCOM<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceImageProcessing3FeaturesQCOM<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceImageProcessing3FeaturesQCOM<'_> {}
 
     impl Default for PhysicalDeviceImageProcessing3FeaturesQCOM<'_> {
@@ -85,10 +78,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn block_match_extended_clamp_to_edge(
-            mut self,
-            block_match_extended_clamp_to_edge: bool,
-        ) -> Self {
+        pub fn block_match_extended_clamp_to_edge(mut self, block_match_extended_clamp_to_edge: bool) -> Self {
             self.block_match_extended_clamp_to_edge = block_match_extended_clamp_to_edge.into();
             self
         }
@@ -100,13 +90,10 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceImageProcessing3FeaturesQCOM =
-        PhysicalDeviceImageProcessing3FeaturesQCOM<'static>;
+    pub type VkPhysicalDeviceImageProcessing3FeaturesQCOM = PhysicalDeviceImageProcessing3FeaturesQCOM<'static>;
     impl PhysicalDeviceImageProcessing3FeaturesQCOM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceImageProcessing3FeaturesQCOM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceImageProcessing3FeaturesQCOM {
             unsafe { core::mem::transmute(self) }
         }
     }

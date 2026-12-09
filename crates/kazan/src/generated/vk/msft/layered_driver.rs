@@ -38,14 +38,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceLayeredDriverPropertiesMSFT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_LAYERED_DRIVER_PROPERTIES_MSFT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_LAYERED_DRIVER_PROPERTIES_MSFT;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceLayeredDriverPropertiesMSFT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceLayeredDriverPropertiesMSFT<'_> {}
 
     impl Default for PhysicalDeviceLayeredDriverPropertiesMSFT<'_> {
         fn default() -> Self {
@@ -106,8 +102,7 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceLayeredDriverPropertiesMSFT =
-        PhysicalDeviceLayeredDriverPropertiesMSFT<'static>;
+    pub type VkPhysicalDeviceLayeredDriverPropertiesMSFT = PhysicalDeviceLayeredDriverPropertiesMSFT<'static>;
     pub type VkLayeredDriverUnderlyingApiMSFT = LayeredDriverUnderlyingApiMSFT;
     impl PhysicalDeviceLayeredDriverPropertiesMSFT<'_> {
         #[inline]

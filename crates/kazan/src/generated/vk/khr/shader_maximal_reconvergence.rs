@@ -32,27 +32,17 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceShaderMaximalReconvergenceFeaturesKHR")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "shader_maximal_reconvergence",
-                    &self.shader_maximal_reconvergence,
-                )
+                .field("shader_maximal_reconvergence", &self.shader_maximal_reconvergence)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderMaximalReconvergenceFeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_MAXIMAL_RECONVERGENCE_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_MAXIMAL_RECONVERGENCE_FEATURES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceShaderMaximalReconvergenceFeaturesKHR<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceShaderMaximalReconvergenceFeaturesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceShaderMaximalReconvergenceFeaturesKHR<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceShaderMaximalReconvergenceFeaturesKHR<'_> {}
 
     impl Default for PhysicalDeviceShaderMaximalReconvergenceFeaturesKHR<'_> {
         fn default() -> Self {
@@ -83,9 +73,7 @@ pub(super) mod ffi {
         PhysicalDeviceShaderMaximalReconvergenceFeaturesKHR<'static>;
     impl PhysicalDeviceShaderMaximalReconvergenceFeaturesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceShaderMaximalReconvergenceFeaturesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceShaderMaximalReconvergenceFeaturesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }

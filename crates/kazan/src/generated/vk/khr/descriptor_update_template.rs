@@ -38,8 +38,7 @@ pub(super) mod ffi {
     pub type VkDescriptorUpdateTemplateTypeKHR = DescriptorUpdateTemplateTypeKHR;
     pub type VkDescriptorUpdateTemplateKHR = DescriptorUpdateTemplateKHR;
     pub type VkDescriptorUpdateTemplateEntryKHR = DescriptorUpdateTemplateEntryKHR;
-    pub type VkDescriptorUpdateTemplateCreateInfoKHR =
-        DescriptorUpdateTemplateCreateInfoKHR<'static>;
+    pub type VkDescriptorUpdateTemplateCreateInfoKHR = DescriptorUpdateTemplateCreateInfoKHR<'static>;
     pub type VkDescriptorUpdateTemplateCreateFlagsKHR = DescriptorUpdateTemplateCreateFlagsKHR;
 }
 
@@ -65,9 +64,7 @@ impl LoadDeviceFn for DeviceFn {
                 update_descriptor_set_with_template: transmute(
                     load(c"vkUpdateDescriptorSetWithTemplateKHR").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_push_descriptor_set_with_template: transmute(load(
-                    c"vkCmdPushDescriptorSetWithTemplateKHR",
-                )),
+                cmd_push_descriptor_set_with_template: transmute(load(c"vkCmdPushDescriptorSetWithTemplateKHR")),
             })
         }
     }
@@ -106,13 +103,7 @@ impl DeviceFn {
         descriptor_update_template: DescriptorUpdateTemplate,
         allocator: Option<&AllocationCallbacks<'_>>,
     ) {
-        unsafe {
-            (self.destroy_descriptor_update_template)(
-                device,
-                descriptor_update_template,
-                allocator.to_raw_ptr(),
-            )
-        }
+        unsafe { (self.destroy_descriptor_update_template)(device, descriptor_update_template, allocator.to_raw_ptr()) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkUpdateDescriptorSetWithTemplateKHR.html>
@@ -124,14 +115,7 @@ impl DeviceFn {
         descriptor_update_template: DescriptorUpdateTemplate,
         data: *const c_void,
     ) {
-        unsafe {
-            (self.update_descriptor_set_with_template)(
-                device,
-                descriptor_set,
-                descriptor_update_template,
-                data,
-            )
-        }
+        unsafe { (self.update_descriptor_set_with_template)(device, descriptor_set, descriptor_update_template, data) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdPushDescriptorSetWithTemplateKHR.html>

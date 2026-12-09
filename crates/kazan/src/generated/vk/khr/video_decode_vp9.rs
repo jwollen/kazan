@@ -40,8 +40,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceVideoDecodeVP9FeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_VIDEO_DECODE_VP9_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_VIDEO_DECODE_VP9_FEATURES_KHR;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceVideoDecodeVP9FeaturesKHR<'_> {}
@@ -183,14 +182,8 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("p_std_picture_info", &self.p_std_picture_info)
-                .field(
-                    "reference_name_slot_indices",
-                    &self.reference_name_slot_indices,
-                )
-                .field(
-                    "uncompressed_header_offset",
-                    &self.uncompressed_header_offset,
-                )
+                .field("reference_name_slot_indices", &self.reference_name_slot_indices)
+                .field("uncompressed_header_offset", &self.uncompressed_header_offset)
                 .field("compressed_header_offset", &self.compressed_header_offset)
                 .field("tiles_offset", &self.tiles_offset)
                 .finish()
@@ -220,10 +213,7 @@ pub(super) mod defs {
 
     impl<'a> VideoDecodeVP9PictureInfoKHR<'a> {
         #[inline]
-        pub fn std_picture_info(
-            mut self,
-            std_picture_info: &'a StdVideoDecodeVP9PictureInfo<'a>,
-        ) -> Self {
+        pub fn std_picture_info(mut self, std_picture_info: &'a StdVideoDecodeVP9PictureInfo<'a>) -> Self {
             self.p_std_picture_info = std_picture_info;
             self
         }
@@ -262,8 +252,7 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceVideoDecodeVP9FeaturesKHR =
-        PhysicalDeviceVideoDecodeVP9FeaturesKHR<'static>;
+    pub type VkPhysicalDeviceVideoDecodeVP9FeaturesKHR = PhysicalDeviceVideoDecodeVP9FeaturesKHR<'static>;
     pub type VkVideoDecodeVP9ProfileInfoKHR = VideoDecodeVP9ProfileInfoKHR<'static>;
     pub type VkVideoDecodeVP9CapabilitiesKHR = VideoDecodeVP9CapabilitiesKHR<'static>;
     pub type VkVideoDecodeVP9PictureInfoKHR = VideoDecodeVP9PictureInfoKHR<'static>;

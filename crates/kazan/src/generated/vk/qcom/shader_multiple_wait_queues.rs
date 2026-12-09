@@ -32,27 +32,17 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "shader_multiple_wait_queues",
-                    &self.shader_multiple_wait_queues,
-                )
+                .field("shader_multiple_wait_queues", &self.shader_multiple_wait_queues)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_MULTIPLE_WAIT_QUEUES_FEATURES_QCOM;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_MULTIPLE_WAIT_QUEUES_FEATURES_QCOM;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM<'_> {}
 
     impl Default for PhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM<'_> {
         fn default() -> Self {
@@ -100,10 +90,7 @@ pub(super) mod defs {
             StructureType::PHYSICAL_DEVICE_SHADER_MULTIPLE_WAIT_QUEUES_PROPERTIES_QCOM;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceShaderMultipleWaitQueuesPropertiesQCOM<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceShaderMultipleWaitQueuesPropertiesQCOM<'_> {}
 
     impl Default for PhysicalDeviceShaderMultipleWaitQueuesPropertiesQCOM<'_> {
         fn default() -> Self {
@@ -136,17 +123,13 @@ pub(super) mod ffi {
         PhysicalDeviceShaderMultipleWaitQueuesPropertiesQCOM<'static>;
     impl PhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceShaderMultipleWaitQueuesPropertiesQCOM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceShaderMultipleWaitQueuesPropertiesQCOM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceShaderMultipleWaitQueuesPropertiesQCOM {
             unsafe { core::mem::transmute(self) }
         }
     }

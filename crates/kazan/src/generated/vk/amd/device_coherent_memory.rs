@@ -38,8 +38,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceCoherentMemoryFeaturesAMD<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_COHERENT_MEMORY_FEATURES_AMD;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_COHERENT_MEMORY_FEATURES_AMD;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceCoherentMemoryFeaturesAMD<'_> {}
@@ -70,8 +69,7 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceCoherentMemoryFeaturesAMD =
-        PhysicalDeviceCoherentMemoryFeaturesAMD<'static>;
+    pub type VkPhysicalDeviceCoherentMemoryFeaturesAMD = PhysicalDeviceCoherentMemoryFeaturesAMD<'static>;
     impl PhysicalDeviceCoherentMemoryFeaturesAMD<'_> {
         #[inline]
         pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceCoherentMemoryFeaturesAMD {

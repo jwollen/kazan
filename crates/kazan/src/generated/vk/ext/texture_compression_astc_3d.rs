@@ -32,27 +32,17 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceTextureCompressionASTC3DFeaturesEXT")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "texture_compression_astc_3d",
-                    &self.texture_compression_astc_3d,
-                )
+                .field("texture_compression_astc_3d", &self.texture_compression_astc_3d)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceTextureCompressionASTC3DFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_TEXTURE_COMPRESSION_ASTC_3D_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_TEXTURE_COMPRESSION_ASTC_3D_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceTextureCompressionASTC3DFeaturesEXT<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceTextureCompressionASTC3DFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceTextureCompressionASTC3DFeaturesEXT<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceTextureCompressionASTC3DFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceTextureCompressionASTC3DFeaturesEXT<'_> {
         fn default() -> Self {
@@ -83,9 +73,7 @@ pub(super) mod ffi {
         PhysicalDeviceTextureCompressionASTC3DFeaturesEXT<'static>;
     impl PhysicalDeviceTextureCompressionASTC3DFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceTextureCompressionASTC3DFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceTextureCompressionASTC3DFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

@@ -378,18 +378,10 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                display_power_control: transmute(
-                    load(c"vkDisplayPowerControlEXT").ok_or(MissingEntryPointError)?,
-                ),
-                register_device_event: transmute(
-                    load(c"vkRegisterDeviceEventEXT").ok_or(MissingEntryPointError)?,
-                ),
-                register_display_event: transmute(
-                    load(c"vkRegisterDisplayEventEXT").ok_or(MissingEntryPointError)?,
-                ),
-                get_swapchain_counter: transmute(
-                    load(c"vkGetSwapchainCounterEXT").ok_or(MissingEntryPointError)?,
-                ),
+                display_power_control: transmute(load(c"vkDisplayPowerControlEXT").ok_or(MissingEntryPointError)?),
+                register_device_event: transmute(load(c"vkRegisterDeviceEventEXT").ok_or(MissingEntryPointError)?),
+                register_display_event: transmute(load(c"vkRegisterDisplayEventEXT").ok_or(MissingEntryPointError)?),
+                get_swapchain_counter: transmute(load(c"vkGetSwapchainCounterEXT").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -424,12 +416,8 @@ impl DeviceFn {
     ) -> crate::Result<Fence> {
         unsafe {
             let mut fence = core::mem::MaybeUninit::uninit();
-            let result = (self.register_device_event)(
-                device,
-                device_event_info,
-                allocator.to_raw_ptr(),
-                fence.as_mut_ptr(),
-            );
+            let result =
+                (self.register_device_event)(device, device_event_info, allocator.to_raw_ptr(), fence.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(fence.assume_init()),
@@ -474,12 +462,7 @@ impl DeviceFn {
     ) -> crate::Result<u64> {
         unsafe {
             let mut counter_value = core::mem::MaybeUninit::uninit();
-            let result = (self.get_swapchain_counter)(
-                device,
-                swapchain,
-                counter,
-                counter_value.as_mut_ptr(),
-            );
+            let result = (self.get_swapchain_counter)(device, swapchain, counter, counter_value.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(counter_value.assume_init()),

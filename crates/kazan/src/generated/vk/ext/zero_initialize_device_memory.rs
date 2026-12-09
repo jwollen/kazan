@@ -32,27 +32,17 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceZeroInitializeDeviceMemoryFeaturesEXT")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "zero_initialize_device_memory",
-                    &self.zero_initialize_device_memory,
-                )
+                .field("zero_initialize_device_memory", &self.zero_initialize_device_memory)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceZeroInitializeDeviceMemoryFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_ZERO_INITIALIZE_DEVICE_MEMORY_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_ZERO_INITIALIZE_DEVICE_MEMORY_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceZeroInitializeDeviceMemoryFeaturesEXT<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceZeroInitializeDeviceMemoryFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceZeroInitializeDeviceMemoryFeaturesEXT<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceZeroInitializeDeviceMemoryFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceZeroInitializeDeviceMemoryFeaturesEXT<'_> {
         fn default() -> Self {
@@ -67,10 +57,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceZeroInitializeDeviceMemoryFeaturesEXT<'a> {
         #[inline]
-        pub fn zero_initialize_device_memory(
-            mut self,
-            zero_initialize_device_memory: bool,
-        ) -> Self {
+        pub fn zero_initialize_device_memory(mut self, zero_initialize_device_memory: bool) -> Self {
             self.zero_initialize_device_memory = zero_initialize_device_memory.into();
             self
         }
@@ -86,9 +73,7 @@ pub(super) mod ffi {
         PhysicalDeviceZeroInitializeDeviceMemoryFeaturesEXT<'static>;
     impl PhysicalDeviceZeroInitializeDeviceMemoryFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceZeroInitializeDeviceMemoryFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceZeroInitializeDeviceMemoryFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

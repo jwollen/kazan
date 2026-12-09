@@ -111,12 +111,11 @@ pub(super) mod defs {
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceCalibrateableTimeDomainsKHR.html>
-    pub type PFN_vkGetPhysicalDeviceCalibrateableTimeDomainsKHR =
-        unsafe extern "system" fn(
-            physical_device: PhysicalDevice,
-            p_time_domain_count: *mut u32,
-            p_time_domains: *mut TimeDomainKHR,
-        ) -> vk::Result;
+    pub type PFN_vkGetPhysicalDeviceCalibrateableTimeDomainsKHR = unsafe extern "system" fn(
+        physical_device: PhysicalDevice,
+        p_time_domain_count: *mut u32,
+        p_time_domains: *mut TimeDomainKHR,
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetCalibratedTimestampsKHR.html>
     pub type PFN_vkGetCalibratedTimestampsKHR = unsafe extern "system" fn(
         device: Device,
@@ -143,8 +142,7 @@ pub(super) mod ffi {
 }
 
 pub struct InstanceFn {
-    get_physical_device_calibrateable_time_domains:
-        PFN_vkGetPhysicalDeviceCalibrateableTimeDomainsKHR,
+    get_physical_device_calibrateable_time_domains: PFN_vkGetPhysicalDeviceCalibrateableTimeDomainsKHR,
 }
 
 impl LoadInstanceFn for InstanceFn {
@@ -154,8 +152,7 @@ impl LoadInstanceFn for InstanceFn {
         unsafe {
             Ok(Self {
                 get_physical_device_calibrateable_time_domains: transmute(
-                    load(c"vkGetPhysicalDeviceCalibrateableTimeDomainsKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceCalibrateableTimeDomainsKHR").ok_or(MissingEntryPointError)?,
                 ),
             })
         }

@@ -64,9 +64,7 @@ impl LoadInstanceFn for InstanceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                get_physical_device_present_rectangles: transmute(load(
-                    c"vkGetPhysicalDevicePresentRectanglesKHR",
-                )),
+                get_physical_device_present_rectangles: transmute(load(c"vkGetPhysicalDevicePresentRectanglesKHR")),
             })
         }
     }
@@ -126,18 +124,10 @@ impl LoadDeviceFn for DeviceFn {
                 get_device_group_peer_memory_features: transmute(
                     load(c"vkGetDeviceGroupPeerMemoryFeaturesKHR").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_set_device_mask: transmute(
-                    load(c"vkCmdSetDeviceMaskKHR").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_dispatch_base: transmute(
-                    load(c"vkCmdDispatchBaseKHR").ok_or(MissingEntryPointError)?,
-                ),
-                get_device_group_present_capabilities: transmute(load(
-                    c"vkGetDeviceGroupPresentCapabilitiesKHR",
-                )),
-                get_device_group_surface_present_modes: transmute(load(
-                    c"vkGetDeviceGroupSurfacePresentModesKHR",
-                )),
+                cmd_set_device_mask: transmute(load(c"vkCmdSetDeviceMaskKHR").ok_or(MissingEntryPointError)?),
+                cmd_dispatch_base: transmute(load(c"vkCmdDispatchBaseKHR").ok_or(MissingEntryPointError)?),
+                get_device_group_present_capabilities: transmute(load(c"vkGetDeviceGroupPresentCapabilitiesKHR")),
+                get_device_group_surface_present_modes: transmute(load(c"vkGetDeviceGroupSurfacePresentModesKHR")),
                 acquire_next_image2: transmute(load(c"vkAcquireNextImage2KHR")),
             })
         }
@@ -206,10 +196,8 @@ impl DeviceFn {
         device_group_present_capabilities: &mut DeviceGroupPresentCapabilitiesKHR<'_>,
     ) -> crate::Result<()> {
         unsafe {
-            let result = (self.get_device_group_present_capabilities.unwrap())(
-                device,
-                device_group_present_capabilities,
-            );
+            let result =
+                (self.get_device_group_present_capabilities.unwrap())(device, device_group_present_capabilities);
 
             match result {
                 VkResult::SUCCESS => Ok(()),
@@ -227,11 +215,7 @@ impl DeviceFn {
     ) -> crate::Result<DeviceGroupPresentModeFlagsKHR> {
         unsafe {
             let mut modes = core::mem::MaybeUninit::uninit();
-            let result = (self.get_device_group_surface_present_modes.unwrap())(
-                device,
-                surface,
-                modes.as_mut_ptr(),
-            );
+            let result = (self.get_device_group_surface_present_modes.unwrap())(device, surface, modes.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(modes.assume_init()),
@@ -249,8 +233,7 @@ impl DeviceFn {
     ) -> crate::Result<(u32, bool)> {
         unsafe {
             let mut image_index = core::mem::MaybeUninit::uninit();
-            let result =
-                (self.acquire_next_image2.unwrap())(device, acquire_info, image_index.as_mut_ptr());
+            let result = (self.acquire_next_image2.unwrap())(device, acquire_info, image_index.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok((image_index.assume_init(), false)),

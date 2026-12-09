@@ -8,11 +8,7 @@ use crate::analysis::CommandType;
 ///
 /// Some Vulkan commands have semantics that can't be expressed correctly by the
 /// general-purpose wrapper generator. This function provides per-command overrides.
-pub fn write_command_override(
-    _file: &mut impl Write,
-    _command_name: &str,
-    _optional: bool,
-) -> Result<bool> {
+pub fn write_command_override(_file: &mut impl Write, _command_name: &str, _optional: bool) -> Result<bool> {
     Ok(false)
 }
 
@@ -157,9 +153,7 @@ pub fn allow_deprecated_member(struct_name: &str, member_name: &str) -> Option<&
 pub fn member_len_override(struct_name: &str, member_name: &str) -> Option<Vec<&'static str>> {
     match (struct_name, member_name) {
         // len was removed in 1.4.347 when deprecated changed from "ignored" to "unused".
-        ("VkDeviceCreateInfo", "ppEnabledLayerNames") => {
-            Some(vec!["enabledLayerCount", "null-terminated"])
-        }
+        ("VkDeviceCreateInfo", "ppEnabledLayerNames") => Some(vec!["enabledLayerCount", "null-terminated"]),
         _ => None,
     }
 }

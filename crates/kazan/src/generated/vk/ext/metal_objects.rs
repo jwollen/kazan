@@ -69,10 +69,7 @@ pub(super) mod defs {
 
     impl<'a> ExportMetalObjectCreateInfoEXT<'a> {
         #[inline]
-        pub fn export_object_type(
-            mut self,
-            export_object_type: ExportMetalObjectTypeFlagBitsEXT,
-        ) -> Self {
+        pub fn export_object_type(mut self, export_object_type: ExportMetalObjectTypeFlagBitsEXT) -> Self {
             self.export_object_type = export_object_type;
             self
         }
@@ -679,27 +676,17 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct ExportMetalObjectTypeFlagsEXT(Flags);
-    vk_bitflags_wrapped!(
-        ExportMetalObjectTypeFlagsEXT,
-        Flags,
-        ExportMetalObjectTypeFlagBitsEXT
-    );
+    vk_bitflags_wrapped!(ExportMetalObjectTypeFlagsEXT, Flags, ExportMetalObjectTypeFlagBitsEXT);
 
     impl fmt::Debug for ExportMetalObjectTypeFlagsEXT {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
-                (
-                    ExportMetalObjectTypeFlagBitsEXT::METAL_DEVICE_EXT.0,
-                    "METAL_DEVICE_EXT",
-                ),
+                (ExportMetalObjectTypeFlagBitsEXT::METAL_DEVICE_EXT.0, "METAL_DEVICE_EXT"),
                 (
                     ExportMetalObjectTypeFlagBitsEXT::METAL_COMMAND_QUEUE_EXT.0,
                     "METAL_COMMAND_QUEUE_EXT",
                 ),
-                (
-                    ExportMetalObjectTypeFlagBitsEXT::METAL_BUFFER_EXT.0,
-                    "METAL_BUFFER_EXT",
-                ),
+                (ExportMetalObjectTypeFlagBitsEXT::METAL_BUFFER_EXT.0, "METAL_BUFFER_EXT"),
                 (
                     ExportMetalObjectTypeFlagBitsEXT::METAL_TEXTURE_EXT.0,
                     "METAL_TEXTURE_EXT",
@@ -751,10 +738,8 @@ pub(super) mod defs {
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkExportMetalObjectsEXT.html>
-    pub type PFN_vkExportMetalObjectsEXT = unsafe extern "system" fn(
-        device: Device,
-        p_metal_objects_info: *mut ExportMetalObjectsInfoEXT<'_>,
-    );
+    pub type PFN_vkExportMetalObjectsEXT =
+        unsafe extern "system" fn(device: Device, p_metal_objects_info: *mut ExportMetalObjectsInfoEXT<'_>);
 }
 
 #[cfg(feature = "ffi")]
@@ -860,9 +845,7 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                export_metal_objects: transmute(
-                    load(c"vkExportMetalObjectsEXT").ok_or(MissingEntryPointError)?,
-                ),
+                export_metal_objects: transmute(load(c"vkExportMetalObjectsEXT").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -871,11 +854,7 @@ impl LoadDeviceFn for DeviceFn {
 impl DeviceFn {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkExportMetalObjectsEXT.html>
     #[inline]
-    pub unsafe fn export_metal_objects(
-        &self,
-        device: Device,
-        metal_objects_info: &mut ExportMetalObjectsInfoEXT<'_>,
-    ) {
+    pub unsafe fn export_metal_objects(&self, device: Device, metal_objects_info: &mut ExportMetalObjectsInfoEXT<'_>) {
         unsafe { (self.export_metal_objects)(device, metal_objects_info) }
     }
 }

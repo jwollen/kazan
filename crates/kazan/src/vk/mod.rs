@@ -40,11 +40,7 @@ pub trait Handle: Sized + Copy {
 
 /// Helper for Debug-formatting bitflag types. Prints known flags by name,
 /// separated by `|`, and appends any remaining unknown bits as hex.
-pub fn debug_flags<F: Into<u64> + Copy>(
-    f: &mut fmt::Formatter<'_>,
-    known: &[(F, &str)],
-    value: F,
-) -> fmt::Result {
+pub fn debug_flags<F: Into<u64> + Copy>(f: &mut fmt::Formatter<'_>, known: &[(F, &str)], value: F) -> fmt::Result {
     let mut first = true;
     let mut remaining: u64 = value.into();
     for &(bit, name) in known {
@@ -104,22 +100,14 @@ impl fmt::Display for Result {
             Self::ERROR_MEMORY_MAP_FAILED => Some("Mapping of a memory object has failed"),
             Self::ERROR_LAYER_NOT_PRESENT => Some("Layer specified does not exist"),
             Self::ERROR_EXTENSION_NOT_PRESENT => Some("Extension specified does not exist"),
-            Self::ERROR_FEATURE_NOT_PRESENT => {
-                Some("Requested feature is not available on this device")
-            }
+            Self::ERROR_FEATURE_NOT_PRESENT => Some("Requested feature is not available on this device"),
             Self::ERROR_INCOMPATIBLE_DRIVER => Some("Unable to find a Vulkan driver"),
-            Self::ERROR_TOO_MANY_OBJECTS => {
-                Some("Too many objects of the type have already been created")
+            Self::ERROR_TOO_MANY_OBJECTS => Some("Too many objects of the type have already been created"),
+            Self::ERROR_FORMAT_NOT_SUPPORTED => Some("Requested format is not supported on this device"),
+            Self::ERROR_FRAGMENTED_POOL => {
+                Some("A requested pool allocation has failed due to fragmentation of the pool's memory")
             }
-            Self::ERROR_FORMAT_NOT_SUPPORTED => {
-                Some("Requested format is not supported on this device")
-            }
-            Self::ERROR_FRAGMENTED_POOL => Some(
-                "A requested pool allocation has failed due to fragmentation of the pool's memory",
-            ),
-            Self::ERROR_UNKNOWN => {
-                Some("An unknown error has occurred, due to an implementation or application bug")
-            }
+            Self::ERROR_UNKNOWN => Some("An unknown error has occurred, due to an implementation or application bug"),
             _ => None,
         };
         if let Some(x) = name {

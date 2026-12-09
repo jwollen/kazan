@@ -225,9 +225,7 @@ impl LoadDeviceFn for DeviceFn {
         unsafe {
             Ok(Self {
                 get_memory_fd: transmute(load(c"vkGetMemoryFdKHR").ok_or(MissingEntryPointError)?),
-                get_memory_fd_properties: transmute(
-                    load(c"vkGetMemoryFdPropertiesKHR").ok_or(MissingEntryPointError)?,
-                ),
+                get_memory_fd_properties: transmute(load(c"vkGetMemoryFdPropertiesKHR").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -236,11 +234,7 @@ impl LoadDeviceFn for DeviceFn {
 impl DeviceFn {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetMemoryFdKHR.html>
     #[inline]
-    pub unsafe fn get_memory_fd(
-        &self,
-        device: Device,
-        get_fd_info: &MemoryGetFdInfoKHR<'_>,
-    ) -> crate::Result<c_int> {
+    pub unsafe fn get_memory_fd(&self, device: Device, get_fd_info: &MemoryGetFdInfoKHR<'_>) -> crate::Result<c_int> {
         unsafe {
             let mut fd = core::mem::MaybeUninit::uninit();
             let result = (self.get_memory_fd)(device, get_fd_info, fd.as_mut_ptr());
@@ -262,8 +256,7 @@ impl DeviceFn {
         memory_fd_properties: &mut MemoryFdPropertiesKHR<'_>,
     ) -> crate::Result<()> {
         unsafe {
-            let result =
-                (self.get_memory_fd_properties)(device, handle_type, fd, memory_fd_properties);
+            let result = (self.get_memory_fd_properties)(device, handle_type, fd, memory_fd_properties);
 
             match result {
                 VkResult::SUCCESS => Ok(()),

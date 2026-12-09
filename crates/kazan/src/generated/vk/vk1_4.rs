@@ -139,8 +139,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDevicePushDescriptorProperties<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_PUSH_DESCRIPTOR_PROPERTIES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_PUSH_DESCRIPTOR_PROPERTIES;
     }
 
     unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDevicePushDescriptorProperties<'_> {}
@@ -260,8 +259,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceMaintenance5Properties<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_MAINTENANCE_5_PROPERTIES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_MAINTENANCE_5_PROPERTIES;
     }
 
     unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceMaintenance5Properties<'_> {}
@@ -304,10 +302,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn depth_stencil_swizzle_one_support(
-            mut self,
-            depth_stencil_swizzle_one_support: bool,
-        ) -> Self {
+        pub fn depth_stencil_swizzle_one_support(mut self, depth_stencil_swizzle_one_support: bool) -> Self {
             self.depth_stencil_swizzle_one_support = depth_stencil_swizzle_one_support.into();
             self
         }
@@ -333,8 +328,7 @@ pub(super) mod defs {
             mut self,
             non_strict_wide_lines_use_parallelogram: bool,
         ) -> Self {
-            self.non_strict_wide_lines_use_parallelogram =
-                non_strict_wide_lines_use_parallelogram.into();
+            self.non_strict_wide_lines_use_parallelogram = non_strict_wide_lines_use_parallelogram.into();
             self
         }
     }
@@ -423,8 +417,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceMaintenance6Properties<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_MAINTENANCE_6_PROPERTIES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_MAINTENANCE_6_PROPERTIES;
     }
 
     unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceMaintenance6Properties<'_> {}
@@ -448,8 +441,7 @@ pub(super) mod defs {
             mut self,
             block_texel_view_compatible_multiple_layers: bool,
         ) -> Self {
-            self.block_texel_view_compatible_multiple_layers =
-                block_texel_view_compatible_multiple_layers.into();
+            self.block_texel_view_compatible_multiple_layers = block_texel_view_compatible_multiple_layers.into();
             self
         }
 
@@ -458,8 +450,7 @@ pub(super) mod defs {
             mut self,
             max_combined_image_sampler_descriptor_count: u32,
         ) -> Self {
-            self.max_combined_image_sampler_descriptor_count =
-                max_combined_image_sampler_descriptor_count;
+            self.max_combined_image_sampler_descriptor_count = max_combined_image_sampler_descriptor_count;
             self
         }
 
@@ -468,8 +459,7 @@ pub(super) mod defs {
             mut self,
             fragment_shading_rate_clamp_combiner_inputs: bool,
         ) -> Self {
-            self.fragment_shading_rate_clamp_combiner_inputs =
-                fragment_shading_rate_clamp_combiner_inputs.into();
+            self.fragment_shading_rate_clamp_combiner_inputs = fragment_shading_rate_clamp_combiner_inputs.into();
             self
         }
     }
@@ -497,10 +487,7 @@ pub(super) mod defs {
                 .field("p_next", &self.p_next)
                 .field("view_mask", &self.view_mask)
                 .field("color_attachment_count", &self.color_attachment_count)
-                .field(
-                    "p_color_attachment_formats",
-                    &self.p_color_attachment_formats,
-                )
+                .field("p_color_attachment_formats", &self.p_color_attachment_formats)
                 .field("depth_attachment_format", &self.depth_attachment_format)
                 .field("stencil_attachment_format", &self.stencil_attachment_format)
                 .finish()
@@ -576,8 +563,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DeviceQueueGlobalPriorityCreateInfo<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DEVICE_QUEUE_GLOBAL_PRIORITY_CREATE_INFO;
+        const STRUCTURE_TYPE: StructureType = StructureType::DEVICE_QUEUE_GLOBAL_PRIORITY_CREATE_INFO;
     }
 
     unsafe impl Extends<DeviceQueueCreateInfo<'_>> for DeviceQueueGlobalPriorityCreateInfo<'_> {}
@@ -624,8 +610,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceGlobalPriorityQueryFeatures<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_GLOBAL_PRIORITY_QUERY_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_GLOBAL_PRIORITY_QUERY_FEATURES;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceGlobalPriorityQueryFeatures<'_> {}
@@ -675,8 +660,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for QueueFamilyGlobalPriorityProperties<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::QUEUE_FAMILY_GLOBAL_PRIORITY_PROPERTIES;
+        const STRUCTURE_TYPE: StructureType = StructureType::QUEUE_FAMILY_GLOBAL_PRIORITY_PROPERTIES;
     }
 
     unsafe impl Extends<QueueFamilyProperties2<'_>> for QueueFamilyGlobalPriorityProperties<'_> {}
@@ -744,24 +728,17 @@ pub(super) mod defs {
             f.debug_struct("PipelineVertexInputDivisorStateCreateInfo")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "vertex_binding_divisor_count",
-                    &self.vertex_binding_divisor_count,
-                )
+                .field("vertex_binding_divisor_count", &self.vertex_binding_divisor_count)
                 .field("p_vertex_binding_divisors", &self.p_vertex_binding_divisors)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PipelineVertexInputDivisorStateCreateInfo<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PIPELINE_VERTEX_INPUT_DIVISOR_STATE_CREATE_INFO;
+        const STRUCTURE_TYPE: StructureType = StructureType::PIPELINE_VERTEX_INPUT_DIVISOR_STATE_CREATE_INFO;
     }
 
-    unsafe impl Extends<PipelineVertexInputStateCreateInfo<'_>>
-        for PipelineVertexInputDivisorStateCreateInfo<'_>
-    {
-    }
+    unsafe impl Extends<PipelineVertexInputStateCreateInfo<'_>> for PipelineVertexInputDivisorStateCreateInfo<'_> {}
 
     impl Default for PipelineVertexInputDivisorStateCreateInfo<'_> {
         fn default() -> Self {
@@ -815,14 +792,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceVertexAttributeDivisorProperties<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_PROPERTIES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_PROPERTIES;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceVertexAttributeDivisorProperties<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceVertexAttributeDivisorProperties<'_> {}
 
     impl Default for PhysicalDeviceVertexAttributeDivisorProperties<'_> {
         fn default() -> Self {
@@ -844,10 +817,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn supports_non_zero_first_instance(
-            mut self,
-            supports_non_zero_first_instance: bool,
-        ) -> Self {
+        pub fn supports_non_zero_first_instance(mut self, supports_non_zero_first_instance: bool) -> Self {
             self.supports_non_zero_first_instance = supports_non_zero_first_instance.into();
             self
         }
@@ -884,14 +854,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceVertexAttributeDivisorFeatures<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_FEATURES;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceVertexAttributeDivisorFeatures<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceVertexAttributeDivisorFeatures<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceVertexAttributeDivisorFeatures<'_> {}
 
     impl Default for PhysicalDeviceVertexAttributeDivisorFeatures<'_> {
@@ -908,12 +874,8 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceVertexAttributeDivisorFeatures<'a> {
         #[inline]
-        pub fn vertex_attribute_instance_rate_divisor(
-            mut self,
-            vertex_attribute_instance_rate_divisor: bool,
-        ) -> Self {
-            self.vertex_attribute_instance_rate_divisor =
-                vertex_attribute_instance_rate_divisor.into();
+        pub fn vertex_attribute_instance_rate_divisor(mut self, vertex_attribute_instance_rate_divisor: bool) -> Self {
+            self.vertex_attribute_instance_rate_divisor = vertex_attribute_instance_rate_divisor.into();
             self
         }
 
@@ -922,8 +884,7 @@ pub(super) mod defs {
             mut self,
             vertex_attribute_instance_rate_zero_divisor: bool,
         ) -> Self {
-            self.vertex_attribute_instance_rate_zero_divisor =
-                vertex_attribute_instance_rate_zero_divisor.into();
+            self.vertex_attribute_instance_rate_zero_divisor = vertex_attribute_instance_rate_zero_divisor.into();
             self
         }
     }
@@ -951,8 +912,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceIndexTypeUint8Features<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_INDEX_TYPE_UINT8_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_INDEX_TYPE_UINT8_FEATURES;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceIndexTypeUint8Features<'_> {}
@@ -1002,10 +962,7 @@ pub(super) mod defs {
                 .field("rectangular_lines", &self.rectangular_lines)
                 .field("bresenham_lines", &self.bresenham_lines)
                 .field("smooth_lines", &self.smooth_lines)
-                .field(
-                    "stippled_rectangular_lines",
-                    &self.stippled_rectangular_lines,
-                )
+                .field("stippled_rectangular_lines", &self.stippled_rectangular_lines)
                 .field("stippled_bresenham_lines", &self.stippled_bresenham_lines)
                 .field("stippled_smooth_lines", &self.stippled_smooth_lines)
                 .finish()
@@ -1013,8 +970,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceLineRasterizationFeatures<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_LINE_RASTERIZATION_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_LINE_RASTERIZATION_FEATURES;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceLineRasterizationFeatures<'_> {}
@@ -1091,23 +1047,16 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceLineRasterizationProperties")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "line_sub_pixel_precision_bits",
-                    &self.line_sub_pixel_precision_bits,
-                )
+                .field("line_sub_pixel_precision_bits", &self.line_sub_pixel_precision_bits)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceLineRasterizationProperties<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_LINE_RASTERIZATION_PROPERTIES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_LINE_RASTERIZATION_PROPERTIES;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceLineRasterizationProperties<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceLineRasterizationProperties<'_> {}
 
     impl Default for PhysicalDeviceLineRasterizationProperties<'_> {
         fn default() -> Self {
@@ -1157,14 +1106,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PipelineRasterizationLineStateCreateInfo<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PIPELINE_RASTERIZATION_LINE_STATE_CREATE_INFO;
+        const STRUCTURE_TYPE: StructureType = StructureType::PIPELINE_RASTERIZATION_LINE_STATE_CREATE_INFO;
     }
 
-    unsafe impl Extends<PipelineRasterizationStateCreateInfo<'_>>
-        for PipelineRasterizationLineStateCreateInfo<'_>
-    {
-    }
+    unsafe impl Extends<PipelineRasterizationStateCreateInfo<'_>> for PipelineRasterizationLineStateCreateInfo<'_> {}
 
     impl Default for PipelineRasterizationLineStateCreateInfo<'_> {
         fn default() -> Self {
@@ -1182,10 +1127,7 @@ pub(super) mod defs {
 
     impl<'a> PipelineRasterizationLineStateCreateInfo<'a> {
         #[inline]
-        pub fn line_rasterization_mode(
-            mut self,
-            line_rasterization_mode: LineRasterizationMode,
-        ) -> Self {
+        pub fn line_rasterization_mode(mut self, line_rasterization_mode: LineRasterizationMode) -> Self {
             self.line_rasterization_mode = line_rasterization_mode;
             self
         }
@@ -1257,10 +1199,7 @@ pub(super) mod defs {
                 .field("rectangular_lines", &self.rectangular_lines)
                 .field("bresenham_lines", &self.bresenham_lines)
                 .field("smooth_lines", &self.smooth_lines)
-                .field(
-                    "stippled_rectangular_lines",
-                    &self.stippled_rectangular_lines,
-                )
+                .field("stippled_rectangular_lines", &self.stippled_rectangular_lines)
                 .field("stippled_bresenham_lines", &self.stippled_bresenham_lines)
                 .field("stippled_smooth_lines", &self.stippled_smooth_lines)
                 .field(
@@ -1272,10 +1211,7 @@ pub(super) mod defs {
                     &self.vertex_attribute_instance_rate_zero_divisor,
                 )
                 .field("index_type_uint8", &self.index_type_uint8)
-                .field(
-                    "dynamic_rendering_local_read",
-                    &self.dynamic_rendering_local_read,
-                )
+                .field("dynamic_rendering_local_read", &self.dynamic_rendering_local_read)
                 .field("maintenance5", &self.maintenance5)
                 .field("maintenance6", &self.maintenance6)
                 .field("pipeline_protected_access", &self.pipeline_protected_access)
@@ -1338,10 +1274,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn shader_subgroup_rotate_clustered(
-            mut self,
-            shader_subgroup_rotate_clustered: bool,
-        ) -> Self {
+        pub fn shader_subgroup_rotate_clustered(mut self, shader_subgroup_rotate_clustered: bool) -> Self {
             self.shader_subgroup_rotate_clustered = shader_subgroup_rotate_clustered.into();
             self
         }
@@ -1395,12 +1328,8 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn vertex_attribute_instance_rate_divisor(
-            mut self,
-            vertex_attribute_instance_rate_divisor: bool,
-        ) -> Self {
-            self.vertex_attribute_instance_rate_divisor =
-                vertex_attribute_instance_rate_divisor.into();
+        pub fn vertex_attribute_instance_rate_divisor(mut self, vertex_attribute_instance_rate_divisor: bool) -> Self {
+            self.vertex_attribute_instance_rate_divisor = vertex_attribute_instance_rate_divisor.into();
             self
         }
 
@@ -1409,8 +1338,7 @@ pub(super) mod defs {
             mut self,
             vertex_attribute_instance_rate_zero_divisor: bool,
         ) -> Self {
-            self.vertex_attribute_instance_rate_zero_divisor =
-                vertex_attribute_instance_rate_zero_divisor.into();
+            self.vertex_attribute_instance_rate_zero_divisor = vertex_attribute_instance_rate_zero_divisor.into();
             self
         }
 
@@ -1504,10 +1432,7 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceVulkan14Properties")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "line_sub_pixel_precision_bits",
-                    &self.line_sub_pixel_precision_bits,
-                )
+                .field("line_sub_pixel_precision_bits", &self.line_sub_pixel_precision_bits)
                 .field("max_vertex_attrib_divisor", &self.max_vertex_attrib_divisor)
                 .field(
                     "supports_non_zero_first_instance",
@@ -1572,10 +1497,7 @@ pub(super) mod defs {
                 .field("p_copy_src_layouts", &self.p_copy_src_layouts)
                 .field("copy_dst_layout_count", &self.copy_dst_layout_count)
                 .field("p_copy_dst_layouts", &self.p_copy_dst_layouts)
-                .field(
-                    "optimal_tiling_layout_uuid",
-                    &self.optimal_tiling_layout_uuid,
-                )
+                .field("optimal_tiling_layout_uuid", &self.optimal_tiling_layout_uuid)
                 .field(
                     "identical_memory_type_requirements",
                     &self.identical_memory_type_requirements,
@@ -1639,10 +1561,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn supports_non_zero_first_instance(
-            mut self,
-            supports_non_zero_first_instance: bool,
-        ) -> Self {
+        pub fn supports_non_zero_first_instance(mut self, supports_non_zero_first_instance: bool) -> Self {
             self.supports_non_zero_first_instance = supports_non_zero_first_instance.into();
             self
         }
@@ -1694,10 +1613,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn depth_stencil_swizzle_one_support(
-            mut self,
-            depth_stencil_swizzle_one_support: bool,
-        ) -> Self {
+        pub fn depth_stencil_swizzle_one_support(mut self, depth_stencil_swizzle_one_support: bool) -> Self {
             self.depth_stencil_swizzle_one_support = depth_stencil_swizzle_one_support.into();
             self
         }
@@ -1723,8 +1639,7 @@ pub(super) mod defs {
             mut self,
             non_strict_wide_lines_use_parallelogram: bool,
         ) -> Self {
-            self.non_strict_wide_lines_use_parallelogram =
-                non_strict_wide_lines_use_parallelogram.into();
+            self.non_strict_wide_lines_use_parallelogram = non_strict_wide_lines_use_parallelogram.into();
             self
         }
 
@@ -1733,8 +1648,7 @@ pub(super) mod defs {
             mut self,
             block_texel_view_compatible_multiple_layers: bool,
         ) -> Self {
-            self.block_texel_view_compatible_multiple_layers =
-                block_texel_view_compatible_multiple_layers.into();
+            self.block_texel_view_compatible_multiple_layers = block_texel_view_compatible_multiple_layers.into();
             self
         }
 
@@ -1743,8 +1657,7 @@ pub(super) mod defs {
             mut self,
             max_combined_image_sampler_descriptor_count: u32,
         ) -> Self {
-            self.max_combined_image_sampler_descriptor_count =
-                max_combined_image_sampler_descriptor_count;
+            self.max_combined_image_sampler_descriptor_count = max_combined_image_sampler_descriptor_count;
             self
         }
 
@@ -1753,8 +1666,7 @@ pub(super) mod defs {
             mut self,
             fragment_shading_rate_clamp_combiner_inputs: bool,
         ) -> Self {
-            self.fragment_shading_rate_clamp_combiner_inputs =
-                fragment_shading_rate_clamp_combiner_inputs.into();
+            self.fragment_shading_rate_clamp_combiner_inputs = fragment_shading_rate_clamp_combiner_inputs.into();
             self
         }
 
@@ -1786,10 +1698,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn default_robustness_images(
-            mut self,
-            default_robustness_images: PipelineRobustnessImageBehavior,
-        ) -> Self {
+        pub fn default_robustness_images(mut self, default_robustness_images: PipelineRobustnessImageBehavior) -> Self {
             self.default_robustness_images = default_robustness_images;
             self
         }
@@ -1809,19 +1718,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn optimal_tiling_layout_uuid(
-            mut self,
-            optimal_tiling_layout_uuid: [u8; UUID_SIZE as usize],
-        ) -> Self {
+        pub fn optimal_tiling_layout_uuid(mut self, optimal_tiling_layout_uuid: [u8; UUID_SIZE as usize]) -> Self {
             self.optimal_tiling_layout_uuid = optimal_tiling_layout_uuid;
             self
         }
 
         #[inline]
-        pub fn identical_memory_type_requirements(
-            mut self,
-            identical_memory_type_requirements: bool,
-        ) -> Self {
+        pub fn identical_memory_type_requirements(mut self, identical_memory_type_requirements: bool) -> Self {
             self.identical_memory_type_requirements = identical_memory_type_requirements.into();
             self
         }
@@ -1850,8 +1753,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceHostImageCopyFeatures<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_HOST_IMAGE_COPY_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_HOST_IMAGE_COPY_FEATURES;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceHostImageCopyFeatures<'_> {}
@@ -1902,10 +1804,7 @@ pub(super) mod defs {
                 .field("p_copy_src_layouts", &self.p_copy_src_layouts)
                 .field("copy_dst_layout_count", &self.copy_dst_layout_count)
                 .field("p_copy_dst_layouts", &self.p_copy_dst_layouts)
-                .field(
-                    "optimal_tiling_layout_uuid",
-                    &self.optimal_tiling_layout_uuid,
-                )
+                .field("optimal_tiling_layout_uuid", &self.optimal_tiling_layout_uuid)
                 .field(
                     "identical_memory_type_requirements",
                     &self.identical_memory_type_requirements,
@@ -1915,8 +1814,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceHostImageCopyProperties<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_HOST_IMAGE_COPY_PROPERTIES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_HOST_IMAGE_COPY_PROPERTIES;
     }
 
     unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceHostImageCopyProperties<'_> {}
@@ -1953,19 +1851,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn optimal_tiling_layout_uuid(
-            mut self,
-            optimal_tiling_layout_uuid: [u8; UUID_SIZE as usize],
-        ) -> Self {
+        pub fn optimal_tiling_layout_uuid(mut self, optimal_tiling_layout_uuid: [u8; UUID_SIZE as usize]) -> Self {
             self.optimal_tiling_layout_uuid = optimal_tiling_layout_uuid;
             self
         }
 
         #[inline]
-        pub fn identical_memory_type_requirements(
-            mut self,
-            identical_memory_type_requirements: bool,
-        ) -> Self {
+        pub fn identical_memory_type_requirements(mut self, identical_memory_type_requirements: bool) -> Self {
             self.identical_memory_type_requirements = identical_memory_type_requirements.into();
             self
         }
@@ -2541,8 +2433,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for HostImageCopyDevicePerformanceQuery<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::HOST_IMAGE_COPY_DEVICE_PERFORMANCE_QUERY;
+        const STRUCTURE_TYPE: StructureType = StructureType::HOST_IMAGE_COPY_DEVICE_PERFORMANCE_QUERY;
     }
 
     unsafe impl Extends<ImageFormatProperties2<'_>> for HostImageCopyDevicePerformanceQuery<'_> {}
@@ -2596,14 +2487,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDevicePipelineProtectedAccessFeatures<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_PIPELINE_PROTECTED_ACCESS_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_PIPELINE_PROTECTED_ACCESS_FEATURES;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDevicePipelineProtectedAccessFeatures<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDevicePipelineProtectedAccessFeatures<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDevicePipelineProtectedAccessFeatures<'_> {}
 
     impl Default for PhysicalDevicePipelineProtectedAccessFeatures<'_> {
@@ -2738,8 +2625,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDevicePipelineRobustnessFeatures<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_PIPELINE_ROBUSTNESS_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_PIPELINE_ROBUSTNESS_FEATURES;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDevicePipelineRobustnessFeatures<'_> {}
@@ -2817,19 +2703,13 @@ pub(super) mod defs {
 
     impl<'a> PipelineRobustnessCreateInfo<'a> {
         #[inline]
-        pub fn storage_buffers(
-            mut self,
-            storage_buffers: PipelineRobustnessBufferBehavior,
-        ) -> Self {
+        pub fn storage_buffers(mut self, storage_buffers: PipelineRobustnessBufferBehavior) -> Self {
             self.storage_buffers = storage_buffers;
             self
         }
 
         #[inline]
-        pub fn uniform_buffers(
-            mut self,
-            uniform_buffers: PipelineRobustnessBufferBehavior,
-        ) -> Self {
+        pub fn uniform_buffers(mut self, uniform_buffers: PipelineRobustnessBufferBehavior) -> Self {
             self.uniform_buffers = uniform_buffers;
             self
         }
@@ -2885,14 +2765,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDevicePipelineRobustnessProperties<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_PIPELINE_ROBUSTNESS_PROPERTIES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_PIPELINE_ROBUSTNESS_PROPERTIES;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDevicePipelineRobustnessProperties<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDevicePipelineRobustnessProperties<'_> {}
 
     impl Default for PhysicalDevicePipelineRobustnessProperties<'_> {
         fn default() -> Self {
@@ -2937,10 +2813,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn default_robustness_images(
-            mut self,
-            default_robustness_images: PipelineRobustnessImageBehavior,
-        ) -> Self {
+        pub fn default_robustness_images(mut self, default_robustness_images: PipelineRobustnessImageBehavior) -> Self {
             self.default_robustness_images = default_robustness_images;
             self
         }
@@ -3408,10 +3281,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn descriptor_writes(
-            mut self,
-            descriptor_writes: &'a [WriteDescriptorSet<'_>],
-        ) -> Self {
+        pub fn descriptor_writes(mut self, descriptor_writes: &'a [WriteDescriptorSet<'_>]) -> Self {
             self.descriptor_write_count = descriptor_writes.len().try_into().unwrap();
             self.p_descriptor_writes = descriptor_writes.as_ptr() as _;
             self
@@ -3438,10 +3308,7 @@ pub(super) mod defs {
             f.debug_struct("PushDescriptorSetWithTemplateInfo")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "descriptor_update_template",
-                    &self.descriptor_update_template,
-                )
+                .field("descriptor_update_template", &self.descriptor_update_template)
                 .field("layout", &self.layout)
                 .field("set", &self.set)
                 .field("p_data", &self.p_data)
@@ -3469,10 +3336,7 @@ pub(super) mod defs {
 
     impl<'a> PushDescriptorSetWithTemplateInfo<'a> {
         #[inline]
-        pub fn descriptor_update_template(
-            mut self,
-            descriptor_update_template: DescriptorUpdateTemplate,
-        ) -> Self {
+        pub fn descriptor_update_template(mut self, descriptor_update_template: DescriptorUpdateTemplate) -> Self {
             self.descriptor_update_template = descriptor_update_template;
             self
         }
@@ -3524,14 +3388,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderSubgroupRotateFeatures<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_SUBGROUP_ROTATE_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_SUBGROUP_ROTATE_FEATURES;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceShaderSubgroupRotateFeatures<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceShaderSubgroupRotateFeatures<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceShaderSubgroupRotateFeatures<'_> {}
 
     impl Default for PhysicalDeviceShaderSubgroupRotateFeatures<'_> {
@@ -3554,10 +3414,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn shader_subgroup_rotate_clustered(
-            mut self,
-            shader_subgroup_rotate_clustered: bool,
-        ) -> Self {
+        pub fn shader_subgroup_rotate_clustered(mut self, shader_subgroup_rotate_clustered: bool) -> Self {
             self.shader_subgroup_rotate_clustered = shader_subgroup_rotate_clustered.into();
             self
         }
@@ -3586,8 +3443,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderExpectAssumeFeatures<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_EXPECT_ASSUME_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_EXPECT_ASSUME_FEATURES;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceShaderExpectAssumeFeatures<'_> {}
@@ -3635,14 +3491,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderFloatControls2Features<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_FLOAT_CONTROLS_2_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_FLOAT_CONTROLS_2_FEATURES;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceShaderFloatControls2Features<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceShaderFloatControls2Features<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceShaderFloatControls2Features<'_> {}
 
     impl Default for PhysicalDeviceShaderFloatControls2Features<'_> {
@@ -3681,23 +3533,16 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceDynamicRenderingLocalReadFeatures")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "dynamic_rendering_local_read",
-                    &self.dynamic_rendering_local_read,
-                )
+                .field("dynamic_rendering_local_read", &self.dynamic_rendering_local_read)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceDynamicRenderingLocalReadFeatures<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_DYNAMIC_RENDERING_LOCAL_READ_FEATURES;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_DYNAMIC_RENDERING_LOCAL_READ_FEATURES;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceDynamicRenderingLocalReadFeatures<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceDynamicRenderingLocalReadFeatures<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceDynamicRenderingLocalReadFeatures<'_> {}
 
     impl Default for PhysicalDeviceDynamicRenderingLocalReadFeatures<'_> {
@@ -3738,10 +3583,7 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("color_attachment_count", &self.color_attachment_count)
-                .field(
-                    "p_color_attachment_locations",
-                    &self.p_color_attachment_locations,
-                )
+                .field("p_color_attachment_locations", &self.p_color_attachment_locations)
                 .finish()
         }
     }
@@ -3799,10 +3641,7 @@ pub(super) mod defs {
                     "p_color_attachment_input_indices",
                     &self.p_color_attachment_input_indices,
                 )
-                .field(
-                    "p_depth_input_attachment_index",
-                    &self.p_depth_input_attachment_index,
-                )
+                .field("p_depth_input_attachment_index", &self.p_depth_input_attachment_index)
                 .field(
                     "p_stencil_input_attachment_index",
                     &self.p_stencil_input_attachment_index,
@@ -3834,29 +3673,20 @@ pub(super) mod defs {
 
     impl<'a> RenderingInputAttachmentIndexInfo<'a> {
         #[inline]
-        pub fn color_attachment_input_indices(
-            mut self,
-            color_attachment_input_indices: &'a [u32],
-        ) -> Self {
+        pub fn color_attachment_input_indices(mut self, color_attachment_input_indices: &'a [u32]) -> Self {
             self.color_attachment_count = color_attachment_input_indices.len().try_into().unwrap();
             self.p_color_attachment_input_indices = color_attachment_input_indices.as_ptr() as _;
             self
         }
 
         #[inline]
-        pub fn depth_input_attachment_index(
-            mut self,
-            depth_input_attachment_index: &'a u32,
-        ) -> Self {
+        pub fn depth_input_attachment_index(mut self, depth_input_attachment_index: &'a u32) -> Self {
             self.p_depth_input_attachment_index = depth_input_attachment_index;
             self
         }
 
         #[inline]
-        pub fn stencil_input_attachment_index(
-            mut self,
-            stencil_input_attachment_index: &'a u32,
-        ) -> Self {
+        pub fn stencil_input_attachment_index(mut self, stencil_input_attachment_index: &'a u32) -> Self {
             self.p_stencil_input_attachment_index = stencil_input_attachment_index;
             self
         }
@@ -4096,14 +3926,8 @@ pub(super) mod defs {
     impl fmt::Debug for PipelineCreateFlags2 {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags64, &str)] = &[
-                (
-                    PipelineCreateFlagBits2::DISABLE_OPTIMIZATION.0,
-                    "DISABLE_OPTIMIZATION",
-                ),
-                (
-                    PipelineCreateFlagBits2::ALLOW_DERIVATIVES.0,
-                    "ALLOW_DERIVATIVES",
-                ),
+                (PipelineCreateFlagBits2::DISABLE_OPTIMIZATION.0, "DISABLE_OPTIMIZATION"),
+                (PipelineCreateFlagBits2::ALLOW_DERIVATIVES.0, "ALLOW_DERIVATIVES"),
                 (PipelineCreateFlagBits2::DERIVATIVE.0, "DERIVATIVE"),
                 (
                     PipelineCreateFlagBits2::VIEW_INDEX_FROM_DEVICE_INDEX.0,
@@ -4118,19 +3942,13 @@ pub(super) mod defs {
                     PipelineCreateFlagBits2::EARLY_RETURN_ON_FAILURE.0,
                     "EARLY_RETURN_ON_FAILURE",
                 ),
-                (
-                    PipelineCreateFlagBits2::NO_PROTECTED_ACCESS.0,
-                    "NO_PROTECTED_ACCESS",
-                ),
+                (PipelineCreateFlagBits2::NO_PROTECTED_ACCESS.0, "NO_PROTECTED_ACCESS"),
                 (
                     PipelineCreateFlagBits2::PROTECTED_ACCESS_ONLY.0,
                     "PROTECTED_ACCESS_ONLY",
                 ),
                 #[cfg(feature = "provisional")]
-                (
-                    PipelineCreateFlagBits2::EXECUTION_GRAPH_AMDX.0,
-                    "EXECUTION_GRAPH_AMDX",
-                ),
+                (PipelineCreateFlagBits2::EXECUTION_GRAPH_AMDX.0, "EXECUTION_GRAPH_AMDX"),
                 (
                     PipelineCreateFlagBits2::DISALLOW_OPACITY_MICROMAP_ARM.0,
                     "DISALLOW_OPACITY_MICROMAP_ARM",
@@ -4139,10 +3957,7 @@ pub(super) mod defs {
                     PipelineCreateFlagBits2::INSTRUMENT_SHADERS_ARM.0,
                     "INSTRUMENT_SHADERS_ARM",
                 ),
-                (
-                    PipelineCreateFlagBits2::DESCRIPTOR_HEAP_EXT.0,
-                    "DESCRIPTOR_HEAP_EXT",
-                ),
+                (PipelineCreateFlagBits2::DESCRIPTOR_HEAP_EXT.0, "DESCRIPTOR_HEAP_EXT"),
                 (
                     PipelineCreateFlagBits2::INDIRECT_BINDABLE_EXT.0,
                     "INDIRECT_BINDABLE_EXT",
@@ -4151,14 +3966,8 @@ pub(super) mod defs {
                     PipelineCreateFlagBits2::ENABLE_LEGACY_DITHERING_EXT.0,
                     "ENABLE_LEGACY_DITHERING_EXT",
                 ),
-                (
-                    PipelineCreateFlagBits2::_64_INDEXING_EXT.0,
-                    "_64_INDEXING_EXT",
-                ),
-                (
-                    PipelineCreateFlagBits2::DEFER_COMPILE_NV.0,
-                    "DEFER_COMPILE_NV",
-                ),
+                (PipelineCreateFlagBits2::_64_INDEXING_EXT.0, "_64_INDEXING_EXT"),
+                (PipelineCreateFlagBits2::DEFER_COMPILE_NV.0, "DEFER_COMPILE_NV"),
                 (
                     PipelineCreateFlagBits2::CAPTURE_STATISTICS_KHR.0,
                     "CAPTURE_STATISTICS_KHR",
@@ -4196,10 +4005,7 @@ pub(super) mod defs {
                     PipelineCreateFlagBits2::RAY_TRACING_NO_NULL_INTERSECTION_SHADERS_KHR.0,
                     "RAY_TRACING_NO_NULL_INTERSECTION_SHADERS_KHR",
                 ),
-                (
-                    PipelineCreateFlagBits2::INDIRECT_BINDABLE_NV.0,
-                    "INDIRECT_BINDABLE_NV",
-                ),
+                (PipelineCreateFlagBits2::INDIRECT_BINDABLE_NV.0, "INDIRECT_BINDABLE_NV"),
                 (
                     PipelineCreateFlagBits2::RAY_TRACING_SHADER_GROUP_HANDLE_CAPTURE_REPLAY_KHR.0,
                     "RAY_TRACING_SHADER_GROUP_HANDLE_CAPTURE_REPLAY_KHR",
@@ -4244,13 +4050,9 @@ pub(super) mod defs {
                     PipelineCreateFlagBits2::OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_KHR.0,
                     "OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_KHR",
                 ),
+                (PipelineCreateFlagBits2::CAPTURE_DATA_KHR.0, "CAPTURE_DATA_KHR"),
                 (
-                    PipelineCreateFlagBits2::CAPTURE_DATA_KHR.0,
-                    "CAPTURE_DATA_KHR",
-                ),
-                (
-                    PipelineCreateFlagBits2::RAY_TRACING_ALLOW_SPHERES_AND_LINEAR_SWEPT_SPHERES_NV
-                        .0,
+                    PipelineCreateFlagBits2::RAY_TRACING_ALLOW_SPHERES_AND_LINEAR_SWEPT_SPHERES_NV.0,
                     "RAY_TRACING_ALLOW_SPHERES_AND_LINEAR_SWEPT_SPHERES_NV",
                 ),
                 (
@@ -4329,8 +4131,7 @@ pub(super) mod defs {
         pub const DERIVATIVE_KHR: Self = Self::DERIVATIVE;
         pub const VIEW_INDEX_FROM_DEVICE_INDEX_KHR: Self = Self::VIEW_INDEX_FROM_DEVICE_INDEX;
         pub const DISPATCH_BASE_KHR: Self = Self::DISPATCH_BASE;
-        pub const FAIL_ON_PIPELINE_COMPILE_REQUIRED_KHR: Self =
-            Self::FAIL_ON_PIPELINE_COMPILE_REQUIRED;
+        pub const FAIL_ON_PIPELINE_COMPILE_REQUIRED_KHR: Self = Self::FAIL_ON_PIPELINE_COMPILE_REQUIRED;
         pub const EARLY_RETURN_ON_FAILURE_KHR: Self = Self::EARLY_RETURN_ON_FAILURE;
 
         // VK_KHR_maintenance5
@@ -4345,8 +4146,7 @@ pub(super) mod defs {
         pub const CAPTURE_DATA_KHR: Self = Self(1 << 31);
 
         // VK_KHR_ray_tracing_pipeline
-        pub const RAY_TRACING_SKIP_BUILT_IN_PRIMITIVES_KHR: Self =
-            Self::RAY_TRACING_SKIP_TRIANGLES_KHR;
+        pub const RAY_TRACING_SKIP_BUILT_IN_PRIMITIVES_KHR: Self = Self::RAY_TRACING_SKIP_TRIANGLES_KHR;
 
         // VK_NV_ray_tracing_linear_swept_spheres
         pub const RAY_TRACING_ALLOW_SPHERES_AND_LINEAR_SWEPT_SPHERES_NV: Self = Self(1 << 33);
@@ -4363,9 +4163,7 @@ pub(super) mod defs {
                 Self::DERIVATIVE => Some("DERIVATIVE"),
                 Self::VIEW_INDEX_FROM_DEVICE_INDEX => Some("VIEW_INDEX_FROM_DEVICE_INDEX"),
                 Self::DISPATCH_BASE => Some("DISPATCH_BASE"),
-                Self::FAIL_ON_PIPELINE_COMPILE_REQUIRED => {
-                    Some("FAIL_ON_PIPELINE_COMPILE_REQUIRED")
-                }
+                Self::FAIL_ON_PIPELINE_COMPILE_REQUIRED => Some("FAIL_ON_PIPELINE_COMPILE_REQUIRED"),
                 Self::EARLY_RETURN_ON_FAILURE => Some("EARLY_RETURN_ON_FAILURE"),
                 Self::NO_PROTECTED_ACCESS => Some("NO_PROTECTED_ACCESS"),
                 Self::PROTECTED_ACCESS_ONLY => Some("PROTECTED_ACCESS_ONLY"),
@@ -4379,22 +4177,16 @@ pub(super) mod defs {
                 Self::_64_INDEXING_EXT => Some("_64_INDEXING_EXT"),
                 Self::DEFER_COMPILE_NV => Some("DEFER_COMPILE_NV"),
                 Self::CAPTURE_STATISTICS_KHR => Some("CAPTURE_STATISTICS_KHR"),
-                Self::CAPTURE_INTERNAL_REPRESENTATIONS_KHR => {
-                    Some("CAPTURE_INTERNAL_REPRESENTATIONS_KHR")
-                }
+                Self::CAPTURE_INTERNAL_REPRESENTATIONS_KHR => Some("CAPTURE_INTERNAL_REPRESENTATIONS_KHR"),
                 Self::LINK_TIME_OPTIMIZATION_EXT => Some("LINK_TIME_OPTIMIZATION_EXT"),
                 Self::LIBRARY_KHR => Some("LIBRARY_KHR"),
                 Self::RAY_TRACING_SKIP_TRIANGLES_KHR => Some("RAY_TRACING_SKIP_TRIANGLES_KHR"),
                 Self::RAY_TRACING_SKIP_AABBS_KHR => Some("RAY_TRACING_SKIP_AABBS_KHR"),
-                Self::RAY_TRACING_NO_NULL_ANY_HIT_SHADERS_KHR => {
-                    Some("RAY_TRACING_NO_NULL_ANY_HIT_SHADERS_KHR")
-                }
+                Self::RAY_TRACING_NO_NULL_ANY_HIT_SHADERS_KHR => Some("RAY_TRACING_NO_NULL_ANY_HIT_SHADERS_KHR"),
                 Self::RAY_TRACING_NO_NULL_CLOSEST_HIT_SHADERS_KHR => {
                     Some("RAY_TRACING_NO_NULL_CLOSEST_HIT_SHADERS_KHR")
                 }
-                Self::RAY_TRACING_NO_NULL_MISS_SHADERS_KHR => {
-                    Some("RAY_TRACING_NO_NULL_MISS_SHADERS_KHR")
-                }
+                Self::RAY_TRACING_NO_NULL_MISS_SHADERS_KHR => Some("RAY_TRACING_NO_NULL_MISS_SHADERS_KHR"),
                 Self::RAY_TRACING_NO_NULL_INTERSECTION_SHADERS_KHR => {
                     Some("RAY_TRACING_NO_NULL_INTERSECTION_SHADERS_KHR")
                 }
@@ -4409,18 +4201,10 @@ pub(super) mod defs {
                 Self::RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT_EXT => {
                     Some("RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT_EXT")
                 }
-                Self::RETAIN_LINK_TIME_OPTIMIZATION_INFO_EXT => {
-                    Some("RETAIN_LINK_TIME_OPTIMIZATION_INFO_EXT")
-                }
-                Self::COLOR_ATTACHMENT_FEEDBACK_LOOP_EXT => {
-                    Some("COLOR_ATTACHMENT_FEEDBACK_LOOP_EXT")
-                }
-                Self::DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP_EXT => {
-                    Some("DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP_EXT")
-                }
-                Self::RAY_TRACING_DISPLACEMENT_MICROMAP_NV => {
-                    Some("RAY_TRACING_DISPLACEMENT_MICROMAP_NV")
-                }
+                Self::RETAIN_LINK_TIME_OPTIMIZATION_INFO_EXT => Some("RETAIN_LINK_TIME_OPTIMIZATION_INFO_EXT"),
+                Self::COLOR_ATTACHMENT_FEEDBACK_LOOP_EXT => Some("COLOR_ATTACHMENT_FEEDBACK_LOOP_EXT"),
+                Self::DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP_EXT => Some("DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP_EXT"),
+                Self::RAY_TRACING_DISPLACEMENT_MICROMAP_NV => Some("RAY_TRACING_DISPLACEMENT_MICROMAP_NV"),
                 Self::DESCRIPTOR_BUFFER_EXT => Some("DESCRIPTOR_BUFFER_EXT"),
                 Self::RAY_TRACING_OPACITY_MICROMAP_KHR => Some("RAY_TRACING_OPACITY_MICROMAP_KHR"),
                 Self::OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_KHR => {
@@ -4452,14 +4236,8 @@ pub(super) mod defs {
             const KNOWN: &[(Flags64, &str)] = &[
                 (BufferUsageFlagBits2::TRANSFER_SRC.0, "TRANSFER_SRC"),
                 (BufferUsageFlagBits2::TRANSFER_DST.0, "TRANSFER_DST"),
-                (
-                    BufferUsageFlagBits2::UNIFORM_TEXEL_BUFFER.0,
-                    "UNIFORM_TEXEL_BUFFER",
-                ),
-                (
-                    BufferUsageFlagBits2::STORAGE_TEXEL_BUFFER.0,
-                    "STORAGE_TEXEL_BUFFER",
-                ),
+                (BufferUsageFlagBits2::UNIFORM_TEXEL_BUFFER.0, "UNIFORM_TEXEL_BUFFER"),
+                (BufferUsageFlagBits2::STORAGE_TEXEL_BUFFER.0, "STORAGE_TEXEL_BUFFER"),
                 (BufferUsageFlagBits2::UNIFORM_BUFFER.0, "UNIFORM_BUFFER"),
                 (BufferUsageFlagBits2::STORAGE_BUFFER.0, "STORAGE_BUFFER"),
                 (BufferUsageFlagBits2::INDEX_BUFFER.0, "INDEX_BUFFER"),
@@ -4479,14 +4257,8 @@ pub(super) mod defs {
                     BufferUsageFlagBits2::DATA_GRAPH_FOREIGN_DESCRIPTOR_ARM.0,
                     "DATA_GRAPH_FOREIGN_DESCRIPTOR_ARM",
                 ),
-                (
-                    BufferUsageFlagBits2::DESCRIPTOR_HEAP_EXT.0,
-                    "DESCRIPTOR_HEAP_EXT",
-                ),
-                (
-                    BufferUsageFlagBits2::PREPROCESS_BUFFER_EXT.0,
-                    "PREPROCESS_BUFFER_EXT",
-                ),
+                (BufferUsageFlagBits2::DESCRIPTOR_HEAP_EXT.0, "DESCRIPTOR_HEAP_EXT"),
+                (BufferUsageFlagBits2::PREPROCESS_BUFFER_EXT.0, "PREPROCESS_BUFFER_EXT"),
                 (
                     BufferUsageFlagBits2::MEMORY_DECOMPRESSION_EXT.0,
                     "MEMORY_DECOMPRESSION_EXT",
@@ -4495,10 +4267,7 @@ pub(super) mod defs {
                     BufferUsageFlagBits2::MICROMAP_BUILD_INPUT_READ_ONLY_EXT.0,
                     "MICROMAP_BUILD_INPUT_READ_ONLY_EXT",
                 ),
-                (
-                    BufferUsageFlagBits2::MICROMAP_STORAGE_EXT.0,
-                    "MICROMAP_STORAGE_EXT",
-                ),
+                (BufferUsageFlagBits2::MICROMAP_STORAGE_EXT.0, "MICROMAP_STORAGE_EXT"),
                 (
                     BufferUsageFlagBits2::CONDITIONAL_RENDERING_EXT.0,
                     "CONDITIONAL_RENDERING_EXT",
@@ -4515,22 +4284,10 @@ pub(super) mod defs {
                     BufferUsageFlagBits2::TRANSFORM_FEEDBACK_COUNTER_BUFFER_EXT.0,
                     "TRANSFORM_FEEDBACK_COUNTER_BUFFER_EXT",
                 ),
-                (
-                    BufferUsageFlagBits2::VIDEO_DECODE_SRC_KHR.0,
-                    "VIDEO_DECODE_SRC_KHR",
-                ),
-                (
-                    BufferUsageFlagBits2::VIDEO_DECODE_DST_KHR.0,
-                    "VIDEO_DECODE_DST_KHR",
-                ),
-                (
-                    BufferUsageFlagBits2::VIDEO_ENCODE_DST_KHR.0,
-                    "VIDEO_ENCODE_DST_KHR",
-                ),
-                (
-                    BufferUsageFlagBits2::VIDEO_ENCODE_SRC_KHR.0,
-                    "VIDEO_ENCODE_SRC_KHR",
-                ),
+                (BufferUsageFlagBits2::VIDEO_DECODE_SRC_KHR.0, "VIDEO_DECODE_SRC_KHR"),
+                (BufferUsageFlagBits2::VIDEO_DECODE_DST_KHR.0, "VIDEO_DECODE_DST_KHR"),
+                (BufferUsageFlagBits2::VIDEO_ENCODE_DST_KHR.0, "VIDEO_ENCODE_DST_KHR"),
+                (BufferUsageFlagBits2::VIDEO_ENCODE_SRC_KHR.0, "VIDEO_ENCODE_SRC_KHR"),
                 (
                     BufferUsageFlagBits2::ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY_KHR.0,
                     "ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY_KHR",
@@ -4552,10 +4309,7 @@ pub(super) mod defs {
                     "PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER_EXT",
                 ),
                 (BufferUsageFlagBits2::TILE_MEMORY_QCOM.0, "TILE_MEMORY_QCOM"),
-                (
-                    BufferUsageFlagBits2::SHADER_DEVICE_ADDRESS.0,
-                    "SHADER_DEVICE_ADDRESS",
-                ),
+                (BufferUsageFlagBits2::SHADER_DEVICE_ADDRESS.0, "SHADER_DEVICE_ADDRESS"),
             ];
             debug_flags(f, KNOWN, self.0)
         }
@@ -4651,22 +4405,16 @@ pub(super) mod defs {
                 Self::COMPRESSED_DATA_DGF1_AMDX => Some("COMPRESSED_DATA_DGF1_AMDX"),
                 #[cfg(feature = "provisional")]
                 Self::EXECUTION_GRAPH_SCRATCH_AMDX => Some("EXECUTION_GRAPH_SCRATCH_AMDX"),
-                Self::DATA_GRAPH_FOREIGN_DESCRIPTOR_ARM => {
-                    Some("DATA_GRAPH_FOREIGN_DESCRIPTOR_ARM")
-                }
+                Self::DATA_GRAPH_FOREIGN_DESCRIPTOR_ARM => Some("DATA_GRAPH_FOREIGN_DESCRIPTOR_ARM"),
                 Self::DESCRIPTOR_HEAP_EXT => Some("DESCRIPTOR_HEAP_EXT"),
                 Self::PREPROCESS_BUFFER_EXT => Some("PREPROCESS_BUFFER_EXT"),
                 Self::MEMORY_DECOMPRESSION_EXT => Some("MEMORY_DECOMPRESSION_EXT"),
-                Self::MICROMAP_BUILD_INPUT_READ_ONLY_EXT => {
-                    Some("MICROMAP_BUILD_INPUT_READ_ONLY_EXT")
-                }
+                Self::MICROMAP_BUILD_INPUT_READ_ONLY_EXT => Some("MICROMAP_BUILD_INPUT_READ_ONLY_EXT"),
                 Self::MICROMAP_STORAGE_EXT => Some("MICROMAP_STORAGE_EXT"),
                 Self::CONDITIONAL_RENDERING_EXT => Some("CONDITIONAL_RENDERING_EXT"),
                 Self::SHADER_BINDING_TABLE_KHR => Some("SHADER_BINDING_TABLE_KHR"),
                 Self::TRANSFORM_FEEDBACK_BUFFER_EXT => Some("TRANSFORM_FEEDBACK_BUFFER_EXT"),
-                Self::TRANSFORM_FEEDBACK_COUNTER_BUFFER_EXT => {
-                    Some("TRANSFORM_FEEDBACK_COUNTER_BUFFER_EXT")
-                }
+                Self::TRANSFORM_FEEDBACK_COUNTER_BUFFER_EXT => Some("TRANSFORM_FEEDBACK_COUNTER_BUFFER_EXT"),
                 Self::VIDEO_DECODE_SRC_KHR => Some("VIDEO_DECODE_SRC_KHR"),
                 Self::VIDEO_DECODE_DST_KHR => Some("VIDEO_DECODE_DST_KHR"),
                 Self::VIDEO_ENCODE_DST_KHR => Some("VIDEO_ENCODE_DST_KHR"),
@@ -4674,14 +4422,10 @@ pub(super) mod defs {
                 Self::ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY_KHR => {
                     Some("ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY_KHR")
                 }
-                Self::ACCELERATION_STRUCTURE_STORAGE_KHR => {
-                    Some("ACCELERATION_STRUCTURE_STORAGE_KHR")
-                }
+                Self::ACCELERATION_STRUCTURE_STORAGE_KHR => Some("ACCELERATION_STRUCTURE_STORAGE_KHR"),
                 Self::SAMPLER_DESCRIPTOR_BUFFER_EXT => Some("SAMPLER_DESCRIPTOR_BUFFER_EXT"),
                 Self::RESOURCE_DESCRIPTOR_BUFFER_EXT => Some("RESOURCE_DESCRIPTOR_BUFFER_EXT"),
-                Self::PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER_EXT => {
-                    Some("PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER_EXT")
-                }
+                Self::PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER_EXT => Some("PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER_EXT"),
                 Self::TILE_MEMORY_QCOM => Some("TILE_MEMORY_QCOM"),
                 Self::SHADER_DEVICE_ADDRESS => Some("SHADER_DEVICE_ADDRESS"),
                 _ => None,
@@ -4756,11 +4500,8 @@ pub(super) mod defs {
         p_data: *const c_void,
     );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetLineStipple.html>
-    pub type PFN_vkCmdSetLineStipple = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        line_stipple_factor: u32,
-        line_stipple_pattern: u16,
-    );
+    pub type PFN_vkCmdSetLineStipple =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, line_stipple_factor: u32, line_stipple_pattern: u16);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdBindIndexBuffer2.html>
     pub type PFN_vkCmdBindIndexBuffer2 = unsafe extern "system" fn(
         command_buffer: CommandBuffer,
@@ -4810,20 +4551,16 @@ pub(super) mod defs {
         pp_data: *mut *mut c_void,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkUnmapMemory2.html>
-    pub type PFN_vkUnmapMemory2 = unsafe extern "system" fn(
-        device: Device,
-        p_memory_unmap_info: *const MemoryUnmapInfo<'_>,
-    ) -> vk::Result;
+    pub type PFN_vkUnmapMemory2 =
+        unsafe extern "system" fn(device: Device, p_memory_unmap_info: *const MemoryUnmapInfo<'_>) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdBindDescriptorSets2.html>
     pub type PFN_vkCmdBindDescriptorSets2 = unsafe extern "system" fn(
         command_buffer: CommandBuffer,
         p_bind_descriptor_sets_info: *const BindDescriptorSetsInfo<'_>,
     );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdPushConstants2.html>
-    pub type PFN_vkCmdPushConstants2 = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_push_constants_info: *const PushConstantsInfo<'_>,
-    );
+    pub type PFN_vkCmdPushConstants2 =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_push_constants_info: *const PushConstantsInfo<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdPushDescriptorSet2.html>
     pub type PFN_vkCmdPushDescriptorSet2 = unsafe extern "system" fn(
         command_buffer: CommandBuffer,
@@ -4853,36 +4590,27 @@ pub(super) mod ffi {
 
     pub type VkBufferUsageFlags2CreateInfo = BufferUsageFlags2CreateInfo<'static>;
     pub type VkPipelineCreateFlags2CreateInfo = PipelineCreateFlags2CreateInfo<'static>;
-    pub type VkPhysicalDevicePushDescriptorProperties =
-        PhysicalDevicePushDescriptorProperties<'static>;
+    pub type VkPhysicalDevicePushDescriptorProperties = PhysicalDevicePushDescriptorProperties<'static>;
     pub type VkPhysicalDeviceMaintenance5Features = PhysicalDeviceMaintenance5Features<'static>;
     pub type VkPhysicalDeviceMaintenance5Properties = PhysicalDeviceMaintenance5Properties<'static>;
     pub type VkPhysicalDeviceMaintenance6Features = PhysicalDeviceMaintenance6Features<'static>;
     pub type VkPhysicalDeviceMaintenance6Properties = PhysicalDeviceMaintenance6Properties<'static>;
     pub type VkRenderingAreaInfo = RenderingAreaInfo<'static>;
     pub type VkDeviceQueueGlobalPriorityCreateInfo = DeviceQueueGlobalPriorityCreateInfo<'static>;
-    pub type VkPhysicalDeviceGlobalPriorityQueryFeatures =
-        PhysicalDeviceGlobalPriorityQueryFeatures<'static>;
+    pub type VkPhysicalDeviceGlobalPriorityQueryFeatures = PhysicalDeviceGlobalPriorityQueryFeatures<'static>;
     pub type VkQueueFamilyGlobalPriorityProperties = QueueFamilyGlobalPriorityProperties<'static>;
     pub type VkVertexInputBindingDivisorDescription = VertexInputBindingDivisorDescription;
-    pub type VkPipelineVertexInputDivisorStateCreateInfo =
-        PipelineVertexInputDivisorStateCreateInfo<'static>;
-    pub type VkPhysicalDeviceVertexAttributeDivisorProperties =
-        PhysicalDeviceVertexAttributeDivisorProperties<'static>;
-    pub type VkPhysicalDeviceVertexAttributeDivisorFeatures =
-        PhysicalDeviceVertexAttributeDivisorFeatures<'static>;
+    pub type VkPipelineVertexInputDivisorStateCreateInfo = PipelineVertexInputDivisorStateCreateInfo<'static>;
+    pub type VkPhysicalDeviceVertexAttributeDivisorProperties = PhysicalDeviceVertexAttributeDivisorProperties<'static>;
+    pub type VkPhysicalDeviceVertexAttributeDivisorFeatures = PhysicalDeviceVertexAttributeDivisorFeatures<'static>;
     pub type VkPhysicalDeviceIndexTypeUint8Features = PhysicalDeviceIndexTypeUint8Features<'static>;
-    pub type VkPhysicalDeviceLineRasterizationFeatures =
-        PhysicalDeviceLineRasterizationFeatures<'static>;
-    pub type VkPhysicalDeviceLineRasterizationProperties =
-        PhysicalDeviceLineRasterizationProperties<'static>;
-    pub type VkPipelineRasterizationLineStateCreateInfo =
-        PipelineRasterizationLineStateCreateInfo<'static>;
+    pub type VkPhysicalDeviceLineRasterizationFeatures = PhysicalDeviceLineRasterizationFeatures<'static>;
+    pub type VkPhysicalDeviceLineRasterizationProperties = PhysicalDeviceLineRasterizationProperties<'static>;
+    pub type VkPipelineRasterizationLineStateCreateInfo = PipelineRasterizationLineStateCreateInfo<'static>;
     pub type VkPhysicalDeviceVulkan14Features = PhysicalDeviceVulkan14Features<'static>;
     pub type VkPhysicalDeviceVulkan14Properties = PhysicalDeviceVulkan14Properties<'static>;
     pub type VkPhysicalDeviceHostImageCopyFeatures = PhysicalDeviceHostImageCopyFeatures<'static>;
-    pub type VkPhysicalDeviceHostImageCopyProperties =
-        PhysicalDeviceHostImageCopyProperties<'static>;
+    pub type VkPhysicalDeviceHostImageCopyProperties = PhysicalDeviceHostImageCopyProperties<'static>;
     pub type VkMemoryToImageCopy = MemoryToImageCopy<'static>;
     pub type VkImageToMemoryCopy = ImageToMemoryCopy<'static>;
     pub type VkCopyMemoryToImageInfo = CopyMemoryToImageInfo<'static>;
@@ -4891,15 +4619,12 @@ pub(super) mod ffi {
     pub type VkHostImageLayoutTransitionInfo = HostImageLayoutTransitionInfo<'static>;
     pub type VkSubresourceHostMemcpySize = SubresourceHostMemcpySize<'static>;
     pub type VkHostImageCopyDevicePerformanceQuery = HostImageCopyDevicePerformanceQuery<'static>;
-    pub type VkPhysicalDevicePipelineProtectedAccessFeatures =
-        PhysicalDevicePipelineProtectedAccessFeatures<'static>;
+    pub type VkPhysicalDevicePipelineProtectedAccessFeatures = PhysicalDevicePipelineProtectedAccessFeatures<'static>;
     pub type VkImageSubresource2 = ImageSubresource2<'static>;
     pub type VkSubresourceLayout2 = SubresourceLayout2<'static>;
-    pub type VkPhysicalDevicePipelineRobustnessFeatures =
-        PhysicalDevicePipelineRobustnessFeatures<'static>;
+    pub type VkPhysicalDevicePipelineRobustnessFeatures = PhysicalDevicePipelineRobustnessFeatures<'static>;
     pub type VkPipelineRobustnessCreateInfo = PipelineRobustnessCreateInfo<'static>;
-    pub type VkPhysicalDevicePipelineRobustnessProperties =
-        PhysicalDevicePipelineRobustnessProperties<'static>;
+    pub type VkPhysicalDevicePipelineRobustnessProperties = PhysicalDevicePipelineRobustnessProperties<'static>;
     pub type VkDeviceImageSubresourceInfo = DeviceImageSubresourceInfo<'static>;
     pub type VkMemoryMapInfo = MemoryMapInfo<'static>;
     pub type VkMemoryUnmapInfo = MemoryUnmapInfo<'static>;
@@ -4908,12 +4633,9 @@ pub(super) mod ffi {
     pub type VkPushConstantsInfo = PushConstantsInfo<'static>;
     pub type VkPushDescriptorSetInfo = PushDescriptorSetInfo<'static>;
     pub type VkPushDescriptorSetWithTemplateInfo = PushDescriptorSetWithTemplateInfo<'static>;
-    pub type VkPhysicalDeviceShaderSubgroupRotateFeatures =
-        PhysicalDeviceShaderSubgroupRotateFeatures<'static>;
-    pub type VkPhysicalDeviceShaderExpectAssumeFeatures =
-        PhysicalDeviceShaderExpectAssumeFeatures<'static>;
-    pub type VkPhysicalDeviceShaderFloatControls2Features =
-        PhysicalDeviceShaderFloatControls2Features<'static>;
+    pub type VkPhysicalDeviceShaderSubgroupRotateFeatures = PhysicalDeviceShaderSubgroupRotateFeatures<'static>;
+    pub type VkPhysicalDeviceShaderExpectAssumeFeatures = PhysicalDeviceShaderExpectAssumeFeatures<'static>;
+    pub type VkPhysicalDeviceShaderFloatControls2Features = PhysicalDeviceShaderFloatControls2Features<'static>;
     pub type VkPhysicalDeviceDynamicRenderingLocalReadFeatures =
         PhysicalDeviceDynamicRenderingLocalReadFeatures<'static>;
     pub type VkRenderingAttachmentLocationInfo = RenderingAttachmentLocationInfo<'static>;
@@ -5004,17 +4726,13 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceVertexAttributeDivisorProperties<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceVertexAttributeDivisorProperties {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceVertexAttributeDivisorProperties {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceVertexAttributeDivisorFeatures<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceVertexAttributeDivisorFeatures {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceVertexAttributeDivisorFeatures {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -5116,9 +4834,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDevicePipelineProtectedAccessFeatures<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDevicePipelineProtectedAccessFeatures {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDevicePipelineProtectedAccessFeatures {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -5148,9 +4864,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDevicePipelineRobustnessProperties<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDevicePipelineRobustnessProperties {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDevicePipelineRobustnessProperties {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -5204,9 +4918,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceShaderSubgroupRotateFeatures<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceShaderSubgroupRotateFeatures {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceShaderSubgroupRotateFeatures {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -5218,17 +4930,13 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceShaderFloatControls2Features<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceShaderFloatControls2Features {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceShaderFloatControls2Features {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceDynamicRenderingLocalReadFeatures<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceDynamicRenderingLocalReadFeatures {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceDynamicRenderingLocalReadFeatures {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -5282,42 +4990,22 @@ impl LoadDeviceFn for DeviceFn {
                 get_image_subresource_layout2: transmute(
                     load(c"vkGetImageSubresourceLayout2").ok_or(MissingEntryPointError)?,
                 ),
-                copy_memory_to_image: transmute(
-                    load(c"vkCopyMemoryToImage").ok_or(MissingEntryPointError)?,
-                ),
-                copy_image_to_memory: transmute(
-                    load(c"vkCopyImageToMemory").ok_or(MissingEntryPointError)?,
-                ),
-                copy_image_to_image: transmute(
-                    load(c"vkCopyImageToImage").ok_or(MissingEntryPointError)?,
-                ),
-                transition_image_layout: transmute(
-                    load(c"vkTransitionImageLayout").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_push_descriptor_set: transmute(
-                    load(c"vkCmdPushDescriptorSet").ok_or(MissingEntryPointError)?,
-                ),
+                copy_memory_to_image: transmute(load(c"vkCopyMemoryToImage").ok_or(MissingEntryPointError)?),
+                copy_image_to_memory: transmute(load(c"vkCopyImageToMemory").ok_or(MissingEntryPointError)?),
+                copy_image_to_image: transmute(load(c"vkCopyImageToImage").ok_or(MissingEntryPointError)?),
+                transition_image_layout: transmute(load(c"vkTransitionImageLayout").ok_or(MissingEntryPointError)?),
+                cmd_push_descriptor_set: transmute(load(c"vkCmdPushDescriptorSet").ok_or(MissingEntryPointError)?),
                 cmd_push_descriptor_set_with_template: transmute(
                     load(c"vkCmdPushDescriptorSetWithTemplate").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_bind_descriptor_sets2: transmute(
-                    load(c"vkCmdBindDescriptorSets2").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_push_constants2: transmute(
-                    load(c"vkCmdPushConstants2").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_push_descriptor_set2: transmute(
-                    load(c"vkCmdPushDescriptorSet2").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_bind_descriptor_sets2: transmute(load(c"vkCmdBindDescriptorSets2").ok_or(MissingEntryPointError)?),
+                cmd_push_constants2: transmute(load(c"vkCmdPushConstants2").ok_or(MissingEntryPointError)?),
+                cmd_push_descriptor_set2: transmute(load(c"vkCmdPushDescriptorSet2").ok_or(MissingEntryPointError)?),
                 cmd_push_descriptor_set_with_template2: transmute(
                     load(c"vkCmdPushDescriptorSetWithTemplate2").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_set_line_stipple: transmute(
-                    load(c"vkCmdSetLineStipple").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_bind_index_buffer2: transmute(
-                    load(c"vkCmdBindIndexBuffer2").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_set_line_stipple: transmute(load(c"vkCmdSetLineStipple").ok_or(MissingEntryPointError)?),
+                cmd_bind_index_buffer2: transmute(load(c"vkCmdBindIndexBuffer2").ok_or(MissingEntryPointError)?),
                 get_rendering_area_granularity: transmute(
                     load(c"vkGetRenderingAreaGranularity").ok_or(MissingEntryPointError)?,
                 ),
@@ -5325,8 +5013,7 @@ impl LoadDeviceFn for DeviceFn {
                     load(c"vkCmdSetRenderingAttachmentLocations").ok_or(MissingEntryPointError)?,
                 ),
                 cmd_set_rendering_input_attachment_indices: transmute(
-                    load(c"vkCmdSetRenderingInputAttachmentIndices")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkCmdSetRenderingInputAttachmentIndices").ok_or(MissingEntryPointError)?,
                 ),
             })
         }
@@ -5354,11 +5041,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkUnmapMemory2.html>
     #[inline]
-    pub unsafe fn unmap_memory2(
-        &self,
-        device: Device,
-        memory_unmap_info: &MemoryUnmapInfo<'_>,
-    ) -> crate::Result<()> {
+    pub unsafe fn unmap_memory2(&self, device: Device, memory_unmap_info: &MemoryUnmapInfo<'_>) -> crate::Result<()> {
         unsafe {
             let result = (self.unmap_memory2)(device, memory_unmap_info);
 
@@ -5497,13 +5180,7 @@ impl DeviceFn {
         data: *const c_void,
     ) {
         unsafe {
-            (self.cmd_push_descriptor_set_with_template)(
-                command_buffer,
-                descriptor_update_template,
-                layout,
-                set,
-                data,
-            )
+            (self.cmd_push_descriptor_set_with_template)(command_buffer, descriptor_update_template, layout, set, data)
         }
     }
 
@@ -5544,12 +5221,7 @@ impl DeviceFn {
         command_buffer: CommandBuffer,
         push_descriptor_set_with_template_info: &PushDescriptorSetWithTemplateInfo<'_>,
     ) {
-        unsafe {
-            (self.cmd_push_descriptor_set_with_template2)(
-                command_buffer,
-                push_descriptor_set_with_template_info,
-            )
-        }
+        unsafe { (self.cmd_push_descriptor_set_with_template2)(command_buffer, push_descriptor_set_with_template_info) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetLineStipple.html>
@@ -5560,9 +5232,7 @@ impl DeviceFn {
         line_stipple_factor: u32,
         line_stipple_pattern: u16,
     ) {
-        unsafe {
-            (self.cmd_set_line_stipple)(command_buffer, line_stipple_factor, line_stipple_pattern)
-        }
+        unsafe { (self.cmd_set_line_stipple)(command_buffer, line_stipple_factor, line_stipple_pattern) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdBindIndexBuffer2.html>
@@ -5587,11 +5257,7 @@ impl DeviceFn {
     ) -> Extent2D {
         unsafe {
             let mut granularity = core::mem::MaybeUninit::uninit();
-            (self.get_rendering_area_granularity)(
-                device,
-                rendering_area_info,
-                granularity.as_mut_ptr(),
-            );
+            (self.get_rendering_area_granularity)(device, rendering_area_info, granularity.as_mut_ptr());
             granularity.assume_init()
         }
     }
@@ -5613,11 +5279,6 @@ impl DeviceFn {
         command_buffer: CommandBuffer,
         input_attachment_index_info: &RenderingInputAttachmentIndexInfo<'_>,
     ) {
-        unsafe {
-            (self.cmd_set_rendering_input_attachment_indices)(
-                command_buffer,
-                input_attachment_index_info,
-            )
-        }
+        unsafe { (self.cmd_set_rendering_input_attachment_indices)(command_buffer, input_attachment_index_info) }
     }
 }

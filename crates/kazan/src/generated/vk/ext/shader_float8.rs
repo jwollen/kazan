@@ -43,8 +43,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderFloat8FeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_FLOAT8_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_FLOAT8_FEATURES_EXT;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceShaderFloat8FeaturesEXT<'_> {}
@@ -70,10 +69,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn shader_float8_cooperative_matrix(
-            mut self,
-            shader_float8_cooperative_matrix: bool,
-        ) -> Self {
+        pub fn shader_float8_cooperative_matrix(mut self, shader_float8_cooperative_matrix: bool) -> Self {
             self.shader_float8_cooperative_matrix = shader_float8_cooperative_matrix.into();
             self
         }
@@ -85,8 +81,7 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceShaderFloat8FeaturesEXT =
-        PhysicalDeviceShaderFloat8FeaturesEXT<'static>;
+    pub type VkPhysicalDeviceShaderFloat8FeaturesEXT = PhysicalDeviceShaderFloat8FeaturesEXT<'static>;
     impl PhysicalDeviceShaderFloat8FeaturesEXT<'_> {
         #[inline]
         pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceShaderFloat8FeaturesEXT {

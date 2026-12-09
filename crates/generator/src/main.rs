@@ -17,8 +17,7 @@ fn workspace_root() -> PathBuf {
 
 fn main() -> Result<()> {
     let root = workspace_root();
-    let analysis =
-        generator::analysis::Analysis::new(root.join("crates/generator/external/Vulkan-Headers"));
+    let analysis = generator::analysis::Analysis::new(root.join("crates/generator/external/Vulkan-Headers"));
 
     generator::generate(&analysis, &root)
 }

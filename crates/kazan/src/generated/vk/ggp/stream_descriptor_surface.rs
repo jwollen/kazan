@@ -40,8 +40,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for StreamDescriptorSurfaceCreateInfoGGP<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::STREAM_DESCRIPTOR_SURFACE_CREATE_INFO_GGP;
+        const STRUCTURE_TYPE: StructureType = StructureType::STREAM_DESCRIPTOR_SURFACE_CREATE_INFO_GGP;
     }
 
     impl Default for StreamDescriptorSurfaceCreateInfoGGP<'_> {

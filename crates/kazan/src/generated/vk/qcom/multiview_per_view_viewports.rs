@@ -32,27 +32,17 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceMultiviewPerViewViewportsFeaturesQCOM")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "multiview_per_view_viewports",
-                    &self.multiview_per_view_viewports,
-                )
+                .field("multiview_per_view_viewports", &self.multiview_per_view_viewports)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceMultiviewPerViewViewportsFeaturesQCOM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_VIEWPORTS_FEATURES_QCOM;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_VIEWPORTS_FEATURES_QCOM;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceMultiviewPerViewViewportsFeaturesQCOM<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceMultiviewPerViewViewportsFeaturesQCOM<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceMultiviewPerViewViewportsFeaturesQCOM<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceMultiviewPerViewViewportsFeaturesQCOM<'_> {}
 
     impl Default for PhysicalDeviceMultiviewPerViewViewportsFeaturesQCOM<'_> {
         fn default() -> Self {
@@ -83,9 +73,7 @@ pub(super) mod ffi {
         PhysicalDeviceMultiviewPerViewViewportsFeaturesQCOM<'static>;
     impl PhysicalDeviceMultiviewPerViewViewportsFeaturesQCOM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceMultiviewPerViewViewportsFeaturesQCOM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceMultiviewPerViewViewportsFeaturesQCOM {
             unsafe { core::mem::transmute(self) }
         }
     }

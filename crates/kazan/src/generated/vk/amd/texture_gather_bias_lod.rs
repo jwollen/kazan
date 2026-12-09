@@ -41,8 +41,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for TextureLODGatherFormatPropertiesAMD<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::TEXTURE_LOD_GATHER_FORMAT_PROPERTIES_AMD;
+        const STRUCTURE_TYPE: StructureType = StructureType::TEXTURE_LOD_GATHER_FORMAT_PROPERTIES_AMD;
     }
 
     unsafe impl Extends<ImageFormatProperties2<'_>> for TextureLODGatherFormatPropertiesAMD<'_> {}
@@ -60,10 +59,7 @@ pub(super) mod defs {
 
     impl<'a> TextureLODGatherFormatPropertiesAMD<'a> {
         #[inline]
-        pub fn supports_texture_gather_lod_bias_amd(
-            mut self,
-            supports_texture_gather_lod_bias_amd: bool,
-        ) -> Self {
+        pub fn supports_texture_gather_lod_bias_amd(mut self, supports_texture_gather_lod_bias_amd: bool) -> Self {
             self.supports_texture_gather_lod_bias_amd = supports_texture_gather_lod_bias_amd.into();
             self
         }

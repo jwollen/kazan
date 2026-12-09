@@ -6,11 +6,7 @@ use anyhow::Result;
 
 use crate::{analysis::Analysis, model::enumeration::*, write_doc_link, xml};
 
-pub fn generate_enums(
-    file: &mut impl Write,
-    analysis: &Analysis,
-    enums: &[&xml::Enum],
-) -> Result<()> {
+pub fn generate_enums(file: &mut impl Write, analysis: &Analysis, enums: &[&xml::Enum]) -> Result<()> {
     for ty in enums {
         let (def, debug_variants) = crate::model::enumeration::build_enum(analysis, ty);
         emit_enum(file, &def, &debug_variants)?;
@@ -24,19 +20,11 @@ pub fn generate_bitmasks(
     bitmask_types: &[&xml::BitMaskType],
 ) -> Result<()> {
     for ty in bitmask_types {
-        let bitmask = ty.bitvalues.or(ty.requires).and_then(|b| {
-            analysis
-                .registry()
-                .bitmasks
-                .iter()
-                .find(|bitmask| bitmask.name == b)
-        });
-        let def = crate::model::enumeration::build_bitmask(
-            analysis,
-            ty,
-            bitmask,
-            analysis.req_enum_data(),
-        );
+        let bitmask = ty
+            .bitvalues
+            .or(ty.requires)
+            .and_then(|b| analysis.registry().bitmasks.iter().find(|bitmask| bitmask.name == b));
+        let def = crate::model::enumeration::build_bitmask(analysis, ty, bitmask, analysis.req_enum_data());
         emit_bitmask(file, &def)?;
     }
     Ok(())
@@ -44,11 +32,7 @@ pub fn generate_bitmasks(
 
 // ── Enum emission ────────────────────────────────────────────────────────────
 
-pub fn emit_enum(
-    file: &mut impl Write,
-    def: &EnumDef,
-    debug_variants: &[EnumDebugVariant],
-) -> Result<()> {
+pub fn emit_enum(file: &mut impl Write, def: &EnumDef, debug_variants: &[EnumDebugVariant]) -> Result<()> {
     let name = &def.name;
 
     write_doc_link(file, def.c_name)?;
@@ -201,12 +185,7 @@ fn emit_flags_constants(file: &mut impl Write, flags_name: &str, fb: &FlagBitsDe
     Ok(())
 }
 
-fn emit_flags_debug(
-    file: &mut impl Write,
-    flags_name: &str,
-    base_type: &str,
-    fb: &FlagBitsDef,
-) -> Result<()> {
+fn emit_flags_debug(file: &mut impl Write, flags_name: &str, base_type: &str, fb: &FlagBitsDef) -> Result<()> {
     let bitmask_name = &fb.name;
     let mut debug_bits: Vec<(String, u8, bool)> = Vec::new();
     let mut visited_bits = HashSet::new();
@@ -234,10 +213,7 @@ fn emit_flags_debug(
         if *provisional {
             writeln!(file, "#[cfg(feature = \"provisional\")]")?;
         }
-        writeln!(
-            file,
-            "                ({bitmask_name}::{bit_name}.0, \"{bit_name}\"),"
-        )?;
+        writeln!(file, "                ({bitmask_name}::{bit_name}.0, \"{bit_name}\"),")?;
     }
     writeln!(
         file,
@@ -267,11 +243,7 @@ fn emit_flagbits_constants(file: &mut impl Write, fb: &FlagBitsDef) -> Result<()
     for b in &fb.base_bits {
         if visited.insert(b.name.clone()) {
             write_doc_comment(file, b.comment)?;
-            writeln!(
-                file,
-                "pub const {}: Self = Self(1 << {});",
-                b.name, b.bitpos
-            )?;
+            writeln!(file, "pub const {}: Self = Self(1 << {});", b.name, b.bitpos)?;
         }
     }
 
@@ -374,12 +346,7 @@ fn format_doc_comment(comment: Option<&str>) -> String {
     }
 }
 
-fn write_module_group(
-    file: &mut impl Write,
-    module_name: &str,
-    entries: &[String],
-    provisional: bool,
-) -> Result<()> {
+fn write_module_group(file: &mut impl Write, module_name: &str, entries: &[String], provisional: bool) -> Result<()> {
     if entries.is_empty() {
         return Ok(());
     }

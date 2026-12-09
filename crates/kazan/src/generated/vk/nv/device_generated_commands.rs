@@ -44,14 +44,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceDeviceGeneratedCommandsFeaturesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_FEATURES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_FEATURES_NV;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceDeviceGeneratedCommandsFeaturesNV<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceDeviceGeneratedCommandsFeaturesNV<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceDeviceGeneratedCommandsFeaturesNV<'_> {}
 
     impl Default for PhysicalDeviceDeviceGeneratedCommandsFeaturesNV<'_> {
@@ -98,14 +94,8 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceDeviceGeneratedCommandsPropertiesNV")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "max_graphics_shader_group_count",
-                    &self.max_graphics_shader_group_count,
-                )
-                .field(
-                    "max_indirect_sequence_count",
-                    &self.max_indirect_sequence_count,
-                )
+                .field("max_graphics_shader_group_count", &self.max_graphics_shader_group_count)
+                .field("max_indirect_sequence_count", &self.max_indirect_sequence_count)
                 .field(
                     "max_indirect_commands_token_count",
                     &self.max_indirect_commands_token_count,
@@ -139,14 +129,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceDeviceGeneratedCommandsPropertiesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_PROPERTIES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_PROPERTIES_NV;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceDeviceGeneratedCommandsPropertiesNV<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceDeviceGeneratedCommandsPropertiesNV<'_> {}
 
     impl Default for PhysicalDeviceDeviceGeneratedCommandsPropertiesNV<'_> {
         fn default() -> Self {
@@ -169,10 +155,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceDeviceGeneratedCommandsPropertiesNV<'a> {
         #[inline]
-        pub fn max_graphics_shader_group_count(
-            mut self,
-            max_graphics_shader_group_count: u32,
-        ) -> Self {
+        pub fn max_graphics_shader_group_count(mut self, max_graphics_shader_group_count: u32) -> Self {
             self.max_graphics_shader_group_count = max_graphics_shader_group_count;
             self
         }
@@ -184,37 +167,25 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn max_indirect_commands_token_count(
-            mut self,
-            max_indirect_commands_token_count: u32,
-        ) -> Self {
+        pub fn max_indirect_commands_token_count(mut self, max_indirect_commands_token_count: u32) -> Self {
             self.max_indirect_commands_token_count = max_indirect_commands_token_count;
             self
         }
 
         #[inline]
-        pub fn max_indirect_commands_stream_count(
-            mut self,
-            max_indirect_commands_stream_count: u32,
-        ) -> Self {
+        pub fn max_indirect_commands_stream_count(mut self, max_indirect_commands_stream_count: u32) -> Self {
             self.max_indirect_commands_stream_count = max_indirect_commands_stream_count;
             self
         }
 
         #[inline]
-        pub fn max_indirect_commands_token_offset(
-            mut self,
-            max_indirect_commands_token_offset: u32,
-        ) -> Self {
+        pub fn max_indirect_commands_token_offset(mut self, max_indirect_commands_token_offset: u32) -> Self {
             self.max_indirect_commands_token_offset = max_indirect_commands_token_offset;
             self
         }
 
         #[inline]
-        pub fn max_indirect_commands_stream_stride(
-            mut self,
-            max_indirect_commands_stream_stride: u32,
-        ) -> Self {
+        pub fn max_indirect_commands_stream_stride(mut self, max_indirect_commands_stream_stride: u32) -> Self {
             self.max_indirect_commands_stream_stride = max_indirect_commands_stream_stride;
             self
         }
@@ -224,8 +195,7 @@ pub(super) mod defs {
             mut self,
             min_sequences_count_buffer_offset_alignment: u32,
         ) -> Self {
-            self.min_sequences_count_buffer_offset_alignment =
-                min_sequences_count_buffer_offset_alignment;
+            self.min_sequences_count_buffer_offset_alignment = min_sequences_count_buffer_offset_alignment;
             self
         }
 
@@ -234,8 +204,7 @@ pub(super) mod defs {
             mut self,
             min_sequences_index_buffer_offset_alignment: u32,
         ) -> Self {
-            self.min_sequences_index_buffer_offset_alignment =
-                min_sequences_index_buffer_offset_alignment;
+            self.min_sequences_index_buffer_offset_alignment = min_sequences_index_buffer_offset_alignment;
             self
         }
 
@@ -244,8 +213,7 @@ pub(super) mod defs {
             mut self,
             min_indirect_commands_buffer_offset_alignment: u32,
         ) -> Self {
-            self.min_indirect_commands_buffer_offset_alignment =
-                min_indirect_commands_buffer_offset_alignment;
+            self.min_indirect_commands_buffer_offset_alignment = min_indirect_commands_buffer_offset_alignment;
             self
         }
     }
@@ -305,19 +273,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn vertex_input_state(
-            mut self,
-            vertex_input_state: &'a PipelineVertexInputStateCreateInfo<'a>,
-        ) -> Self {
+        pub fn vertex_input_state(mut self, vertex_input_state: &'a PipelineVertexInputStateCreateInfo<'a>) -> Self {
             self.p_vertex_input_state = vertex_input_state;
             self
         }
 
         #[inline]
-        pub fn tessellation_state(
-            mut self,
-            tessellation_state: &'a PipelineTessellationStateCreateInfo<'a>,
-        ) -> Self {
+        pub fn tessellation_state(mut self, tessellation_state: &'a PipelineTessellationStateCreateInfo<'a>) -> Self {
             self.p_tessellation_state = tessellation_state;
             self
         }
@@ -352,14 +314,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for GraphicsPipelineShaderGroupsCreateInfoNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::GRAPHICS_PIPELINE_SHADER_GROUPS_CREATE_INFO_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::GRAPHICS_PIPELINE_SHADER_GROUPS_CREATE_INFO_NV;
     }
 
-    unsafe impl Extends<GraphicsPipelineCreateInfo<'_>>
-        for GraphicsPipelineShaderGroupsCreateInfoNV<'_>
-    {
-    }
+    unsafe impl Extends<GraphicsPipelineCreateInfo<'_>> for GraphicsPipelineShaderGroupsCreateInfoNV<'_> {}
 
     impl Default for GraphicsPipelineShaderGroupsCreateInfoNV<'_> {
         fn default() -> Self {
@@ -545,14 +503,8 @@ pub(super) mod defs {
                 .field("offset", &self.offset)
                 .field("vertex_binding_unit", &self.vertex_binding_unit)
                 .field("vertex_dynamic_stride", &self.vertex_dynamic_stride)
-                .field(
-                    "pushconstant_pipeline_layout",
-                    &self.pushconstant_pipeline_layout,
-                )
-                .field(
-                    "pushconstant_shader_stage_flags",
-                    &self.pushconstant_shader_stage_flags,
-                )
+                .field("pushconstant_pipeline_layout", &self.pushconstant_pipeline_layout)
+                .field("pushconstant_shader_stage_flags", &self.pushconstant_shader_stage_flags)
                 .field("pushconstant_offset", &self.pushconstant_offset)
                 .field("pushconstant_size", &self.pushconstant_size)
                 .field("indirect_state_flags", &self.indirect_state_flags)
@@ -622,19 +574,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn pushconstant_pipeline_layout(
-            mut self,
-            pushconstant_pipeline_layout: PipelineLayout,
-        ) -> Self {
+        pub fn pushconstant_pipeline_layout(mut self, pushconstant_pipeline_layout: PipelineLayout) -> Self {
             self.pushconstant_pipeline_layout = pushconstant_pipeline_layout;
             self
         }
 
         #[inline]
-        pub fn pushconstant_shader_stage_flags(
-            mut self,
-            pushconstant_shader_stage_flags: ShaderStageFlags,
-        ) -> Self {
+        pub fn pushconstant_shader_stage_flags(mut self, pushconstant_shader_stage_flags: ShaderStageFlags) -> Self {
             self.pushconstant_shader_stage_flags = pushconstant_shader_stage_flags;
             self
         }
@@ -658,11 +604,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn index_types(
-            mut self,
-            index_types: &'a [IndexType],
-            index_type_values: &'a [u32],
-        ) -> Self {
+        pub fn index_types(mut self, index_types: &'a [IndexType], index_type_values: &'a [u32]) -> Self {
             self.index_type_count = index_types.len().try_into().unwrap();
             assert_eq!(index_type_values.len(), self.index_type_count as usize);
             self.p_index_types = index_types.as_ptr() as _;
@@ -704,8 +646,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for IndirectCommandsLayoutCreateInfoNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::INDIRECT_COMMANDS_LAYOUT_CREATE_INFO_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::INDIRECT_COMMANDS_LAYOUT_CREATE_INFO_NV;
     }
 
     impl Default for IndirectCommandsLayoutCreateInfoNV<'_> {
@@ -839,10 +780,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn indirect_commands_layout(
-            mut self,
-            indirect_commands_layout: IndirectCommandsLayoutNV,
-        ) -> Self {
+        pub fn indirect_commands_layout(mut self, indirect_commands_layout: IndirectCommandsLayoutNV) -> Self {
             self.indirect_commands_layout = indirect_commands_layout;
             self
         }
@@ -932,8 +870,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for GeneratedCommandsMemoryRequirementsInfoNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::GENERATED_COMMANDS_MEMORY_REQUIREMENTS_INFO_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::GENERATED_COMMANDS_MEMORY_REQUIREMENTS_INFO_NV;
     }
 
     impl Default for GeneratedCommandsMemoryRequirementsInfoNV<'_> {
@@ -964,10 +901,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn indirect_commands_layout(
-            mut self,
-            indirect_commands_layout: IndirectCommandsLayoutNV,
-        ) -> Self {
+        pub fn indirect_commands_layout(mut self, indirect_commands_layout: IndirectCommandsLayoutNV) -> Self {
             self.indirect_commands_layout = indirect_commands_layout;
             self
         }
@@ -1104,10 +1038,7 @@ pub(super) mod defs {
 
     impl fmt::Debug for IndirectStateFlagsNV {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-            const KNOWN: &[(Flags, &str)] = &[(
-                IndirectStateFlagBitsNV::FLAG_FRONTFACE_NV.0,
-                "FLAG_FRONTFACE_NV",
-            )];
+            const KNOWN: &[(Flags, &str)] = &[(IndirectStateFlagBitsNV::FLAG_FRONTFACE_NV.0, "FLAG_FRONTFACE_NV")];
             debug_flags(f, KNOWN, self.0)
         }
     }
@@ -1185,8 +1116,7 @@ pub(super) mod ffi {
     pub type VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV =
         PhysicalDeviceDeviceGeneratedCommandsPropertiesNV<'static>;
     pub type VkGraphicsShaderGroupCreateInfoNV = GraphicsShaderGroupCreateInfoNV<'static>;
-    pub type VkGraphicsPipelineShaderGroupsCreateInfoNV =
-        GraphicsPipelineShaderGroupsCreateInfoNV<'static>;
+    pub type VkGraphicsPipelineShaderGroupsCreateInfoNV = GraphicsPipelineShaderGroupsCreateInfoNV<'static>;
     pub type VkBindShaderGroupIndirectCommandNV = BindShaderGroupIndirectCommandNV;
     pub type VkBindIndexBufferIndirectCommandNV = BindIndexBufferIndirectCommandNV;
     pub type VkBindVertexBufferIndirectCommandNV = BindVertexBufferIndirectCommandNV;
@@ -1195,8 +1125,7 @@ pub(super) mod ffi {
     pub type VkIndirectCommandsLayoutTokenNV = IndirectCommandsLayoutTokenNV<'static>;
     pub type VkIndirectCommandsLayoutCreateInfoNV = IndirectCommandsLayoutCreateInfoNV<'static>;
     pub type VkGeneratedCommandsInfoNV = GeneratedCommandsInfoNV<'static>;
-    pub type VkGeneratedCommandsMemoryRequirementsInfoNV =
-        GeneratedCommandsMemoryRequirementsInfoNV<'static>;
+    pub type VkGeneratedCommandsMemoryRequirementsInfoNV = GeneratedCommandsMemoryRequirementsInfoNV<'static>;
     pub type VkIndirectCommandsTokenTypeNV = IndirectCommandsTokenTypeNV;
     pub type VkIndirectCommandsLayoutUsageFlagsNV = IndirectCommandsLayoutUsageFlagsNV;
     pub type VkIndirectCommandsLayoutUsageFlagBitsNV = IndirectCommandsLayoutUsageFlagBitsNV;
@@ -1204,17 +1133,13 @@ pub(super) mod ffi {
     pub type VkIndirectStateFlagBitsNV = IndirectStateFlagBitsNV;
     impl PhysicalDeviceDeviceGeneratedCommandsFeaturesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceDeviceGeneratedCommandsFeaturesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceDeviceGeneratedCommandsFeaturesNV {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceDeviceGeneratedCommandsPropertiesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -1272,8 +1197,7 @@ impl LoadDeviceFn for DeviceFn {
         unsafe {
             Ok(Self {
                 get_generated_commands_memory_requirements: transmute(
-                    load(c"vkGetGeneratedCommandsMemoryRequirementsNV")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetGeneratedCommandsMemoryRequirementsNV").ok_or(MissingEntryPointError)?,
                 ),
                 cmd_preprocess_generated_commands: transmute(
                     load(c"vkCmdPreprocessGeneratedCommandsNV").ok_or(MissingEntryPointError)?,
@@ -1304,9 +1228,7 @@ impl DeviceFn {
         info: &GeneratedCommandsMemoryRequirementsInfoNV<'_>,
         memory_requirements: &mut MemoryRequirements2<'_>,
     ) {
-        unsafe {
-            (self.get_generated_commands_memory_requirements)(device, info, memory_requirements)
-        }
+        unsafe { (self.get_generated_commands_memory_requirements)(device, info, memory_requirements) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdPreprocessGeneratedCommandsNV.html>
@@ -1328,11 +1250,7 @@ impl DeviceFn {
         generated_commands_info: &GeneratedCommandsInfoNV<'_>,
     ) {
         unsafe {
-            (self.cmd_execute_generated_commands)(
-                command_buffer,
-                is_preprocessed.into(),
-                generated_commands_info,
-            )
+            (self.cmd_execute_generated_commands)(command_buffer, is_preprocessed.into(), generated_commands_info)
         }
     }
 
@@ -1345,14 +1263,7 @@ impl DeviceFn {
         pipeline: Pipeline,
         group_index: u32,
     ) {
-        unsafe {
-            (self.cmd_bind_pipeline_shader_group)(
-                command_buffer,
-                pipeline_bind_point,
-                pipeline,
-                group_index,
-            )
-        }
+        unsafe { (self.cmd_bind_pipeline_shader_group)(command_buffer, pipeline_bind_point, pipeline, group_index) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCreateIndirectCommandsLayoutNV.html>
@@ -1387,12 +1298,6 @@ impl DeviceFn {
         indirect_commands_layout: IndirectCommandsLayoutNV,
         allocator: Option<&AllocationCallbacks<'_>>,
     ) {
-        unsafe {
-            (self.destroy_indirect_commands_layout)(
-                device,
-                indirect_commands_layout,
-                allocator.to_raw_ptr(),
-            )
-        }
+        unsafe { (self.destroy_indirect_commands_layout)(device, indirect_commands_layout, allocator.to_raw_ptr()) }
     }
 }

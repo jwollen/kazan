@@ -38,14 +38,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceVideoMaintenance1FeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_VIDEO_MAINTENANCE_1_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_VIDEO_MAINTENANCE_1_FEATURES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceVideoMaintenance1FeaturesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceVideoMaintenance1FeaturesKHR<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceVideoMaintenance1FeaturesKHR<'_> {}
 
     impl Default for PhysicalDeviceVideoMaintenance1FeaturesKHR<'_> {
@@ -139,14 +135,11 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceVideoMaintenance1FeaturesKHR =
-        PhysicalDeviceVideoMaintenance1FeaturesKHR<'static>;
+    pub type VkPhysicalDeviceVideoMaintenance1FeaturesKHR = PhysicalDeviceVideoMaintenance1FeaturesKHR<'static>;
     pub type VkVideoInlineQueryInfoKHR = VideoInlineQueryInfoKHR<'static>;
     impl PhysicalDeviceVideoMaintenance1FeaturesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceVideoMaintenance1FeaturesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceVideoMaintenance1FeaturesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }

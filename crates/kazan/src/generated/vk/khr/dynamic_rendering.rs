@@ -22,11 +22,9 @@ pub(super) mod defs {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkRenderingAttachmentInfoKHR.html>
     pub type RenderingAttachmentInfoKHR<'a> = RenderingAttachmentInfo<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceDynamicRenderingFeaturesKHR.html>
-    pub type PhysicalDeviceDynamicRenderingFeaturesKHR<'a> =
-        PhysicalDeviceDynamicRenderingFeatures<'a>;
+    pub type PhysicalDeviceDynamicRenderingFeaturesKHR<'a> = PhysicalDeviceDynamicRenderingFeatures<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkCommandBufferInheritanceRenderingInfoKHR.html>
-    pub type CommandBufferInheritanceRenderingInfoKHR<'a> =
-        CommandBufferInheritanceRenderingInfo<'a>;
+    pub type CommandBufferInheritanceRenderingInfoKHR<'a> = CommandBufferInheritanceRenderingInfo<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkRenderingFlagsKHR.html>
     pub type RenderingFlagsKHR = RenderingFlags;
     pub type PFN_vkCmdBeginRenderingKHR = PFN_vkCmdBeginRendering;
@@ -41,10 +39,8 @@ pub(super) mod ffi {
     pub type VkPipelineRenderingCreateInfoKHR = PipelineRenderingCreateInfoKHR<'static>;
     pub type VkRenderingInfoKHR = RenderingInfoKHR<'static>;
     pub type VkRenderingAttachmentInfoKHR = RenderingAttachmentInfoKHR<'static>;
-    pub type VkPhysicalDeviceDynamicRenderingFeaturesKHR =
-        PhysicalDeviceDynamicRenderingFeaturesKHR<'static>;
-    pub type VkCommandBufferInheritanceRenderingInfoKHR =
-        CommandBufferInheritanceRenderingInfoKHR<'static>;
+    pub type VkPhysicalDeviceDynamicRenderingFeaturesKHR = PhysicalDeviceDynamicRenderingFeaturesKHR<'static>;
+    pub type VkCommandBufferInheritanceRenderingInfoKHR = CommandBufferInheritanceRenderingInfoKHR<'static>;
     pub type VkRenderingFlagsKHR = RenderingFlagsKHR;
 }
 
@@ -59,12 +55,8 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                cmd_begin_rendering: transmute(
-                    load(c"vkCmdBeginRenderingKHR").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_end_rendering: transmute(
-                    load(c"vkCmdEndRenderingKHR").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_begin_rendering: transmute(load(c"vkCmdBeginRenderingKHR").ok_or(MissingEntryPointError)?),
+                cmd_end_rendering: transmute(load(c"vkCmdEndRenderingKHR").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -73,11 +65,7 @@ impl LoadDeviceFn for DeviceFn {
 impl DeviceFn {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdBeginRenderingKHR.html>
     #[inline]
-    pub unsafe fn cmd_begin_rendering(
-        &self,
-        command_buffer: CommandBuffer,
-        rendering_info: &RenderingInfo<'_>,
-    ) {
+    pub unsafe fn cmd_begin_rendering(&self, command_buffer: CommandBuffer, rendering_info: &RenderingInfo<'_>) {
         unsafe { (self.cmd_begin_rendering)(command_buffer, rendering_info) }
     }
 

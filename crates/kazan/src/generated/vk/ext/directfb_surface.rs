@@ -98,12 +98,11 @@ pub(super) mod defs {
         p_surface: *mut SurfaceKHR,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceDirectFBPresentationSupportEXT.html>
-    pub type PFN_vkGetPhysicalDeviceDirectFBPresentationSupportEXT =
-        unsafe extern "system" fn(
-            physical_device: PhysicalDevice,
-            queue_family_index: u32,
-            dfb: *mut IDirectFB,
-        ) -> Bool32;
+    pub type PFN_vkGetPhysicalDeviceDirectFBPresentationSupportEXT = unsafe extern "system" fn(
+        physical_device: PhysicalDevice,
+        queue_family_index: u32,
+        dfb: *mut IDirectFB,
+    ) -> Bool32;
 }
 
 #[cfg(feature = "ffi")]
@@ -123,8 +122,7 @@ pub(super) mod ffi {
 
 pub struct InstanceFn {
     create_direct_fb_surface: PFN_vkCreateDirectFBSurfaceEXT,
-    get_physical_device_direct_fb_presentation_support:
-        PFN_vkGetPhysicalDeviceDirectFBPresentationSupportEXT,
+    get_physical_device_direct_fb_presentation_support: PFN_vkGetPhysicalDeviceDirectFBPresentationSupportEXT,
 }
 
 impl LoadInstanceFn for InstanceFn {
@@ -133,12 +131,9 @@ impl LoadInstanceFn for InstanceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                create_direct_fb_surface: transmute(
-                    load(c"vkCreateDirectFBSurfaceEXT").ok_or(MissingEntryPointError)?,
-                ),
+                create_direct_fb_surface: transmute(load(c"vkCreateDirectFBSurfaceEXT").ok_or(MissingEntryPointError)?),
                 get_physical_device_direct_fb_presentation_support: transmute(
-                    load(c"vkGetPhysicalDeviceDirectFBPresentationSupportEXT")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceDirectFBPresentationSupportEXT").ok_or(MissingEntryPointError)?,
                 ),
             })
         }
@@ -156,12 +151,8 @@ impl InstanceFn {
     ) -> crate::Result<SurfaceKHR> {
         unsafe {
             let mut surface = core::mem::MaybeUninit::uninit();
-            let result = (self.create_direct_fb_surface)(
-                instance,
-                create_info,
-                allocator.to_raw_ptr(),
-                surface.as_mut_ptr(),
-            );
+            let result =
+                (self.create_direct_fb_surface)(instance, create_info, allocator.to_raw_ptr(), surface.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(surface.assume_init()),
@@ -179,11 +170,7 @@ impl InstanceFn {
         dfb: *mut IDirectFB,
     ) -> bool {
         unsafe {
-            (self.get_physical_device_direct_fb_presentation_support)(
-                physical_device,
-                queue_family_index,
-                dfb,
-            ) != 0
+            (self.get_physical_device_direct_fb_presentation_support)(physical_device, queue_family_index, dfb) != 0
         }
     }
 }

@@ -117,9 +117,7 @@ impl LoadInstanceFn for InstanceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                create_android_surface: transmute(
-                    load(c"vkCreateAndroidSurfaceKHR").ok_or(MissingEntryPointError)?,
-                ),
+                create_android_surface: transmute(load(c"vkCreateAndroidSurfaceKHR").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -136,12 +134,8 @@ impl InstanceFn {
     ) -> crate::Result<SurfaceKHR> {
         unsafe {
             let mut surface = core::mem::MaybeUninit::uninit();
-            let result = (self.create_android_surface)(
-                instance,
-                create_info,
-                allocator.to_raw_ptr(),
-                surface.as_mut_ptr(),
-            );
+            let result =
+                (self.create_android_surface)(instance, create_info, allocator.to_raw_ptr(), surface.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(surface.assume_init()),

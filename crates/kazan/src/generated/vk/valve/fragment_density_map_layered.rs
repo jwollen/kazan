@@ -32,10 +32,7 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceFragmentDensityMapLayeredPropertiesVALVE")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "max_fragment_density_map_layers",
-                    &self.max_fragment_density_map_layers,
-                )
+                .field("max_fragment_density_map_layers", &self.max_fragment_density_map_layers)
                 .finish()
         }
     }
@@ -45,10 +42,7 @@ pub(super) mod defs {
             StructureType::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_LAYERED_PROPERTIES_VALVE;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceFragmentDensityMapLayeredPropertiesVALVE<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceFragmentDensityMapLayeredPropertiesVALVE<'_> {}
 
     impl Default for PhysicalDeviceFragmentDensityMapLayeredPropertiesVALVE<'_> {
         fn default() -> Self {
@@ -63,10 +57,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceFragmentDensityMapLayeredPropertiesVALVE<'a> {
         #[inline]
-        pub fn max_fragment_density_map_layers(
-            mut self,
-            max_fragment_density_map_layers: u32,
-        ) -> Self {
+        pub fn max_fragment_density_map_layers(mut self, max_fragment_density_map_layers: u32) -> Self {
             self.max_fragment_density_map_layers = max_fragment_density_map_layers;
             self
         }
@@ -89,10 +80,7 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceFragmentDensityMapLayeredFeaturesVALVE")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "fragment_density_map_layered",
-                    &self.fragment_density_map_layered,
-                )
+                .field("fragment_density_map_layered", &self.fragment_density_map_layered)
                 .finish()
         }
     }
@@ -102,14 +90,8 @@ pub(super) mod defs {
             StructureType::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_LAYERED_FEATURES_VALVE;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceFragmentDensityMapLayeredFeaturesVALVE<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceFragmentDensityMapLayeredFeaturesVALVE<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceFragmentDensityMapLayeredFeaturesVALVE<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceFragmentDensityMapLayeredFeaturesVALVE<'_> {}
 
     impl Default for PhysicalDeviceFragmentDensityMapLayeredFeaturesVALVE<'_> {
         fn default() -> Self {
@@ -147,23 +129,16 @@ pub(super) mod defs {
             f.debug_struct("PipelineFragmentDensityMapLayeredCreateInfoVALVE")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "max_fragment_density_map_layers",
-                    &self.max_fragment_density_map_layers,
-                )
+                .field("max_fragment_density_map_layers", &self.max_fragment_density_map_layers)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PipelineFragmentDensityMapLayeredCreateInfoVALVE<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PIPELINE_FRAGMENT_DENSITY_MAP_LAYERED_CREATE_INFO_VALVE;
+        const STRUCTURE_TYPE: StructureType = StructureType::PIPELINE_FRAGMENT_DENSITY_MAP_LAYERED_CREATE_INFO_VALVE;
     }
 
-    unsafe impl Extends<GraphicsPipelineCreateInfo<'_>>
-        for PipelineFragmentDensityMapLayeredCreateInfoVALVE<'_>
-    {
-    }
+    unsafe impl Extends<GraphicsPipelineCreateInfo<'_>> for PipelineFragmentDensityMapLayeredCreateInfoVALVE<'_> {}
 
     impl Default for PipelineFragmentDensityMapLayeredCreateInfoVALVE<'_> {
         fn default() -> Self {
@@ -178,10 +153,7 @@ pub(super) mod defs {
 
     impl<'a> PipelineFragmentDensityMapLayeredCreateInfoVALVE<'a> {
         #[inline]
-        pub fn max_fragment_density_map_layers(
-            mut self,
-            max_fragment_density_map_layers: u32,
-        ) -> Self {
+        pub fn max_fragment_density_map_layers(mut self, max_fragment_density_map_layers: u32) -> Self {
             self.max_fragment_density_map_layers = max_fragment_density_map_layers;
             self
         }
@@ -201,25 +173,19 @@ pub(super) mod ffi {
         PipelineFragmentDensityMapLayeredCreateInfoVALVE<'static>;
     impl PhysicalDeviceFragmentDensityMapLayeredPropertiesVALVE<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceFragmentDensityMapLayeredPropertiesVALVE {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceFragmentDensityMapLayeredPropertiesVALVE {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceFragmentDensityMapLayeredFeaturesVALVE<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceFragmentDensityMapLayeredFeaturesVALVE {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceFragmentDensityMapLayeredFeaturesVALVE {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PipelineFragmentDensityMapLayeredCreateInfoVALVE<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPipelineFragmentDensityMapLayeredCreateInfoVALVE {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPipelineFragmentDensityMapLayeredCreateInfoVALVE {
             unsafe { core::mem::transmute(self) }
         }
     }

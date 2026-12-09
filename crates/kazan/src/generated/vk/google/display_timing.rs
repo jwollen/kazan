@@ -216,11 +216,7 @@ impl DeviceFn {
     ) -> crate::Result<RefreshCycleDurationGOOGLE> {
         unsafe {
             let mut display_timing_properties = core::mem::MaybeUninit::uninit();
-            let result = (self.get_refresh_cycle_duration)(
-                device,
-                swapchain,
-                display_timing_properties.as_mut_ptr(),
-            );
+            let result = (self.get_refresh_cycle_duration)(device, swapchain, display_timing_properties.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(display_timing_properties.assume_init()),

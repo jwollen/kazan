@@ -134,12 +134,8 @@ impl InstanceFn {
     ) -> crate::Result<SurfaceKHR> {
         unsafe {
             let mut surface = core::mem::MaybeUninit::uninit();
-            let result = (self.create_image_pipe_surface)(
-                instance,
-                create_info,
-                allocator.to_raw_ptr(),
-                surface.as_mut_ptr(),
-            );
+            let result =
+                (self.create_image_pipe_surface)(instance, create_info, allocator.to_raw_ptr(), surface.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(surface.assume_init()),

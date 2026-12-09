@@ -32,27 +32,17 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceShaderSubgroupPartitionedFeaturesEXT")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "shader_subgroup_partitioned",
-                    &self.shader_subgroup_partitioned,
-                )
+                .field("shader_subgroup_partitioned", &self.shader_subgroup_partitioned)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderSubgroupPartitionedFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_SUBGROUP_PARTITIONED_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_SUBGROUP_PARTITIONED_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceShaderSubgroupPartitionedFeaturesEXT<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceShaderSubgroupPartitionedFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceShaderSubgroupPartitionedFeaturesEXT<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceShaderSubgroupPartitionedFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceShaderSubgroupPartitionedFeaturesEXT<'_> {
         fn default() -> Self {
@@ -83,9 +73,7 @@ pub(super) mod ffi {
         PhysicalDeviceShaderSubgroupPartitionedFeaturesEXT<'static>;
     impl PhysicalDeviceShaderSubgroupPartitionedFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceShaderSubgroupPartitionedFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceShaderSubgroupPartitionedFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

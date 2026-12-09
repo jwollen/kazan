@@ -17,17 +17,9 @@ pub trait LoadInstanceFn: Sized {
     ///
     /// # Safety
     /// `instance` must be a valid Vulkan instance.
-    unsafe fn load(
-        entry: &Entry,
-        instance: crate::vk::Instance,
-    ) -> core::result::Result<Self, MissingEntryPointError> {
+    unsafe fn load(entry: &Entry, instance: crate::vk::Instance) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
-            Self::load_with(|name| {
-                mem::transmute((entry.static_fn.get_instance_proc_addr)(
-                    instance,
-                    name.as_ptr(),
-                ))
-            })
+            Self::load_with(|name| mem::transmute((entry.static_fn.get_instance_proc_addr)(instance, name.as_ptr())))
         }
     }
 }
@@ -50,9 +42,7 @@ pub trait LoadDeviceFn: Sized {
         instance_fn: &crate::vk::vk1_0::InstanceFn,
         device: crate::vk::Device,
     ) -> core::result::Result<Self, MissingEntryPointError> {
-        unsafe {
-            Self::load_with(|name| mem::transmute(instance_fn.get_device_proc_addr(device, name)))
-        }
+        unsafe { Self::load_with(|name| mem::transmute(instance_fn.get_device_proc_addr(device, name))) }
     }
 }
 
@@ -121,13 +111,8 @@ impl Entry {
     pub unsafe fn load_from(path: impl AsRef<OsStr>) -> Result<Self, LoadingError> {
         let lib = unsafe { Library::new(path.as_ref()).map_err(LoadingError::LibraryLoadFailure)? };
 
-        let static_fn = unsafe {
-            StaticFn::load(|name| {
-                lib.get(name.to_bytes_with_nul())
-                    .map(|symbol| *symbol)
-                    .unwrap_or(None)
-            })
-        }?;
+        let static_fn =
+            unsafe { StaticFn::load(|name| lib.get(name.to_bytes_with_nul()).map(|symbol| *symbol).unwrap_or(None)) }?;
 
         Ok(Self {
             _lib_guard: Some(lib),

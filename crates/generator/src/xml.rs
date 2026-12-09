@@ -21,8 +21,7 @@ fn leak(string_storage: StringStorage<'static>) -> &'static str {
 
 /// Retrieves the value of the `node`'s attribute named `name`.
 fn attribute(node: Node, name: &str) -> Option<&'static str> {
-    node.attribute_node(name)
-        .map(|attr| leak(attr.value_storage().clone()))
+    node.attribute_node(name).map(|attr| leak(attr.value_storage().clone()))
 }
 
 /// Retrieves the ','-separated values of the `node`'s attribute named `name`.
@@ -192,16 +191,10 @@ impl Registry {
 
     fn from_node(registry_node: Node, api: &str) -> Registry {
         let mut registry = Registry::default();
-        for registry_child in registry_node
-            .children()
-            .filter(|node| api_matches(node, api))
-        {
+        for registry_child in registry_node.children().filter(|node| api_matches(node, api)) {
             match registry_child.tag_name().name() {
                 "tags" => {
-                    for tag_node in registry_child
-                        .children()
-                        .filter(|node| node.has_tag_name("tag"))
-                    {
+                    for tag_node in registry_child.children().filter(|node| node.has_tag_name("tag")) {
                         if let Some(name) = attribute(tag_node, "name") {
                             registry.tags.push(name);
                         }
@@ -233,24 +226,12 @@ impl Registry {
                             }
                         } else {
                             match type_node.attribute("category") {
-                                Some("basetype") => {
-                                    registry.basetypes.push(BaseType::from_node(type_node))
-                                }
-                                Some("bitmask") => registry
-                                    .bitmask_types
-                                    .push(BitMaskType::from_node(type_node)),
-                                Some("handle") => {
-                                    registry.handles.push(Handle::from_node(type_node))
-                                }
-                                Some("enum") => {
-                                    registry.enum_types.push(EnumType::from_node(type_node))
-                                }
-                                Some("funcpointer") => registry
-                                    .funcpointers
-                                    .push(FuncPointer::from_node(type_node)),
-                                Some("struct") => {
-                                    registry.structs.push(Structure::from_node(type_node, api))
-                                }
+                                Some("basetype") => registry.basetypes.push(BaseType::from_node(type_node)),
+                                Some("bitmask") => registry.bitmask_types.push(BitMaskType::from_node(type_node)),
+                                Some("handle") => registry.handles.push(Handle::from_node(type_node)),
+                                Some("enum") => registry.enum_types.push(EnumType::from_node(type_node)),
+                                Some("funcpointer") => registry.funcpointers.push(FuncPointer::from_node(type_node)),
+                                Some("struct") => registry.structs.push(Structure::from_node(type_node, api)),
                                 Some("union") => {
                                     registry.unions.push(Structure::from_node(type_node, api));
                                 }
@@ -267,9 +248,7 @@ impl Registry {
                     trace!("encountered node");
                     match registry_child.attribute("type") {
                         Some("enum") => registry.enums.push(Enum::from_node(registry_child, api)),
-                        Some("bitmask") => registry
-                            .bitmasks
-                            .push(BitMask::from_node(registry_child, api)),
+                        Some("bitmask") => registry.bitmasks.push(BitMask::from_node(registry_child, api)),
                         Some("constants") => {
                             for enum_node in registry_child
                                 .children()
@@ -292,27 +271,19 @@ impl Registry {
                         .filter(|node| node.has_tag_name("command"))
                         .filter(|node| api_matches(node, api))
                     {
-                        let _s =
-                            info_span!("command", node = node_span_field(&command_node)).entered();
+                        let _s = info_span!("command", node = node_span_field(&command_node)).entered();
                         trace!("encountered node");
                         if command_node.has_attribute("alias") {
-                            registry
-                                .command_aliases
-                                .push(Alias::from_node(command_node));
+                            registry.command_aliases.push(Alias::from_node(command_node));
                         } else {
-                            registry
-                                .commands
-                                .push(Command::from_node(command_node, api));
+                            registry.commands.push(Command::from_node(command_node, api));
                         }
                     }
                 }
                 "feature" => {
-                    let _s =
-                        info_span!("feature", node = node_span_field(&registry_child)).entered();
+                    let _s = info_span!("feature", node = node_span_field(&registry_child)).entered();
                     trace!("encountered node");
-                    registry
-                        .features
-                        .push(Feature::from_node(registry_child, api));
+                    registry.features.push(Feature::from_node(registry_child, api));
                 }
                 "extensions" => {
                     for extension_node in registry_child
@@ -324,12 +295,9 @@ impl Registry {
                                 .unwrap_or(true)
                         })
                     {
-                        let _s = info_span!("extension", node = node_span_field(&extension_node))
-                            .entered();
+                        let _s = info_span!("extension", node = node_span_field(&extension_node)).entered();
                         trace!("encountered node");
-                        registry
-                            .extensions
-                            .push(Extension::from_node(extension_node, api));
+                        registry.extensions.push(Extension::from_node(extension_node, api));
                     }
                 }
                 _ => (),
@@ -468,10 +436,7 @@ pub struct FuncPointer {
 
 impl FuncPointer {
     fn from_node(node: Node) -> FuncPointer {
-        let proto = node
-            .children()
-            .find(|child| child.has_tag_name("proto"))
-            .unwrap();
+        let proto = node.children().find(|child| child.has_tag_name("proto")).unwrap();
         // FIXME(eddyb) `CDeclMode::StructMember` should work but isn't accurate.
         let proto_cdecl = CDecl::from_xml(CDeclMode::StructMember, proto.children());
         FuncPointer {
@@ -910,9 +875,7 @@ impl Require {
             match child.tag_name().name() {
                 "enum" => {
                     if child.has_attribute("offset") {
-                        value
-                            .enum_variants
-                            .push(RequireEnumVariant::from_node(child));
+                        value.enum_variants.push(RequireEnumVariant::from_node(child));
                     } else if child.has_attribute("bitpos") {
                         value.bitpositions.push(RequireBitPos::from_node(child));
                     } else if child.has_attribute("alias") {

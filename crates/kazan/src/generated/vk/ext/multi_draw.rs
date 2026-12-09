@@ -93,8 +93,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceMultiDrawPropertiesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_MULTI_DRAW_PROPERTIES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_MULTI_DRAW_PROPERTIES_EXT;
     }
 
     unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceMultiDrawPropertiesEXT<'_> {}
@@ -141,8 +140,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceMultiDrawFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_MULTI_DRAW_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_MULTI_DRAW_FEATURES_EXT;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceMultiDrawFeaturesEXT<'_> {}
@@ -222,12 +220,8 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                cmd_draw_multi: transmute(
-                    load(c"vkCmdDrawMultiEXT").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_draw_multi_indexed: transmute(
-                    load(c"vkCmdDrawMultiIndexedEXT").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_draw_multi: transmute(load(c"vkCmdDrawMultiEXT").ok_or(MissingEntryPointError)?),
+                cmd_draw_multi_indexed: transmute(load(c"vkCmdDrawMultiIndexedEXT").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -247,11 +241,7 @@ impl DeviceFn {
         unsafe {
             (self.cmd_draw_multi)(
                 command_buffer,
-                vertex_info
-                    .as_ref()
-                    .map_or(0, SliceOrLen::len)
-                    .try_into()
-                    .unwrap(),
+                vertex_info.as_ref().map_or(0, SliceOrLen::len).try_into().unwrap(),
                 vertex_info.to_raw_ptr(),
                 instance_count,
                 first_instance,
@@ -274,11 +264,7 @@ impl DeviceFn {
         unsafe {
             (self.cmd_draw_multi_indexed)(
                 command_buffer,
-                index_info
-                    .as_ref()
-                    .map_or(0, SliceOrLen::len)
-                    .try_into()
-                    .unwrap(),
+                index_info.as_ref().map_or(0, SliceOrLen::len).try_into().unwrap(),
                 index_info.to_raw_ptr(),
                 instance_count,
                 first_instance,

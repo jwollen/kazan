@@ -38,14 +38,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceGraphicsPipelineLibraryFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_GRAPHICS_PIPELINE_LIBRARY_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_GRAPHICS_PIPELINE_LIBRARY_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceGraphicsPipelineLibraryFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceGraphicsPipelineLibraryFeaturesEXT<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceGraphicsPipelineLibraryFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceGraphicsPipelineLibraryFeaturesEXT<'_> {
@@ -98,14 +94,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceGraphicsPipelineLibraryPropertiesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_GRAPHICS_PIPELINE_LIBRARY_PROPERTIES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_GRAPHICS_PIPELINE_LIBRARY_PROPERTIES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceGraphicsPipelineLibraryPropertiesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceGraphicsPipelineLibraryPropertiesEXT<'_> {}
 
     impl Default for PhysicalDeviceGraphicsPipelineLibraryPropertiesEXT<'_> {
         fn default() -> Self {
@@ -121,12 +113,8 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceGraphicsPipelineLibraryPropertiesEXT<'a> {
         #[inline]
-        pub fn graphics_pipeline_library_fast_linking(
-            mut self,
-            graphics_pipeline_library_fast_linking: bool,
-        ) -> Self {
-            self.graphics_pipeline_library_fast_linking =
-                graphics_pipeline_library_fast_linking.into();
+        pub fn graphics_pipeline_library_fast_linking(mut self, graphics_pipeline_library_fast_linking: bool) -> Self {
+            self.graphics_pipeline_library_fast_linking = graphics_pipeline_library_fast_linking.into();
             self
         }
 
@@ -164,8 +152,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for GraphicsPipelineLibraryCreateInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::GRAPHICS_PIPELINE_LIBRARY_CREATE_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::GRAPHICS_PIPELINE_LIBRARY_CREATE_INFO_EXT;
     }
 
     unsafe impl Extends<GraphicsPipelineCreateInfo<'_>> for GraphicsPipelineLibraryCreateInfoEXT<'_> {}
@@ -267,17 +254,13 @@ pub(super) mod ffi {
     pub type VkGraphicsPipelineLibraryFlagBitsEXT = GraphicsPipelineLibraryFlagBitsEXT;
     impl PhysicalDeviceGraphicsPipelineLibraryFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceGraphicsPipelineLibraryFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceGraphicsPipelineLibraryFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceGraphicsPipelineLibraryPropertiesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceGraphicsPipelineLibraryPropertiesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceGraphicsPipelineLibraryPropertiesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

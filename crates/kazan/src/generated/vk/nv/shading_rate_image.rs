@@ -33,10 +33,7 @@ pub(super) mod defs {
                     "shading_rate_palette_entry_count",
                     &self.shading_rate_palette_entry_count,
                 )
-                .field(
-                    "p_shading_rate_palette_entries",
-                    &self.p_shading_rate_palette_entries,
-                )
+                .field("p_shading_rate_palette_entries", &self.p_shading_rate_palette_entries)
                 .finish()
         }
     }
@@ -57,8 +54,7 @@ pub(super) mod defs {
             mut self,
             shading_rate_palette_entries: &'a [ShadingRatePaletteEntryNV],
         ) -> Self {
-            self.shading_rate_palette_entry_count =
-                shading_rate_palette_entries.len().try_into().unwrap();
+            self.shading_rate_palette_entry_count = shading_rate_palette_entries.len().try_into().unwrap();
             self.p_shading_rate_palette_entries = shading_rate_palette_entries.as_ptr() as _;
             self
         }
@@ -91,14 +87,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PipelineViewportShadingRateImageStateCreateInfoNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PIPELINE_VIEWPORT_SHADING_RATE_IMAGE_STATE_CREATE_INFO_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PIPELINE_VIEWPORT_SHADING_RATE_IMAGE_STATE_CREATE_INFO_NV;
     }
 
-    unsafe impl Extends<PipelineViewportStateCreateInfo<'_>>
-        for PipelineViewportShadingRateImageStateCreateInfoNV<'_>
-    {
-    }
+    unsafe impl Extends<PipelineViewportStateCreateInfo<'_>> for PipelineViewportShadingRateImageStateCreateInfoNV<'_> {}
 
     impl Default for PipelineViewportShadingRateImageStateCreateInfoNV<'_> {
         fn default() -> Self {
@@ -121,10 +113,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn shading_rate_palettes(
-            mut self,
-            shading_rate_palettes: &'a [ShadingRatePaletteNV<'_>],
-        ) -> Self {
+        pub fn shading_rate_palettes(mut self, shading_rate_palettes: &'a [ShadingRatePaletteNV<'_>]) -> Self {
             self.viewport_count = shading_rate_palettes.len().try_into().unwrap();
             self.p_shading_rate_palettes = shading_rate_palettes.as_ptr() as _;
             self
@@ -159,8 +148,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShadingRateImageFeaturesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADING_RATE_IMAGE_FEATURES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADING_RATE_IMAGE_FEATURES_NV;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceShadingRateImageFeaturesNV<'_> {}
@@ -186,10 +174,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn shading_rate_coarse_sample_order(
-            mut self,
-            shading_rate_coarse_sample_order: bool,
-        ) -> Self {
+        pub fn shading_rate_coarse_sample_order(mut self, shading_rate_coarse_sample_order: bool) -> Self {
             self.shading_rate_coarse_sample_order = shading_rate_coarse_sample_order.into();
             self
         }
@@ -216,23 +201,16 @@ pub(super) mod defs {
                 .field("p_next", &self.p_next)
                 .field("shading_rate_texel_size", &self.shading_rate_texel_size)
                 .field("shading_rate_palette_size", &self.shading_rate_palette_size)
-                .field(
-                    "shading_rate_max_coarse_samples",
-                    &self.shading_rate_max_coarse_samples,
-                )
+                .field("shading_rate_max_coarse_samples", &self.shading_rate_max_coarse_samples)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShadingRateImagePropertiesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADING_RATE_IMAGE_PROPERTIES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADING_RATE_IMAGE_PROPERTIES_NV;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceShadingRateImagePropertiesNV<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceShadingRateImagePropertiesNV<'_> {}
 
     impl Default for PhysicalDeviceShadingRateImagePropertiesNV<'_> {
         fn default() -> Self {
@@ -261,10 +239,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn shading_rate_max_coarse_samples(
-            mut self,
-            shading_rate_max_coarse_samples: u32,
-        ) -> Self {
+        pub fn shading_rate_max_coarse_samples(mut self, shading_rate_max_coarse_samples: u32) -> Self {
             self.shading_rate_max_coarse_samples = shading_rate_max_coarse_samples;
             self
         }
@@ -385,14 +360,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PipelineViewportCoarseSampleOrderStateCreateInfoNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PIPELINE_VIEWPORT_COARSE_SAMPLE_ORDER_STATE_CREATE_INFO_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PIPELINE_VIEWPORT_COARSE_SAMPLE_ORDER_STATE_CREATE_INFO_NV;
     }
 
-    unsafe impl Extends<PipelineViewportStateCreateInfo<'_>>
-        for PipelineViewportCoarseSampleOrderStateCreateInfoNV<'_>
-    {
-    }
+    unsafe impl Extends<PipelineViewportStateCreateInfo<'_>> for PipelineViewportCoarseSampleOrderStateCreateInfoNV<'_> {}
 
     impl Default for PipelineViewportCoarseSampleOrderStateCreateInfoNV<'_> {
         fn default() -> Self {
@@ -415,10 +386,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn custom_sample_orders(
-            mut self,
-            custom_sample_orders: &'a [CoarseSampleOrderCustomNV<'_>],
-        ) -> Self {
+        pub fn custom_sample_orders(mut self, custom_sample_orders: &'a [CoarseSampleOrderCustomNV<'_>]) -> Self {
             self.custom_sample_order_count = custom_sample_orders.len().try_into().unwrap();
             self.p_custom_sample_orders = custom_sample_orders.as_ptr() as _;
             self
@@ -518,11 +486,8 @@ pub(super) mod defs {
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdBindShadingRateImageNV.html>
-    pub type PFN_vkCmdBindShadingRateImageNV = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        image_view: ImageView,
-        image_layout: ImageLayout,
-    );
+    pub type PFN_vkCmdBindShadingRateImageNV =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, image_view: ImageView, image_layout: ImageLayout);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetViewportShadingRatePaletteNV.html>
     pub type PFN_vkCmdSetViewportShadingRatePaletteNV = unsafe extern "system" fn(
         command_buffer: CommandBuffer,
@@ -547,10 +512,8 @@ pub(super) mod ffi {
     pub type VkShadingRatePaletteNV = ShadingRatePaletteNV<'static>;
     pub type VkPipelineViewportShadingRateImageStateCreateInfoNV =
         PipelineViewportShadingRateImageStateCreateInfoNV<'static>;
-    pub type VkPhysicalDeviceShadingRateImageFeaturesNV =
-        PhysicalDeviceShadingRateImageFeaturesNV<'static>;
-    pub type VkPhysicalDeviceShadingRateImagePropertiesNV =
-        PhysicalDeviceShadingRateImagePropertiesNV<'static>;
+    pub type VkPhysicalDeviceShadingRateImageFeaturesNV = PhysicalDeviceShadingRateImageFeaturesNV<'static>;
+    pub type VkPhysicalDeviceShadingRateImagePropertiesNV = PhysicalDeviceShadingRateImagePropertiesNV<'static>;
     pub type VkCoarseSampleLocationNV = CoarseSampleLocationNV;
     pub type VkCoarseSampleOrderCustomNV = CoarseSampleOrderCustomNV<'static>;
     pub type VkPipelineViewportCoarseSampleOrderStateCreateInfoNV =
@@ -565,9 +528,7 @@ pub(super) mod ffi {
     }
     impl PipelineViewportShadingRateImageStateCreateInfoNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPipelineViewportShadingRateImageStateCreateInfoNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPipelineViewportShadingRateImageStateCreateInfoNV {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -579,9 +540,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceShadingRateImagePropertiesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceShadingRateImagePropertiesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceShadingRateImagePropertiesNV {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -593,9 +552,7 @@ pub(super) mod ffi {
     }
     impl PipelineViewportCoarseSampleOrderStateCreateInfoNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPipelineViewportCoarseSampleOrderStateCreateInfoNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPipelineViewportCoarseSampleOrderStateCreateInfoNV {
             unsafe { core::mem::transmute(self) }
         }
     }

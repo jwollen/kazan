@@ -36,10 +36,8 @@ pub(super) mod defs {
     pub type PFN_vkGetPhysicalDeviceFeatures2KHR = PFN_vkGetPhysicalDeviceFeatures2;
     pub type PFN_vkGetPhysicalDeviceProperties2KHR = PFN_vkGetPhysicalDeviceProperties2;
     pub type PFN_vkGetPhysicalDeviceFormatProperties2KHR = PFN_vkGetPhysicalDeviceFormatProperties2;
-    pub type PFN_vkGetPhysicalDeviceImageFormatProperties2KHR =
-        PFN_vkGetPhysicalDeviceImageFormatProperties2;
-    pub type PFN_vkGetPhysicalDeviceQueueFamilyProperties2KHR =
-        PFN_vkGetPhysicalDeviceQueueFamilyProperties2;
+    pub type PFN_vkGetPhysicalDeviceImageFormatProperties2KHR = PFN_vkGetPhysicalDeviceImageFormatProperties2;
+    pub type PFN_vkGetPhysicalDeviceQueueFamilyProperties2KHR = PFN_vkGetPhysicalDeviceQueueFamilyProperties2;
     pub type PFN_vkGetPhysicalDeviceMemoryProperties2KHR = PFN_vkGetPhysicalDeviceMemoryProperties2;
     pub type PFN_vkGetPhysicalDeviceSparseImageFormatProperties2KHR =
         PFN_vkGetPhysicalDeviceSparseImageFormatProperties2;
@@ -58,8 +56,7 @@ pub(super) mod ffi {
     pub type VkQueueFamilyProperties2KHR = QueueFamilyProperties2KHR<'static>;
     pub type VkPhysicalDeviceMemoryProperties2KHR = PhysicalDeviceMemoryProperties2KHR<'static>;
     pub type VkSparseImageFormatProperties2KHR = SparseImageFormatProperties2KHR<'static>;
-    pub type VkPhysicalDeviceSparseImageFormatInfo2KHR =
-        PhysicalDeviceSparseImageFormatInfo2KHR<'static>;
+    pub type VkPhysicalDeviceSparseImageFormatInfo2KHR = PhysicalDeviceSparseImageFormatInfo2KHR<'static>;
 }
 
 pub struct InstanceFn {
@@ -69,8 +66,7 @@ pub struct InstanceFn {
     get_physical_device_image_format_properties2: PFN_vkGetPhysicalDeviceImageFormatProperties2,
     get_physical_device_queue_family_properties2: PFN_vkGetPhysicalDeviceQueueFamilyProperties2,
     get_physical_device_memory_properties2: PFN_vkGetPhysicalDeviceMemoryProperties2,
-    get_physical_device_sparse_image_format_properties2:
-        PFN_vkGetPhysicalDeviceSparseImageFormatProperties2,
+    get_physical_device_sparse_image_format_properties2: PFN_vkGetPhysicalDeviceSparseImageFormatProperties2,
 }
 
 impl LoadInstanceFn for InstanceFn {
@@ -86,24 +82,19 @@ impl LoadInstanceFn for InstanceFn {
                     load(c"vkGetPhysicalDeviceProperties2KHR").ok_or(MissingEntryPointError)?,
                 ),
                 get_physical_device_format_properties2: transmute(
-                    load(c"vkGetPhysicalDeviceFormatProperties2KHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceFormatProperties2KHR").ok_or(MissingEntryPointError)?,
                 ),
                 get_physical_device_image_format_properties2: transmute(
-                    load(c"vkGetPhysicalDeviceImageFormatProperties2KHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceImageFormatProperties2KHR").ok_or(MissingEntryPointError)?,
                 ),
                 get_physical_device_queue_family_properties2: transmute(
-                    load(c"vkGetPhysicalDeviceQueueFamilyProperties2KHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceQueueFamilyProperties2KHR").ok_or(MissingEntryPointError)?,
                 ),
                 get_physical_device_memory_properties2: transmute(
-                    load(c"vkGetPhysicalDeviceMemoryProperties2KHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceMemoryProperties2KHR").ok_or(MissingEntryPointError)?,
                 ),
                 get_physical_device_sparse_image_format_properties2: transmute(
-                    load(c"vkGetPhysicalDeviceSparseImageFormatProperties2KHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceSparseImageFormatProperties2KHR").ok_or(MissingEntryPointError)?,
                 ),
             })
         }
@@ -139,13 +130,7 @@ impl InstanceFn {
         format: Format,
         format_properties: &mut FormatProperties2<'_>,
     ) {
-        unsafe {
-            (self.get_physical_device_format_properties2)(
-                physical_device,
-                format,
-                format_properties,
-            )
-        }
+        unsafe { (self.get_physical_device_format_properties2)(physical_device, format, format_properties) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceImageFormatProperties2KHR.html>

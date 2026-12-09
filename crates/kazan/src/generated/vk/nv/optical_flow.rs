@@ -44,8 +44,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceOpticalFlowFeaturesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_OPTICAL_FLOW_FEATURES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_OPTICAL_FLOW_FEATURES_NV;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceOpticalFlowFeaturesNV<'_> {}
@@ -97,33 +96,23 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceOpticalFlowPropertiesNV")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "supported_output_grid_sizes",
-                    &self.supported_output_grid_sizes,
-                )
+                .field("supported_output_grid_sizes", &self.supported_output_grid_sizes)
                 .field("supported_hint_grid_sizes", &self.supported_hint_grid_sizes)
                 .field("hint_supported", &self.hint_supported)
                 .field("cost_supported", &self.cost_supported)
-                .field(
-                    "bidirectional_flow_supported",
-                    &self.bidirectional_flow_supported,
-                )
+                .field("bidirectional_flow_supported", &self.bidirectional_flow_supported)
                 .field("global_flow_supported", &self.global_flow_supported)
                 .field("min_width", &self.min_width)
                 .field("min_height", &self.min_height)
                 .field("max_width", &self.max_width)
                 .field("max_height", &self.max_height)
-                .field(
-                    "max_num_regions_of_interest",
-                    &self.max_num_regions_of_interest,
-                )
+                .field("max_num_regions_of_interest", &self.max_num_regions_of_interest)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceOpticalFlowPropertiesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_OPTICAL_FLOW_PROPERTIES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_OPTICAL_FLOW_PROPERTIES_NV;
     }
 
     unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceOpticalFlowPropertiesNV<'_> {}
@@ -151,19 +140,13 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceOpticalFlowPropertiesNV<'a> {
         #[inline]
-        pub fn supported_output_grid_sizes(
-            mut self,
-            supported_output_grid_sizes: OpticalFlowGridSizeFlagsNV,
-        ) -> Self {
+        pub fn supported_output_grid_sizes(mut self, supported_output_grid_sizes: OpticalFlowGridSizeFlagsNV) -> Self {
             self.supported_output_grid_sizes = supported_output_grid_sizes;
             self
         }
 
         #[inline]
-        pub fn supported_hint_grid_sizes(
-            mut self,
-            supported_hint_grid_sizes: OpticalFlowGridSizeFlagsNV,
-        ) -> Self {
+        pub fn supported_hint_grid_sizes(mut self, supported_hint_grid_sizes: OpticalFlowGridSizeFlagsNV) -> Self {
             self.supported_hint_grid_sizes = supported_hint_grid_sizes;
             self
         }
@@ -294,8 +277,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for OpticalFlowImageFormatPropertiesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::OPTICAL_FLOW_IMAGE_FORMAT_PROPERTIES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::OPTICAL_FLOW_IMAGE_FORMAT_PROPERTIES_NV;
     }
 
     impl Default for OpticalFlowImageFormatPropertiesNV<'_> {
@@ -422,10 +404,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn performance_level(
-            mut self,
-            performance_level: OpticalFlowPerformanceLevelNV,
-        ) -> Self {
+        pub fn performance_level(mut self, performance_level: OpticalFlowPerformanceLevelNV) -> Self {
             self.performance_level = performance_level;
             self
         }
@@ -464,14 +443,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for OpticalFlowSessionCreatePrivateDataInfoNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::OPTICAL_FLOW_SESSION_CREATE_PRIVATE_DATA_INFO_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::OPTICAL_FLOW_SESSION_CREATE_PRIVATE_DATA_INFO_NV;
     }
 
-    unsafe impl Extends<OpticalFlowSessionCreateInfoNV<'_>>
-        for OpticalFlowSessionCreatePrivateDataInfoNV<'_>
-    {
-    }
+    unsafe impl Extends<OpticalFlowSessionCreateInfoNV<'_>> for OpticalFlowSessionCreatePrivateDataInfoNV<'_> {}
 
     impl Default for OpticalFlowSessionCreatePrivateDataInfoNV<'_> {
         fn default() -> Self {
@@ -654,11 +629,7 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct OpticalFlowGridSizeFlagsNV(Flags);
-    vk_bitflags_wrapped!(
-        OpticalFlowGridSizeFlagsNV,
-        Flags,
-        OpticalFlowGridSizeFlagBitsNV
-    );
+    vk_bitflags_wrapped!(OpticalFlowGridSizeFlagsNV, Flags, OpticalFlowGridSizeFlagBitsNV);
 
     impl OpticalFlowGridSizeFlagsNV {
         pub const UNKNOWN: Self = Self(0);
@@ -722,10 +693,7 @@ pub(super) mod defs {
                 (OpticalFlowUsageFlagBitsNV::OUTPUT_NV.0, "OUTPUT_NV"),
                 (OpticalFlowUsageFlagBitsNV::HINT_NV.0, "HINT_NV"),
                 (OpticalFlowUsageFlagBitsNV::COST_NV.0, "COST_NV"),
-                (
-                    OpticalFlowUsageFlagBitsNV::GLOBAL_FLOW_NV.0,
-                    "GLOBAL_FLOW_NV",
-                ),
+                (OpticalFlowUsageFlagBitsNV::GLOBAL_FLOW_NV.0, "GLOBAL_FLOW_NV"),
             ];
             debug_flags(f, KNOWN, self.0)
         }
@@ -775,14 +743,8 @@ pub(super) mod defs {
     impl fmt::Debug for OpticalFlowSessionCreateFlagsNV {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
-                (
-                    OpticalFlowSessionCreateFlagBitsNV::ENABLE_HINT_NV.0,
-                    "ENABLE_HINT_NV",
-                ),
-                (
-                    OpticalFlowSessionCreateFlagBitsNV::ENABLE_COST_NV.0,
-                    "ENABLE_COST_NV",
-                ),
+                (OpticalFlowSessionCreateFlagBitsNV::ENABLE_HINT_NV.0, "ENABLE_HINT_NV"),
+                (OpticalFlowSessionCreateFlagBitsNV::ENABLE_COST_NV.0, "ENABLE_COST_NV"),
                 (
                     OpticalFlowSessionCreateFlagBitsNV::ENABLE_GLOBAL_FLOW_NV.0,
                     "ENABLE_GLOBAL_FLOW_NV",
@@ -835,11 +797,7 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct OpticalFlowExecuteFlagsNV(Flags);
-    vk_bitflags_wrapped!(
-        OpticalFlowExecuteFlagsNV,
-        Flags,
-        OpticalFlowExecuteFlagBitsNV
-    );
+    vk_bitflags_wrapped!(OpticalFlowExecuteFlagsNV, Flags, OpticalFlowExecuteFlagBitsNV);
 
     impl fmt::Debug for OpticalFlowExecuteFlagsNV {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -875,13 +833,12 @@ pub(super) mod defs {
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceOpticalFlowImageFormatsNV.html>
-    pub type PFN_vkGetPhysicalDeviceOpticalFlowImageFormatsNV =
-        unsafe extern "system" fn(
-            physical_device: PhysicalDevice,
-            p_optical_flow_image_format_info: *const OpticalFlowImageFormatInfoNV<'_>,
-            p_format_count: *mut u32,
-            p_image_format_properties: *mut OpticalFlowImageFormatPropertiesNV<'_>,
-        ) -> vk::Result;
+    pub type PFN_vkGetPhysicalDeviceOpticalFlowImageFormatsNV = unsafe extern "system" fn(
+        physical_device: PhysicalDevice,
+        p_optical_flow_image_format_info: *const OpticalFlowImageFormatInfoNV<'_>,
+        p_format_count: *mut u32,
+        p_image_format_properties: *mut OpticalFlowImageFormatPropertiesNV<'_>,
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCreateOpticalFlowSessionNV.html>
     pub type PFN_vkCreateOpticalFlowSessionNV = unsafe extern "system" fn(
         device: Device,
@@ -918,13 +875,11 @@ pub(super) mod ffi {
 
     pub type VkOpticalFlowSessionNV = OpticalFlowSessionNV;
     pub type VkPhysicalDeviceOpticalFlowFeaturesNV = PhysicalDeviceOpticalFlowFeaturesNV<'static>;
-    pub type VkPhysicalDeviceOpticalFlowPropertiesNV =
-        PhysicalDeviceOpticalFlowPropertiesNV<'static>;
+    pub type VkPhysicalDeviceOpticalFlowPropertiesNV = PhysicalDeviceOpticalFlowPropertiesNV<'static>;
     pub type VkOpticalFlowImageFormatInfoNV = OpticalFlowImageFormatInfoNV<'static>;
     pub type VkOpticalFlowImageFormatPropertiesNV = OpticalFlowImageFormatPropertiesNV<'static>;
     pub type VkOpticalFlowSessionCreateInfoNV = OpticalFlowSessionCreateInfoNV<'static>;
-    pub type VkOpticalFlowSessionCreatePrivateDataInfoNV =
-        OpticalFlowSessionCreatePrivateDataInfoNV<'static>;
+    pub type VkOpticalFlowSessionCreatePrivateDataInfoNV = OpticalFlowSessionCreatePrivateDataInfoNV<'static>;
     pub type VkOpticalFlowExecuteInfoNV = OpticalFlowExecuteInfoNV<'static>;
     pub type VkOpticalFlowPerformanceLevelNV = OpticalFlowPerformanceLevelNV;
     pub type VkOpticalFlowSessionBindingPointNV = OpticalFlowSessionBindingPointNV;
@@ -981,8 +936,7 @@ pub(super) mod ffi {
 }
 
 pub struct InstanceFn {
-    get_physical_device_optical_flow_image_formats:
-        PFN_vkGetPhysicalDeviceOpticalFlowImageFormatsNV,
+    get_physical_device_optical_flow_image_formats: PFN_vkGetPhysicalDeviceOpticalFlowImageFormatsNV,
 }
 
 impl LoadInstanceFn for InstanceFn {
@@ -992,8 +946,7 @@ impl LoadInstanceFn for InstanceFn {
         unsafe {
             Ok(Self {
                 get_physical_device_optical_flow_image_formats: transmute(
-                    load(c"vkGetPhysicalDeviceOpticalFlowImageFormatsNV")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceOpticalFlowImageFormatsNV").ok_or(MissingEntryPointError)?,
                 ),
             })
         }
@@ -1058,9 +1011,7 @@ impl LoadDeviceFn for DeviceFn {
                 bind_optical_flow_session_image: transmute(
                     load(c"vkBindOpticalFlowSessionImageNV").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_optical_flow_execute: transmute(
-                    load(c"vkCmdOpticalFlowExecuteNV").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_optical_flow_execute: transmute(load(c"vkCmdOpticalFlowExecuteNV").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -1077,12 +1028,8 @@ impl DeviceFn {
     ) -> crate::Result<OpticalFlowSessionNV> {
         unsafe {
             let mut session = core::mem::MaybeUninit::uninit();
-            let result = (self.create_optical_flow_session)(
-                device,
-                create_info,
-                allocator.to_raw_ptr(),
-                session.as_mut_ptr(),
-            );
+            let result =
+                (self.create_optical_flow_session)(device, create_info, allocator.to_raw_ptr(), session.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(session.assume_init()),
@@ -1113,13 +1060,7 @@ impl DeviceFn {
         layout: ImageLayout,
     ) -> crate::Result<()> {
         unsafe {
-            let result = (self.bind_optical_flow_session_image)(
-                device,
-                session,
-                binding_point,
-                view,
-                layout,
-            );
+            let result = (self.bind_optical_flow_session_image)(device, session, binding_point, view, layout);
 
             match result {
                 VkResult::SUCCESS => Ok(()),

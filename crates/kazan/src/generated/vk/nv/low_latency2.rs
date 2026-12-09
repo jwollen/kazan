@@ -269,23 +269,14 @@ pub(super) mod defs {
                 .field("input_sample_time_us", &self.input_sample_time_us)
                 .field("sim_start_time_us", &self.sim_start_time_us)
                 .field("sim_end_time_us", &self.sim_end_time_us)
-                .field(
-                    "render_submit_start_time_us",
-                    &self.render_submit_start_time_us,
-                )
+                .field("render_submit_start_time_us", &self.render_submit_start_time_us)
                 .field("render_submit_end_time_us", &self.render_submit_end_time_us)
                 .field("present_start_time_us", &self.present_start_time_us)
                 .field("present_end_time_us", &self.present_end_time_us)
                 .field("driver_start_time_us", &self.driver_start_time_us)
                 .field("driver_end_time_us", &self.driver_end_time_us)
-                .field(
-                    "os_render_queue_start_time_us",
-                    &self.os_render_queue_start_time_us,
-                )
-                .field(
-                    "os_render_queue_end_time_us",
-                    &self.os_render_queue_end_time_us,
-                )
+                .field("os_render_queue_start_time_us", &self.os_render_queue_start_time_us)
+                .field("os_render_queue_end_time_us", &self.os_render_queue_end_time_us)
                 .field("gpu_render_start_time_us", &self.gpu_render_start_time_us)
                 .field("gpu_render_end_time_us", &self.gpu_render_end_time_us)
                 .finish()
@@ -637,9 +628,7 @@ pub(super) mod defs {
                 Self::PRESENT_END_NV => Some("PRESENT_END_NV"),
                 Self::INPUT_SAMPLE_NV => Some("INPUT_SAMPLE_NV"),
                 Self::TRIGGER_FLASH_NV => Some("TRIGGER_FLASH_NV"),
-                Self::OUT_OF_BAND_RENDERSUBMIT_START_NV => {
-                    Some("OUT_OF_BAND_RENDERSUBMIT_START_NV")
-                }
+                Self::OUT_OF_BAND_RENDERSUBMIT_START_NV => Some("OUT_OF_BAND_RENDERSUBMIT_START_NV"),
                 Self::OUT_OF_BAND_RENDERSUBMIT_END_NV => Some("OUT_OF_BAND_RENDERSUBMIT_END_NV"),
                 Self::OUT_OF_BAND_PRESENT_START_NV => Some("OUT_OF_BAND_PRESENT_START_NV"),
                 Self::OUT_OF_BAND_PRESENT_END_NV => Some("OUT_OF_BAND_PRESENT_END_NV"),
@@ -712,10 +701,8 @@ pub(super) mod defs {
         p_latency_marker_info: *mut GetLatencyMarkerInfoNV<'_>,
     );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkQueueNotifyOutOfBandNV.html>
-    pub type PFN_vkQueueNotifyOutOfBandNV = unsafe extern "system" fn(
-        queue: Queue,
-        p_queue_type_info: *const OutOfBandQueueTypeInfoNV<'_>,
-    );
+    pub type PFN_vkQueueNotifyOutOfBandNV =
+        unsafe extern "system" fn(queue: Queue, p_queue_type_info: *const OutOfBandQueueTypeInfoNV<'_>);
 }
 
 #[cfg(feature = "ffi")]
@@ -804,19 +791,11 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                set_latency_sleep_mode: transmute(
-                    load(c"vkSetLatencySleepModeNV").ok_or(MissingEntryPointError)?,
-                ),
+                set_latency_sleep_mode: transmute(load(c"vkSetLatencySleepModeNV").ok_or(MissingEntryPointError)?),
                 latency_sleep: transmute(load(c"vkLatencySleepNV").ok_or(MissingEntryPointError)?),
-                set_latency_marker: transmute(
-                    load(c"vkSetLatencyMarkerNV").ok_or(MissingEntryPointError)?,
-                ),
-                get_latency_timings: transmute(
-                    load(c"vkGetLatencyTimingsNV").ok_or(MissingEntryPointError)?,
-                ),
-                queue_notify_out_of_band: transmute(
-                    load(c"vkQueueNotifyOutOfBandNV").ok_or(MissingEntryPointError)?,
-                ),
+                set_latency_marker: transmute(load(c"vkSetLatencyMarkerNV").ok_or(MissingEntryPointError)?),
+                get_latency_timings: transmute(load(c"vkGetLatencyTimingsNV").ok_or(MissingEntryPointError)?),
+                queue_notify_out_of_band: transmute(load(c"vkQueueNotifyOutOfBandNV").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -883,11 +862,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkQueueNotifyOutOfBandNV.html>
     #[inline]
-    pub unsafe fn queue_notify_out_of_band(
-        &self,
-        queue: Queue,
-        queue_type_info: &OutOfBandQueueTypeInfoNV<'_>,
-    ) {
+    pub unsafe fn queue_notify_out_of_band(&self, queue: Queue, queue_type_info: &OutOfBandQueueTypeInfoNV<'_>) {
         unsafe { (self.queue_notify_out_of_band)(queue, queue_type_info) }
     }
 }

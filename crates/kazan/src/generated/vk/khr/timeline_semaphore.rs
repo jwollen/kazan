@@ -18,11 +18,9 @@ pub(super) mod defs {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkSemaphoreTypeKHR.html>
     pub type SemaphoreTypeKHR = SemaphoreType;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceTimelineSemaphoreFeaturesKHR.html>
-    pub type PhysicalDeviceTimelineSemaphoreFeaturesKHR<'a> =
-        PhysicalDeviceTimelineSemaphoreFeatures<'a>;
+    pub type PhysicalDeviceTimelineSemaphoreFeaturesKHR<'a> = PhysicalDeviceTimelineSemaphoreFeatures<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceTimelineSemaphorePropertiesKHR.html>
-    pub type PhysicalDeviceTimelineSemaphorePropertiesKHR<'a> =
-        PhysicalDeviceTimelineSemaphoreProperties<'a>;
+    pub type PhysicalDeviceTimelineSemaphorePropertiesKHR<'a> = PhysicalDeviceTimelineSemaphoreProperties<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkSemaphoreTypeCreateInfoKHR.html>
     pub type SemaphoreTypeCreateInfoKHR<'a> = SemaphoreTypeCreateInfo<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkTimelineSemaphoreSubmitInfoKHR.html>
@@ -44,10 +42,8 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkSemaphoreTypeKHR = SemaphoreTypeKHR;
-    pub type VkPhysicalDeviceTimelineSemaphoreFeaturesKHR =
-        PhysicalDeviceTimelineSemaphoreFeaturesKHR<'static>;
-    pub type VkPhysicalDeviceTimelineSemaphorePropertiesKHR =
-        PhysicalDeviceTimelineSemaphorePropertiesKHR<'static>;
+    pub type VkPhysicalDeviceTimelineSemaphoreFeaturesKHR = PhysicalDeviceTimelineSemaphoreFeaturesKHR<'static>;
+    pub type VkPhysicalDeviceTimelineSemaphorePropertiesKHR = PhysicalDeviceTimelineSemaphorePropertiesKHR<'static>;
     pub type VkSemaphoreTypeCreateInfoKHR = SemaphoreTypeCreateInfoKHR<'static>;
     pub type VkTimelineSemaphoreSubmitInfoKHR = TimelineSemaphoreSubmitInfoKHR<'static>;
     pub type VkSemaphoreWaitInfoKHR = SemaphoreWaitInfoKHR<'static>;
@@ -70,12 +66,8 @@ impl LoadDeviceFn for DeviceFn {
                 get_semaphore_counter_value: transmute(
                     load(c"vkGetSemaphoreCounterValueKHR").ok_or(MissingEntryPointError)?,
                 ),
-                wait_semaphores: transmute(
-                    load(c"vkWaitSemaphoresKHR").ok_or(MissingEntryPointError)?,
-                ),
-                signal_semaphore: transmute(
-                    load(c"vkSignalSemaphoreKHR").ok_or(MissingEntryPointError)?,
-                ),
+                wait_semaphores: transmute(load(c"vkWaitSemaphoresKHR").ok_or(MissingEntryPointError)?),
+                signal_semaphore: transmute(load(c"vkSignalSemaphoreKHR").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -84,11 +76,7 @@ impl LoadDeviceFn for DeviceFn {
 impl DeviceFn {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetSemaphoreCounterValueKHR.html>
     #[inline]
-    pub unsafe fn get_semaphore_counter_value(
-        &self,
-        device: Device,
-        semaphore: Semaphore,
-    ) -> crate::Result<u64> {
+    pub unsafe fn get_semaphore_counter_value(&self, device: Device, semaphore: Semaphore) -> crate::Result<u64> {
         unsafe {
             let mut value = core::mem::MaybeUninit::uninit();
             let result = (self.get_semaphore_counter_value)(device, semaphore, value.as_mut_ptr());
@@ -120,11 +108,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkSignalSemaphoreKHR.html>
     #[inline]
-    pub unsafe fn signal_semaphore(
-        &self,
-        device: Device,
-        signal_info: &SemaphoreSignalInfo<'_>,
-    ) -> crate::Result<()> {
+    pub unsafe fn signal_semaphore(&self, device: Device, signal_info: &SemaphoreSignalInfo<'_>) -> crate::Result<()> {
         unsafe {
             let result = (self.signal_semaphore)(device, signal_info);
 

@@ -50,21 +50,13 @@ pub(super) mod defs {
         }
     }
 
-    unsafe impl<'a> TaggedStructure<'a>
-        for PhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT<'a>
-    {
+    unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT<'a> {
         const STRUCTURE_TYPE: StructureType =
             StructureType::PHYSICAL_DEVICE_RASTERIZATION_ORDER_ATTACHMENT_ACCESS_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT<'_> {
         fn default() -> Self {
@@ -85,8 +77,7 @@ pub(super) mod defs {
             mut self,
             rasterization_order_color_attachment_access: bool,
         ) -> Self {
-            self.rasterization_order_color_attachment_access =
-                rasterization_order_color_attachment_access.into();
+            self.rasterization_order_color_attachment_access = rasterization_order_color_attachment_access.into();
             self
         }
 
@@ -95,8 +86,7 @@ pub(super) mod defs {
             mut self,
             rasterization_order_depth_attachment_access: bool,
         ) -> Self {
-            self.rasterization_order_depth_attachment_access =
-                rasterization_order_depth_attachment_access.into();
+            self.rasterization_order_depth_attachment_access = rasterization_order_depth_attachment_access.into();
             self
         }
 
@@ -105,8 +95,7 @@ pub(super) mod defs {
             mut self,
             rasterization_order_stencil_attachment_access: bool,
         ) -> Self {
-            self.rasterization_order_stencil_attachment_access =
-                rasterization_order_stencil_attachment_access.into();
+            self.rasterization_order_stencil_attachment_access = rasterization_order_stencil_attachment_access.into();
             self
         }
     }
@@ -121,9 +110,7 @@ pub(super) mod ffi {
         PhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT<'static>;
     impl PhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

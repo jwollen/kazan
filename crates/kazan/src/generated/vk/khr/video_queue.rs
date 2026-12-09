@@ -67,10 +67,7 @@ pub(super) mod defs {
 
     impl<'a> QueueFamilyVideoPropertiesKHR<'a> {
         #[inline]
-        pub fn video_codec_operations(
-            mut self,
-            video_codec_operations: VideoCodecOperationFlagsKHR,
-        ) -> Self {
+        pub fn video_codec_operations(mut self, video_codec_operations: VideoCodecOperationFlagsKHR) -> Self {
             self.video_codec_operations = video_codec_operations;
             self
         }
@@ -93,17 +90,13 @@ pub(super) mod defs {
             f.debug_struct("QueueFamilyQueryResultStatusPropertiesKHR")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "query_result_status_support",
-                    &self.query_result_status_support,
-                )
+                .field("query_result_status_support", &self.query_result_status_support)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for QueueFamilyQueryResultStatusPropertiesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::QUEUE_FAMILY_QUERY_RESULT_STATUS_PROPERTIES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::QUEUE_FAMILY_QUERY_RESULT_STATUS_PROPERTIES_KHR;
     }
 
     unsafe impl Extends<QueueFamilyProperties2<'_>> for QueueFamilyQueryResultStatusPropertiesKHR<'_> {}
@@ -366,19 +359,13 @@ pub(super) mod defs {
 
     impl<'a> VideoProfileInfoKHR<'a> {
         #[inline]
-        pub fn video_codec_operation(
-            mut self,
-            video_codec_operation: VideoCodecOperationFlagBitsKHR,
-        ) -> Self {
+        pub fn video_codec_operation(mut self, video_codec_operation: VideoCodecOperationFlagBitsKHR) -> Self {
             self.video_codec_operation = video_codec_operation;
             self
         }
 
         #[inline]
-        pub fn chroma_subsampling(
-            mut self,
-            chroma_subsampling: VideoChromaSubsamplingFlagsKHR,
-        ) -> Self {
+        pub fn chroma_subsampling(mut self, chroma_subsampling: VideoChromaSubsamplingFlagsKHR) -> Self {
             self.chroma_subsampling = chroma_subsampling;
             self
         }
@@ -390,10 +377,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn chroma_bit_depth(
-            mut self,
-            chroma_bit_depth: VideoComponentBitDepthFlagsKHR,
-        ) -> Self {
+        pub fn chroma_bit_depth(mut self, chroma_bit_depth: VideoComponentBitDepthFlagsKHR) -> Self {
             self.chroma_bit_depth = chroma_bit_depth;
             self
         }
@@ -433,17 +417,11 @@ pub(super) mod defs {
                     "min_bitstream_buffer_size_alignment",
                     &self.min_bitstream_buffer_size_alignment,
                 )
-                .field(
-                    "picture_access_granularity",
-                    &self.picture_access_granularity,
-                )
+                .field("picture_access_granularity", &self.picture_access_granularity)
                 .field("min_coded_extent", &self.min_coded_extent)
                 .field("max_coded_extent", &self.max_coded_extent)
                 .field("max_dpb_slots", &self.max_dpb_slots)
-                .field(
-                    "max_active_reference_pictures",
-                    &self.max_active_reference_pictures,
-                )
+                .field("max_active_reference_pictures", &self.max_active_reference_pictures)
                 .field("std_header_version", &self.std_header_version)
                 .finish()
         }
@@ -489,10 +467,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn min_bitstream_buffer_size_alignment(
-            mut self,
-            min_bitstream_buffer_size_alignment: DeviceSize,
-        ) -> Self {
+        pub fn min_bitstream_buffer_size_alignment(mut self, min_bitstream_buffer_size_alignment: DeviceSize) -> Self {
             self.min_bitstream_buffer_size_alignment = min_bitstream_buffer_size_alignment;
             self
         }
@@ -780,10 +755,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn picture_resource(
-            mut self,
-            picture_resource: &'a VideoPictureResourceInfoKHR<'a>,
-        ) -> Self {
+        pub fn picture_resource(mut self, picture_resource: &'a VideoPictureResourceInfoKHR<'a>) -> Self {
             self.p_picture_resource = picture_resource;
             self
         }
@@ -821,10 +793,7 @@ pub(super) mod defs {
                 .field("max_coded_extent", &self.max_coded_extent)
                 .field("reference_picture_format", &self.reference_picture_format)
                 .field("max_dpb_slots", &self.max_dpb_slots)
-                .field(
-                    "max_active_reference_pictures",
-                    &self.max_active_reference_pictures,
-                )
+                .field("max_active_reference_pictures", &self.max_active_reference_pictures)
                 .field("p_std_header_version", &self.p_std_header_version)
                 .finish()
         }
@@ -939,8 +908,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoSessionParametersCreateInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_SESSION_PARAMETERS_CREATE_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_SESSION_PARAMETERS_CREATE_INFO_KHR;
     }
 
     impl Default for VideoSessionParametersCreateInfoKHR<'_> {
@@ -1002,8 +970,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoSessionParametersUpdateInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_SESSION_PARAMETERS_UPDATE_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_SESSION_PARAMETERS_UPDATE_INFO_KHR;
     }
 
     impl Default for VideoSessionParametersUpdateInfoKHR<'_> {
@@ -1088,19 +1055,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn video_session_parameters(
-            mut self,
-            video_session_parameters: VideoSessionParametersKHR,
-        ) -> Self {
+        pub fn video_session_parameters(mut self, video_session_parameters: VideoSessionParametersKHR) -> Self {
             self.video_session_parameters = video_session_parameters;
             self
         }
 
         #[inline]
-        pub fn reference_slots(
-            mut self,
-            reference_slots: &'a [VideoReferenceSlotInfoKHR<'_>],
-        ) -> Self {
+        pub fn reference_slots(mut self, reference_slots: &'a [VideoReferenceSlotInfoKHR<'_>]) -> Self {
             self.reference_slot_count = reference_slots.len().try_into().unwrap();
             self.p_reference_slots = reference_slots.as_ptr() as _;
             self
@@ -1226,9 +1187,7 @@ pub(super) mod defs {
                 Self::ERROR_KHR => Some("ERROR_KHR"),
                 Self::NOT_READY_KHR => Some("NOT_READY_KHR"),
                 Self::COMPLETE_KHR => Some("COMPLETE_KHR"),
-                Self::INSUFFICIENT_BITSTREAM_BUFFER_RANGE_KHR => {
-                    Some("INSUFFICIENT_BITSTREAM_BUFFER_RANGE_KHR")
-                }
+                Self::INSUFFICIENT_BITSTREAM_BUFFER_RANGE_KHR => Some("INSUFFICIENT_BITSTREAM_BUFFER_RANGE_KHR"),
                 _ => None,
             };
             if let Some(name) = name {
@@ -1243,11 +1202,7 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct VideoCodecOperationFlagsKHR(Flags);
-    vk_bitflags_wrapped!(
-        VideoCodecOperationFlagsKHR,
-        Flags,
-        VideoCodecOperationFlagBitsKHR
-    );
+    vk_bitflags_wrapped!(VideoCodecOperationFlagsKHR, Flags, VideoCodecOperationFlagBitsKHR);
 
     impl VideoCodecOperationFlagsKHR {
         pub const NONE: Self = Self(0);
@@ -1256,34 +1211,13 @@ pub(super) mod defs {
     impl fmt::Debug for VideoCodecOperationFlagsKHR {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
-                (
-                    VideoCodecOperationFlagBitsKHR::DECODE_AV1_KHR.0,
-                    "DECODE_AV1_KHR",
-                ),
-                (
-                    VideoCodecOperationFlagBitsKHR::DECODE_H264_KHR.0,
-                    "DECODE_H264_KHR",
-                ),
-                (
-                    VideoCodecOperationFlagBitsKHR::DECODE_H265_KHR.0,
-                    "DECODE_H265_KHR",
-                ),
-                (
-                    VideoCodecOperationFlagBitsKHR::DECODE_VP9_KHR.0,
-                    "DECODE_VP9_KHR",
-                ),
-                (
-                    VideoCodecOperationFlagBitsKHR::ENCODE_AV1_KHR.0,
-                    "ENCODE_AV1_KHR",
-                ),
-                (
-                    VideoCodecOperationFlagBitsKHR::ENCODE_H264_KHR.0,
-                    "ENCODE_H264_KHR",
-                ),
-                (
-                    VideoCodecOperationFlagBitsKHR::ENCODE_H265_KHR.0,
-                    "ENCODE_H265_KHR",
-                ),
+                (VideoCodecOperationFlagBitsKHR::DECODE_AV1_KHR.0, "DECODE_AV1_KHR"),
+                (VideoCodecOperationFlagBitsKHR::DECODE_H264_KHR.0, "DECODE_H264_KHR"),
+                (VideoCodecOperationFlagBitsKHR::DECODE_H265_KHR.0, "DECODE_H265_KHR"),
+                (VideoCodecOperationFlagBitsKHR::DECODE_VP9_KHR.0, "DECODE_VP9_KHR"),
+                (VideoCodecOperationFlagBitsKHR::ENCODE_AV1_KHR.0, "ENCODE_AV1_KHR"),
+                (VideoCodecOperationFlagBitsKHR::ENCODE_H264_KHR.0, "ENCODE_H264_KHR"),
+                (VideoCodecOperationFlagBitsKHR::ENCODE_H265_KHR.0, "ENCODE_H265_KHR"),
             ];
             debug_flags(f, KNOWN, self.0)
         }
@@ -1388,11 +1322,7 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct VideoSessionCreateFlagsKHR(Flags);
-    vk_bitflags_wrapped!(
-        VideoSessionCreateFlagsKHR,
-        Flags,
-        VideoSessionCreateFlagBitsKHR
-    );
+    vk_bitflags_wrapped!(VideoSessionCreateFlagsKHR, Flags, VideoSessionCreateFlagBitsKHR);
 
     impl fmt::Debug for VideoSessionCreateFlagsKHR {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -1451,13 +1381,9 @@ pub(super) mod defs {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             let name = match *self {
                 Self::PROTECTED_CONTENT_KHR => Some("PROTECTED_CONTENT_KHR"),
-                Self::ALLOW_ENCODE_QUANTIZATION_DELTA_MAP_KHR => {
-                    Some("ALLOW_ENCODE_QUANTIZATION_DELTA_MAP_KHR")
-                }
+                Self::ALLOW_ENCODE_QUANTIZATION_DELTA_MAP_KHR => Some("ALLOW_ENCODE_QUANTIZATION_DELTA_MAP_KHR"),
                 Self::ALLOW_ENCODE_EMPHASIS_MAP_KHR => Some("ALLOW_ENCODE_EMPHASIS_MAP_KHR"),
-                Self::ALLOW_ENCODE_PARAMETER_OPTIMIZATIONS_KHR => {
-                    Some("ALLOW_ENCODE_PARAMETER_OPTIMIZATIONS_KHR")
-                }
+                Self::ALLOW_ENCODE_PARAMETER_OPTIMIZATIONS_KHR => Some("ALLOW_ENCODE_PARAMETER_OPTIMIZATIONS_KHR"),
                 Self::INLINE_QUERIES_KHR => Some("INLINE_QUERIES_KHR"),
                 Self::INLINE_SESSION_PARAMETERS_KHR => Some("INLINE_SESSION_PARAMETERS_KHR"),
                 _ => None,
@@ -1542,11 +1468,7 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct VideoCodingControlFlagsKHR(Flags);
-    vk_bitflags_wrapped!(
-        VideoCodingControlFlagsKHR,
-        Flags,
-        VideoCodingControlFlagBitsKHR
-    );
+    vk_bitflags_wrapped!(VideoCodingControlFlagsKHR, Flags, VideoCodingControlFlagBitsKHR);
 
     impl fmt::Debug for VideoCodingControlFlagsKHR {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -1597,11 +1519,7 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct VideoChromaSubsamplingFlagsKHR(Flags);
-    vk_bitflags_wrapped!(
-        VideoChromaSubsamplingFlagsKHR,
-        Flags,
-        VideoChromaSubsamplingFlagBitsKHR
-    );
+    vk_bitflags_wrapped!(VideoChromaSubsamplingFlagsKHR, Flags, VideoChromaSubsamplingFlagBitsKHR);
 
     impl VideoChromaSubsamplingFlagsKHR {
         pub const INVALID: Self = Self(0);
@@ -1610,10 +1528,7 @@ pub(super) mod defs {
     impl fmt::Debug for VideoChromaSubsamplingFlagsKHR {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
-                (
-                    VideoChromaSubsamplingFlagBitsKHR::MONOCHROME_KHR.0,
-                    "MONOCHROME_KHR",
-                ),
+                (VideoChromaSubsamplingFlagBitsKHR::MONOCHROME_KHR.0, "MONOCHROME_KHR"),
                 (VideoChromaSubsamplingFlagBitsKHR::_420_KHR.0, "_420_KHR"),
                 (VideoChromaSubsamplingFlagBitsKHR::_422_KHR.0, "_422_KHR"),
                 (VideoChromaSubsamplingFlagBitsKHR::_444_KHR.0, "_444_KHR"),
@@ -1655,11 +1570,7 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct VideoComponentBitDepthFlagsKHR(Flags);
-    vk_bitflags_wrapped!(
-        VideoComponentBitDepthFlagsKHR,
-        Flags,
-        VideoComponentBitDepthFlagBitsKHR
-    );
+    vk_bitflags_wrapped!(VideoComponentBitDepthFlagsKHR, Flags, VideoComponentBitDepthFlagBitsKHR);
 
     impl VideoComponentBitDepthFlagsKHR {
         pub const INVALID: Self = Self(0);
@@ -1708,16 +1619,14 @@ pub(super) mod defs {
         physical_device: PhysicalDevice,
         p_video_profile: *const VideoProfileInfoKHR<'_>,
         p_capabilities: *mut VideoCapabilitiesKHR<'_>,
-    )
-        -> vk::Result;
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceVideoFormatPropertiesKHR.html>
-    pub type PFN_vkGetPhysicalDeviceVideoFormatPropertiesKHR =
-        unsafe extern "system" fn(
-            physical_device: PhysicalDevice,
-            p_video_format_info: *const PhysicalDeviceVideoFormatInfoKHR<'_>,
-            p_video_format_property_count: *mut u32,
-            p_video_format_properties: *mut VideoFormatPropertiesKHR<'_>,
-        ) -> vk::Result;
+    pub type PFN_vkGetPhysicalDeviceVideoFormatPropertiesKHR = unsafe extern "system" fn(
+        physical_device: PhysicalDevice,
+        p_video_format_info: *const PhysicalDeviceVideoFormatInfoKHR<'_>,
+        p_video_format_property_count: *mut u32,
+        p_video_format_properties: *mut VideoFormatPropertiesKHR<'_>,
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCreateVideoSessionKHR.html>
     pub type PFN_vkCreateVideoSessionKHR = unsafe extern "system" fn(
         device: Device,
@@ -1756,8 +1665,7 @@ pub(super) mod defs {
         video_session: VideoSessionKHR,
         p_memory_requirements_count: *mut u32,
         p_memory_requirements: *mut VideoSessionMemoryRequirementsKHR<'_>,
-    )
-        -> vk::Result;
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkBindVideoSessionMemoryKHR.html>
     pub type PFN_vkBindVideoSessionMemoryKHR = unsafe extern "system" fn(
         device: Device,
@@ -1766,20 +1674,16 @@ pub(super) mod defs {
         p_bind_session_memory_infos: *const BindVideoSessionMemoryInfoKHR<'_>,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdBeginVideoCodingKHR.html>
-    pub type PFN_vkCmdBeginVideoCodingKHR = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_begin_info: *const VideoBeginCodingInfoKHR<'_>,
-    );
+    pub type PFN_vkCmdBeginVideoCodingKHR =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_begin_info: *const VideoBeginCodingInfoKHR<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdControlVideoCodingKHR.html>
     pub type PFN_vkCmdControlVideoCodingKHR = unsafe extern "system" fn(
         command_buffer: CommandBuffer,
         p_coding_control_info: *const VideoCodingControlInfoKHR<'_>,
     );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdEndVideoCodingKHR.html>
-    pub type PFN_vkCmdEndVideoCodingKHR = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_end_coding_info: *const VideoEndCodingInfoKHR<'_>,
-    );
+    pub type PFN_vkCmdEndVideoCodingKHR =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_end_coding_info: *const VideoEndCodingInfoKHR<'_>);
 }
 
 #[cfg(feature = "ffi")]
@@ -1790,8 +1694,7 @@ pub(super) mod ffi {
     pub type VkVideoSessionKHR = VideoSessionKHR;
     pub type VkVideoSessionParametersKHR = VideoSessionParametersKHR;
     pub type VkQueueFamilyVideoPropertiesKHR = QueueFamilyVideoPropertiesKHR<'static>;
-    pub type VkQueueFamilyQueryResultStatusPropertiesKHR =
-        QueueFamilyQueryResultStatusPropertiesKHR<'static>;
+    pub type VkQueueFamilyQueryResultStatusPropertiesKHR = QueueFamilyQueryResultStatusPropertiesKHR<'static>;
     pub type VkVideoProfileListInfoKHR = VideoProfileListInfoKHR<'static>;
     pub type VkPhysicalDeviceVideoFormatInfoKHR = PhysicalDeviceVideoFormatInfoKHR<'static>;
     pub type VkVideoFormatPropertiesKHR = VideoFormatPropertiesKHR<'static>;
@@ -1940,12 +1843,10 @@ impl LoadInstanceFn for InstanceFn {
         unsafe {
             Ok(Self {
                 get_physical_device_video_capabilities: transmute(
-                    load(c"vkGetPhysicalDeviceVideoCapabilitiesKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceVideoCapabilitiesKHR").ok_or(MissingEntryPointError)?,
                 ),
                 get_physical_device_video_format_properties: transmute(
-                    load(c"vkGetPhysicalDeviceVideoFormatPropertiesKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceVideoFormatPropertiesKHR").ok_or(MissingEntryPointError)?,
                 ),
             })
         }
@@ -1962,11 +1863,7 @@ impl InstanceFn {
         capabilities: &mut VideoCapabilitiesKHR<'_>,
     ) -> crate::Result<()> {
         unsafe {
-            let result = (self.get_physical_device_video_capabilities)(
-                physical_device,
-                video_profile,
-                capabilities,
-            );
+            let result = (self.get_physical_device_video_capabilities)(physical_device, video_profile, capabilities);
 
             match result {
                 VkResult::SUCCESS => Ok(()),
@@ -2029,15 +1926,10 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                create_video_session: transmute(
-                    load(c"vkCreateVideoSessionKHR").ok_or(MissingEntryPointError)?,
-                ),
-                destroy_video_session: transmute(
-                    load(c"vkDestroyVideoSessionKHR").ok_or(MissingEntryPointError)?,
-                ),
+                create_video_session: transmute(load(c"vkCreateVideoSessionKHR").ok_or(MissingEntryPointError)?),
+                destroy_video_session: transmute(load(c"vkDestroyVideoSessionKHR").ok_or(MissingEntryPointError)?),
                 get_video_session_memory_requirements: transmute(
-                    load(c"vkGetVideoSessionMemoryRequirementsKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetVideoSessionMemoryRequirementsKHR").ok_or(MissingEntryPointError)?,
                 ),
                 bind_video_session_memory: transmute(
                     load(c"vkBindVideoSessionMemoryKHR").ok_or(MissingEntryPointError)?,
@@ -2051,15 +1943,9 @@ impl LoadDeviceFn for DeviceFn {
                 destroy_video_session_parameters: transmute(
                     load(c"vkDestroyVideoSessionParametersKHR").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_begin_video_coding: transmute(
-                    load(c"vkCmdBeginVideoCodingKHR").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_end_video_coding: transmute(
-                    load(c"vkCmdEndVideoCodingKHR").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_control_video_coding: transmute(
-                    load(c"vkCmdControlVideoCodingKHR").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_begin_video_coding: transmute(load(c"vkCmdBeginVideoCodingKHR").ok_or(MissingEntryPointError)?),
+                cmd_end_video_coding: transmute(load(c"vkCmdEndVideoCodingKHR").ok_or(MissingEntryPointError)?),
+                cmd_control_video_coding: transmute(load(c"vkCmdControlVideoCodingKHR").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -2076,12 +1962,8 @@ impl DeviceFn {
     ) -> crate::Result<VideoSessionKHR> {
         unsafe {
             let mut video_session = core::mem::MaybeUninit::uninit();
-            let result = (self.create_video_session)(
-                device,
-                create_info,
-                allocator.to_raw_ptr(),
-                video_session.as_mut_ptr(),
-            );
+            let result =
+                (self.create_video_session)(device, create_info, allocator.to_raw_ptr(), video_session.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(video_session.assume_init()),
@@ -2191,11 +2073,7 @@ impl DeviceFn {
         update_info: &VideoSessionParametersUpdateInfoKHR<'_>,
     ) -> crate::Result<()> {
         unsafe {
-            let result = (self.update_video_session_parameters)(
-                device,
-                video_session_parameters,
-                update_info,
-            );
+            let result = (self.update_video_session_parameters)(device, video_session_parameters, update_info);
 
             match result {
                 VkResult::SUCCESS => Ok(()),
@@ -2212,13 +2090,7 @@ impl DeviceFn {
         video_session_parameters: VideoSessionParametersKHR,
         allocator: Option<&AllocationCallbacks<'_>>,
     ) {
-        unsafe {
-            (self.destroy_video_session_parameters)(
-                device,
-                video_session_parameters,
-                allocator.to_raw_ptr(),
-            )
-        }
+        unsafe { (self.destroy_video_session_parameters)(device, video_session_parameters, allocator.to_raw_ptr()) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdBeginVideoCodingKHR.html>

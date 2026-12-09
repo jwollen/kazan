@@ -98,12 +98,11 @@ pub(super) mod defs {
         p_surface: *mut SurfaceKHR,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceScreenPresentationSupportQNX.html>
-    pub type PFN_vkGetPhysicalDeviceScreenPresentationSupportQNX =
-        unsafe extern "system" fn(
-            physical_device: PhysicalDevice,
-            queue_family_index: u32,
-            window: *mut _screen_window,
-        ) -> Bool32;
+    pub type PFN_vkGetPhysicalDeviceScreenPresentationSupportQNX = unsafe extern "system" fn(
+        physical_device: PhysicalDevice,
+        queue_family_index: u32,
+        window: *mut _screen_window,
+    ) -> Bool32;
 }
 
 #[cfg(feature = "ffi")]
@@ -123,8 +122,7 @@ pub(super) mod ffi {
 
 pub struct InstanceFn {
     create_screen_surface: PFN_vkCreateScreenSurfaceQNX,
-    get_physical_device_screen_presentation_support:
-        PFN_vkGetPhysicalDeviceScreenPresentationSupportQNX,
+    get_physical_device_screen_presentation_support: PFN_vkGetPhysicalDeviceScreenPresentationSupportQNX,
 }
 
 impl LoadInstanceFn for InstanceFn {
@@ -133,12 +131,9 @@ impl LoadInstanceFn for InstanceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                create_screen_surface: transmute(
-                    load(c"vkCreateScreenSurfaceQNX").ok_or(MissingEntryPointError)?,
-                ),
+                create_screen_surface: transmute(load(c"vkCreateScreenSurfaceQNX").ok_or(MissingEntryPointError)?),
                 get_physical_device_screen_presentation_support: transmute(
-                    load(c"vkGetPhysicalDeviceScreenPresentationSupportQNX")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceScreenPresentationSupportQNX").ok_or(MissingEntryPointError)?,
                 ),
             })
         }
@@ -156,12 +151,8 @@ impl InstanceFn {
     ) -> crate::Result<SurfaceKHR> {
         unsafe {
             let mut surface = core::mem::MaybeUninit::uninit();
-            let result = (self.create_screen_surface)(
-                instance,
-                create_info,
-                allocator.to_raw_ptr(),
-                surface.as_mut_ptr(),
-            );
+            let result =
+                (self.create_screen_surface)(instance, create_info, allocator.to_raw_ptr(), surface.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(surface.assume_init()),
@@ -179,11 +170,7 @@ impl InstanceFn {
         window: *mut _screen_window,
     ) -> bool {
         unsafe {
-            (self.get_physical_device_screen_presentation_support)(
-                physical_device,
-                queue_family_index,
-                window,
-            ) != 0
+            (self.get_physical_device_screen_presentation_support)(physical_device, queue_family_index, window) != 0
         }
     }
 }

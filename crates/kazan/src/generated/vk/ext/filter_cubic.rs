@@ -38,14 +38,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceImageViewImageFormatInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_IMAGE_VIEW_IMAGE_FORMAT_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_IMAGE_VIEW_IMAGE_FORMAT_INFO_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceImageFormatInfo2<'_>>
-        for PhysicalDeviceImageViewImageFormatInfoEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceImageFormatInfo2<'_>> for PhysicalDeviceImageViewImageFormatInfoEXT<'_> {}
 
     impl Default for PhysicalDeviceImageViewImageFormatInfoEXT<'_> {
         fn default() -> Self {
@@ -91,14 +87,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for FilterCubicImageViewImageFormatPropertiesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::FILTER_CUBIC_IMAGE_VIEW_IMAGE_FORMAT_PROPERTIES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::FILTER_CUBIC_IMAGE_VIEW_IMAGE_FORMAT_PROPERTIES_EXT;
     }
 
-    unsafe impl Extends<ImageFormatProperties2<'_>>
-        for FilterCubicImageViewImageFormatPropertiesEXT<'_>
-    {
-    }
+    unsafe impl Extends<ImageFormatProperties2<'_>> for FilterCubicImageViewImageFormatPropertiesEXT<'_> {}
 
     impl Default for FilterCubicImageViewImageFormatPropertiesEXT<'_> {
         fn default() -> Self {
@@ -132,10 +124,8 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceImageViewImageFormatInfoEXT =
-        PhysicalDeviceImageViewImageFormatInfoEXT<'static>;
-    pub type VkFilterCubicImageViewImageFormatPropertiesEXT =
-        FilterCubicImageViewImageFormatPropertiesEXT<'static>;
+    pub type VkPhysicalDeviceImageViewImageFormatInfoEXT = PhysicalDeviceImageViewImageFormatInfoEXT<'static>;
+    pub type VkFilterCubicImageViewImageFormatPropertiesEXT = FilterCubicImageViewImageFormatPropertiesEXT<'static>;
     impl PhysicalDeviceImageViewImageFormatInfoEXT<'_> {
         #[inline]
         pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceImageViewImageFormatInfoEXT {
@@ -144,9 +134,7 @@ pub(super) mod ffi {
     }
     impl FilterCubicImageViewImageFormatPropertiesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkFilterCubicImageViewImageFormatPropertiesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkFilterCubicImageViewImageFormatPropertiesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

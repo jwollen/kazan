@@ -36,10 +36,7 @@ pub fn generate_command_func_pointers(
     Ok(())
 }
 
-pub fn generate_command_aliases(
-    file: &mut impl Write,
-    command_aliases: &[&xml::Alias],
-) -> Result<()> {
+pub fn generate_command_aliases(file: &mut impl Write, command_aliases: &[&xml::Alias]) -> Result<()> {
     for alias in command_aliases {
         let m = crate::model::func_pointer::build_command_alias(alias);
         emit_command_alias(file, &m)?;

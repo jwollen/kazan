@@ -38,8 +38,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceThrottleHintFeaturesSEC<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_THROTTLE_HINT_FEATURES_SEC;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_THROTTLE_HINT_FEATURES_SEC;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceThrottleHintFeaturesSEC<'_> {}
@@ -153,8 +152,7 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceThrottleHintFeaturesSEC =
-        PhysicalDeviceThrottleHintFeaturesSEC<'static>;
+    pub type VkPhysicalDeviceThrottleHintFeaturesSEC = PhysicalDeviceThrottleHintFeaturesSEC<'static>;
     pub type VkThrottleHintSubmitInfoSEC = ThrottleHintSubmitInfoSEC<'static>;
     pub type VkThrottleHintTypeSEC = ThrottleHintTypeSEC;
     impl PhysicalDeviceThrottleHintFeaturesSEC<'_> {

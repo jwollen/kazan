@@ -167,9 +167,7 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                get_memory_win32_handle: transmute(
-                    load(c"vkGetMemoryWin32HandleNV").ok_or(MissingEntryPointError)?,
-                ),
+                get_memory_win32_handle: transmute(load(c"vkGetMemoryWin32HandleNV").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -186,8 +184,7 @@ impl DeviceFn {
     ) -> crate::Result<HANDLE> {
         unsafe {
             let mut handle = core::mem::MaybeUninit::uninit();
-            let result =
-                (self.get_memory_win32_handle)(device, memory, handle_type, handle.as_mut_ptr());
+            let result = (self.get_memory_win32_handle)(device, memory, handle_type, handle.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(handle.assume_init()),

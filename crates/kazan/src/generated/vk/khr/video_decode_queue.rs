@@ -194,28 +194,19 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn dst_picture_resource(
-            mut self,
-            dst_picture_resource: VideoPictureResourceInfoKHR<'a>,
-        ) -> Self {
+        pub fn dst_picture_resource(mut self, dst_picture_resource: VideoPictureResourceInfoKHR<'a>) -> Self {
             self.dst_picture_resource = dst_picture_resource;
             self
         }
 
         #[inline]
-        pub fn setup_reference_slot(
-            mut self,
-            setup_reference_slot: &'a VideoReferenceSlotInfoKHR<'a>,
-        ) -> Self {
+        pub fn setup_reference_slot(mut self, setup_reference_slot: &'a VideoReferenceSlotInfoKHR<'a>) -> Self {
             self.p_setup_reference_slot = setup_reference_slot;
             self
         }
 
         #[inline]
-        pub fn reference_slots(
-            mut self,
-            reference_slots: &'a [VideoReferenceSlotInfoKHR<'_>],
-        ) -> Self {
+        pub fn reference_slots(mut self, reference_slots: &'a [VideoReferenceSlotInfoKHR<'_>]) -> Self {
             self.reference_slot_count = reference_slots.len().try_into().unwrap();
             self.p_reference_slots = reference_slots.as_ptr() as _;
             self
@@ -235,15 +226,9 @@ pub(super) mod defs {
     impl fmt::Debug for VideoDecodeUsageFlagsKHR {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
-                (
-                    VideoDecodeUsageFlagBitsKHR::TRANSCODING_KHR.0,
-                    "TRANSCODING_KHR",
-                ),
+                (VideoDecodeUsageFlagBitsKHR::TRANSCODING_KHR.0, "TRANSCODING_KHR"),
                 (VideoDecodeUsageFlagBitsKHR::OFFLINE_KHR.0, "OFFLINE_KHR"),
-                (
-                    VideoDecodeUsageFlagBitsKHR::STREAMING_KHR.0,
-                    "STREAMING_KHR",
-                ),
+                (VideoDecodeUsageFlagBitsKHR::STREAMING_KHR.0, "STREAMING_KHR"),
             ];
             debug_flags(f, KNOWN, self.0)
         }
@@ -280,11 +265,7 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct VideoDecodeCapabilityFlagsKHR(Flags);
-    vk_bitflags_wrapped!(
-        VideoDecodeCapabilityFlagsKHR,
-        Flags,
-        VideoDecodeCapabilityFlagBitsKHR
-    );
+    vk_bitflags_wrapped!(VideoDecodeCapabilityFlagsKHR, Flags, VideoDecodeCapabilityFlagBitsKHR);
 
     impl fmt::Debug for VideoDecodeCapabilityFlagsKHR {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -340,10 +321,8 @@ pub(super) mod defs {
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdDecodeVideoKHR.html>
-    pub type PFN_vkCmdDecodeVideoKHR = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_decode_info: *const VideoDecodeInfoKHR<'_>,
-    );
+    pub type PFN_vkCmdDecodeVideoKHR =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_decode_info: *const VideoDecodeInfoKHR<'_>);
 }
 
 #[cfg(feature = "ffi")]
@@ -389,9 +368,7 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                cmd_decode_video: transmute(
-                    load(c"vkCmdDecodeVideoKHR").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_decode_video: transmute(load(c"vkCmdDecodeVideoKHR").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -400,11 +377,7 @@ impl LoadDeviceFn for DeviceFn {
 impl DeviceFn {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdDecodeVideoKHR.html>
     #[inline]
-    pub unsafe fn cmd_decode_video(
-        &self,
-        command_buffer: CommandBuffer,
-        decode_info: &VideoDecodeInfoKHR<'_>,
-    ) {
+    pub unsafe fn cmd_decode_video(&self, command_buffer: CommandBuffer, decode_info: &VideoDecodeInfoKHR<'_>) {
         unsafe { (self.cmd_decode_video)(command_buffer, decode_info) }
     }
 }

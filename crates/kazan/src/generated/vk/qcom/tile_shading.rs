@@ -46,59 +46,31 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("tile_shading", &self.tile_shading)
-                .field(
-                    "tile_shading_fragment_stage",
-                    &self.tile_shading_fragment_stage,
-                )
-                .field(
-                    "tile_shading_color_attachments",
-                    &self.tile_shading_color_attachments,
-                )
-                .field(
-                    "tile_shading_depth_attachments",
-                    &self.tile_shading_depth_attachments,
-                )
+                .field("tile_shading_fragment_stage", &self.tile_shading_fragment_stage)
+                .field("tile_shading_color_attachments", &self.tile_shading_color_attachments)
+                .field("tile_shading_depth_attachments", &self.tile_shading_depth_attachments)
                 .field(
                     "tile_shading_stencil_attachments",
                     &self.tile_shading_stencil_attachments,
                 )
-                .field(
-                    "tile_shading_input_attachments",
-                    &self.tile_shading_input_attachments,
-                )
+                .field("tile_shading_input_attachments", &self.tile_shading_input_attachments)
                 .field(
                     "tile_shading_sampled_attachments",
                     &self.tile_shading_sampled_attachments,
                 )
-                .field(
-                    "tile_shading_per_tile_draw",
-                    &self.tile_shading_per_tile_draw,
-                )
-                .field(
-                    "tile_shading_per_tile_dispatch",
-                    &self.tile_shading_per_tile_dispatch,
-                )
-                .field(
-                    "tile_shading_dispatch_tile",
-                    &self.tile_shading_dispatch_tile,
-                )
+                .field("tile_shading_per_tile_draw", &self.tile_shading_per_tile_draw)
+                .field("tile_shading_per_tile_dispatch", &self.tile_shading_per_tile_dispatch)
+                .field("tile_shading_dispatch_tile", &self.tile_shading_dispatch_tile)
                 .field("tile_shading_apron", &self.tile_shading_apron)
-                .field(
-                    "tile_shading_anisotropic_apron",
-                    &self.tile_shading_anisotropic_apron,
-                )
+                .field("tile_shading_anisotropic_apron", &self.tile_shading_anisotropic_apron)
                 .field("tile_shading_atomic_ops", &self.tile_shading_atomic_ops)
-                .field(
-                    "tile_shading_image_processing",
-                    &self.tile_shading_image_processing,
-                )
+                .field("tile_shading_image_processing", &self.tile_shading_image_processing)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceTileShadingFeaturesQCOM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_TILE_SHADING_FEATURES_QCOM;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_TILE_SHADING_FEATURES_QCOM;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceTileShadingFeaturesQCOM<'_> {}
@@ -142,46 +114,31 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn tile_shading_color_attachments(
-            mut self,
-            tile_shading_color_attachments: bool,
-        ) -> Self {
+        pub fn tile_shading_color_attachments(mut self, tile_shading_color_attachments: bool) -> Self {
             self.tile_shading_color_attachments = tile_shading_color_attachments.into();
             self
         }
 
         #[inline]
-        pub fn tile_shading_depth_attachments(
-            mut self,
-            tile_shading_depth_attachments: bool,
-        ) -> Self {
+        pub fn tile_shading_depth_attachments(mut self, tile_shading_depth_attachments: bool) -> Self {
             self.tile_shading_depth_attachments = tile_shading_depth_attachments.into();
             self
         }
 
         #[inline]
-        pub fn tile_shading_stencil_attachments(
-            mut self,
-            tile_shading_stencil_attachments: bool,
-        ) -> Self {
+        pub fn tile_shading_stencil_attachments(mut self, tile_shading_stencil_attachments: bool) -> Self {
             self.tile_shading_stencil_attachments = tile_shading_stencil_attachments.into();
             self
         }
 
         #[inline]
-        pub fn tile_shading_input_attachments(
-            mut self,
-            tile_shading_input_attachments: bool,
-        ) -> Self {
+        pub fn tile_shading_input_attachments(mut self, tile_shading_input_attachments: bool) -> Self {
             self.tile_shading_input_attachments = tile_shading_input_attachments.into();
             self
         }
 
         #[inline]
-        pub fn tile_shading_sampled_attachments(
-            mut self,
-            tile_shading_sampled_attachments: bool,
-        ) -> Self {
+        pub fn tile_shading_sampled_attachments(mut self, tile_shading_sampled_attachments: bool) -> Self {
             self.tile_shading_sampled_attachments = tile_shading_sampled_attachments.into();
             self
         }
@@ -193,10 +150,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn tile_shading_per_tile_dispatch(
-            mut self,
-            tile_shading_per_tile_dispatch: bool,
-        ) -> Self {
+        pub fn tile_shading_per_tile_dispatch(mut self, tile_shading_per_tile_dispatch: bool) -> Self {
             self.tile_shading_per_tile_dispatch = tile_shading_per_tile_dispatch.into();
             self
         }
@@ -214,10 +168,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn tile_shading_anisotropic_apron(
-            mut self,
-            tile_shading_anisotropic_apron: bool,
-        ) -> Self {
+        pub fn tile_shading_anisotropic_apron(mut self, tile_shading_anisotropic_apron: bool) -> Self {
             self.tile_shading_anisotropic_apron = tile_shading_anisotropic_apron.into();
             self
         }
@@ -229,10 +180,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn tile_shading_image_processing(
-            mut self,
-            tile_shading_image_processing: bool,
-        ) -> Self {
+        pub fn tile_shading_image_processing(mut self, tile_shading_image_processing: bool) -> Self {
             self.tile_shading_image_processing = tile_shading_image_processing.into();
             self
         }
@@ -267,8 +215,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceTileShadingPropertiesQCOM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_TILE_SHADING_PROPERTIES_QCOM;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_TILE_SHADING_PROPERTIES_QCOM;
     }
 
     unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceTileShadingPropertiesQCOM<'_> {}
@@ -338,8 +285,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for RenderPassTileShadingCreateInfoQCOM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::RENDER_PASS_TILE_SHADING_CREATE_INFO_QCOM;
+        const STRUCTURE_TYPE: StructureType = StructureType::RENDER_PASS_TILE_SHADING_CREATE_INFO_QCOM;
     }
 
     unsafe impl Extends<RenderPassCreateInfo<'_>> for RenderPassTileShadingCreateInfoQCOM<'_> {}
@@ -485,19 +431,12 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct TileShadingRenderPassFlagsQCOM(Flags);
-    vk_bitflags_wrapped!(
-        TileShadingRenderPassFlagsQCOM,
-        Flags,
-        TileShadingRenderPassFlagBitsQCOM
-    );
+    vk_bitflags_wrapped!(TileShadingRenderPassFlagsQCOM, Flags, TileShadingRenderPassFlagBitsQCOM);
 
     impl fmt::Debug for TileShadingRenderPassFlagsQCOM {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
-                (
-                    TileShadingRenderPassFlagBitsQCOM::ENABLE_QCOM.0,
-                    "ENABLE_QCOM",
-                ),
+                (TileShadingRenderPassFlagBitsQCOM::ENABLE_QCOM.0, "ENABLE_QCOM"),
                 (
                     TileShadingRenderPassFlagBitsQCOM::PER_TILE_EXECUTION_QCOM.0,
                     "PER_TILE_EXECUTION_QCOM",
@@ -533,20 +472,16 @@ pub(super) mod defs {
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdDispatchTileQCOM.html>
-    pub type PFN_vkCmdDispatchTileQCOM = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_dispatch_tile_info: *const DispatchTileInfoQCOM<'_>,
-    );
+    pub type PFN_vkCmdDispatchTileQCOM =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_dispatch_tile_info: *const DispatchTileInfoQCOM<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdBeginPerTileExecutionQCOM.html>
     pub type PFN_vkCmdBeginPerTileExecutionQCOM = unsafe extern "system" fn(
         command_buffer: CommandBuffer,
         p_per_tile_begin_info: *const PerTileBeginInfoQCOM<'_>,
     );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdEndPerTileExecutionQCOM.html>
-    pub type PFN_vkCmdEndPerTileExecutionQCOM = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_per_tile_end_info: *const PerTileEndInfoQCOM<'_>,
-    );
+    pub type PFN_vkCmdEndPerTileExecutionQCOM =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_per_tile_end_info: *const PerTileEndInfoQCOM<'_>);
 }
 
 #[cfg(feature = "ffi")]
@@ -554,10 +489,8 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceTileShadingFeaturesQCOM =
-        PhysicalDeviceTileShadingFeaturesQCOM<'static>;
-    pub type VkPhysicalDeviceTileShadingPropertiesQCOM =
-        PhysicalDeviceTileShadingPropertiesQCOM<'static>;
+    pub type VkPhysicalDeviceTileShadingFeaturesQCOM = PhysicalDeviceTileShadingFeaturesQCOM<'static>;
+    pub type VkPhysicalDeviceTileShadingPropertiesQCOM = PhysicalDeviceTileShadingPropertiesQCOM<'static>;
     pub type VkRenderPassTileShadingCreateInfoQCOM = RenderPassTileShadingCreateInfoQCOM<'static>;
     pub type VkPerTileBeginInfoQCOM = PerTileBeginInfoQCOM<'static>;
     pub type VkPerTileEndInfoQCOM = PerTileEndInfoQCOM<'static>;
@@ -614,9 +547,7 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                cmd_dispatch_tile: transmute(
-                    load(c"vkCmdDispatchTileQCOM").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_dispatch_tile: transmute(load(c"vkCmdDispatchTileQCOM").ok_or(MissingEntryPointError)?),
                 cmd_begin_per_tile_execution: transmute(
                     load(c"vkCmdBeginPerTileExecutionQCOM").ok_or(MissingEntryPointError)?,
                 ),

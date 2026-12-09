@@ -36,10 +36,7 @@ pub(super) mod defs {
                 .field("p_next", &self.p_next)
                 .field("device_ip_version_arch", &self.device_ip_version_arch)
                 .field("device_ip_version_release", &self.device_ip_version_release)
-                .field(
-                    "device_ip_version_revision",
-                    &self.device_ip_version_revision,
-                )
+                .field("device_ip_version_revision", &self.device_ip_version_revision)
                 .finish()
         }
     }

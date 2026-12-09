@@ -32,23 +32,16 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceMaintenance12PropertiesKHR")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "max_input_attachment_index",
-                    &self.max_input_attachment_index,
-                )
+                .field("max_input_attachment_index", &self.max_input_attachment_index)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceMaintenance12PropertiesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_MAINTENANCE_12_PROPERTIES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_MAINTENANCE_12_PROPERTIES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceMaintenance12PropertiesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceMaintenance12PropertiesKHR<'_> {}
 
     impl Default for PhysicalDeviceMaintenance12PropertiesKHR<'_> {
         fn default() -> Self {
@@ -92,8 +85,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceMaintenance12FeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_MAINTENANCE_12_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_MAINTENANCE_12_FEATURES_KHR;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceMaintenance12FeaturesKHR<'_> {}
@@ -124,10 +116,8 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceMaintenance12PropertiesKHR =
-        PhysicalDeviceMaintenance12PropertiesKHR<'static>;
-    pub type VkPhysicalDeviceMaintenance12FeaturesKHR =
-        PhysicalDeviceMaintenance12FeaturesKHR<'static>;
+    pub type VkPhysicalDeviceMaintenance12PropertiesKHR = PhysicalDeviceMaintenance12PropertiesKHR<'static>;
+    pub type VkPhysicalDeviceMaintenance12FeaturesKHR = PhysicalDeviceMaintenance12FeaturesKHR<'static>;
     impl PhysicalDeviceMaintenance12PropertiesKHR<'_> {
         #[inline]
         pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceMaintenance12PropertiesKHR {

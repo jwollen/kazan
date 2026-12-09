@@ -44,8 +44,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for ImportSemaphoreZirconHandleInfoFUCHSIA<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::IMPORT_SEMAPHORE_ZIRCON_HANDLE_INFO_FUCHSIA;
+        const STRUCTURE_TYPE: StructureType = StructureType::IMPORT_SEMAPHORE_ZIRCON_HANDLE_INFO_FUCHSIA;
     }
 
     impl Default for ImportSemaphoreZirconHandleInfoFUCHSIA<'_> {
@@ -113,8 +112,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for SemaphoreGetZirconHandleInfoFUCHSIA<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::SEMAPHORE_GET_ZIRCON_HANDLE_INFO_FUCHSIA;
+        const STRUCTURE_TYPE: StructureType = StructureType::SEMAPHORE_GET_ZIRCON_HANDLE_INFO_FUCHSIA;
     }
 
     impl Default for SemaphoreGetZirconHandleInfoFUCHSIA<'_> {
@@ -153,8 +151,7 @@ pub(super) mod defs {
     pub type PFN_vkImportSemaphoreZirconHandleFUCHSIA = unsafe extern "system" fn(
         device: Device,
         p_import_semaphore_zircon_handle_info: *const ImportSemaphoreZirconHandleInfoFUCHSIA<'_>,
-    )
-        -> vk::Result;
+    ) -> vk::Result;
 }
 
 #[cfg(feature = "ffi")]
@@ -162,8 +159,7 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkImportSemaphoreZirconHandleInfoFUCHSIA =
-        ImportSemaphoreZirconHandleInfoFUCHSIA<'static>;
+    pub type VkImportSemaphoreZirconHandleInfoFUCHSIA = ImportSemaphoreZirconHandleInfoFUCHSIA<'static>;
     pub type VkSemaphoreGetZirconHandleInfoFUCHSIA = SemaphoreGetZirconHandleInfoFUCHSIA<'static>;
     impl ImportSemaphoreZirconHandleInfoFUCHSIA<'_> {
         #[inline]
@@ -210,8 +206,7 @@ impl DeviceFn {
         import_semaphore_zircon_handle_info: &ImportSemaphoreZirconHandleInfoFUCHSIA<'_>,
     ) -> crate::Result<()> {
         unsafe {
-            let result =
-                (self.import_semaphore_zircon_handle)(device, import_semaphore_zircon_handle_info);
+            let result = (self.import_semaphore_zircon_handle)(device, import_semaphore_zircon_handle_info);
 
             match result {
                 VkResult::SUCCESS => Ok(()),
@@ -229,11 +224,7 @@ impl DeviceFn {
     ) -> crate::Result<zx_handle_t> {
         unsafe {
             let mut zircon_handle = core::mem::MaybeUninit::uninit();
-            let result = (self.get_semaphore_zircon_handle)(
-                device,
-                get_zircon_handle_info,
-                zircon_handle.as_mut_ptr(),
-            );
+            let result = (self.get_semaphore_zircon_handle)(device, get_zircon_handle_info, zircon_handle.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(zircon_handle.assume_init()),

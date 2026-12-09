@@ -38,8 +38,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceMaintenance7FeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_MAINTENANCE_7_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_MAINTENANCE_7_FEATURES_KHR;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceMaintenance7FeaturesKHR<'_> {}
@@ -125,8 +124,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceMaintenance7PropertiesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_MAINTENANCE_7_PROPERTIES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_MAINTENANCE_7_PROPERTIES_KHR;
     }
 
     unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceMaintenance7PropertiesKHR<'_> {}
@@ -141,10 +139,8 @@ pub(super) mod defs {
                 max_descriptor_set_total_uniform_buffers_dynamic: Default::default(),
                 max_descriptor_set_total_storage_buffers_dynamic: Default::default(),
                 max_descriptor_set_total_buffers_dynamic: Default::default(),
-                max_descriptor_set_update_after_bind_total_uniform_buffers_dynamic:
-                    Default::default(),
-                max_descriptor_set_update_after_bind_total_storage_buffers_dynamic:
-                    Default::default(),
+                max_descriptor_set_update_after_bind_total_uniform_buffers_dynamic: Default::default(),
+                max_descriptor_set_update_after_bind_total_storage_buffers_dynamic: Default::default(),
                 max_descriptor_set_update_after_bind_total_buffers_dynamic: Default::default(),
                 _marker: PhantomData,
             }
@@ -157,8 +153,7 @@ pub(super) mod defs {
             mut self,
             robust_fragment_shading_rate_attachment_access: bool,
         ) -> Self {
-            self.robust_fragment_shading_rate_attachment_access =
-                robust_fragment_shading_rate_attachment_access.into();
+            self.robust_fragment_shading_rate_attachment_access = robust_fragment_shading_rate_attachment_access.into();
             self
         }
 
@@ -167,8 +162,7 @@ pub(super) mod defs {
             mut self,
             separate_depth_stencil_attachment_access: bool,
         ) -> Self {
-            self.separate_depth_stencil_attachment_access =
-                separate_depth_stencil_attachment_access.into();
+            self.separate_depth_stencil_attachment_access = separate_depth_stencil_attachment_access.into();
             self
         }
 
@@ -177,8 +171,7 @@ pub(super) mod defs {
             mut self,
             max_descriptor_set_total_uniform_buffers_dynamic: u32,
         ) -> Self {
-            self.max_descriptor_set_total_uniform_buffers_dynamic =
-                max_descriptor_set_total_uniform_buffers_dynamic;
+            self.max_descriptor_set_total_uniform_buffers_dynamic = max_descriptor_set_total_uniform_buffers_dynamic;
             self
         }
 
@@ -187,8 +180,7 @@ pub(super) mod defs {
             mut self,
             max_descriptor_set_total_storage_buffers_dynamic: u32,
         ) -> Self {
-            self.max_descriptor_set_total_storage_buffers_dynamic =
-                max_descriptor_set_total_storage_buffers_dynamic;
+            self.max_descriptor_set_total_storage_buffers_dynamic = max_descriptor_set_total_storage_buffers_dynamic;
             self
         }
 
@@ -197,8 +189,7 @@ pub(super) mod defs {
             mut self,
             max_descriptor_set_total_buffers_dynamic: u32,
         ) -> Self {
-            self.max_descriptor_set_total_buffers_dynamic =
-                max_descriptor_set_total_buffers_dynamic;
+            self.max_descriptor_set_total_buffers_dynamic = max_descriptor_set_total_buffers_dynamic;
             self
         }
 
@@ -258,14 +249,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceLayeredApiPropertiesListKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_LAYERED_API_PROPERTIES_LIST_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_LAYERED_API_PROPERTIES_LIST_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceLayeredApiPropertiesListKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceLayeredApiPropertiesListKHR<'_> {}
 
     impl Default for PhysicalDeviceLayeredApiPropertiesListKHR<'_> {
         fn default() -> Self {
@@ -281,10 +268,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceLayeredApiPropertiesListKHR<'a> {
         #[inline]
-        pub fn layered_apis(
-            mut self,
-            layered_apis: &'a mut [PhysicalDeviceLayeredApiPropertiesKHR<'_>],
-        ) -> Self {
+        pub fn layered_apis(mut self, layered_apis: &'a mut [PhysicalDeviceLayeredApiPropertiesKHR<'_>]) -> Self {
             self.layered_api_count = layered_apis.len().try_into().unwrap();
             self.p_layered_apis = layered_apis.as_mut_ptr() as _;
             self
@@ -320,8 +304,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceLayeredApiPropertiesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_LAYERED_API_PROPERTIES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_LAYERED_API_PROPERTIES_KHR;
     }
 
     impl Default for PhysicalDeviceLayeredApiPropertiesKHR<'_> {
@@ -358,10 +341,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn device_name(
-            mut self,
-            device_name: &CStr,
-        ) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
+        pub fn device_name(mut self, device_name: &CStr) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
             self.device_name.write_c_str(device_name)?;
             Ok(self)
         }
@@ -390,14 +370,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceLayeredApiVulkanPropertiesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_LAYERED_API_VULKAN_PROPERTIES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_LAYERED_API_VULKAN_PROPERTIES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceLayeredApiPropertiesKHR<'_>>
-        for PhysicalDeviceLayeredApiVulkanPropertiesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceLayeredApiPropertiesKHR<'_>> for PhysicalDeviceLayeredApiVulkanPropertiesKHR<'_> {}
 
     impl Default for PhysicalDeviceLayeredApiVulkanPropertiesKHR<'_> {
         fn default() -> Self {
@@ -464,16 +440,11 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceMaintenance7FeaturesKHR =
-        PhysicalDeviceMaintenance7FeaturesKHR<'static>;
-    pub type VkPhysicalDeviceMaintenance7PropertiesKHR =
-        PhysicalDeviceMaintenance7PropertiesKHR<'static>;
-    pub type VkPhysicalDeviceLayeredApiPropertiesListKHR =
-        PhysicalDeviceLayeredApiPropertiesListKHR<'static>;
-    pub type VkPhysicalDeviceLayeredApiPropertiesKHR =
-        PhysicalDeviceLayeredApiPropertiesKHR<'static>;
-    pub type VkPhysicalDeviceLayeredApiVulkanPropertiesKHR =
-        PhysicalDeviceLayeredApiVulkanPropertiesKHR<'static>;
+    pub type VkPhysicalDeviceMaintenance7FeaturesKHR = PhysicalDeviceMaintenance7FeaturesKHR<'static>;
+    pub type VkPhysicalDeviceMaintenance7PropertiesKHR = PhysicalDeviceMaintenance7PropertiesKHR<'static>;
+    pub type VkPhysicalDeviceLayeredApiPropertiesListKHR = PhysicalDeviceLayeredApiPropertiesListKHR<'static>;
+    pub type VkPhysicalDeviceLayeredApiPropertiesKHR = PhysicalDeviceLayeredApiPropertiesKHR<'static>;
+    pub type VkPhysicalDeviceLayeredApiVulkanPropertiesKHR = PhysicalDeviceLayeredApiVulkanPropertiesKHR<'static>;
     pub type VkPhysicalDeviceLayeredApiKHR = PhysicalDeviceLayeredApiKHR;
     impl PhysicalDeviceMaintenance7FeaturesKHR<'_> {
         #[inline]
@@ -501,9 +472,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceLayeredApiVulkanPropertiesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceLayeredApiVulkanPropertiesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceLayeredApiVulkanPropertiesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }

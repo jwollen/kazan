@@ -74,11 +74,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkUnmapMemory2KHR.html>
     #[inline]
-    pub unsafe fn unmap_memory2(
-        &self,
-        device: Device,
-        memory_unmap_info: &MemoryUnmapInfo<'_>,
-    ) -> crate::Result<()> {
+    pub unsafe fn unmap_memory2(&self, device: Device, memory_unmap_info: &MemoryUnmapInfo<'_>) -> crate::Result<()> {
         unsafe {
             let result = (self.unmap_memory2)(device, memory_unmap_info);
 

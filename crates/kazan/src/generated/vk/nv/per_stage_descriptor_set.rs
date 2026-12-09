@@ -40,14 +40,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDevicePerStageDescriptorSetFeaturesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_PER_STAGE_DESCRIPTOR_SET_FEATURES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_PER_STAGE_DESCRIPTOR_SET_FEATURES_NV;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDevicePerStageDescriptorSetFeaturesNV<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDevicePerStageDescriptorSetFeaturesNV<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDevicePerStageDescriptorSetFeaturesNV<'_> {}
 
     impl Default for PhysicalDevicePerStageDescriptorSetFeaturesNV<'_> {
@@ -82,13 +78,10 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDevicePerStageDescriptorSetFeaturesNV =
-        PhysicalDevicePerStageDescriptorSetFeaturesNV<'static>;
+    pub type VkPhysicalDevicePerStageDescriptorSetFeaturesNV = PhysicalDevicePerStageDescriptorSetFeaturesNV<'static>;
     impl PhysicalDevicePerStageDescriptorSetFeaturesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDevicePerStageDescriptorSetFeaturesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDevicePerStageDescriptorSetFeaturesNV {
             unsafe { core::mem::transmute(self) }
         }
     }

@@ -43,12 +43,8 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                bind_buffer_memory2: transmute(
-                    load(c"vkBindBufferMemory2KHR").ok_or(MissingEntryPointError)?,
-                ),
-                bind_image_memory2: transmute(
-                    load(c"vkBindImageMemory2KHR").ok_or(MissingEntryPointError)?,
-                ),
+                bind_buffer_memory2: transmute(load(c"vkBindBufferMemory2KHR").ok_or(MissingEntryPointError)?),
+                bind_image_memory2: transmute(load(c"vkBindImageMemory2KHR").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -63,11 +59,8 @@ impl DeviceFn {
         bind_infos: &[BindBufferMemoryInfo<'_>],
     ) -> crate::Result<()> {
         unsafe {
-            let result = (self.bind_buffer_memory2)(
-                device,
-                bind_infos.len().try_into().unwrap(),
-                bind_infos.as_ptr() as _,
-            );
+            let result =
+                (self.bind_buffer_memory2)(device, bind_infos.len().try_into().unwrap(), bind_infos.as_ptr() as _);
 
             match result {
                 VkResult::SUCCESS => Ok(()),
@@ -84,11 +77,8 @@ impl DeviceFn {
         bind_infos: &[BindImageMemoryInfo<'_>],
     ) -> crate::Result<()> {
         unsafe {
-            let result = (self.bind_image_memory2)(
-                device,
-                bind_infos.len().try_into().unwrap(),
-                bind_infos.as_ptr() as _,
-            );
+            let result =
+                (self.bind_image_memory2)(device, bind_infos.len().try_into().unwrap(), bind_infos.as_ptr() as _);
 
             match result {
                 VkResult::SUCCESS => Ok(()),

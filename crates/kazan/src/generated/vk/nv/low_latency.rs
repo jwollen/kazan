@@ -32,10 +32,7 @@ pub(super) mod defs {
             f.debug_struct("QueryLowLatencySupportNV")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "p_queried_low_latency_data",
-                    &self.p_queried_low_latency_data,
-                )
+                .field("p_queried_low_latency_data", &self.p_queried_low_latency_data)
                 .finish()
         }
     }
@@ -76,17 +73,13 @@ pub(super) mod defs {
     pub type PFN_vkLatencySleepLegacyNV =
         unsafe extern "system" fn(device: Device, signal_semaphore: Semaphore, value: u64);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkSetLatencyMarkerLegacyNV.html>
-    pub type PFN_vkSetLatencyMarkerLegacyNV =
-        unsafe extern "system" fn(device: Device, frame_id: u64, marker: u32);
+    pub type PFN_vkSetLatencyMarkerLegacyNV = unsafe extern "system" fn(device: Device, frame_id: u64, marker: u32);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetLatencyTimingsLegacyNV.html>
-    pub type PFN_vkGetLatencyTimingsLegacyNV =
-        unsafe extern "system" fn(device: Device, p_timings: *mut c_void);
+    pub type PFN_vkGetLatencyTimingsLegacyNV = unsafe extern "system" fn(device: Device, p_timings: *mut c_void);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkQueueNotifyOutOfBandLegacyNV.html>
-    pub type PFN_vkQueueNotifyOutOfBandLegacyNV =
-        unsafe extern "system" fn(queue: Queue, queue_type: u32);
+    pub type PFN_vkQueueNotifyOutOfBandLegacyNV = unsafe extern "system" fn(queue: Queue, queue_type: u32);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetSleepStatusLegacyNV.html>
-    pub type PFN_vkGetSleepStatusLegacyNV =
-        unsafe extern "system" fn(device: Device, p_low_latency_mode: *mut Bool32);
+    pub type PFN_vkGetSleepStatusLegacyNV = unsafe extern "system" fn(device: Device, p_low_latency_mode: *mut Bool32);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkShutdownLatencyDeviceLegacyNV.html>
     pub type PFN_vkShutdownLatencyDeviceLegacyNV = unsafe extern "system" fn(device: Device);
 }
@@ -124,9 +117,7 @@ impl LoadDeviceFn for DeviceFn {
                 set_latency_sleep_mode_legacy: transmute(
                     load(c"vkSetLatencySleepModeLegacyNV").ok_or(MissingEntryPointError)?,
                 ),
-                latency_sleep_legacy: transmute(
-                    load(c"vkLatencySleepLegacyNV").ok_or(MissingEntryPointError)?,
-                ),
+                latency_sleep_legacy: transmute(load(c"vkLatencySleepLegacyNV").ok_or(MissingEntryPointError)?),
                 set_latency_marker_legacy: transmute(
                     load(c"vkSetLatencyMarkerLegacyNV").ok_or(MissingEntryPointError)?,
                 ),
@@ -136,9 +127,7 @@ impl LoadDeviceFn for DeviceFn {
                 queue_notify_out_of_band_legacy: transmute(
                     load(c"vkQueueNotifyOutOfBandLegacyNV").ok_or(MissingEntryPointError)?,
                 ),
-                get_sleep_status_legacy: transmute(
-                    load(c"vkGetSleepStatusLegacyNV").ok_or(MissingEntryPointError)?,
-                ),
+                get_sleep_status_legacy: transmute(load(c"vkGetSleepStatusLegacyNV").ok_or(MissingEntryPointError)?),
                 shutdown_latency_device_legacy: transmute(
                     load(c"vkShutdownLatencyDeviceLegacyNV").ok_or(MissingEntryPointError)?,
                 ),
@@ -169,12 +158,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkLatencySleepLegacyNV.html>
     #[inline]
-    pub unsafe fn latency_sleep_legacy(
-        &self,
-        device: Device,
-        signal_semaphore: Semaphore,
-        value: u64,
-    ) {
+    pub unsafe fn latency_sleep_legacy(&self, device: Device, signal_semaphore: Semaphore, value: u64) {
         unsafe { (self.latency_sleep_legacy)(device, signal_semaphore, value) }
     }
 

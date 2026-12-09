@@ -33,10 +33,7 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDevicePrimitiveTopologyListRestartFeaturesEXT")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "primitive_topology_list_restart",
-                    &self.primitive_topology_list_restart,
-                )
+                .field("primitive_topology_list_restart", &self.primitive_topology_list_restart)
                 .field(
                     "primitive_topology_patch_list_restart",
                     &self.primitive_topology_patch_list_restart,
@@ -50,14 +47,8 @@ pub(super) mod defs {
             StructureType::PHYSICAL_DEVICE_PRIMITIVE_TOPOLOGY_LIST_RESTART_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDevicePrimitiveTopologyListRestartFeaturesEXT<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDevicePrimitiveTopologyListRestartFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDevicePrimitiveTopologyListRestartFeaturesEXT<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDevicePrimitiveTopologyListRestartFeaturesEXT<'_> {}
 
     impl Default for PhysicalDevicePrimitiveTopologyListRestartFeaturesEXT<'_> {
         fn default() -> Self {
@@ -73,21 +64,14 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDevicePrimitiveTopologyListRestartFeaturesEXT<'a> {
         #[inline]
-        pub fn primitive_topology_list_restart(
-            mut self,
-            primitive_topology_list_restart: bool,
-        ) -> Self {
+        pub fn primitive_topology_list_restart(mut self, primitive_topology_list_restart: bool) -> Self {
             self.primitive_topology_list_restart = primitive_topology_list_restart.into();
             self
         }
 
         #[inline]
-        pub fn primitive_topology_patch_list_restart(
-            mut self,
-            primitive_topology_patch_list_restart: bool,
-        ) -> Self {
-            self.primitive_topology_patch_list_restart =
-                primitive_topology_patch_list_restart.into();
+        pub fn primitive_topology_patch_list_restart(mut self, primitive_topology_patch_list_restart: bool) -> Self {
+            self.primitive_topology_patch_list_restart = primitive_topology_patch_list_restart.into();
             self
         }
     }
@@ -102,9 +86,7 @@ pub(super) mod ffi {
         PhysicalDevicePrimitiveTopologyListRestartFeaturesEXT<'static>;
     impl PhysicalDevicePrimitiveTopologyListRestartFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDevicePrimitiveTopologyListRestartFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDevicePrimitiveTopologyListRestartFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

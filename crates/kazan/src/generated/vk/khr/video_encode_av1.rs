@@ -62,14 +62,8 @@ pub(super) mod defs {
                 .field("min_tile_size", &self.min_tile_size)
                 .field("max_tile_size", &self.max_tile_size)
                 .field("superblock_sizes", &self.superblock_sizes)
-                .field(
-                    "max_single_reference_count",
-                    &self.max_single_reference_count,
-                )
-                .field(
-                    "single_reference_name_mask",
-                    &self.single_reference_name_mask,
-                )
+                .field("max_single_reference_count", &self.max_single_reference_count)
+                .field("single_reference_name_mask", &self.single_reference_name_mask)
                 .field(
                     "max_unidirectional_compound_reference_count",
                     &self.max_unidirectional_compound_reference_count,
@@ -103,14 +97,8 @@ pub(super) mod defs {
                 .field("max_operating_points", &self.max_operating_points)
                 .field("min_q_index", &self.min_q_index)
                 .field("max_q_index", &self.max_q_index)
-                .field(
-                    "prefers_gop_remaining_frames",
-                    &self.prefers_gop_remaining_frames,
-                )
-                .field(
-                    "requires_gop_remaining_frames",
-                    &self.requires_gop_remaining_frames,
-                )
+                .field("prefers_gop_remaining_frames", &self.prefers_gop_remaining_frames)
+                .field("requires_gop_remaining_frames", &self.requires_gop_remaining_frames)
                 .field("std_syntax_flags", &self.std_syntax_flags)
                 .finish()
         }
@@ -194,10 +182,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn superblock_sizes(
-            mut self,
-            superblock_sizes: VideoEncodeAV1SuperblockSizeFlagsKHR,
-        ) -> Self {
+        pub fn superblock_sizes(mut self, superblock_sizes: VideoEncodeAV1SuperblockSizeFlagsKHR) -> Self {
             self.superblock_sizes = superblock_sizes;
             self
         }
@@ -219,8 +204,7 @@ pub(super) mod defs {
             mut self,
             max_unidirectional_compound_reference_count: u32,
         ) -> Self {
-            self.max_unidirectional_compound_reference_count =
-                max_unidirectional_compound_reference_count;
+            self.max_unidirectional_compound_reference_count = max_unidirectional_compound_reference_count;
             self
         }
 
@@ -239,8 +223,7 @@ pub(super) mod defs {
             mut self,
             unidirectional_compound_reference_name_mask: u32,
         ) -> Self {
-            self.unidirectional_compound_reference_name_mask =
-                unidirectional_compound_reference_name_mask;
+            self.unidirectional_compound_reference_name_mask = unidirectional_compound_reference_name_mask;
             self
         }
 
@@ -249,8 +232,7 @@ pub(super) mod defs {
             mut self,
             max_bidirectional_compound_reference_count: u32,
         ) -> Self {
-            self.max_bidirectional_compound_reference_count =
-                max_bidirectional_compound_reference_count;
+            self.max_bidirectional_compound_reference_count = max_bidirectional_compound_reference_count;
             self
         }
 
@@ -259,8 +241,7 @@ pub(super) mod defs {
             mut self,
             max_bidirectional_compound_group1_reference_count: u32,
         ) -> Self {
-            self.max_bidirectional_compound_group1_reference_count =
-                max_bidirectional_compound_group1_reference_count;
+            self.max_bidirectional_compound_group1_reference_count = max_bidirectional_compound_group1_reference_count;
             self
         }
 
@@ -269,8 +250,7 @@ pub(super) mod defs {
             mut self,
             max_bidirectional_compound_group2_reference_count: u32,
         ) -> Self {
-            self.max_bidirectional_compound_group2_reference_count =
-                max_bidirectional_compound_group2_reference_count;
+            self.max_bidirectional_compound_group2_reference_count = max_bidirectional_compound_group2_reference_count;
             self
         }
 
@@ -279,8 +259,7 @@ pub(super) mod defs {
             mut self,
             bidirectional_compound_reference_name_mask: u32,
         ) -> Self {
-            self.bidirectional_compound_reference_name_mask =
-                bidirectional_compound_reference_name_mask;
+            self.bidirectional_compound_reference_name_mask = bidirectional_compound_reference_name_mask;
             self
         }
 
@@ -321,10 +300,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn requires_gop_remaining_frames(
-            mut self,
-            requires_gop_remaining_frames: bool,
-        ) -> Self {
+        pub fn requires_gop_remaining_frames(mut self, requires_gop_remaining_frames: bool) -> Self {
             self.requires_gop_remaining_frames = requires_gop_remaining_frames.into();
             self
         }
@@ -367,27 +343,15 @@ pub(super) mod defs {
             f.debug_struct("VideoEncodeAV1QualityLevelPropertiesKHR")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "preferred_rate_control_flags",
-                    &self.preferred_rate_control_flags,
-                )
+                .field("preferred_rate_control_flags", &self.preferred_rate_control_flags)
                 .field("preferred_gop_frame_count", &self.preferred_gop_frame_count)
-                .field(
-                    "preferred_key_frame_period",
-                    &self.preferred_key_frame_period,
-                )
+                .field("preferred_key_frame_period", &self.preferred_key_frame_period)
                 .field(
                     "preferred_consecutive_bipredictive_frame_count",
                     &self.preferred_consecutive_bipredictive_frame_count,
                 )
-                .field(
-                    "preferred_temporal_layer_count",
-                    &self.preferred_temporal_layer_count,
-                )
-                .field(
-                    "preferred_constant_q_index",
-                    &self.preferred_constant_q_index,
-                )
+                .field("preferred_temporal_layer_count", &self.preferred_temporal_layer_count)
+                .field("preferred_constant_q_index", &self.preferred_constant_q_index)
                 .field(
                     "preferred_max_single_reference_count",
                     &self.preferred_max_single_reference_count,
@@ -429,14 +393,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoEncodeAV1QualityLevelPropertiesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_ENCODE_AV1_QUALITY_LEVEL_PROPERTIES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_ENCODE_AV1_QUALITY_LEVEL_PROPERTIES_KHR;
     }
 
-    unsafe impl Extends<VideoEncodeQualityLevelPropertiesKHR<'_>>
-        for VideoEncodeAV1QualityLevelPropertiesKHR<'_>
-    {
-    }
+    unsafe impl Extends<VideoEncodeQualityLevelPropertiesKHR<'_>> for VideoEncodeAV1QualityLevelPropertiesKHR<'_> {}
 
     impl Default for VideoEncodeAV1QualityLevelPropertiesKHR<'_> {
         fn default() -> Self {
@@ -490,43 +450,30 @@ pub(super) mod defs {
             mut self,
             preferred_consecutive_bipredictive_frame_count: u32,
         ) -> Self {
-            self.preferred_consecutive_bipredictive_frame_count =
-                preferred_consecutive_bipredictive_frame_count;
+            self.preferred_consecutive_bipredictive_frame_count = preferred_consecutive_bipredictive_frame_count;
             self
         }
 
         #[inline]
-        pub fn preferred_temporal_layer_count(
-            mut self,
-            preferred_temporal_layer_count: u32,
-        ) -> Self {
+        pub fn preferred_temporal_layer_count(mut self, preferred_temporal_layer_count: u32) -> Self {
             self.preferred_temporal_layer_count = preferred_temporal_layer_count;
             self
         }
 
         #[inline]
-        pub fn preferred_constant_q_index(
-            mut self,
-            preferred_constant_q_index: VideoEncodeAV1QIndexKHR,
-        ) -> Self {
+        pub fn preferred_constant_q_index(mut self, preferred_constant_q_index: VideoEncodeAV1QIndexKHR) -> Self {
             self.preferred_constant_q_index = preferred_constant_q_index;
             self
         }
 
         #[inline]
-        pub fn preferred_max_single_reference_count(
-            mut self,
-            preferred_max_single_reference_count: u32,
-        ) -> Self {
+        pub fn preferred_max_single_reference_count(mut self, preferred_max_single_reference_count: u32) -> Self {
             self.preferred_max_single_reference_count = preferred_max_single_reference_count;
             self
         }
 
         #[inline]
-        pub fn preferred_single_reference_name_mask(
-            mut self,
-            preferred_single_reference_name_mask: u32,
-        ) -> Self {
+        pub fn preferred_single_reference_name_mask(mut self, preferred_single_reference_name_mask: u32) -> Self {
             self.preferred_single_reference_name_mask = preferred_single_reference_name_mask;
             self
         }
@@ -625,8 +572,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceVideoEncodeAV1FeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_VIDEO_ENCODE_AV1_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_VIDEO_ENCODE_AV1_FEATURES_KHR;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceVideoEncodeAV1FeaturesKHR<'_> {}
@@ -676,8 +622,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoEncodeAV1SessionCreateInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_ENCODE_AV1_SESSION_CREATE_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_ENCODE_AV1_SESSION_CREATE_INFO_KHR;
     }
 
     unsafe impl Extends<VideoSessionCreateInfoKHR<'_>> for VideoEncodeAV1SessionCreateInfoKHR<'_> {}
@@ -737,14 +682,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoEncodeAV1SessionParametersCreateInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_ENCODE_AV1_SESSION_PARAMETERS_CREATE_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_ENCODE_AV1_SESSION_PARAMETERS_CREATE_INFO_KHR;
     }
 
-    unsafe impl Extends<VideoSessionParametersCreateInfoKHR<'_>>
-        for VideoEncodeAV1SessionParametersCreateInfoKHR<'_>
-    {
-    }
+    unsafe impl Extends<VideoSessionParametersCreateInfoKHR<'_>> for VideoEncodeAV1SessionParametersCreateInfoKHR<'_> {}
 
     impl Default for VideoEncodeAV1SessionParametersCreateInfoKHR<'_> {
         fn default() -> Self {
@@ -762,28 +703,19 @@ pub(super) mod defs {
 
     impl<'a> VideoEncodeAV1SessionParametersCreateInfoKHR<'a> {
         #[inline]
-        pub fn std_sequence_header(
-            mut self,
-            std_sequence_header: &'a StdVideoAV1SequenceHeader<'a>,
-        ) -> Self {
+        pub fn std_sequence_header(mut self, std_sequence_header: &'a StdVideoAV1SequenceHeader<'a>) -> Self {
             self.p_std_sequence_header = std_sequence_header;
             self
         }
 
         #[inline]
-        pub fn std_decoder_model_info(
-            mut self,
-            std_decoder_model_info: &'a StdVideoEncodeAV1DecoderModelInfo,
-        ) -> Self {
+        pub fn std_decoder_model_info(mut self, std_decoder_model_info: &'a StdVideoEncodeAV1DecoderModelInfo) -> Self {
             self.p_std_decoder_model_info = std_decoder_model_info;
             self
         }
 
         #[inline]
-        pub fn std_operating_points(
-            mut self,
-            std_operating_points: &'a [StdVideoEncodeAV1OperatingPointInfo],
-        ) -> Self {
+        pub fn std_operating_points(mut self, std_operating_points: &'a [StdVideoEncodeAV1OperatingPointInfo]) -> Self {
             self.std_operating_point_count = std_operating_points.len().try_into().unwrap();
             self.p_std_operating_points = std_operating_points.as_ptr() as _;
             self
@@ -831,10 +763,7 @@ pub(super) mod defs {
 
     impl<'a> VideoEncodeAV1DpbSlotInfoKHR<'a> {
         #[inline]
-        pub fn std_reference_info(
-            mut self,
-            std_reference_info: &'a StdVideoEncodeAV1ReferenceInfo<'a>,
-        ) -> Self {
+        pub fn std_reference_info(mut self, std_reference_info: &'a StdVideoEncodeAV1ReferenceInfo<'a>) -> Self {
             self.p_std_reference_info = std_reference_info;
             self
         }
@@ -867,18 +796,9 @@ pub(super) mod defs {
                 .field("rate_control_group", &self.rate_control_group)
                 .field("constant_q_index", &self.constant_q_index)
                 .field("p_std_picture_info", &self.p_std_picture_info)
-                .field(
-                    "reference_name_slot_indices",
-                    &self.reference_name_slot_indices,
-                )
-                .field(
-                    "primary_reference_cdf_only",
-                    &self.primary_reference_cdf_only,
-                )
-                .field(
-                    "generate_obu_extension_header",
-                    &self.generate_obu_extension_header,
-                )
+                .field("reference_name_slot_indices", &self.reference_name_slot_indices)
+                .field("primary_reference_cdf_only", &self.primary_reference_cdf_only)
+                .field("generate_obu_extension_header", &self.generate_obu_extension_header)
                 .finish()
         }
     }
@@ -914,10 +834,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn rate_control_group(
-            mut self,
-            rate_control_group: VideoEncodeAV1RateControlGroupKHR,
-        ) -> Self {
+        pub fn rate_control_group(mut self, rate_control_group: VideoEncodeAV1RateControlGroupKHR) -> Self {
             self.rate_control_group = rate_control_group;
             self
         }
@@ -929,10 +846,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn std_picture_info(
-            mut self,
-            std_picture_info: &'a StdVideoEncodeAV1PictureInfo<'a>,
-        ) -> Self {
+        pub fn std_picture_info(mut self, std_picture_info: &'a StdVideoEncodeAV1PictureInfo<'a>) -> Self {
             self.p_std_picture_info = std_picture_info;
             self
         }
@@ -953,10 +867,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn generate_obu_extension_header(
-            mut self,
-            generate_obu_extension_header: bool,
-        ) -> Self {
+        pub fn generate_obu_extension_header(mut self, generate_obu_extension_header: bool) -> Self {
             self.generate_obu_extension_header = generate_obu_extension_header.into();
             self
         }
@@ -1085,10 +996,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn consecutive_bipredictive_frame_count(
-            mut self,
-            consecutive_bipredictive_frame_count: u32,
-        ) -> Self {
+        pub fn consecutive_bipredictive_frame_count(mut self, consecutive_bipredictive_frame_count: u32) -> Self {
             self.consecutive_bipredictive_frame_count = consecutive_bipredictive_frame_count;
             self
         }
@@ -1185,17 +1093,13 @@ pub(super) mod defs {
                 .field("use_gop_remaining_frames", &self.use_gop_remaining_frames)
                 .field("gop_remaining_intra", &self.gop_remaining_intra)
                 .field("gop_remaining_predictive", &self.gop_remaining_predictive)
-                .field(
-                    "gop_remaining_bipredictive",
-                    &self.gop_remaining_bipredictive,
-                )
+                .field("gop_remaining_bipredictive", &self.gop_remaining_bipredictive)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoEncodeAV1GopRemainingFrameInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_ENCODE_AV1_GOP_REMAINING_FRAME_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_ENCODE_AV1_GOP_REMAINING_FRAME_INFO_KHR;
     }
 
     unsafe impl Extends<VideoBeginCodingInfoKHR<'_>> for VideoEncodeAV1GopRemainingFrameInfoKHR<'_> {}
@@ -1273,14 +1177,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoEncodeAV1RateControlLayerInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_ENCODE_AV1_RATE_CONTROL_LAYER_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_ENCODE_AV1_RATE_CONTROL_LAYER_INFO_KHR;
     }
 
-    unsafe impl Extends<VideoEncodeRateControlLayerInfoKHR<'_>>
-        for VideoEncodeAV1RateControlLayerInfoKHR<'_>
-    {
-    }
+    unsafe impl Extends<VideoEncodeRateControlLayerInfoKHR<'_>> for VideoEncodeAV1RateControlLayerInfoKHR<'_> {}
 
     impl Default for VideoEncodeAV1RateControlLayerInfoKHR<'_> {
         fn default() -> Self {
@@ -1424,8 +1324,7 @@ pub(super) mod defs {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
                 (
-                    VideoEncodeAV1CapabilityFlagBitsKHR::PER_RATE_CONTROL_GROUP_MIN_MAX_Q_INDEX_KHR
-                        .0,
+                    VideoEncodeAV1CapabilityFlagBitsKHR::PER_RATE_CONTROL_GROUP_MIN_MAX_Q_INDEX_KHR.0,
                     "PER_RATE_CONTROL_GROUP_MIN_MAX_Q_INDEX_KHR",
                 ),
                 (
@@ -1471,18 +1370,12 @@ pub(super) mod defs {
     impl fmt::Debug for VideoEncodeAV1CapabilityFlagBitsKHR {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             let name = match *self {
-                Self::PER_RATE_CONTROL_GROUP_MIN_MAX_Q_INDEX_KHR => {
-                    Some("PER_RATE_CONTROL_GROUP_MIN_MAX_Q_INDEX_KHR")
-                }
-                Self::GENERATE_OBU_EXTENSION_HEADER_KHR => {
-                    Some("GENERATE_OBU_EXTENSION_HEADER_KHR")
-                }
+                Self::PER_RATE_CONTROL_GROUP_MIN_MAX_Q_INDEX_KHR => Some("PER_RATE_CONTROL_GROUP_MIN_MAX_Q_INDEX_KHR"),
+                Self::GENERATE_OBU_EXTENSION_HEADER_KHR => Some("GENERATE_OBU_EXTENSION_HEADER_KHR"),
                 Self::PRIMARY_REFERENCE_CDF_ONLY_KHR => Some("PRIMARY_REFERENCE_CDF_ONLY_KHR"),
                 Self::FRAME_SIZE_OVERRIDE_KHR => Some("FRAME_SIZE_OVERRIDE_KHR"),
                 Self::MOTION_VECTOR_SCALING_KHR => Some("MOTION_VECTOR_SCALING_KHR"),
-                Self::COMPOUND_PREDICTION_INTRA_REFRESH_KHR => {
-                    Some("COMPOUND_PREDICTION_INTRA_REFRESH_KHR")
-                }
+                Self::COMPOUND_PREDICTION_INTRA_REFRESH_KHR => Some("COMPOUND_PREDICTION_INTRA_REFRESH_KHR"),
                 _ => None,
             };
             if let Some(name) = name {
@@ -1497,11 +1390,7 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct VideoEncodeAV1StdFlagsKHR(Flags);
-    vk_bitflags_wrapped!(
-        VideoEncodeAV1StdFlagsKHR,
-        Flags,
-        VideoEncodeAV1StdFlagBitsKHR
-    );
+    vk_bitflags_wrapped!(VideoEncodeAV1StdFlagsKHR, Flags, VideoEncodeAV1StdFlagBitsKHR);
 
     impl fmt::Debug for VideoEncodeAV1StdFlagsKHR {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -1539,9 +1428,7 @@ pub(super) mod defs {
     impl fmt::Debug for VideoEncodeAV1StdFlagBitsKHR {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             let name = match *self {
-                Self::UNIFORM_TILE_SPACING_FLAG_SET_KHR => {
-                    Some("UNIFORM_TILE_SPACING_FLAG_SET_KHR")
-                }
+                Self::UNIFORM_TILE_SPACING_FLAG_SET_KHR => Some("UNIFORM_TILE_SPACING_FLAG_SET_KHR"),
                 Self::SKIP_MODE_PRESENT_UNSET_KHR => Some("SKIP_MODE_PRESENT_UNSET_KHR"),
                 Self::PRIMARY_REF_FRAME_KHR => Some("PRIMARY_REF_FRAME_KHR"),
                 Self::DELTA_Q_KHR => Some("DELTA_Q_KHR"),
@@ -1605,9 +1492,7 @@ pub(super) mod defs {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             let name = match *self {
                 Self::REGULAR_GOP_KHR => Some("REGULAR_GOP_KHR"),
-                Self::TEMPORAL_LAYER_PATTERN_DYADIC_KHR => {
-                    Some("TEMPORAL_LAYER_PATTERN_DYADIC_KHR")
-                }
+                Self::TEMPORAL_LAYER_PATTERN_DYADIC_KHR => Some("TEMPORAL_LAYER_PATTERN_DYADIC_KHR"),
                 Self::REFERENCE_PATTERN_FLAT_KHR => Some("REFERENCE_PATTERN_FLAT_KHR"),
                 Self::REFERENCE_PATTERN_DYADIC_KHR => Some("REFERENCE_PATTERN_DYADIC_KHR"),
                 _ => None,
@@ -1633,14 +1518,8 @@ pub(super) mod defs {
     impl fmt::Debug for VideoEncodeAV1SuperblockSizeFlagsKHR {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
-                (
-                    VideoEncodeAV1SuperblockSizeFlagBitsKHR::_64_KHR.0,
-                    "_64_KHR",
-                ),
-                (
-                    VideoEncodeAV1SuperblockSizeFlagBitsKHR::_128_KHR.0,
-                    "_128_KHR",
-                ),
+                (VideoEncodeAV1SuperblockSizeFlagBitsKHR::_64_KHR.0, "_64_KHR"),
+                (VideoEncodeAV1SuperblockSizeFlagBitsKHR::_128_KHR.0, "_128_KHR"),
             ];
             debug_flags(f, KNOWN, self.0)
         }
@@ -1678,23 +1557,18 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkVideoEncodeAV1CapabilitiesKHR = VideoEncodeAV1CapabilitiesKHR<'static>;
-    pub type VkVideoEncodeAV1QualityLevelPropertiesKHR =
-        VideoEncodeAV1QualityLevelPropertiesKHR<'static>;
-    pub type VkPhysicalDeviceVideoEncodeAV1FeaturesKHR =
-        PhysicalDeviceVideoEncodeAV1FeaturesKHR<'static>;
+    pub type VkVideoEncodeAV1QualityLevelPropertiesKHR = VideoEncodeAV1QualityLevelPropertiesKHR<'static>;
+    pub type VkPhysicalDeviceVideoEncodeAV1FeaturesKHR = PhysicalDeviceVideoEncodeAV1FeaturesKHR<'static>;
     pub type VkVideoEncodeAV1SessionCreateInfoKHR = VideoEncodeAV1SessionCreateInfoKHR<'static>;
-    pub type VkVideoEncodeAV1SessionParametersCreateInfoKHR =
-        VideoEncodeAV1SessionParametersCreateInfoKHR<'static>;
+    pub type VkVideoEncodeAV1SessionParametersCreateInfoKHR = VideoEncodeAV1SessionParametersCreateInfoKHR<'static>;
     pub type VkVideoEncodeAV1DpbSlotInfoKHR = VideoEncodeAV1DpbSlotInfoKHR<'static>;
     pub type VkVideoEncodeAV1PictureInfoKHR = VideoEncodeAV1PictureInfoKHR<'static>;
     pub type VkVideoEncodeAV1ProfileInfoKHR = VideoEncodeAV1ProfileInfoKHR<'static>;
     pub type VkVideoEncodeAV1RateControlInfoKHR = VideoEncodeAV1RateControlInfoKHR<'static>;
     pub type VkVideoEncodeAV1QIndexKHR = VideoEncodeAV1QIndexKHR;
     pub type VkVideoEncodeAV1FrameSizeKHR = VideoEncodeAV1FrameSizeKHR;
-    pub type VkVideoEncodeAV1GopRemainingFrameInfoKHR =
-        VideoEncodeAV1GopRemainingFrameInfoKHR<'static>;
-    pub type VkVideoEncodeAV1RateControlLayerInfoKHR =
-        VideoEncodeAV1RateControlLayerInfoKHR<'static>;
+    pub type VkVideoEncodeAV1GopRemainingFrameInfoKHR = VideoEncodeAV1GopRemainingFrameInfoKHR<'static>;
+    pub type VkVideoEncodeAV1RateControlLayerInfoKHR = VideoEncodeAV1RateControlLayerInfoKHR<'static>;
     pub type VkVideoEncodeAV1PredictionModeKHR = VideoEncodeAV1PredictionModeKHR;
     pub type VkVideoEncodeAV1RateControlGroupKHR = VideoEncodeAV1RateControlGroupKHR;
     pub type VkVideoEncodeAV1CapabilityFlagsKHR = VideoEncodeAV1CapabilityFlagsKHR;
@@ -1731,9 +1605,7 @@ pub(super) mod ffi {
     }
     impl VideoEncodeAV1SessionParametersCreateInfoKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkVideoEncodeAV1SessionParametersCreateInfoKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkVideoEncodeAV1SessionParametersCreateInfoKHR {
             unsafe { core::mem::transmute(self) }
         }
     }

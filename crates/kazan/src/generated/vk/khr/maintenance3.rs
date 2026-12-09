@@ -27,8 +27,7 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceMaintenance3PropertiesKHR =
-        PhysicalDeviceMaintenance3PropertiesKHR<'static>;
+    pub type VkPhysicalDeviceMaintenance3PropertiesKHR = PhysicalDeviceMaintenance3PropertiesKHR<'static>;
     pub type VkDescriptorSetLayoutSupportKHR = DescriptorSetLayoutSupportKHR<'static>;
 }
 

@@ -43,67 +43,39 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceShaderAtomicFloatFeaturesEXT")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "shader_buffer_float32_atomics",
-                    &self.shader_buffer_float32_atomics,
-                )
+                .field("shader_buffer_float32_atomics", &self.shader_buffer_float32_atomics)
                 .field(
                     "shader_buffer_float32_atomic_add",
                     &self.shader_buffer_float32_atomic_add,
                 )
-                .field(
-                    "shader_buffer_float64_atomics",
-                    &self.shader_buffer_float64_atomics,
-                )
+                .field("shader_buffer_float64_atomics", &self.shader_buffer_float64_atomics)
                 .field(
                     "shader_buffer_float64_atomic_add",
                     &self.shader_buffer_float64_atomic_add,
                 )
-                .field(
-                    "shader_shared_float32_atomics",
-                    &self.shader_shared_float32_atomics,
-                )
+                .field("shader_shared_float32_atomics", &self.shader_shared_float32_atomics)
                 .field(
                     "shader_shared_float32_atomic_add",
                     &self.shader_shared_float32_atomic_add,
                 )
-                .field(
-                    "shader_shared_float64_atomics",
-                    &self.shader_shared_float64_atomics,
-                )
+                .field("shader_shared_float64_atomics", &self.shader_shared_float64_atomics)
                 .field(
                     "shader_shared_float64_atomic_add",
                     &self.shader_shared_float64_atomic_add,
                 )
-                .field(
-                    "shader_image_float32_atomics",
-                    &self.shader_image_float32_atomics,
-                )
-                .field(
-                    "shader_image_float32_atomic_add",
-                    &self.shader_image_float32_atomic_add,
-                )
-                .field(
-                    "sparse_image_float32_atomics",
-                    &self.sparse_image_float32_atomics,
-                )
-                .field(
-                    "sparse_image_float32_atomic_add",
-                    &self.sparse_image_float32_atomic_add,
-                )
+                .field("shader_image_float32_atomics", &self.shader_image_float32_atomics)
+                .field("shader_image_float32_atomic_add", &self.shader_image_float32_atomic_add)
+                .field("sparse_image_float32_atomics", &self.sparse_image_float32_atomics)
+                .field("sparse_image_float32_atomic_add", &self.sparse_image_float32_atomic_add)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderAtomicFloatFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceShaderAtomicFloatFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceShaderAtomicFloatFeaturesEXT<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceShaderAtomicFloatFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceShaderAtomicFloatFeaturesEXT<'_> {
@@ -130,73 +102,49 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceShaderAtomicFloatFeaturesEXT<'a> {
         #[inline]
-        pub fn shader_buffer_float32_atomics(
-            mut self,
-            shader_buffer_float32_atomics: bool,
-        ) -> Self {
+        pub fn shader_buffer_float32_atomics(mut self, shader_buffer_float32_atomics: bool) -> Self {
             self.shader_buffer_float32_atomics = shader_buffer_float32_atomics.into();
             self
         }
 
         #[inline]
-        pub fn shader_buffer_float32_atomic_add(
-            mut self,
-            shader_buffer_float32_atomic_add: bool,
-        ) -> Self {
+        pub fn shader_buffer_float32_atomic_add(mut self, shader_buffer_float32_atomic_add: bool) -> Self {
             self.shader_buffer_float32_atomic_add = shader_buffer_float32_atomic_add.into();
             self
         }
 
         #[inline]
-        pub fn shader_buffer_float64_atomics(
-            mut self,
-            shader_buffer_float64_atomics: bool,
-        ) -> Self {
+        pub fn shader_buffer_float64_atomics(mut self, shader_buffer_float64_atomics: bool) -> Self {
             self.shader_buffer_float64_atomics = shader_buffer_float64_atomics.into();
             self
         }
 
         #[inline]
-        pub fn shader_buffer_float64_atomic_add(
-            mut self,
-            shader_buffer_float64_atomic_add: bool,
-        ) -> Self {
+        pub fn shader_buffer_float64_atomic_add(mut self, shader_buffer_float64_atomic_add: bool) -> Self {
             self.shader_buffer_float64_atomic_add = shader_buffer_float64_atomic_add.into();
             self
         }
 
         #[inline]
-        pub fn shader_shared_float32_atomics(
-            mut self,
-            shader_shared_float32_atomics: bool,
-        ) -> Self {
+        pub fn shader_shared_float32_atomics(mut self, shader_shared_float32_atomics: bool) -> Self {
             self.shader_shared_float32_atomics = shader_shared_float32_atomics.into();
             self
         }
 
         #[inline]
-        pub fn shader_shared_float32_atomic_add(
-            mut self,
-            shader_shared_float32_atomic_add: bool,
-        ) -> Self {
+        pub fn shader_shared_float32_atomic_add(mut self, shader_shared_float32_atomic_add: bool) -> Self {
             self.shader_shared_float32_atomic_add = shader_shared_float32_atomic_add.into();
             self
         }
 
         #[inline]
-        pub fn shader_shared_float64_atomics(
-            mut self,
-            shader_shared_float64_atomics: bool,
-        ) -> Self {
+        pub fn shader_shared_float64_atomics(mut self, shader_shared_float64_atomics: bool) -> Self {
             self.shader_shared_float64_atomics = shader_shared_float64_atomics.into();
             self
         }
 
         #[inline]
-        pub fn shader_shared_float64_atomic_add(
-            mut self,
-            shader_shared_float64_atomic_add: bool,
-        ) -> Self {
+        pub fn shader_shared_float64_atomic_add(mut self, shader_shared_float64_atomic_add: bool) -> Self {
             self.shader_shared_float64_atomic_add = shader_shared_float64_atomic_add.into();
             self
         }
@@ -208,10 +156,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn shader_image_float32_atomic_add(
-            mut self,
-            shader_image_float32_atomic_add: bool,
-        ) -> Self {
+        pub fn shader_image_float32_atomic_add(mut self, shader_image_float32_atomic_add: bool) -> Self {
             self.shader_image_float32_atomic_add = shader_image_float32_atomic_add.into();
             self
         }
@@ -223,10 +168,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn sparse_image_float32_atomic_add(
-            mut self,
-            sparse_image_float32_atomic_add: bool,
-        ) -> Self {
+        pub fn sparse_image_float32_atomic_add(mut self, sparse_image_float32_atomic_add: bool) -> Self {
             self.sparse_image_float32_atomic_add = sparse_image_float32_atomic_add.into();
             self
         }
@@ -238,13 +180,10 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceShaderAtomicFloatFeaturesEXT =
-        PhysicalDeviceShaderAtomicFloatFeaturesEXT<'static>;
+    pub type VkPhysicalDeviceShaderAtomicFloatFeaturesEXT = PhysicalDeviceShaderAtomicFloatFeaturesEXT<'static>;
     impl PhysicalDeviceShaderAtomicFloatFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceShaderAtomicFloatFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceShaderAtomicFloatFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

@@ -22,8 +22,7 @@ pub(super) mod defs {
     pub type PhysicalDeviceFragmentDensityMapOffsetPropertiesQCOM<'a> =
         PhysicalDeviceFragmentDensityMapOffsetPropertiesEXT<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkSubpassFragmentDensityMapOffsetEndInfoQCOM.html>
-    pub type SubpassFragmentDensityMapOffsetEndInfoQCOM<'a> =
-        RenderPassFragmentDensityMapOffsetEndInfoEXT<'a>;
+    pub type SubpassFragmentDensityMapOffsetEndInfoQCOM<'a> = RenderPassFragmentDensityMapOffsetEndInfoEXT<'a>;
 }
 
 #[cfg(feature = "ffi")]
@@ -35,6 +34,5 @@ pub(super) mod ffi {
         PhysicalDeviceFragmentDensityMapOffsetFeaturesQCOM<'static>;
     pub type VkPhysicalDeviceFragmentDensityMapOffsetPropertiesQCOM =
         PhysicalDeviceFragmentDensityMapOffsetPropertiesQCOM<'static>;
-    pub type VkSubpassFragmentDensityMapOffsetEndInfoQCOM =
-        SubpassFragmentDensityMapOffsetEndInfoQCOM<'static>;
+    pub type VkSubpassFragmentDensityMapOffsetEndInfoQCOM = SubpassFragmentDensityMapOffsetEndInfoQCOM<'static>;
 }

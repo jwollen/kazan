@@ -40,21 +40,13 @@ pub(super) mod defs {
         }
     }
 
-    unsafe impl<'a> TaggedStructure<'a>
-        for PhysicalDeviceMultisampledRenderToSingleSampledFeaturesEXT<'a>
-    {
+    unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceMultisampledRenderToSingleSampledFeaturesEXT<'a> {
         const STRUCTURE_TYPE: StructureType =
             StructureType::PHYSICAL_DEVICE_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceMultisampledRenderToSingleSampledFeaturesEXT<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceMultisampledRenderToSingleSampledFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceMultisampledRenderToSingleSampledFeaturesEXT<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceMultisampledRenderToSingleSampledFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceMultisampledRenderToSingleSampledFeaturesEXT<'_> {
         fn default() -> Self {
@@ -69,12 +61,8 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceMultisampledRenderToSingleSampledFeaturesEXT<'a> {
         #[inline]
-        pub fn multisampled_render_to_single_sampled(
-            mut self,
-            multisampled_render_to_single_sampled: bool,
-        ) -> Self {
-            self.multisampled_render_to_single_sampled =
-                multisampled_render_to_single_sampled.into();
+        pub fn multisampled_render_to_single_sampled(mut self, multisampled_render_to_single_sampled: bool) -> Self {
+            self.multisampled_render_to_single_sampled = multisampled_render_to_single_sampled.into();
             self
         }
     }
@@ -154,8 +142,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for MultisampledRenderToSingleSampledInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_INFO_EXT;
     }
 
     unsafe impl Extends<SubpassDescription2<'_>> for MultisampledRenderToSingleSampledInfoEXT<'_> {}
@@ -179,8 +166,7 @@ pub(super) mod defs {
             mut self,
             multisampled_render_to_single_sampled_enable: bool,
         ) -> Self {
-            self.multisampled_render_to_single_sampled_enable =
-                multisampled_render_to_single_sampled_enable.into();
+            self.multisampled_render_to_single_sampled_enable = multisampled_render_to_single_sampled_enable.into();
             self
         }
 
@@ -200,13 +186,10 @@ pub(super) mod ffi {
     pub type VkPhysicalDeviceMultisampledRenderToSingleSampledFeaturesEXT =
         PhysicalDeviceMultisampledRenderToSingleSampledFeaturesEXT<'static>;
     pub type VkSubpassResolvePerformanceQueryEXT = SubpassResolvePerformanceQueryEXT<'static>;
-    pub type VkMultisampledRenderToSingleSampledInfoEXT =
-        MultisampledRenderToSingleSampledInfoEXT<'static>;
+    pub type VkMultisampledRenderToSingleSampledInfoEXT = MultisampledRenderToSingleSampledInfoEXT<'static>;
     impl PhysicalDeviceMultisampledRenderToSingleSampledFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceMultisampledRenderToSingleSampledFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceMultisampledRenderToSingleSampledFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

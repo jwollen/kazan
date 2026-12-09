@@ -196,10 +196,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn interpolation_filter(
-            mut self,
-            interpolation_filter: StdVideoVP9InterpolationFilter,
-        ) -> Self {
+        pub fn interpolation_filter(mut self, interpolation_filter: StdVideoVP9InterpolationFilter) -> Self {
             self.interpolation_filter = interpolation_filter;
             self
         }

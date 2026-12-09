@@ -64,16 +64,16 @@ pub(super) mod defs {
         pub delta_chroma_log2_weight_denom: i8,
         pub delta_luma_weight_l0: [i8; STD_VIDEO_H265_MAX_NUM_LIST_REF as usize],
         pub luma_offset_l0: [i8; STD_VIDEO_H265_MAX_NUM_LIST_REF as usize],
-        pub delta_chroma_weight_l0: [[i8; STD_VIDEO_H265_MAX_CHROMA_PLANES as usize];
-            STD_VIDEO_H265_MAX_NUM_LIST_REF as usize],
-        pub delta_chroma_offset_l0: [[i8; STD_VIDEO_H265_MAX_CHROMA_PLANES as usize];
-            STD_VIDEO_H265_MAX_NUM_LIST_REF as usize],
+        pub delta_chroma_weight_l0:
+            [[i8; STD_VIDEO_H265_MAX_CHROMA_PLANES as usize]; STD_VIDEO_H265_MAX_NUM_LIST_REF as usize],
+        pub delta_chroma_offset_l0:
+            [[i8; STD_VIDEO_H265_MAX_CHROMA_PLANES as usize]; STD_VIDEO_H265_MAX_NUM_LIST_REF as usize],
         pub delta_luma_weight_l1: [i8; STD_VIDEO_H265_MAX_NUM_LIST_REF as usize],
         pub luma_offset_l1: [i8; STD_VIDEO_H265_MAX_NUM_LIST_REF as usize],
-        pub delta_chroma_weight_l1: [[i8; STD_VIDEO_H265_MAX_CHROMA_PLANES as usize];
-            STD_VIDEO_H265_MAX_NUM_LIST_REF as usize],
-        pub delta_chroma_offset_l1: [[i8; STD_VIDEO_H265_MAX_CHROMA_PLANES as usize];
-            STD_VIDEO_H265_MAX_NUM_LIST_REF as usize],
+        pub delta_chroma_weight_l1:
+            [[i8; STD_VIDEO_H265_MAX_CHROMA_PLANES as usize]; STD_VIDEO_H265_MAX_NUM_LIST_REF as usize],
+        pub delta_chroma_offset_l1:
+            [[i8; STD_VIDEO_H265_MAX_CHROMA_PLANES as usize]; STD_VIDEO_H265_MAX_NUM_LIST_REF as usize],
     }
 
     impl Default for StdVideoEncodeH265WeightTable {
@@ -108,10 +108,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn delta_chroma_log2_weight_denom(
-            mut self,
-            delta_chroma_log2_weight_denom: i8,
-        ) -> Self {
+        pub fn delta_chroma_log2_weight_denom(mut self, delta_chroma_log2_weight_denom: i8) -> Self {
             self.delta_chroma_log2_weight_denom = delta_chroma_log2_weight_denom;
             self
         }
@@ -126,10 +123,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn luma_offset_l0(
-            mut self,
-            luma_offset_l0: [i8; STD_VIDEO_H265_MAX_NUM_LIST_REF as usize],
-        ) -> Self {
+        pub fn luma_offset_l0(mut self, luma_offset_l0: [i8; STD_VIDEO_H265_MAX_NUM_LIST_REF as usize]) -> Self {
             self.luma_offset_l0 = luma_offset_l0;
             self
         }
@@ -164,10 +158,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn luma_offset_l1(
-            mut self,
-            luma_offset_l1: [i8; STD_VIDEO_H265_MAX_NUM_LIST_REF as usize],
-        ) -> Self {
+        pub fn luma_offset_l1(mut self, luma_offset_l1: [i8; STD_VIDEO_H265_MAX_NUM_LIST_REF as usize]) -> Self {
             self.luma_offset_l1 = luma_offset_l1;
             self
         }
@@ -236,19 +227,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn lt_idx_sps(
-            mut self,
-            lt_idx_sps: [u8; STD_VIDEO_H265_MAX_LONG_TERM_REF_PICS_SPS as usize],
-        ) -> Self {
+        pub fn lt_idx_sps(mut self, lt_idx_sps: [u8; STD_VIDEO_H265_MAX_LONG_TERM_REF_PICS_SPS as usize]) -> Self {
             self.lt_idx_sps = lt_idx_sps;
             self
         }
 
         #[inline]
-        pub fn poc_lsb_lt(
-            mut self,
-            poc_lsb_lt: [u8; STD_VIDEO_H265_MAX_LONG_TERM_PICS as usize],
-        ) -> Self {
+        pub fn poc_lsb_lt(mut self, poc_lsb_lt: [u8; STD_VIDEO_H265_MAX_LONG_TERM_PICS as usize]) -> Self {
             self.poc_lsb_lt = poc_lsb_lt;
             self
         }
@@ -289,10 +274,7 @@ pub(super) mod defs {
 
     impl StdVideoEncodeH265SliceSegmentHeaderFlags {
         #[inline]
-        pub fn first_slice_segment_in_pic_flag(
-            mut self,
-            first_slice_segment_in_pic_flag: bool,
-        ) -> Self {
+        pub fn first_slice_segment_in_pic_flag(mut self, first_slice_segment_in_pic_flag: bool) -> Self {
             set_bitfield_bool::<0>(&mut self._bitfield_0, first_slice_segment_in_pic_flag);
             self
         }
@@ -316,10 +298,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn num_ref_idx_active_override_flag(
-            mut self,
-            num_ref_idx_active_override_flag: bool,
-        ) -> Self {
+        pub fn num_ref_idx_active_override_flag(mut self, num_ref_idx_active_override_flag: bool) -> Self {
             set_bitfield_bool::<4>(&mut self._bitfield_0, num_ref_idx_active_override_flag);
             self
         }
@@ -337,28 +316,19 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn cu_chroma_qp_offset_enabled_flag(
-            mut self,
-            cu_chroma_qp_offset_enabled_flag: bool,
-        ) -> Self {
+        pub fn cu_chroma_qp_offset_enabled_flag(mut self, cu_chroma_qp_offset_enabled_flag: bool) -> Self {
             set_bitfield_bool::<7>(&mut self._bitfield_0, cu_chroma_qp_offset_enabled_flag);
             self
         }
 
         #[inline]
-        pub fn deblocking_filter_override_flag(
-            mut self,
-            deblocking_filter_override_flag: bool,
-        ) -> Self {
+        pub fn deblocking_filter_override_flag(mut self, deblocking_filter_override_flag: bool) -> Self {
             set_bitfield_bool::<8>(&mut self._bitfield_0, deblocking_filter_override_flag);
             self
         }
 
         #[inline]
-        pub fn slice_deblocking_filter_disabled_flag(
-            mut self,
-            slice_deblocking_filter_disabled_flag: bool,
-        ) -> Self {
+        pub fn slice_deblocking_filter_disabled_flag(mut self, slice_deblocking_filter_disabled_flag: bool) -> Self {
             set_bitfield_bool::<9>(&mut self._bitfield_0, slice_deblocking_filter_disabled_flag);
             self
         }
@@ -374,10 +344,7 @@ pub(super) mod defs {
             mut self,
             slice_loop_filter_across_slices_enabled_flag: bool,
         ) -> Self {
-            set_bitfield_bool::<11>(
-                &mut self._bitfield_0,
-                slice_loop_filter_across_slices_enabled_flag,
-            );
+            set_bitfield_bool::<11>(&mut self._bitfield_0, slice_loop_filter_across_slices_enabled_flag);
             self
         }
     }
@@ -554,19 +521,13 @@ pub(super) mod defs {
 
     impl StdVideoEncodeH265ReferenceListsInfoFlags {
         #[inline]
-        pub fn ref_pic_list_modification_flag_l0(
-            mut self,
-            ref_pic_list_modification_flag_l0: bool,
-        ) -> Self {
+        pub fn ref_pic_list_modification_flag_l0(mut self, ref_pic_list_modification_flag_l0: bool) -> Self {
             set_bitfield_bool::<0>(&mut self._bitfield_0, ref_pic_list_modification_flag_l0);
             self
         }
 
         #[inline]
-        pub fn ref_pic_list_modification_flag_l1(
-            mut self,
-            ref_pic_list_modification_flag_l1: bool,
-        ) -> Self {
+        pub fn ref_pic_list_modification_flag_l1(mut self, ref_pic_list_modification_flag_l1: bool) -> Self {
             set_bitfield_bool::<1>(&mut self._bitfield_0, ref_pic_list_modification_flag_l1);
             self
         }
@@ -621,37 +582,25 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn ref_pic_list0(
-            mut self,
-            ref_pic_list0: [u8; STD_VIDEO_H265_MAX_NUM_LIST_REF as usize],
-        ) -> Self {
+        pub fn ref_pic_list0(mut self, ref_pic_list0: [u8; STD_VIDEO_H265_MAX_NUM_LIST_REF as usize]) -> Self {
             self.ref_pic_list0 = ref_pic_list0;
             self
         }
 
         #[inline]
-        pub fn ref_pic_list1(
-            mut self,
-            ref_pic_list1: [u8; STD_VIDEO_H265_MAX_NUM_LIST_REF as usize],
-        ) -> Self {
+        pub fn ref_pic_list1(mut self, ref_pic_list1: [u8; STD_VIDEO_H265_MAX_NUM_LIST_REF as usize]) -> Self {
             self.ref_pic_list1 = ref_pic_list1;
             self
         }
 
         #[inline]
-        pub fn list_entry_l0(
-            mut self,
-            list_entry_l0: [u8; STD_VIDEO_H265_MAX_NUM_LIST_REF as usize],
-        ) -> Self {
+        pub fn list_entry_l0(mut self, list_entry_l0: [u8; STD_VIDEO_H265_MAX_NUM_LIST_REF as usize]) -> Self {
             self.list_entry_l0 = list_entry_l0;
             self
         }
 
         #[inline]
-        pub fn list_entry_l1(
-            mut self,
-            list_entry_l1: [u8; STD_VIDEO_H265_MAX_NUM_LIST_REF as usize],
-        ) -> Self {
+        pub fn list_entry_l1(mut self, list_entry_l1: [u8; STD_VIDEO_H265_MAX_NUM_LIST_REF as usize]) -> Self {
             self.list_entry_l1 = list_entry_l1;
             self
         }
@@ -710,19 +659,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn short_term_ref_pic_set_sps_flag(
-            mut self,
-            short_term_ref_pic_set_sps_flag: bool,
-        ) -> Self {
+        pub fn short_term_ref_pic_set_sps_flag(mut self, short_term_ref_pic_set_sps_flag: bool) -> Self {
             set_bitfield_bool::<7>(&mut self._bitfield_0, short_term_ref_pic_set_sps_flag);
             self
         }
 
         #[inline]
-        pub fn slice_temporal_mvp_enabled_flag(
-            mut self,
-            slice_temporal_mvp_enabled_flag: bool,
-        ) -> Self {
+        pub fn slice_temporal_mvp_enabled_flag(mut self, slice_temporal_mvp_enabled_flag: bool) -> Self {
             set_bitfield_bool::<8>(&mut self._bitfield_0, slice_temporal_mvp_enabled_flag);
             self
         }
@@ -754,16 +697,10 @@ pub(super) mod defs {
             f.debug_struct("StdVideoEncodeH265PictureInfo")
                 .field("flags", &self.flags)
                 .field("pic_type", &self.pic_type)
-                .field(
-                    "sps_video_parameter_set_id",
-                    &self.sps_video_parameter_set_id,
-                )
+                .field("sps_video_parameter_set_id", &self.sps_video_parameter_set_id)
                 .field("pps_seq_parameter_set_id", &self.pps_seq_parameter_set_id)
                 .field("pps_pic_parameter_set_id", &self.pps_pic_parameter_set_id)
-                .field(
-                    "short_term_ref_pic_set_idx",
-                    &self.short_term_ref_pic_set_idx,
-                )
+                .field("short_term_ref_pic_set_idx", &self.short_term_ref_pic_set_idx)
                 .field("pic_order_cnt_val", &self.pic_order_cnt_val)
                 .field("temporal_id", &self.temporal_id)
                 .field("reserved1", &self.reserved1)
@@ -856,19 +793,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn short_term_ref_pic_set(
-            mut self,
-            short_term_ref_pic_set: &'a StdVideoH265ShortTermRefPicSet,
-        ) -> Self {
+        pub fn short_term_ref_pic_set(mut self, short_term_ref_pic_set: &'a StdVideoH265ShortTermRefPicSet) -> Self {
             self.p_short_term_ref_pic_set = short_term_ref_pic_set;
             self
         }
 
         #[inline]
-        pub fn long_term_ref_pics(
-            mut self,
-            long_term_ref_pics: &'a StdVideoEncodeH265LongTermRefPics,
-        ) -> Self {
+        pub fn long_term_ref_pics(mut self, long_term_ref_pics: &'a StdVideoEncodeH265LongTermRefPics) -> Self {
             self.p_long_term_ref_pics = long_term_ref_pics;
             self
         }
@@ -944,18 +875,13 @@ pub(super) mod ffi {
     pub type StdVideoEncodeH265WeightTableFlags = super::defs::StdVideoEncodeH265WeightTableFlags;
     pub type StdVideoEncodeH265WeightTable = super::defs::StdVideoEncodeH265WeightTable;
     pub type StdVideoEncodeH265LongTermRefPics = super::defs::StdVideoEncodeH265LongTermRefPics;
-    pub type StdVideoEncodeH265SliceSegmentHeaderFlags =
-        super::defs::StdVideoEncodeH265SliceSegmentHeaderFlags;
-    pub type StdVideoEncodeH265SliceSegmentHeader =
-        super::defs::StdVideoEncodeH265SliceSegmentHeader<'static>;
-    pub type StdVideoEncodeH265ReferenceListsInfoFlags =
-        super::defs::StdVideoEncodeH265ReferenceListsInfoFlags;
-    pub type StdVideoEncodeH265ReferenceListsInfo =
-        super::defs::StdVideoEncodeH265ReferenceListsInfo;
+    pub type StdVideoEncodeH265SliceSegmentHeaderFlags = super::defs::StdVideoEncodeH265SliceSegmentHeaderFlags;
+    pub type StdVideoEncodeH265SliceSegmentHeader = super::defs::StdVideoEncodeH265SliceSegmentHeader<'static>;
+    pub type StdVideoEncodeH265ReferenceListsInfoFlags = super::defs::StdVideoEncodeH265ReferenceListsInfoFlags;
+    pub type StdVideoEncodeH265ReferenceListsInfo = super::defs::StdVideoEncodeH265ReferenceListsInfo;
     pub type StdVideoEncodeH265PictureInfoFlags = super::defs::StdVideoEncodeH265PictureInfoFlags;
     pub type StdVideoEncodeH265PictureInfo = super::defs::StdVideoEncodeH265PictureInfo<'static>;
-    pub type StdVideoEncodeH265ReferenceInfoFlags =
-        super::defs::StdVideoEncodeH265ReferenceInfoFlags;
+    pub type StdVideoEncodeH265ReferenceInfoFlags = super::defs::StdVideoEncodeH265ReferenceInfoFlags;
     pub type StdVideoEncodeH265ReferenceInfo = super::defs::StdVideoEncodeH265ReferenceInfo;
     impl super::defs::StdVideoEncodeH265SliceSegmentHeader<'_> {
         #[inline]

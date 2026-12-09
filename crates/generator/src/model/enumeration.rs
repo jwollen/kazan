@@ -205,10 +205,7 @@ pub fn build_enum(analysis: &Analysis, ty: &xml::Enum) -> (EnumDef, Vec<EnumDebu
                 let aname = normalize_variant_name(a.name, &value_prefix);
                 if visited.insert(aname.clone()) {
                     let target = normalize_variant_name(a.target, &value_prefix);
-                    aliases.push(EnumAlias {
-                        name: aname,
-                        target,
-                    });
+                    aliases.push(EnumAlias { name: aname, target });
                 }
             }
 
@@ -256,8 +253,7 @@ fn build_flagbits(analysis: &Analysis, bitmask: &xml::BitMask, req: &ReqEnumData
     let tags = &analysis.registry().tags;
     let bitmask_name = normalize_ty_name(bitmask.name);
 
-    let value_prefix =
-        type_name_to_value_prefix(&strip_vendor_suffix(bitmask.name, tags).replace("FlagBits", ""));
+    let value_prefix = type_name_to_value_prefix(&strip_vendor_suffix(bitmask.name, tags).replace("FlagBits", ""));
 
     // Base bits
     let mut base_bits: Vec<BitmaskBit> = bitmask
@@ -290,10 +286,7 @@ fn build_flagbits(analysis: &Analysis, bitmask: &xml::BitMask, req: &ReqEnumData
         .map(|alias| {
             let aname = normalize_bit_name(alias.name, Some(value_prefix.as_str()));
             let target = normalize_bit_name(alias.alias, Some(value_prefix.as_str()));
-            BitmaskAlias {
-                name: aname,
-                target,
-            }
+            BitmaskAlias { name: aname, target }
         })
         .collect();
 
@@ -422,11 +415,7 @@ fn normalize_bit_name(name: &str, value_prefix: Option<&str>) -> String {
         Some(prefix) => name.strip_prefix(prefix).unwrap_or(name),
         None => name,
     };
-    let name = name
-        .strip_prefix("VK")
-        .unwrap_or(name)
-        .strip_prefix('_')
-        .unwrap();
+    let name = name.strip_prefix("VK").unwrap_or(name).strip_prefix('_').unwrap();
     let name = name.replace("_BIT", "");
     if name.starts_with(|c: char| c.is_ascii_digit()) {
         format!("_{name}")
@@ -441,8 +430,7 @@ fn normalize_bit_name(name: &str, value_prefix: Option<&str>) -> String {
 /// after a lowercase letter (`St209450` -> `ST_209450`) or at the end of the name (`Foo2` ->
 /// `FOO_2`). heck alone never splits between a letter and a digit.
 fn type_name_to_value_prefix(name: &str) -> String {
-    let digits_after_lowercase =
-        DIGITS_AFTER_LOWERCASE.get_or_init(|| regex::Regex::new(r"([a-z])(\d+)").unwrap());
+    let digits_after_lowercase = DIGITS_AFTER_LOWERCASE.get_or_init(|| regex::Regex::new(r"([a-z])(\d+)").unwrap());
     let name = digits_after_lowercase.replace_all(name, "${1}_${2}_");
     let prefix = name.to_shouty_snake_case();
     separate_trailing_number(&prefix).into_owned()
@@ -453,7 +441,6 @@ static DIGITS_AFTER_LOWERCASE: OnceLock<Regex> = OnceLock::new();
 static TRAILING_NUMBER: OnceLock<Regex> = OnceLock::new();
 
 fn separate_trailing_number(name: &str) -> Cow<'_, str> {
-    let trailing_number =
-        TRAILING_NUMBER.get_or_init(|| regex::Regex::new(r"([^_\d])(\d+)$").unwrap());
+    let trailing_number = TRAILING_NUMBER.get_or_init(|| regex::Regex::new(r"([^_\d])(\d+)$").unwrap());
     trailing_number.replace(name, "${1}_${2}")
 }

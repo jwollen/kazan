@@ -38,8 +38,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceTilePropertiesFeaturesQCOM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_TILE_PROPERTIES_FEATURES_QCOM;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_TILE_PROPERTIES_FEATURES_QCOM;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceTilePropertiesFeaturesQCOM<'_> {}
@@ -139,8 +138,7 @@ pub(super) mod defs {
         device: Device,
         p_rendering_info: *const RenderingInfo<'_>,
         p_properties: *mut TilePropertiesQCOM<'_>,
-    )
-        -> vk::Result;
+    ) -> vk::Result;
 }
 
 #[cfg(feature = "ffi")]
@@ -148,8 +146,7 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceTilePropertiesFeaturesQCOM =
-        PhysicalDeviceTilePropertiesFeaturesQCOM<'static>;
+    pub type VkPhysicalDeviceTilePropertiesFeaturesQCOM = PhysicalDeviceTilePropertiesFeaturesQCOM<'static>;
     pub type VkTilePropertiesQCOM = TilePropertiesQCOM<'static>;
     impl PhysicalDeviceTilePropertiesFeaturesQCOM<'_> {
         #[inline]
@@ -180,8 +177,7 @@ impl LoadDeviceFn for DeviceFn {
                     load(c"vkGetFramebufferTilePropertiesQCOM").ok_or(MissingEntryPointError)?,
                 ),
                 get_dynamic_rendering_tile_properties: transmute(
-                    load(c"vkGetDynamicRenderingTilePropertiesQCOM")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetDynamicRenderingTilePropertiesQCOM").ok_or(MissingEntryPointError)?,
                 ),
             })
         }
@@ -199,12 +195,8 @@ impl DeviceFn {
     ) -> crate::Result<()> {
         unsafe {
             let call = |properties_count, properties| {
-                let result = (self.get_framebuffer_tile_properties)(
-                    device,
-                    framebuffer,
-                    properties_count,
-                    properties as _,
-                );
+                let result =
+                    (self.get_framebuffer_tile_properties)(device, framebuffer, properties_count, properties as _);
 
                 match result {
                     VkResult::SUCCESS => Ok(()),
@@ -232,8 +224,7 @@ impl DeviceFn {
         properties: &mut TilePropertiesQCOM<'_>,
     ) -> crate::Result<()> {
         unsafe {
-            let result =
-                (self.get_dynamic_rendering_tile_properties)(device, rendering_info, properties);
+            let result = (self.get_dynamic_rendering_tile_properties)(device, rendering_info, properties);
 
             match result {
                 VkResult::SUCCESS => Ok(()),

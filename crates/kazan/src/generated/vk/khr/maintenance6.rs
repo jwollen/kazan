@@ -142,8 +142,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for BindDescriptorBufferEmbeddedSamplersInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::BIND_DESCRIPTOR_BUFFER_EMBEDDED_SAMPLERS_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::BIND_DESCRIPTOR_BUFFER_EMBEDDED_SAMPLERS_INFO_EXT;
     }
 
     impl Default for BindDescriptorBufferEmbeddedSamplersInfoEXT<'_> {
@@ -186,9 +185,9 @@ pub(super) mod defs {
     );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdBindDescriptorBufferEmbeddedSamplers2EXT.html>
     pub type PFN_vkCmdBindDescriptorBufferEmbeddedSamplers2EXT = unsafe extern "system" fn(
-    command_buffer: CommandBuffer,
-    p_bind_descriptor_buffer_embedded_samplers_info: *const BindDescriptorBufferEmbeddedSamplersInfoEXT<'_>,
-);
+        command_buffer: CommandBuffer,
+        p_bind_descriptor_buffer_embedded_samplers_info: *const BindDescriptorBufferEmbeddedSamplersInfoEXT<'_>,
+    );
 }
 
 #[cfg(feature = "ffi")]
@@ -197,12 +196,9 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkSetDescriptorBufferOffsetsInfoEXT = SetDescriptorBufferOffsetsInfoEXT<'static>;
-    pub type VkBindDescriptorBufferEmbeddedSamplersInfoEXT =
-        BindDescriptorBufferEmbeddedSamplersInfoEXT<'static>;
-    pub type VkPhysicalDeviceMaintenance6FeaturesKHR =
-        PhysicalDeviceMaintenance6FeaturesKHR<'static>;
-    pub type VkPhysicalDeviceMaintenance6PropertiesKHR =
-        PhysicalDeviceMaintenance6PropertiesKHR<'static>;
+    pub type VkBindDescriptorBufferEmbeddedSamplersInfoEXT = BindDescriptorBufferEmbeddedSamplersInfoEXT<'static>;
+    pub type VkPhysicalDeviceMaintenance6FeaturesKHR = PhysicalDeviceMaintenance6FeaturesKHR<'static>;
+    pub type VkPhysicalDeviceMaintenance6PropertiesKHR = PhysicalDeviceMaintenance6PropertiesKHR<'static>;
     pub type VkBindMemoryStatusKHR = BindMemoryStatusKHR<'static>;
     pub type VkBindDescriptorSetsInfoKHR = BindDescriptorSetsInfoKHR<'static>;
     pub type VkPushConstantsInfoKHR = PushConstantsInfoKHR<'static>;
@@ -216,9 +212,7 @@ pub(super) mod ffi {
     }
     impl BindDescriptorBufferEmbeddedSamplersInfoEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkBindDescriptorBufferEmbeddedSamplersInfoEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkBindDescriptorBufferEmbeddedSamplersInfoEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -230,8 +224,7 @@ pub struct DeviceFn {
     cmd_push_descriptor_set2: Option<PFN_vkCmdPushDescriptorSet2>,
     cmd_push_descriptor_set_with_template2: Option<PFN_vkCmdPushDescriptorSetWithTemplate2>,
     cmd_set_descriptor_buffer_offsets2: Option<PFN_vkCmdSetDescriptorBufferOffsets2EXT>,
-    cmd_bind_descriptor_buffer_embedded_samplers2:
-        Option<PFN_vkCmdBindDescriptorBufferEmbeddedSamplers2EXT>,
+    cmd_bind_descriptor_buffer_embedded_samplers2: Option<PFN_vkCmdBindDescriptorBufferEmbeddedSamplers2EXT>,
 }
 
 impl LoadDeviceFn for DeviceFn {
@@ -243,16 +236,10 @@ impl LoadDeviceFn for DeviceFn {
                 cmd_bind_descriptor_sets2: transmute(
                     load(c"vkCmdBindDescriptorSets2KHR").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_push_constants2: transmute(
-                    load(c"vkCmdPushConstants2KHR").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_push_constants2: transmute(load(c"vkCmdPushConstants2KHR").ok_or(MissingEntryPointError)?),
                 cmd_push_descriptor_set2: transmute(load(c"vkCmdPushDescriptorSet2KHR")),
-                cmd_push_descriptor_set_with_template2: transmute(load(
-                    c"vkCmdPushDescriptorSetWithTemplate2KHR",
-                )),
-                cmd_set_descriptor_buffer_offsets2: transmute(load(
-                    c"vkCmdSetDescriptorBufferOffsets2EXT",
-                )),
+                cmd_push_descriptor_set_with_template2: transmute(load(c"vkCmdPushDescriptorSetWithTemplate2KHR")),
+                cmd_set_descriptor_buffer_offsets2: transmute(load(c"vkCmdSetDescriptorBufferOffsets2EXT")),
                 cmd_bind_descriptor_buffer_embedded_samplers2: transmute(load(
                     c"vkCmdBindDescriptorBufferEmbeddedSamplers2EXT",
                 )),
@@ -289,9 +276,7 @@ impl DeviceFn {
         command_buffer: CommandBuffer,
         push_descriptor_set_info: &PushDescriptorSetInfo<'_>,
     ) {
-        unsafe {
-            (self.cmd_push_descriptor_set2.unwrap())(command_buffer, push_descriptor_set_info)
-        }
+        unsafe { (self.cmd_push_descriptor_set2.unwrap())(command_buffer, push_descriptor_set_info) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdPushDescriptorSetWithTemplate2KHR.html>
@@ -317,10 +302,7 @@ impl DeviceFn {
         set_descriptor_buffer_offsets_info: &SetDescriptorBufferOffsetsInfoEXT<'_>,
     ) {
         unsafe {
-            (self.cmd_set_descriptor_buffer_offsets2.unwrap())(
-                command_buffer,
-                set_descriptor_buffer_offsets_info,
-            )
+            (self.cmd_set_descriptor_buffer_offsets2.unwrap())(command_buffer, set_descriptor_buffer_offsets_info)
         }
     }
 
@@ -329,9 +311,7 @@ impl DeviceFn {
     pub unsafe fn cmd_bind_descriptor_buffer_embedded_samplers2(
         &self,
         command_buffer: CommandBuffer,
-        bind_descriptor_buffer_embedded_samplers_info: &BindDescriptorBufferEmbeddedSamplersInfoEXT<
-            '_,
-        >,
+        bind_descriptor_buffer_embedded_samplers_info: &BindDescriptorBufferEmbeddedSamplersInfoEXT<'_>,
     ) {
         unsafe {
             (self.cmd_bind_descriptor_buffer_embedded_samplers2.unwrap())(

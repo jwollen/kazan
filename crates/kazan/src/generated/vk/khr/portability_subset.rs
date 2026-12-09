@@ -59,10 +59,7 @@ pub(super) mod defs {
                 .field("image_view_format_swizzle", &self.image_view_format_swizzle)
                 .field("image_view2_d_on3_d_image", &self.image_view2_d_on3_d_image)
                 .field("multisample_array_image", &self.multisample_array_image)
-                .field(
-                    "mutable_comparison_samplers",
-                    &self.mutable_comparison_samplers,
-                )
+                .field("mutable_comparison_samplers", &self.mutable_comparison_samplers)
                 .field("point_polygons", &self.point_polygons)
                 .field("sampler_mip_lod_bias", &self.sampler_mip_lod_bias)
                 .field("separate_stencil_mask_ref", &self.separate_stencil_mask_ref)
@@ -82,14 +79,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDevicePortabilitySubsetFeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDevicePortabilitySubsetFeaturesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDevicePortabilitySubsetFeaturesKHR<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDevicePortabilitySubsetFeaturesKHR<'_> {}
 
     impl Default for PhysicalDevicePortabilitySubsetFeaturesKHR<'_> {
@@ -119,10 +112,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDevicePortabilitySubsetFeaturesKHR<'a> {
         #[inline]
-        pub fn constant_alpha_color_blend_factors(
-            mut self,
-            constant_alpha_color_blend_factors: bool,
-        ) -> Self {
+        pub fn constant_alpha_color_blend_factors(mut self, constant_alpha_color_blend_factors: bool) -> Self {
             self.constant_alpha_color_blend_factors = constant_alpha_color_blend_factors.into();
             self
         }
@@ -134,10 +124,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn image_view_format_reinterpretation(
-            mut self,
-            image_view_format_reinterpretation: bool,
-        ) -> Self {
+        pub fn image_view_format_reinterpretation(mut self, image_view_format_reinterpretation: bool) -> Self {
             self.image_view_format_reinterpretation = image_view_format_reinterpretation.into();
             self
         }
@@ -189,8 +176,7 @@ pub(super) mod defs {
             mut self,
             shader_sample_rate_interpolation_functions: bool,
         ) -> Self {
-            self.shader_sample_rate_interpolation_functions =
-                shader_sample_rate_interpolation_functions.into();
+            self.shader_sample_rate_interpolation_functions = shader_sample_rate_interpolation_functions.into();
             self
         }
 
@@ -213,12 +199,8 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn vertex_attribute_access_beyond_stride(
-            mut self,
-            vertex_attribute_access_beyond_stride: bool,
-        ) -> Self {
-            self.vertex_attribute_access_beyond_stride =
-                vertex_attribute_access_beyond_stride.into();
+        pub fn vertex_attribute_access_beyond_stride(mut self, vertex_attribute_access_beyond_stride: bool) -> Self {
+            self.vertex_attribute_access_beyond_stride = vertex_attribute_access_beyond_stride.into();
             self
         }
     }
@@ -249,14 +231,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDevicePortabilitySubsetPropertiesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDevicePortabilitySubsetPropertiesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDevicePortabilitySubsetPropertiesKHR<'_> {}
 
     impl Default for PhysicalDevicePortabilitySubsetPropertiesKHR<'_> {
         fn default() -> Self {
@@ -275,8 +253,7 @@ pub(super) mod defs {
             mut self,
             min_vertex_input_binding_stride_alignment: u32,
         ) -> Self {
-            self.min_vertex_input_binding_stride_alignment =
-                min_vertex_input_binding_stride_alignment;
+            self.min_vertex_input_binding_stride_alignment = min_vertex_input_binding_stride_alignment;
             self
         }
     }
@@ -287,23 +264,17 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDevicePortabilitySubsetFeaturesKHR =
-        PhysicalDevicePortabilitySubsetFeaturesKHR<'static>;
-    pub type VkPhysicalDevicePortabilitySubsetPropertiesKHR =
-        PhysicalDevicePortabilitySubsetPropertiesKHR<'static>;
+    pub type VkPhysicalDevicePortabilitySubsetFeaturesKHR = PhysicalDevicePortabilitySubsetFeaturesKHR<'static>;
+    pub type VkPhysicalDevicePortabilitySubsetPropertiesKHR = PhysicalDevicePortabilitySubsetPropertiesKHR<'static>;
     impl PhysicalDevicePortabilitySubsetFeaturesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDevicePortabilitySubsetFeaturesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDevicePortabilitySubsetFeaturesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDevicePortabilitySubsetPropertiesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDevicePortabilitySubsetPropertiesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDevicePortabilitySubsetPropertiesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }

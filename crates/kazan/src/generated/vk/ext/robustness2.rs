@@ -18,8 +18,7 @@ pub(super) mod defs {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceRobustness2FeaturesEXT.html>
     pub type PhysicalDeviceRobustness2FeaturesEXT<'a> = PhysicalDeviceRobustness2FeaturesKHR<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceRobustness2PropertiesEXT.html>
-    pub type PhysicalDeviceRobustness2PropertiesEXT<'a> =
-        PhysicalDeviceRobustness2PropertiesKHR<'a>;
+    pub type PhysicalDeviceRobustness2PropertiesEXT<'a> = PhysicalDeviceRobustness2PropertiesKHR<'a>;
 }
 
 #[cfg(feature = "ffi")]
@@ -28,6 +27,5 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkPhysicalDeviceRobustness2FeaturesEXT = PhysicalDeviceRobustness2FeaturesEXT<'static>;
-    pub type VkPhysicalDeviceRobustness2PropertiesEXT =
-        PhysicalDeviceRobustness2PropertiesEXT<'static>;
+    pub type VkPhysicalDeviceRobustness2PropertiesEXT = PhysicalDeviceRobustness2PropertiesEXT<'static>;
 }

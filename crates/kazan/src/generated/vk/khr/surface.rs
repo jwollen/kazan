@@ -77,10 +77,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn supported_transforms(
-            mut self,
-            supported_transforms: SurfaceTransformFlagsKHR,
-        ) -> Self {
+        pub fn supported_transforms(mut self, supported_transforms: SurfaceTransformFlagsKHR) -> Self {
             self.supported_transforms = supported_transforms;
             self
         }
@@ -92,10 +89,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn supported_composite_alpha(
-            mut self,
-            supported_composite_alpha: CompositeAlphaFlagsKHR,
-        ) -> Self {
+        pub fn supported_composite_alpha(mut self, supported_composite_alpha: CompositeAlphaFlagsKHR) -> Self {
             self.supported_composite_alpha = supported_composite_alpha;
             self
         }
@@ -259,14 +253,8 @@ pub(super) mod defs {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
                 (CompositeAlphaFlagBitsKHR::OPAQUE_KHR.0, "OPAQUE_KHR"),
-                (
-                    CompositeAlphaFlagBitsKHR::PRE_MULTIPLIED_KHR.0,
-                    "PRE_MULTIPLIED_KHR",
-                ),
-                (
-                    CompositeAlphaFlagBitsKHR::POST_MULTIPLIED_KHR.0,
-                    "POST_MULTIPLIED_KHR",
-                ),
+                (CompositeAlphaFlagBitsKHR::PRE_MULTIPLIED_KHR.0, "PRE_MULTIPLIED_KHR"),
+                (CompositeAlphaFlagBitsKHR::POST_MULTIPLIED_KHR.0, "POST_MULTIPLIED_KHR"),
                 (CompositeAlphaFlagBitsKHR::INHERIT_KHR.0, "INHERIT_KHR"),
             ];
             debug_flags(f, KNOWN, self.0)
@@ -312,18 +300,9 @@ pub(super) mod defs {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
                 (SurfaceTransformFlagBitsKHR::IDENTITY_KHR.0, "IDENTITY_KHR"),
-                (
-                    SurfaceTransformFlagBitsKHR::ROTATE_90_KHR.0,
-                    "ROTATE_90_KHR",
-                ),
-                (
-                    SurfaceTransformFlagBitsKHR::ROTATE_180_KHR.0,
-                    "ROTATE_180_KHR",
-                ),
-                (
-                    SurfaceTransformFlagBitsKHR::ROTATE_270_KHR.0,
-                    "ROTATE_270_KHR",
-                ),
+                (SurfaceTransformFlagBitsKHR::ROTATE_90_KHR.0, "ROTATE_90_KHR"),
+                (SurfaceTransformFlagBitsKHR::ROTATE_180_KHR.0, "ROTATE_180_KHR"),
+                (SurfaceTransformFlagBitsKHR::ROTATE_270_KHR.0, "ROTATE_270_KHR"),
                 (
                     SurfaceTransformFlagBitsKHR::HORIZONTAL_MIRROR_KHR.0,
                     "HORIZONTAL_MIRROR_KHR",
@@ -386,42 +365,35 @@ pub(super) mod defs {
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkDestroySurfaceKHR.html>
-    pub type PFN_vkDestroySurfaceKHR = unsafe extern "system" fn(
-        instance: Instance,
-        surface: SurfaceKHR,
-        p_allocator: *const AllocationCallbacks<'_>,
-    );
+    pub type PFN_vkDestroySurfaceKHR =
+        unsafe extern "system" fn(instance: Instance, surface: SurfaceKHR, p_allocator: *const AllocationCallbacks<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceSurfaceSupportKHR.html>
     pub type PFN_vkGetPhysicalDeviceSurfaceSupportKHR = unsafe extern "system" fn(
         physical_device: PhysicalDevice,
         queue_family_index: u32,
         surface: SurfaceKHR,
         p_supported: *mut Bool32,
-    )
-        -> vk::Result;
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceSurfaceCapabilitiesKHR.html>
-    pub type PFN_vkGetPhysicalDeviceSurfaceCapabilitiesKHR =
-        unsafe extern "system" fn(
-            physical_device: PhysicalDevice,
-            surface: SurfaceKHR,
-            p_surface_capabilities: *mut SurfaceCapabilitiesKHR,
-        ) -> vk::Result;
+    pub type PFN_vkGetPhysicalDeviceSurfaceCapabilitiesKHR = unsafe extern "system" fn(
+        physical_device: PhysicalDevice,
+        surface: SurfaceKHR,
+        p_surface_capabilities: *mut SurfaceCapabilitiesKHR,
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceSurfaceFormatsKHR.html>
     pub type PFN_vkGetPhysicalDeviceSurfaceFormatsKHR = unsafe extern "system" fn(
         physical_device: PhysicalDevice,
         surface: SurfaceKHR,
         p_surface_format_count: *mut u32,
         p_surface_formats: *mut SurfaceFormatKHR,
-    )
-        -> vk::Result;
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceSurfacePresentModesKHR.html>
-    pub type PFN_vkGetPhysicalDeviceSurfacePresentModesKHR =
-        unsafe extern "system" fn(
-            physical_device: PhysicalDevice,
-            surface: SurfaceKHR,
-            p_present_mode_count: *mut u32,
-            p_present_modes: *mut PresentModeKHR,
-        ) -> vk::Result;
+    pub type PFN_vkGetPhysicalDeviceSurfacePresentModesKHR = unsafe extern "system" fn(
+        physical_device: PhysicalDevice,
+        surface: SurfaceKHR,
+        p_present_mode_count: *mut u32,
+        p_present_modes: *mut PresentModeKHR,
+    ) -> vk::Result;
 }
 
 #[cfg(feature = "ffi")]
@@ -454,22 +426,18 @@ impl LoadInstanceFn for InstanceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                destroy_surface: transmute(
-                    load(c"vkDestroySurfaceKHR").ok_or(MissingEntryPointError)?,
-                ),
+                destroy_surface: transmute(load(c"vkDestroySurfaceKHR").ok_or(MissingEntryPointError)?),
                 get_physical_device_surface_support: transmute(
                     load(c"vkGetPhysicalDeviceSurfaceSupportKHR").ok_or(MissingEntryPointError)?,
                 ),
                 get_physical_device_surface_capabilities: transmute(
-                    load(c"vkGetPhysicalDeviceSurfaceCapabilitiesKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceSurfaceCapabilitiesKHR").ok_or(MissingEntryPointError)?,
                 ),
                 get_physical_device_surface_formats: transmute(
                     load(c"vkGetPhysicalDeviceSurfaceFormatsKHR").ok_or(MissingEntryPointError)?,
                 ),
                 get_physical_device_surface_present_modes: transmute(
-                    load(c"vkGetPhysicalDeviceSurfacePresentModesKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceSurfacePresentModesKHR").ok_or(MissingEntryPointError)?,
                 ),
             })
         }

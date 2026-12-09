@@ -38,14 +38,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceCoverageReductionModeFeaturesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_COVERAGE_REDUCTION_MODE_FEATURES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_COVERAGE_REDUCTION_MODE_FEATURES_NV;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceCoverageReductionModeFeaturesNV<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceCoverageReductionModeFeaturesNV<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceCoverageReductionModeFeaturesNV<'_> {}
 
     impl Default for PhysicalDeviceCoverageReductionModeFeaturesNV<'_> {
@@ -92,14 +88,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PipelineCoverageReductionStateCreateInfoNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PIPELINE_COVERAGE_REDUCTION_STATE_CREATE_INFO_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PIPELINE_COVERAGE_REDUCTION_STATE_CREATE_INFO_NV;
     }
 
-    unsafe impl Extends<PipelineMultisampleStateCreateInfo<'_>>
-        for PipelineCoverageReductionStateCreateInfoNV<'_>
-    {
-    }
+    unsafe impl Extends<PipelineMultisampleStateCreateInfo<'_>> for PipelineCoverageReductionStateCreateInfoNV<'_> {}
 
     impl Default for PipelineCoverageReductionStateCreateInfoNV<'_> {
         fn default() -> Self {
@@ -121,10 +113,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn coverage_reduction_mode(
-            mut self,
-            coverage_reduction_mode: CoverageReductionModeNV,
-        ) -> Self {
+        pub fn coverage_reduction_mode(mut self, coverage_reduction_mode: CoverageReductionModeNV) -> Self {
             self.coverage_reduction_mode = coverage_reduction_mode;
             self
         }
@@ -159,8 +148,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for FramebufferMixedSamplesCombinationNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::FRAMEBUFFER_MIXED_SAMPLES_COMBINATION_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::FRAMEBUFFER_MIXED_SAMPLES_COMBINATION_NV;
     }
 
     impl Default for FramebufferMixedSamplesCombinationNV<'_> {
@@ -179,10 +167,7 @@ pub(super) mod defs {
 
     impl<'a> FramebufferMixedSamplesCombinationNV<'a> {
         #[inline]
-        pub fn coverage_reduction_mode(
-            mut self,
-            coverage_reduction_mode: CoverageReductionModeNV,
-        ) -> Self {
+        pub fn coverage_reduction_mode(mut self, coverage_reduction_mode: CoverageReductionModeNV) -> Self {
             self.coverage_reduction_mode = coverage_reduction_mode;
             self
         }
@@ -266,27 +251,20 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceCoverageReductionModeFeaturesNV =
-        PhysicalDeviceCoverageReductionModeFeaturesNV<'static>;
-    pub type VkPipelineCoverageReductionStateCreateInfoNV =
-        PipelineCoverageReductionStateCreateInfoNV<'static>;
+    pub type VkPhysicalDeviceCoverageReductionModeFeaturesNV = PhysicalDeviceCoverageReductionModeFeaturesNV<'static>;
+    pub type VkPipelineCoverageReductionStateCreateInfoNV = PipelineCoverageReductionStateCreateInfoNV<'static>;
     pub type VkFramebufferMixedSamplesCombinationNV = FramebufferMixedSamplesCombinationNV<'static>;
     pub type VkCoverageReductionModeNV = CoverageReductionModeNV;
-    pub type VkPipelineCoverageReductionStateCreateFlagsNV =
-        PipelineCoverageReductionStateCreateFlagsNV;
+    pub type VkPipelineCoverageReductionStateCreateFlagsNV = PipelineCoverageReductionStateCreateFlagsNV;
     impl PhysicalDeviceCoverageReductionModeFeaturesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceCoverageReductionModeFeaturesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceCoverageReductionModeFeaturesNV {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PipelineCoverageReductionStateCreateInfoNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPipelineCoverageReductionStateCreateInfoNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPipelineCoverageReductionStateCreateInfoNV {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -328,8 +306,7 @@ impl InstanceFn {
     ) -> crate::Result<()> {
         unsafe {
             let call = |combination_count, combinations| {
-                let result = (self
-                    .get_physical_device_supported_framebuffer_mixed_samples_combinations)(
+                let result = (self.get_physical_device_supported_framebuffer_mixed_samples_combinations)(
                     physical_device,
                     combination_count,
                     combinations as _,

@@ -142,14 +142,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceExternalMemoryHostPropertiesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_EXTERNAL_MEMORY_HOST_PROPERTIES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_EXTERNAL_MEMORY_HOST_PROPERTIES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceExternalMemoryHostPropertiesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceExternalMemoryHostPropertiesEXT<'_> {}
 
     impl Default for PhysicalDeviceExternalMemoryHostPropertiesEXT<'_> {
         fn default() -> Self {
@@ -164,10 +160,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceExternalMemoryHostPropertiesEXT<'a> {
         #[inline]
-        pub fn min_imported_host_pointer_alignment(
-            mut self,
-            min_imported_host_pointer_alignment: DeviceSize,
-        ) -> Self {
+        pub fn min_imported_host_pointer_alignment(mut self, min_imported_host_pointer_alignment: DeviceSize) -> Self {
             self.min_imported_host_pointer_alignment = min_imported_host_pointer_alignment;
             self
         }
@@ -189,8 +182,7 @@ pub(super) mod ffi {
 
     pub type VkImportMemoryHostPointerInfoEXT = ImportMemoryHostPointerInfoEXT<'static>;
     pub type VkMemoryHostPointerPropertiesEXT = MemoryHostPointerPropertiesEXT<'static>;
-    pub type VkPhysicalDeviceExternalMemoryHostPropertiesEXT =
-        PhysicalDeviceExternalMemoryHostPropertiesEXT<'static>;
+    pub type VkPhysicalDeviceExternalMemoryHostPropertiesEXT = PhysicalDeviceExternalMemoryHostPropertiesEXT<'static>;
     impl ImportMemoryHostPointerInfoEXT<'_> {
         #[inline]
         pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkImportMemoryHostPointerInfoEXT {
@@ -205,9 +197,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceExternalMemoryHostPropertiesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceExternalMemoryHostPropertiesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceExternalMemoryHostPropertiesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

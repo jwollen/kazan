@@ -16,8 +16,7 @@ pub(super) mod defs {
     use core::ptr;
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceTexelBufferAlignmentPropertiesEXT.html>
-    pub type PhysicalDeviceTexelBufferAlignmentPropertiesEXT<'a> =
-        PhysicalDeviceTexelBufferAlignmentProperties<'a>;
+    pub type PhysicalDeviceTexelBufferAlignmentPropertiesEXT<'a> = PhysicalDeviceTexelBufferAlignmentProperties<'a>;
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceTexelBufferAlignmentFeaturesEXT.html>
     #[repr(C)]
@@ -42,14 +41,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceTexelBufferAlignmentFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_TEXEL_BUFFER_ALIGNMENT_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_TEXEL_BUFFER_ALIGNMENT_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceTexelBufferAlignmentFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceTexelBufferAlignmentFeaturesEXT<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceTexelBufferAlignmentFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceTexelBufferAlignmentFeaturesEXT<'_> {
@@ -77,15 +72,12 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceTexelBufferAlignmentFeaturesEXT =
-        PhysicalDeviceTexelBufferAlignmentFeaturesEXT<'static>;
+    pub type VkPhysicalDeviceTexelBufferAlignmentFeaturesEXT = PhysicalDeviceTexelBufferAlignmentFeaturesEXT<'static>;
     pub type VkPhysicalDeviceTexelBufferAlignmentPropertiesEXT =
         PhysicalDeviceTexelBufferAlignmentPropertiesEXT<'static>;
     impl PhysicalDeviceTexelBufferAlignmentFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceTexelBufferAlignmentFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceTexelBufferAlignmentFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

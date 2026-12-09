@@ -92,8 +92,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDevicePresentWait2FeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_PRESENT_WAIT_2_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_PRESENT_WAIT_2_FEATURES_KHR;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDevicePresentWait2FeaturesKHR<'_> {}
@@ -141,8 +140,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for SurfaceCapabilitiesPresentWait2KHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::SURFACE_CAPABILITIES_PRESENT_WAIT_2_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::SURFACE_CAPABILITIES_PRESENT_WAIT_2_KHR;
     }
 
     unsafe impl Extends<SurfaceCapabilities2KHR<'_>> for SurfaceCapabilitiesPresentWait2KHR<'_> {}
@@ -180,8 +178,7 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkPresentWait2InfoKHR = PresentWait2InfoKHR<'static>;
-    pub type VkPhysicalDevicePresentWait2FeaturesKHR =
-        PhysicalDevicePresentWait2FeaturesKHR<'static>;
+    pub type VkPhysicalDevicePresentWait2FeaturesKHR = PhysicalDevicePresentWait2FeaturesKHR<'static>;
     pub type VkSurfaceCapabilitiesPresentWait2KHR = SurfaceCapabilitiesPresentWait2KHR<'static>;
     impl PresentWait2InfoKHR<'_> {
         #[inline]
@@ -213,9 +210,7 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                wait_for_present2: transmute(
-                    load(c"vkWaitForPresent2KHR").ok_or(MissingEntryPointError)?,
-                ),
+                wait_for_present2: transmute(load(c"vkWaitForPresent2KHR").ok_or(MissingEntryPointError)?),
             })
         }
     }

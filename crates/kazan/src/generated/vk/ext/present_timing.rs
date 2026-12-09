@@ -42,8 +42,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDevicePresentTimingFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_PRESENT_TIMING_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_PRESENT_TIMING_FEATURES_EXT;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDevicePresentTimingFeaturesEXT<'_> {}
@@ -117,8 +116,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PresentTimingSurfaceCapabilitiesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PRESENT_TIMING_SURFACE_CAPABILITIES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PRESENT_TIMING_SURFACE_CAPABILITIES_EXT;
     }
 
     unsafe impl Extends<SurfaceCapabilities2KHR<'_>> for PresentTimingSurfaceCapabilitiesEXT<'_> {}
@@ -145,28 +143,19 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn present_at_absolute_time_supported(
-            mut self,
-            present_at_absolute_time_supported: bool,
-        ) -> Self {
+        pub fn present_at_absolute_time_supported(mut self, present_at_absolute_time_supported: bool) -> Self {
             self.present_at_absolute_time_supported = present_at_absolute_time_supported.into();
             self
         }
 
         #[inline]
-        pub fn present_at_relative_time_supported(
-            mut self,
-            present_at_relative_time_supported: bool,
-        ) -> Self {
+        pub fn present_at_relative_time_supported(mut self, present_at_relative_time_supported: bool) -> Self {
             self.present_at_relative_time_supported = present_at_relative_time_supported.into();
             self
         }
 
         #[inline]
-        pub fn present_stage_queries(
-            mut self,
-            present_stage_queries: PresentStageFlagsEXT,
-        ) -> Self {
+        pub fn present_stage_queries(mut self, present_stage_queries: PresentStageFlagsEXT) -> Self {
             self.present_stage_queries = present_stage_queries;
             self
         }
@@ -286,8 +275,7 @@ pub(super) mod defs {
                 assert_eq!(s.len(), self.time_domain_count as usize);
             }
             self.p_time_domains = time_domains.map_or(ptr::null_mut(), |s| s.as_mut_ptr() as _);
-            self.p_time_domain_ids =
-                time_domain_ids.map_or(ptr::null_mut(), |s| s.as_mut_ptr() as _);
+            self.p_time_domain_ids = time_domain_ids.map_or(ptr::null_mut(), |s| s.as_mut_ptr() as _);
             self
         }
     }
@@ -399,8 +387,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PastPresentationTimingPropertiesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PAST_PRESENTATION_TIMING_PROPERTIES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PAST_PRESENTATION_TIMING_PROPERTIES_EXT;
     }
 
     impl Default for PastPresentationTimingPropertiesEXT<'_> {
@@ -431,10 +418,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn presentation_timings(
-            mut self,
-            presentation_timings: &'a mut [PastPresentationTimingEXT<'_>],
-        ) -> Self {
+        pub fn presentation_timings(mut self, presentation_timings: &'a mut [PastPresentationTimingEXT<'_>]) -> Self {
             self.presentation_timing_count = presentation_timings.len().try_into().unwrap();
             self.p_presentation_timings = presentation_timings.as_mut_ptr() as _;
             self
@@ -658,10 +642,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn present_stage_queries(
-            mut self,
-            present_stage_queries: PresentStageFlagsEXT,
-        ) -> Self {
+        pub fn present_stage_queries(mut self, present_stage_queries: PresentStageFlagsEXT) -> Self {
             self.present_stage_queries = present_stage_queries;
             self
         }
@@ -703,8 +684,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for SwapchainCalibratedTimestampInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::SWAPCHAIN_CALIBRATED_TIMESTAMP_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::SWAPCHAIN_CALIBRATED_TIMESTAMP_INFO_EXT;
     }
 
     unsafe impl Extends<CalibratedTimestampInfoKHR<'_>> for SwapchainCalibratedTimestampInfoEXT<'_> {}
@@ -755,10 +735,7 @@ pub(super) mod defs {
                     PresentStageFlagBitsEXT::QUEUE_OPERATIONS_END_EXT.0,
                     "QUEUE_OPERATIONS_END_EXT",
                 ),
-                (
-                    PresentStageFlagBitsEXT::REQUEST_DEQUEUED_EXT.0,
-                    "REQUEST_DEQUEUED_EXT",
-                ),
+                (PresentStageFlagBitsEXT::REQUEST_DEQUEUED_EXT.0, "REQUEST_DEQUEUED_EXT"),
                 (
                     PresentStageFlagBitsEXT::IMAGE_FIRST_PIXEL_OUT_EXT.0,
                     "IMAGE_FIRST_PIXEL_OUT_EXT",
@@ -805,11 +782,7 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct PastPresentationTimingFlagsEXT(Flags);
-    vk_bitflags_wrapped!(
-        PastPresentationTimingFlagsEXT,
-        Flags,
-        PastPresentationTimingFlagBitsEXT
-    );
+    vk_bitflags_wrapped!(PastPresentationTimingFlagsEXT, Flags, PastPresentationTimingFlagBitsEXT);
 
     impl fmt::Debug for PastPresentationTimingFlagsEXT {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -856,11 +829,7 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct PresentTimingInfoFlagsEXT(Flags);
-    vk_bitflags_wrapped!(
-        PresentTimingInfoFlagsEXT,
-        Flags,
-        PresentTimingInfoFlagBitsEXT
-    );
+    vk_bitflags_wrapped!(PresentTimingInfoFlagsEXT, Flags, PresentTimingInfoFlagBitsEXT);
 
     impl fmt::Debug for PresentTimingInfoFlagsEXT {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -892,9 +861,7 @@ pub(super) mod defs {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             let name = match *self {
                 Self::PRESENT_AT_RELATIVE_TIME_EXT => Some("PRESENT_AT_RELATIVE_TIME_EXT"),
-                Self::PRESENT_AT_NEAREST_REFRESH_CYCLE_EXT => {
-                    Some("PRESENT_AT_NEAREST_REFRESH_CYCLE_EXT")
-                }
+                Self::PRESENT_AT_NEAREST_REFRESH_CYCLE_EXT => Some("PRESENT_AT_NEAREST_REFRESH_CYCLE_EXT"),
                 _ => None,
             };
             if let Some(name) = name {
@@ -921,8 +888,7 @@ pub(super) mod defs {
         swapchain: SwapchainKHR,
         p_swapchain_time_domain_properties: *mut SwapchainTimeDomainPropertiesEXT<'_>,
         p_time_domains_counter: *mut u64,
-    )
-        -> vk::Result;
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPastPresentationTimingEXT.html>
     pub type PFN_vkGetPastPresentationTimingEXT = unsafe extern "system" fn(
         device: Device,
@@ -936,8 +902,7 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDevicePresentTimingFeaturesEXT =
-        PhysicalDevicePresentTimingFeaturesEXT<'static>;
+    pub type VkPhysicalDevicePresentTimingFeaturesEXT = PhysicalDevicePresentTimingFeaturesEXT<'static>;
     pub type VkPresentTimingSurfaceCapabilitiesEXT = PresentTimingSurfaceCapabilitiesEXT<'static>;
     pub type VkSwapchainTimingPropertiesEXT = SwapchainTimingPropertiesEXT<'static>;
     pub type VkSwapchainTimeDomainPropertiesEXT = SwapchainTimeDomainPropertiesEXT<'static>;
@@ -1030,8 +995,7 @@ impl LoadDeviceFn for DeviceFn {
         unsafe {
             Ok(Self {
                 set_swapchain_present_timing_queue_size: transmute(
-                    load(c"vkSetSwapchainPresentTimingQueueSizeEXT")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkSetSwapchainPresentTimingQueueSizeEXT").ok_or(MissingEntryPointError)?,
                 ),
                 get_swapchain_timing_properties: transmute(
                     load(c"vkGetSwapchainTimingPropertiesEXT").ok_or(MissingEntryPointError)?,

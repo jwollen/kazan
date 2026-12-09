@@ -48,14 +48,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for AccelerationStructureGeometryMicromapDataKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::ACCELERATION_STRUCTURE_GEOMETRY_MICROMAP_DATA_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::ACCELERATION_STRUCTURE_GEOMETRY_MICROMAP_DATA_KHR;
     }
 
-    unsafe impl Extends<AccelerationStructureGeometryKHR<'_>>
-        for AccelerationStructureGeometryMicromapDataKHR<'_>
-    {
-    }
+    unsafe impl Extends<AccelerationStructureGeometryKHR<'_>> for AccelerationStructureGeometryMicromapDataKHR<'_> {}
 
     impl Default for AccelerationStructureGeometryMicromapDataKHR<'_> {
         fn default() -> Self {
@@ -198,8 +194,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceOpacityMicromapFeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_OPACITY_MICROMAP_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_OPACITY_MICROMAP_FEATURES_KHR;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceOpacityMicromapFeaturesKHR<'_> {}
@@ -262,14 +257,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceOpacityMicromapPropertiesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_OPACITY_MICROMAP_PROPERTIES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_OPACITY_MICROMAP_PROPERTIES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceOpacityMicromapPropertiesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceOpacityMicromapPropertiesKHR<'_> {}
 
     impl Default for PhysicalDeviceOpacityMicromapPropertiesKHR<'_> {
         fn default() -> Self {
@@ -287,19 +278,13 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceOpacityMicromapPropertiesKHR<'a> {
         #[inline]
-        pub fn max_opacity2_state_subdivision_level(
-            mut self,
-            max_opacity2_state_subdivision_level: u32,
-        ) -> Self {
+        pub fn max_opacity2_state_subdivision_level(mut self, max_opacity2_state_subdivision_level: u32) -> Self {
             self.max_opacity2_state_subdivision_level = max_opacity2_state_subdivision_level;
             self
         }
 
         #[inline]
-        pub fn max_opacity4_state_subdivision_level(
-            mut self,
-            max_opacity4_state_subdivision_level: u32,
-        ) -> Self {
+        pub fn max_opacity4_state_subdivision_level(mut self, max_opacity4_state_subdivision_level: u32) -> Self {
             self.max_opacity4_state_subdivision_level = max_opacity4_state_subdivision_level;
             self
         }
@@ -309,8 +294,7 @@ pub(super) mod defs {
             mut self,
             max_opacity_lossy4_state_subdivision_level: u32,
         ) -> Self {
-            self.max_opacity_lossy4_state_subdivision_level =
-                max_opacity_lossy4_state_subdivision_level;
+            self.max_opacity_lossy4_state_subdivision_level = max_opacity_lossy4_state_subdivision_level;
             self
         }
 
@@ -352,8 +336,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for AccelerationStructureTrianglesOpacityMicromapKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::ACCELERATION_STRUCTURE_TRIANGLES_OPACITY_MICROMAP_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::ACCELERATION_STRUCTURE_TRIANGLES_OPACITY_MICROMAP_KHR;
     }
 
     unsafe impl Extends<AccelerationStructureGeometryTrianglesDataKHR<'_>>
@@ -539,25 +522,19 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkAccelerationStructureGeometryMicromapDataKHR =
-        AccelerationStructureGeometryMicromapDataKHR<'static>;
+    pub type VkAccelerationStructureGeometryMicromapDataKHR = AccelerationStructureGeometryMicromapDataKHR<'static>;
     pub type VkMicromapUsageKHR = MicromapUsageKHR;
     pub type VkMicromapTriangleKHR = MicromapTriangleKHR;
-    pub type VkPhysicalDeviceOpacityMicromapFeaturesKHR =
-        PhysicalDeviceOpacityMicromapFeaturesKHR<'static>;
-    pub type VkPhysicalDeviceOpacityMicromapPropertiesKHR =
-        PhysicalDeviceOpacityMicromapPropertiesKHR<'static>;
+    pub type VkPhysicalDeviceOpacityMicromapFeaturesKHR = PhysicalDeviceOpacityMicromapFeaturesKHR<'static>;
+    pub type VkPhysicalDeviceOpacityMicromapPropertiesKHR = PhysicalDeviceOpacityMicromapPropertiesKHR<'static>;
     pub type VkAccelerationStructureTrianglesOpacityMicromapKHR =
         AccelerationStructureTrianglesOpacityMicromapKHR<'static>;
     pub type VkOpacityMicromapFormatKHR = OpacityMicromapFormatKHR;
     pub type VkOpacityMicromapSpecialIndexKHR = OpacityMicromapSpecialIndexKHR;
-    pub type VkAccelerationStructureSerializedBlockTypeKHR =
-        AccelerationStructureSerializedBlockTypeKHR;
+    pub type VkAccelerationStructureSerializedBlockTypeKHR = AccelerationStructureSerializedBlockTypeKHR;
     impl AccelerationStructureGeometryMicromapDataKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkAccelerationStructureGeometryMicromapDataKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkAccelerationStructureGeometryMicromapDataKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -569,17 +546,13 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceOpacityMicromapPropertiesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceOpacityMicromapPropertiesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceOpacityMicromapPropertiesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl AccelerationStructureTrianglesOpacityMicromapKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkAccelerationStructureTrianglesOpacityMicromapKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkAccelerationStructureTrianglesOpacityMicromapKHR {
             unsafe { core::mem::transmute(self) }
         }
     }

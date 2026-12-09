@@ -39,9 +39,7 @@ pub fn read_spv<R: io::Read + io::Seek>(x: &mut R) -> io::Result<Vec<u32>> {
     // Zero-initialize the result to prevent read_exact from possibly
     // reading uninitialized memory.
     let mut result = vec![0u32; words];
-    x.read_exact(unsafe {
-        core::slice::from_raw_parts_mut(result.as_mut_ptr().cast::<u8>(), words * 4)
-    })?;
+    x.read_exact(unsafe { core::slice::from_raw_parts_mut(result.as_mut_ptr().cast::<u8>(), words * 4) })?;
     const MAGIC_NUMBER: u32 = 0x0723_0203;
     if !result.is_empty() && result[0] == MAGIC_NUMBER.swap_bytes() {
         for word in &mut result {

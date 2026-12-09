@@ -51,8 +51,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderTileImageFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_TILE_IMAGE_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_TILE_IMAGE_FEATURES_EXT;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceShaderTileImageFeaturesEXT<'_> {}
@@ -73,30 +72,20 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceShaderTileImageFeaturesEXT<'a> {
         #[inline]
-        pub fn shader_tile_image_color_read_access(
-            mut self,
-            shader_tile_image_color_read_access: bool,
-        ) -> Self {
+        pub fn shader_tile_image_color_read_access(mut self, shader_tile_image_color_read_access: bool) -> Self {
             self.shader_tile_image_color_read_access = shader_tile_image_color_read_access.into();
             self
         }
 
         #[inline]
-        pub fn shader_tile_image_depth_read_access(
-            mut self,
-            shader_tile_image_depth_read_access: bool,
-        ) -> Self {
+        pub fn shader_tile_image_depth_read_access(mut self, shader_tile_image_depth_read_access: bool) -> Self {
             self.shader_tile_image_depth_read_access = shader_tile_image_depth_read_access.into();
             self
         }
 
         #[inline]
-        pub fn shader_tile_image_stencil_read_access(
-            mut self,
-            shader_tile_image_stencil_read_access: bool,
-        ) -> Self {
-            self.shader_tile_image_stencil_read_access =
-                shader_tile_image_stencil_read_access.into();
+        pub fn shader_tile_image_stencil_read_access(mut self, shader_tile_image_stencil_read_access: bool) -> Self {
+            self.shader_tile_image_stencil_read_access = shader_tile_image_stencil_read_access.into();
             self
         }
     }
@@ -137,14 +126,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderTileImagePropertiesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_TILE_IMAGE_PROPERTIES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_TILE_IMAGE_PROPERTIES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceShaderTileImagePropertiesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceShaderTileImagePropertiesEXT<'_> {}
 
     impl Default for PhysicalDeviceShaderTileImagePropertiesEXT<'_> {
         fn default() -> Self {
@@ -165,8 +150,7 @@ pub(super) mod defs {
             mut self,
             shader_tile_image_coherent_read_accelerated: bool,
         ) -> Self {
-            self.shader_tile_image_coherent_read_accelerated =
-                shader_tile_image_coherent_read_accelerated.into();
+            self.shader_tile_image_coherent_read_accelerated = shader_tile_image_coherent_read_accelerated.into();
             self
         }
 
@@ -185,8 +169,7 @@ pub(super) mod defs {
             mut self,
             shader_tile_image_read_from_helper_invocation: bool,
         ) -> Self {
-            self.shader_tile_image_read_from_helper_invocation =
-                shader_tile_image_read_from_helper_invocation.into();
+            self.shader_tile_image_read_from_helper_invocation = shader_tile_image_read_from_helper_invocation.into();
             self
         }
     }
@@ -197,10 +180,8 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceShaderTileImageFeaturesEXT =
-        PhysicalDeviceShaderTileImageFeaturesEXT<'static>;
-    pub type VkPhysicalDeviceShaderTileImagePropertiesEXT =
-        PhysicalDeviceShaderTileImagePropertiesEXT<'static>;
+    pub type VkPhysicalDeviceShaderTileImageFeaturesEXT = PhysicalDeviceShaderTileImageFeaturesEXT<'static>;
+    pub type VkPhysicalDeviceShaderTileImagePropertiesEXT = PhysicalDeviceShaderTileImagePropertiesEXT<'static>;
     impl PhysicalDeviceShaderTileImageFeaturesEXT<'_> {
         #[inline]
         pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceShaderTileImageFeaturesEXT {
@@ -209,9 +190,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceShaderTileImagePropertiesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceShaderTileImagePropertiesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceShaderTileImagePropertiesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

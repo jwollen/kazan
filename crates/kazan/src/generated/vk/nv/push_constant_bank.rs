@@ -88,8 +88,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDevicePushConstantBankFeaturesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_PUSH_CONSTANT_BANK_FEATURES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_PUSH_CONSTANT_BANK_FEATURES_NV;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDevicePushConstantBankFeaturesNV<'_> {}
@@ -138,31 +137,18 @@ pub(super) mod defs {
                     "max_graphics_push_constant_banks",
                     &self.max_graphics_push_constant_banks,
                 )
-                .field(
-                    "max_compute_push_constant_banks",
-                    &self.max_compute_push_constant_banks,
-                )
-                .field(
-                    "max_graphics_push_data_banks",
-                    &self.max_graphics_push_data_banks,
-                )
-                .field(
-                    "max_compute_push_data_banks",
-                    &self.max_compute_push_data_banks,
-                )
+                .field("max_compute_push_constant_banks", &self.max_compute_push_constant_banks)
+                .field("max_graphics_push_data_banks", &self.max_graphics_push_data_banks)
+                .field("max_compute_push_data_banks", &self.max_compute_push_data_banks)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDevicePushConstantBankPropertiesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_PUSH_CONSTANT_BANK_PROPERTIES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_PUSH_CONSTANT_BANK_PROPERTIES_NV;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDevicePushConstantBankPropertiesNV<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDevicePushConstantBankPropertiesNV<'_> {}
 
     impl Default for PhysicalDevicePushConstantBankPropertiesNV<'_> {
         fn default() -> Self {
@@ -180,19 +166,13 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDevicePushConstantBankPropertiesNV<'a> {
         #[inline]
-        pub fn max_graphics_push_constant_banks(
-            mut self,
-            max_graphics_push_constant_banks: u32,
-        ) -> Self {
+        pub fn max_graphics_push_constant_banks(mut self, max_graphics_push_constant_banks: u32) -> Self {
             self.max_graphics_push_constant_banks = max_graphics_push_constant_banks;
             self
         }
 
         #[inline]
-        pub fn max_compute_push_constant_banks(
-            mut self,
-            max_compute_push_constant_banks: u32,
-        ) -> Self {
+        pub fn max_compute_push_constant_banks(mut self, max_compute_push_constant_banks: u32) -> Self {
             self.max_compute_push_constant_banks = max_compute_push_constant_banks;
             self
         }
@@ -217,10 +197,8 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkPushConstantBankInfoNV = PushConstantBankInfoNV<'static>;
-    pub type VkPhysicalDevicePushConstantBankFeaturesNV =
-        PhysicalDevicePushConstantBankFeaturesNV<'static>;
-    pub type VkPhysicalDevicePushConstantBankPropertiesNV =
-        PhysicalDevicePushConstantBankPropertiesNV<'static>;
+    pub type VkPhysicalDevicePushConstantBankFeaturesNV = PhysicalDevicePushConstantBankFeaturesNV<'static>;
+    pub type VkPhysicalDevicePushConstantBankPropertiesNV = PhysicalDevicePushConstantBankPropertiesNV<'static>;
     impl PushConstantBankInfoNV<'_> {
         #[inline]
         pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPushConstantBankInfoNV {
@@ -235,9 +213,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDevicePushConstantBankPropertiesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDevicePushConstantBankPropertiesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDevicePushConstantBankPropertiesNV {
             unsafe { core::mem::transmute(self) }
         }
     }

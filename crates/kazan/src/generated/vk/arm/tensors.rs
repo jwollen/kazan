@@ -428,14 +428,8 @@ pub(super) mod defs {
             f.debug_struct("TensorFormatPropertiesARM")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "optimal_tiling_tensor_features",
-                    &self.optimal_tiling_tensor_features,
-                )
-                .field(
-                    "linear_tiling_tensor_features",
-                    &self.linear_tiling_tensor_features,
-                )
+                .field("optimal_tiling_tensor_features", &self.optimal_tiling_tensor_features)
+                .field("linear_tiling_tensor_features", &self.linear_tiling_tensor_features)
                 .finish()
         }
     }
@@ -460,19 +454,13 @@ pub(super) mod defs {
 
     impl<'a> TensorFormatPropertiesARM<'a> {
         #[inline]
-        pub fn optimal_tiling_tensor_features(
-            mut self,
-            optimal_tiling_tensor_features: FormatFeatureFlags2,
-        ) -> Self {
+        pub fn optimal_tiling_tensor_features(mut self, optimal_tiling_tensor_features: FormatFeatureFlags2) -> Self {
             self.optimal_tiling_tensor_features = optimal_tiling_tensor_features;
             self
         }
 
         #[inline]
-        pub fn linear_tiling_tensor_features(
-            mut self,
-            linear_tiling_tensor_features: FormatFeatureFlags2,
-        ) -> Self {
+        pub fn linear_tiling_tensor_features(mut self, linear_tiling_tensor_features: FormatFeatureFlags2) -> Self {
             self.linear_tiling_tensor_features = linear_tiling_tensor_features;
             self
         }
@@ -507,10 +495,7 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceTensorPropertiesARM")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "max_tensor_dimension_count",
-                    &self.max_tensor_dimension_count,
-                )
+                .field("max_tensor_dimension_count", &self.max_tensor_dimension_count)
                 .field("max_tensor_elements", &self.max_tensor_elements)
                 .field(
                     "max_per_dimension_tensor_elements",
@@ -522,10 +507,7 @@ pub(super) mod defs {
                     "max_tensor_shader_access_array_length",
                     &self.max_tensor_shader_access_array_length,
                 )
-                .field(
-                    "max_tensor_shader_access_size",
-                    &self.max_tensor_shader_access_size,
-                )
+                .field("max_tensor_shader_access_size", &self.max_tensor_shader_access_size)
                 .field(
                     "max_descriptor_set_storage_tensors",
                     &self.max_descriptor_set_storage_tensors,
@@ -546,10 +528,7 @@ pub(super) mod defs {
                     "shader_storage_tensor_array_non_uniform_indexing_native",
                     &self.shader_storage_tensor_array_non_uniform_indexing_native,
                 )
-                .field(
-                    "shader_tensor_supported_stages",
-                    &self.shader_tensor_supported_stages,
-                )
+                .field("shader_tensor_supported_stages", &self.shader_tensor_supported_stages)
                 .finish()
         }
     }
@@ -597,10 +576,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn max_per_dimension_tensor_elements(
-            mut self,
-            max_per_dimension_tensor_elements: u64,
-        ) -> Self {
+        pub fn max_per_dimension_tensor_elements(mut self, max_per_dimension_tensor_elements: u64) -> Self {
             self.max_per_dimension_tensor_elements = max_per_dimension_tensor_elements;
             self
         }
@@ -618,10 +594,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn max_tensor_shader_access_array_length(
-            mut self,
-            max_tensor_shader_access_array_length: u32,
-        ) -> Self {
+        pub fn max_tensor_shader_access_array_length(mut self, max_tensor_shader_access_array_length: u32) -> Self {
             self.max_tensor_shader_access_array_length = max_tensor_shader_access_array_length;
             self
         }
@@ -633,10 +606,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn max_descriptor_set_storage_tensors(
-            mut self,
-            max_descriptor_set_storage_tensors: u32,
-        ) -> Self {
+        pub fn max_descriptor_set_storage_tensors(mut self, max_descriptor_set_storage_tensors: u32) -> Self {
             self.max_descriptor_set_storage_tensors = max_descriptor_set_storage_tensors;
             self
         }
@@ -646,8 +616,7 @@ pub(super) mod defs {
             mut self,
             max_per_stage_descriptor_set_storage_tensors: u32,
         ) -> Self {
-            self.max_per_stage_descriptor_set_storage_tensors =
-                max_per_stage_descriptor_set_storage_tensors;
+            self.max_per_stage_descriptor_set_storage_tensors = max_per_stage_descriptor_set_storage_tensors;
             self
         }
 
@@ -682,10 +651,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn shader_tensor_supported_stages(
-            mut self,
-            shader_tensor_supported_stages: ShaderStageFlags,
-        ) -> Self {
+        pub fn shader_tensor_supported_stages(mut self, shader_tensor_supported_stages: ShaderStageFlags) -> Self {
             self.shader_tensor_supported_stages = shader_tensor_supported_stages;
             self
         }
@@ -810,10 +776,7 @@ pub(super) mod defs {
             f.debug_struct("TensorDependencyInfoARM")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "tensor_memory_barrier_count",
-                    &self.tensor_memory_barrier_count,
-                )
+                .field("tensor_memory_barrier_count", &self.tensor_memory_barrier_count)
                 .field("p_tensor_memory_barriers", &self.p_tensor_memory_barriers)
                 .finish()
         }
@@ -839,10 +802,7 @@ pub(super) mod defs {
 
     impl<'a> TensorDependencyInfoARM<'a> {
         #[inline]
-        pub fn tensor_memory_barriers(
-            mut self,
-            tensor_memory_barriers: &'a [TensorMemoryBarrierARM<'_>],
-        ) -> Self {
+        pub fn tensor_memory_barriers(mut self, tensor_memory_barriers: &'a [TensorMemoryBarrierARM<'_>]) -> Self {
             self.tensor_memory_barrier_count = tensor_memory_barriers.len().try_into().unwrap();
             self.p_tensor_memory_barriers = tensor_memory_barriers.as_ptr() as _;
             self
@@ -931,8 +891,7 @@ pub(super) mod defs {
             mut self,
             shader_storage_tensor_array_dynamic_indexing: bool,
         ) -> Self {
-            self.shader_storage_tensor_array_dynamic_indexing =
-                shader_storage_tensor_array_dynamic_indexing.into();
+            self.shader_storage_tensor_array_dynamic_indexing = shader_storage_tensor_array_dynamic_indexing.into();
             self
         }
 
@@ -1172,8 +1131,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for MemoryDedicatedAllocateInfoTensorARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::MEMORY_DEDICATED_ALLOCATE_INFO_TENSOR_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::MEMORY_DEDICATED_ALLOCATE_INFO_TENSOR_ARM;
     }
 
     unsafe impl Extends<MemoryAllocateInfo<'_>> for MemoryDedicatedAllocateInfoTensorARM<'_> {}
@@ -1230,14 +1188,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceDescriptorBufferTensorPropertiesARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_TENSOR_PROPERTIES_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_TENSOR_PROPERTIES_ARM;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceDescriptorBufferTensorPropertiesARM<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceDescriptorBufferTensorPropertiesARM<'_> {}
 
     impl Default for PhysicalDeviceDescriptorBufferTensorPropertiesARM<'_> {
         fn default() -> Self {
@@ -1258,8 +1212,7 @@ pub(super) mod defs {
             mut self,
             tensor_capture_replay_descriptor_data_size: usize,
         ) -> Self {
-            self.tensor_capture_replay_descriptor_data_size =
-                tensor_capture_replay_descriptor_data_size;
+            self.tensor_capture_replay_descriptor_data_size = tensor_capture_replay_descriptor_data_size;
             self
         }
 
@@ -1268,8 +1221,7 @@ pub(super) mod defs {
             mut self,
             tensor_view_capture_replay_descriptor_data_size: usize,
         ) -> Self {
-            self.tensor_view_capture_replay_descriptor_data_size =
-                tensor_view_capture_replay_descriptor_data_size;
+            self.tensor_view_capture_replay_descriptor_data_size = tensor_view_capture_replay_descriptor_data_size;
             self
         }
 
@@ -1306,14 +1258,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceDescriptorBufferTensorFeaturesARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_TENSOR_FEATURES_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_TENSOR_FEATURES_ARM;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceDescriptorBufferTensorFeaturesARM<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceDescriptorBufferTensorFeaturesARM<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceDescriptorBufferTensorFeaturesARM<'_> {}
 
     impl Default for PhysicalDeviceDescriptorBufferTensorFeaturesARM<'_> {
@@ -1329,10 +1277,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceDescriptorBufferTensorFeaturesARM<'a> {
         #[inline]
-        pub fn descriptor_buffer_tensor_descriptors(
-            mut self,
-            descriptor_buffer_tensor_descriptors: bool,
-        ) -> Self {
+        pub fn descriptor_buffer_tensor_descriptors(mut self, descriptor_buffer_tensor_descriptors: bool) -> Self {
             self.descriptor_buffer_tensor_descriptors = descriptor_buffer_tensor_descriptors.into();
             self
         }
@@ -1361,8 +1306,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for TensorCaptureDescriptorDataInfoARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::TENSOR_CAPTURE_DESCRIPTOR_DATA_INFO_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::TENSOR_CAPTURE_DESCRIPTOR_DATA_INFO_ARM;
     }
 
     impl Default for TensorCaptureDescriptorDataInfoARM<'_> {
@@ -1407,8 +1351,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for TensorViewCaptureDescriptorDataInfoARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::TENSOR_VIEW_CAPTURE_DESCRIPTOR_DATA_INFO_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::TENSOR_VIEW_CAPTURE_DESCRIPTOR_DATA_INFO_ARM;
     }
 
     impl Default for TensorViewCaptureDescriptorDataInfoARM<'_> {
@@ -1558,8 +1501,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceExternalTensorInfoARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_EXTERNAL_TENSOR_INFO_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_EXTERNAL_TENSOR_INFO_ARM;
     }
 
     impl Default for PhysicalDeviceExternalTensorInfoARM<'_> {
@@ -1612,10 +1554,7 @@ pub(super) mod defs {
             f.debug_struct("ExternalTensorPropertiesARM")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "external_memory_properties",
-                    &self.external_memory_properties,
-                )
+                .field("external_memory_properties", &self.external_memory_properties)
                 .finish()
         }
     }
@@ -1637,10 +1576,7 @@ pub(super) mod defs {
 
     impl<'a> ExternalTensorPropertiesARM<'a> {
         #[inline]
-        pub fn external_memory_properties(
-            mut self,
-            external_memory_properties: ExternalMemoryProperties,
-        ) -> Self {
+        pub fn external_memory_properties(mut self, external_memory_properties: ExternalMemoryProperties) -> Self {
             self.external_memory_properties = external_memory_properties;
             self
         }
@@ -1748,10 +1684,7 @@ pub(super) mod defs {
     impl fmt::Debug for TensorCreateFlagsARM {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags64, &str)] = &[
-                (
-                    TensorCreateFlagBitsARM::MUTABLE_FORMAT_ARM.0,
-                    "MUTABLE_FORMAT_ARM",
-                ),
+                (TensorCreateFlagBitsARM::MUTABLE_FORMAT_ARM.0, "MUTABLE_FORMAT_ARM"),
                 (TensorCreateFlagBitsARM::PROTECTED_ARM.0, "PROTECTED_ARM"),
                 (
                     TensorCreateFlagBitsARM::DESCRIPTOR_BUFFER_CAPTURE_REPLAY_ARM.0,
@@ -1786,12 +1719,8 @@ pub(super) mod defs {
             let name = match *self {
                 Self::MUTABLE_FORMAT_ARM => Some("MUTABLE_FORMAT_ARM"),
                 Self::PROTECTED_ARM => Some("PROTECTED_ARM"),
-                Self::DESCRIPTOR_BUFFER_CAPTURE_REPLAY_ARM => {
-                    Some("DESCRIPTOR_BUFFER_CAPTURE_REPLAY_ARM")
-                }
-                Self::DESCRIPTOR_HEAP_CAPTURE_REPLAY_ARM => {
-                    Some("DESCRIPTOR_HEAP_CAPTURE_REPLAY_ARM")
-                }
+                Self::DESCRIPTOR_BUFFER_CAPTURE_REPLAY_ARM => Some("DESCRIPTOR_BUFFER_CAPTURE_REPLAY_ARM"),
+                Self::DESCRIPTOR_HEAP_CAPTURE_REPLAY_ARM => Some("DESCRIPTOR_HEAP_CAPTURE_REPLAY_ARM"),
                 _ => None,
             };
             if let Some(name) = name {
@@ -1812,18 +1741,9 @@ pub(super) mod defs {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags64, &str)] = &[
                 (TensorUsageFlagBitsARM::SHADER_ARM.0, "SHADER_ARM"),
-                (
-                    TensorUsageFlagBitsARM::TRANSFER_SRC_ARM.0,
-                    "TRANSFER_SRC_ARM",
-                ),
-                (
-                    TensorUsageFlagBitsARM::TRANSFER_DST_ARM.0,
-                    "TRANSFER_DST_ARM",
-                ),
-                (
-                    TensorUsageFlagBitsARM::IMAGE_ALIASING_ARM.0,
-                    "IMAGE_ALIASING_ARM",
-                ),
+                (TensorUsageFlagBitsARM::TRANSFER_SRC_ARM.0, "TRANSFER_SRC_ARM"),
+                (TensorUsageFlagBitsARM::TRANSFER_DST_ARM.0, "TRANSFER_DST_ARM"),
+                (TensorUsageFlagBitsARM::IMAGE_ALIASING_ARM.0, "IMAGE_ALIASING_ARM"),
                 (TensorUsageFlagBitsARM::DATA_GRAPH_ARM.0, "DATA_GRAPH_ARM"),
             ];
             debug_flags(f, KNOWN, self.0)
@@ -1870,11 +1790,7 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct TensorViewCreateFlagsARM(Flags64);
-    vk_bitflags_wrapped!(
-        TensorViewCreateFlagsARM,
-        Flags64,
-        TensorViewCreateFlagBitsARM
-    );
+    vk_bitflags_wrapped!(TensorViewCreateFlagsARM, Flags64, TensorViewCreateFlagBitsARM);
 
     impl fmt::Debug for TensorViewCreateFlagsARM {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -1899,9 +1815,7 @@ pub(super) mod defs {
     impl fmt::Debug for TensorViewCreateFlagBitsARM {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             let name = match *self {
-                Self::DESCRIPTOR_BUFFER_CAPTURE_REPLAY_ARM => {
-                    Some("DESCRIPTOR_BUFFER_CAPTURE_REPLAY_ARM")
-                }
+                Self::DESCRIPTOR_BUFFER_CAPTURE_REPLAY_ARM => Some("DESCRIPTOR_BUFFER_CAPTURE_REPLAY_ARM"),
                 _ => None,
             };
             if let Some(name) = name {
@@ -1920,11 +1834,8 @@ pub(super) mod defs {
         p_tensor: *mut TensorARM,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkDestroyTensorARM.html>
-    pub type PFN_vkDestroyTensorARM = unsafe extern "system" fn(
-        device: Device,
-        tensor: TensorARM,
-        p_allocator: *const AllocationCallbacks<'_>,
-    );
+    pub type PFN_vkDestroyTensorARM =
+        unsafe extern "system" fn(device: Device, tensor: TensorARM, p_allocator: *const AllocationCallbacks<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCreateTensorViewARM.html>
     pub type PFN_vkCreateTensorViewARM = unsafe extern "system" fn(
         device: Device,
@@ -1957,24 +1868,20 @@ pub(super) mod defs {
         p_memory_requirements: *mut MemoryRequirements2<'_>,
     );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdCopyTensorARM.html>
-    pub type PFN_vkCmdCopyTensorARM = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_copy_tensor_info: *const CopyTensorInfoARM<'_>,
-    );
+    pub type PFN_vkCmdCopyTensorARM =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_copy_tensor_info: *const CopyTensorInfoARM<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetTensorOpaqueCaptureDescriptorDataARM.html>
-    pub type PFN_vkGetTensorOpaqueCaptureDescriptorDataARM =
-        unsafe extern "system" fn(
-            device: Device,
-            p_info: *const TensorCaptureDescriptorDataInfoARM<'_>,
-            p_data: *mut c_void,
-        ) -> vk::Result;
+    pub type PFN_vkGetTensorOpaqueCaptureDescriptorDataARM = unsafe extern "system" fn(
+        device: Device,
+        p_info: *const TensorCaptureDescriptorDataInfoARM<'_>,
+        p_data: *mut c_void,
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetTensorViewOpaqueCaptureDescriptorDataARM.html>
-    pub type PFN_vkGetTensorViewOpaqueCaptureDescriptorDataARM =
-        unsafe extern "system" fn(
-            device: Device,
-            p_info: *const TensorViewCaptureDescriptorDataInfoARM<'_>,
-            p_data: *mut c_void,
-        ) -> vk::Result;
+    pub type PFN_vkGetTensorViewOpaqueCaptureDescriptorDataARM = unsafe extern "system" fn(
+        device: Device,
+        p_info: *const TensorViewCaptureDescriptorDataInfoARM<'_>,
+        p_data: *mut c_void,
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceExternalTensorPropertiesARM.html>
     pub type PFN_vkGetPhysicalDeviceExternalTensorPropertiesARM = unsafe extern "system" fn(
         physical_device: PhysicalDevice,
@@ -2010,8 +1917,7 @@ pub(super) mod ffi {
     pub type VkPhysicalDeviceDescriptorBufferTensorFeaturesARM =
         PhysicalDeviceDescriptorBufferTensorFeaturesARM<'static>;
     pub type VkTensorCaptureDescriptorDataInfoARM = TensorCaptureDescriptorDataInfoARM<'static>;
-    pub type VkTensorViewCaptureDescriptorDataInfoARM =
-        TensorViewCaptureDescriptorDataInfoARM<'static>;
+    pub type VkTensorViewCaptureDescriptorDataInfoARM = TensorViewCaptureDescriptorDataInfoARM<'static>;
     pub type VkDescriptorGetTensorInfoARM = DescriptorGetTensorInfoARM<'static>;
     pub type VkFrameBoundaryTensorsARM = FrameBoundaryTensorsARM<'static>;
     pub type VkPhysicalDeviceExternalTensorInfoARM = PhysicalDeviceExternalTensorInfoARM<'static>;
@@ -2116,17 +2022,13 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceDescriptorBufferTensorPropertiesARM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceDescriptorBufferTensorPropertiesARM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceDescriptorBufferTensorPropertiesARM {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceDescriptorBufferTensorFeaturesARM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceDescriptorBufferTensorFeaturesARM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceDescriptorBufferTensorFeaturesARM {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -2175,8 +2077,7 @@ pub(super) mod ffi {
 }
 
 pub struct InstanceFn {
-    get_physical_device_external_tensor_properties:
-        PFN_vkGetPhysicalDeviceExternalTensorPropertiesARM,
+    get_physical_device_external_tensor_properties: PFN_vkGetPhysicalDeviceExternalTensorPropertiesARM,
 }
 
 impl LoadInstanceFn for InstanceFn {
@@ -2186,8 +2087,7 @@ impl LoadInstanceFn for InstanceFn {
         unsafe {
             Ok(Self {
                 get_physical_device_external_tensor_properties: transmute(
-                    load(c"vkGetPhysicalDeviceExternalTensorPropertiesARM")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceExternalTensorPropertiesARM").ok_or(MissingEntryPointError)?,
                 ),
             })
         }
@@ -2222,10 +2122,8 @@ pub struct DeviceFn {
     bind_tensor_memory: PFN_vkBindTensorMemoryARM,
     get_device_tensor_memory_requirements: PFN_vkGetDeviceTensorMemoryRequirementsARM,
     cmd_copy_tensor: PFN_vkCmdCopyTensorARM,
-    get_tensor_opaque_capture_descriptor_data:
-        Option<PFN_vkGetTensorOpaqueCaptureDescriptorDataARM>,
-    get_tensor_view_opaque_capture_descriptor_data:
-        Option<PFN_vkGetTensorViewOpaqueCaptureDescriptorDataARM>,
+    get_tensor_opaque_capture_descriptor_data: Option<PFN_vkGetTensorOpaqueCaptureDescriptorDataARM>,
+    get_tensor_view_opaque_capture_descriptor_data: Option<PFN_vkGetTensorViewOpaqueCaptureDescriptorDataARM>,
 }
 
 impl LoadDeviceFn for DeviceFn {
@@ -2235,28 +2133,17 @@ impl LoadDeviceFn for DeviceFn {
         unsafe {
             Ok(Self {
                 create_tensor: transmute(load(c"vkCreateTensorARM").ok_or(MissingEntryPointError)?),
-                destroy_tensor: transmute(
-                    load(c"vkDestroyTensorARM").ok_or(MissingEntryPointError)?,
-                ),
-                create_tensor_view: transmute(
-                    load(c"vkCreateTensorViewARM").ok_or(MissingEntryPointError)?,
-                ),
-                destroy_tensor_view: transmute(
-                    load(c"vkDestroyTensorViewARM").ok_or(MissingEntryPointError)?,
-                ),
+                destroy_tensor: transmute(load(c"vkDestroyTensorARM").ok_or(MissingEntryPointError)?),
+                create_tensor_view: transmute(load(c"vkCreateTensorViewARM").ok_or(MissingEntryPointError)?),
+                destroy_tensor_view: transmute(load(c"vkDestroyTensorViewARM").ok_or(MissingEntryPointError)?),
                 get_tensor_memory_requirements: transmute(
                     load(c"vkGetTensorMemoryRequirementsARM").ok_or(MissingEntryPointError)?,
                 ),
-                bind_tensor_memory: transmute(
-                    load(c"vkBindTensorMemoryARM").ok_or(MissingEntryPointError)?,
-                ),
+                bind_tensor_memory: transmute(load(c"vkBindTensorMemoryARM").ok_or(MissingEntryPointError)?),
                 get_device_tensor_memory_requirements: transmute(
-                    load(c"vkGetDeviceTensorMemoryRequirementsARM")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetDeviceTensorMemoryRequirementsARM").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_copy_tensor: transmute(
-                    load(c"vkCmdCopyTensorARM").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_copy_tensor: transmute(load(c"vkCmdCopyTensorARM").ok_or(MissingEntryPointError)?),
                 get_tensor_opaque_capture_descriptor_data: transmute(load(
                     c"vkGetTensorOpaqueCaptureDescriptorDataARM",
                 )),
@@ -2279,12 +2166,7 @@ impl DeviceFn {
     ) -> crate::Result<TensorARM> {
         unsafe {
             let mut tensor = core::mem::MaybeUninit::uninit();
-            let result = (self.create_tensor)(
-                device,
-                create_info,
-                allocator.to_raw_ptr(),
-                tensor.as_mut_ptr(),
-            );
+            let result = (self.create_tensor)(device, create_info, allocator.to_raw_ptr(), tensor.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(tensor.assume_init()),
@@ -2314,12 +2196,7 @@ impl DeviceFn {
     ) -> crate::Result<TensorViewARM> {
         unsafe {
             let mut view = core::mem::MaybeUninit::uninit();
-            let result = (self.create_tensor_view)(
-                device,
-                create_info,
-                allocator.to_raw_ptr(),
-                view.as_mut_ptr(),
-            );
+            let result = (self.create_tensor_view)(device, create_info, allocator.to_raw_ptr(), view.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(view.assume_init()),
@@ -2358,11 +2235,8 @@ impl DeviceFn {
         bind_infos: &[BindTensorMemoryInfoARM<'_>],
     ) -> crate::Result<()> {
         unsafe {
-            let result = (self.bind_tensor_memory)(
-                device,
-                bind_infos.len().try_into().unwrap(),
-                bind_infos.as_ptr() as _,
-            );
+            let result =
+                (self.bind_tensor_memory)(device, bind_infos.len().try_into().unwrap(), bind_infos.as_ptr() as _);
 
             match result {
                 VkResult::SUCCESS => Ok(()),
@@ -2384,11 +2258,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdCopyTensorARM.html>
     #[inline]
-    pub unsafe fn cmd_copy_tensor(
-        &self,
-        command_buffer: CommandBuffer,
-        copy_tensor_info: &CopyTensorInfoARM<'_>,
-    ) {
+    pub unsafe fn cmd_copy_tensor(&self, command_buffer: CommandBuffer, copy_tensor_info: &CopyTensorInfoARM<'_>) {
         unsafe { (self.cmd_copy_tensor)(command_buffer, copy_tensor_info) }
     }
 
@@ -2401,8 +2271,7 @@ impl DeviceFn {
         data: *mut c_void,
     ) -> crate::Result<()> {
         unsafe {
-            let result =
-                (self.get_tensor_opaque_capture_descriptor_data.unwrap())(device, info, data);
+            let result = (self.get_tensor_opaque_capture_descriptor_data.unwrap())(device, info, data);
 
             match result {
                 VkResult::SUCCESS => Ok(()),
@@ -2420,8 +2289,7 @@ impl DeviceFn {
         data: *mut c_void,
     ) -> crate::Result<()> {
         unsafe {
-            let result =
-                (self.get_tensor_view_opaque_capture_descriptor_data.unwrap())(device, info, data);
+            let result = (self.get_tensor_view_opaque_capture_descriptor_data.unwrap())(device, info, data);
 
             match result {
                 VkResult::SUCCESS => Ok(()),

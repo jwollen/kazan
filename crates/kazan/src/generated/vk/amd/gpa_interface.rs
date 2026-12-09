@@ -342,10 +342,7 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("sample_type", &self.sample_type)
-                .field(
-                    "sample_internal_operations",
-                    &self.sample_internal_operations,
-                )
+                .field("sample_internal_operations", &self.sample_internal_operations)
                 .field(
                     "cache_flush_on_counter_collection",
                     &self.cache_flush_on_counter_collection,
@@ -419,10 +416,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn cache_flush_on_counter_collection(
-            mut self,
-            cache_flush_on_counter_collection: bool,
-        ) -> Self {
+        pub fn cache_flush_on_counter_collection(mut self, cache_flush_on_counter_collection: bool) -> Self {
             self.cache_flush_on_counter_collection = cache_flush_on_counter_collection.into();
             self
         }
@@ -447,19 +441,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn streaming_perf_trace_sample_interval(
-            mut self,
-            streaming_perf_trace_sample_interval: u32,
-        ) -> Self {
+        pub fn streaming_perf_trace_sample_interval(mut self, streaming_perf_trace_sample_interval: u32) -> Self {
             self.streaming_perf_trace_sample_interval = streaming_perf_trace_sample_interval;
             self
         }
 
         #[inline]
-        pub fn perf_counter_device_memory_limit(
-            mut self,
-            perf_counter_device_memory_limit: DeviceSize,
-        ) -> Self {
+        pub fn perf_counter_device_memory_limit(mut self, perf_counter_device_memory_limit: DeviceSize) -> Self {
             self.perf_counter_device_memory_limit = perf_counter_device_memory_limit;
             self
         }
@@ -475,16 +463,12 @@ pub(super) mod defs {
             mut self,
             sq_thread_trace_suppress_instruction_tokens: bool,
         ) -> Self {
-            self.sq_thread_trace_suppress_instruction_tokens =
-                sq_thread_trace_suppress_instruction_tokens.into();
+            self.sq_thread_trace_suppress_instruction_tokens = sq_thread_trace_suppress_instruction_tokens.into();
             self
         }
 
         #[inline]
-        pub fn sq_thread_trace_device_memory_limit(
-            mut self,
-            sq_thread_trace_device_memory_limit: DeviceSize,
-        ) -> Self {
+        pub fn sq_thread_trace_device_memory_limit(mut self, sq_thread_trace_device_memory_limit: DeviceSize) -> Self {
             self.sq_thread_trace_device_memory_limit = sq_thread_trace_device_memory_limit;
             self
         }
@@ -522,14 +506,8 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("clock_mode", &self.clock_mode)
-                .field(
-                    "memory_clock_ratio_to_peak",
-                    &self.memory_clock_ratio_to_peak,
-                )
-                .field(
-                    "engine_clock_ratio_to_peak",
-                    &self.engine_clock_ratio_to_peak,
-                )
+                .field("memory_clock_ratio_to_peak", &self.memory_clock_ratio_to_peak)
+                .field("engine_clock_ratio_to_peak", &self.engine_clock_ratio_to_peak)
                 .finish()
         }
     }
@@ -591,14 +569,8 @@ pub(super) mod defs {
             f.debug_struct("GpaDeviceGetClockInfoAMD")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "memory_clock_ratio_to_peak",
-                    &self.memory_clock_ratio_to_peak,
-                )
-                .field(
-                    "engine_clock_ratio_to_peak",
-                    &self.engine_clock_ratio_to_peak,
-                )
+                .field("memory_clock_ratio_to_peak", &self.memory_clock_ratio_to_peak)
+                .field("engine_clock_ratio_to_peak", &self.engine_clock_ratio_to_peak)
                 .field("memory_clock_frequency", &self.memory_clock_frequency)
                 .field("engine_clock_frequency", &self.engine_clock_frequency)
                 .finish()
@@ -1010,25 +982,17 @@ pub(super) mod defs {
         p_allocator: *const AllocationCallbacks<'_>,
     );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkSetGpaDeviceClockModeAMD.html>
-    pub type PFN_vkSetGpaDeviceClockModeAMD = unsafe extern "system" fn(
-        device: Device,
-        p_info: *mut GpaDeviceClockModeInfoAMD<'_>,
-    ) -> vk::Result;
+    pub type PFN_vkSetGpaDeviceClockModeAMD =
+        unsafe extern "system" fn(device: Device, p_info: *mut GpaDeviceClockModeInfoAMD<'_>) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetGpaDeviceClockInfoAMD.html>
-    pub type PFN_vkGetGpaDeviceClockInfoAMD = unsafe extern "system" fn(
-        device: Device,
-        p_info: *mut GpaDeviceGetClockInfoAMD<'_>,
-    ) -> vk::Result;
+    pub type PFN_vkGetGpaDeviceClockInfoAMD =
+        unsafe extern "system" fn(device: Device, p_info: *mut GpaDeviceGetClockInfoAMD<'_>) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdBeginGpaSessionAMD.html>
-    pub type PFN_vkCmdBeginGpaSessionAMD = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        gpa_session: GpaSessionAMD,
-    ) -> vk::Result;
+    pub type PFN_vkCmdBeginGpaSessionAMD =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, gpa_session: GpaSessionAMD) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdEndGpaSessionAMD.html>
-    pub type PFN_vkCmdEndGpaSessionAMD = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        gpa_session: GpaSessionAMD,
-    ) -> vk::Result;
+    pub type PFN_vkCmdEndGpaSessionAMD =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, gpa_session: GpaSessionAMD) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdBeginGpaSampleAMD.html>
     pub type PFN_vkCmdBeginGpaSampleAMD = unsafe extern "system" fn(
         command_buffer: CommandBuffer,
@@ -1037,11 +1001,8 @@ pub(super) mod defs {
         p_sample_id: *mut u32,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdEndGpaSampleAMD.html>
-    pub type PFN_vkCmdEndGpaSampleAMD = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        gpa_session: GpaSessionAMD,
-        sample_id: u32,
-    );
+    pub type PFN_vkCmdEndGpaSampleAMD =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, gpa_session: GpaSessionAMD, sample_id: u32);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetGpaSessionStatusAMD.html>
     pub type PFN_vkGetGpaSessionStatusAMD =
         unsafe extern "system" fn(device: Device, gpa_session: GpaSessionAMD) -> vk::Result;
@@ -1148,39 +1109,21 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                create_gpa_session: transmute(
-                    load(c"vkCreateGpaSessionAMD").ok_or(MissingEntryPointError)?,
-                ),
-                destroy_gpa_session: transmute(
-                    load(c"vkDestroyGpaSessionAMD").ok_or(MissingEntryPointError)?,
-                ),
+                create_gpa_session: transmute(load(c"vkCreateGpaSessionAMD").ok_or(MissingEntryPointError)?),
+                destroy_gpa_session: transmute(load(c"vkDestroyGpaSessionAMD").ok_or(MissingEntryPointError)?),
                 set_gpa_device_clock_mode: transmute(
                     load(c"vkSetGpaDeviceClockModeAMD").ok_or(MissingEntryPointError)?,
                 ),
                 get_gpa_device_clock_info: transmute(
                     load(c"vkGetGpaDeviceClockInfoAMD").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_begin_gpa_session: transmute(
-                    load(c"vkCmdBeginGpaSessionAMD").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_end_gpa_session: transmute(
-                    load(c"vkCmdEndGpaSessionAMD").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_begin_gpa_sample: transmute(
-                    load(c"vkCmdBeginGpaSampleAMD").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_end_gpa_sample: transmute(
-                    load(c"vkCmdEndGpaSampleAMD").ok_or(MissingEntryPointError)?,
-                ),
-                get_gpa_session_status: transmute(
-                    load(c"vkGetGpaSessionStatusAMD").ok_or(MissingEntryPointError)?,
-                ),
-                get_gpa_session_results: transmute(
-                    load(c"vkGetGpaSessionResultsAMD").ok_or(MissingEntryPointError)?,
-                ),
-                reset_gpa_session: transmute(
-                    load(c"vkResetGpaSessionAMD").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_begin_gpa_session: transmute(load(c"vkCmdBeginGpaSessionAMD").ok_or(MissingEntryPointError)?),
+                cmd_end_gpa_session: transmute(load(c"vkCmdEndGpaSessionAMD").ok_or(MissingEntryPointError)?),
+                cmd_begin_gpa_sample: transmute(load(c"vkCmdBeginGpaSampleAMD").ok_or(MissingEntryPointError)?),
+                cmd_end_gpa_sample: transmute(load(c"vkCmdEndGpaSampleAMD").ok_or(MissingEntryPointError)?),
+                get_gpa_session_status: transmute(load(c"vkGetGpaSessionStatusAMD").ok_or(MissingEntryPointError)?),
+                get_gpa_session_results: transmute(load(c"vkGetGpaSessionResultsAMD").ok_or(MissingEntryPointError)?),
+                reset_gpa_session: transmute(load(c"vkResetGpaSessionAMD").ok_or(MissingEntryPointError)?),
                 cmd_copy_gpa_session_results: transmute(
                     load(c"vkCmdCopyGpaSessionResultsAMD").ok_or(MissingEntryPointError)?,
                 ),
@@ -1200,12 +1143,8 @@ impl DeviceFn {
     ) -> crate::Result<GpaSessionAMD> {
         unsafe {
             let mut gpa_session = core::mem::MaybeUninit::uninit();
-            let result = (self.create_gpa_session)(
-                device,
-                create_info,
-                allocator.to_raw_ptr(),
-                gpa_session.as_mut_ptr(),
-            );
+            let result =
+                (self.create_gpa_session)(device, create_info, allocator.to_raw_ptr(), gpa_session.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(gpa_session.assume_init()),
@@ -1319,22 +1258,13 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdEndGpaSampleAMD.html>
     #[inline]
-    pub unsafe fn cmd_end_gpa_sample(
-        &self,
-        command_buffer: CommandBuffer,
-        gpa_session: GpaSessionAMD,
-        sample_id: u32,
-    ) {
+    pub unsafe fn cmd_end_gpa_sample(&self, command_buffer: CommandBuffer, gpa_session: GpaSessionAMD, sample_id: u32) {
         unsafe { (self.cmd_end_gpa_sample)(command_buffer, gpa_session, sample_id) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetGpaSessionStatusAMD.html>
     #[inline]
-    pub unsafe fn get_gpa_session_status(
-        &self,
-        device: Device,
-        gpa_session: GpaSessionAMD,
-    ) -> crate::Result<()> {
+    pub unsafe fn get_gpa_session_status(&self, device: Device, gpa_session: GpaSessionAMD) -> crate::Result<()> {
         unsafe {
             let result = (self.get_gpa_session_status)(device, gpa_session);
 
@@ -1356,13 +1286,7 @@ impl DeviceFn {
     ) -> crate::Result<()> {
         unsafe {
             let call = |size_in_bytes, data| {
-                let result = (self.get_gpa_session_results)(
-                    device,
-                    gpa_session,
-                    sample_id,
-                    size_in_bytes,
-                    data as _,
-                );
+                let result = (self.get_gpa_session_results)(device, gpa_session, sample_id, size_in_bytes, data as _);
 
                 match result {
                     VkResult::SUCCESS => Ok(()),
@@ -1382,11 +1306,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkResetGpaSessionAMD.html>
     #[inline]
-    pub unsafe fn reset_gpa_session(
-        &self,
-        device: Device,
-        gpa_session: GpaSessionAMD,
-    ) -> crate::Result<()> {
+    pub unsafe fn reset_gpa_session(&self, device: Device, gpa_session: GpaSessionAMD) -> crate::Result<()> {
         unsafe {
             let result = (self.reset_gpa_session)(device, gpa_session);
 
@@ -1399,11 +1319,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdCopyGpaSessionResultsAMD.html>
     #[inline]
-    pub unsafe fn cmd_copy_gpa_session_results(
-        &self,
-        command_buffer: CommandBuffer,
-        gpa_session: GpaSessionAMD,
-    ) {
+    pub unsafe fn cmd_copy_gpa_session_results(&self, command_buffer: CommandBuffer, gpa_session: GpaSessionAMD) {
         unsafe { (self.cmd_copy_gpa_session_results)(command_buffer, gpa_session) }
     }
 }

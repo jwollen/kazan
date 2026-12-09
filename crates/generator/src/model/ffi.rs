@@ -66,42 +66,25 @@ pub fn build_ffi_module(analysis: &Analysis, items: &ModuleItems<'_>) -> FfiModu
     for ty in &items.handles {
         let rust_name = normalize_ty_name(ty.name);
         let rhs = ffi_rhs(ty.name, rust_name, None);
-        aliases.push(FfiAlias {
-            c_name: ty.name,
-            rhs,
-        });
+        aliases.push(FfiAlias { c_name: ty.name, rhs });
     }
 
     // Structs
     for ty in &items.structs {
         let rust_name = normalize_ty_name(ty.name);
         let type_info = analysis.get_base_type_info(ty.name).unwrap();
-        let lt = if type_info.lifetime_param {
-            Some("static")
-        } else {
-            None
-        };
+        let lt = if type_info.lifetime_param { Some("static") } else { None };
         let rhs = ffi_rhs(ty.name, rust_name, lt);
-        aliases.push(FfiAlias {
-            c_name: ty.name,
-            rhs,
-        });
+        aliases.push(FfiAlias { c_name: ty.name, rhs });
     }
 
     // Unions
     for ty in &items.unions {
         let rust_name = normalize_ty_name(ty.name);
         let type_info = analysis.get_base_type_info(ty.name).unwrap();
-        let lt = if type_info.lifetime_param {
-            Some("static")
-        } else {
-            None
-        };
+        let lt = if type_info.lifetime_param { Some("static") } else { None };
         let rhs = ffi_rhs(ty.name, rust_name, lt);
-        aliases.push(FfiAlias {
-            c_name: ty.name,
-            rhs,
-        });
+        aliases.push(FfiAlias { c_name: ty.name, rhs });
     }
 
     // Enum types
@@ -112,20 +95,14 @@ pub fn build_ffi_module(analysis: &Analysis, items: &ModuleItems<'_>) -> FfiModu
             normalize_ty_name(ty.name)
         };
         let rhs = ffi_rhs(ty.name, rust_name, None);
-        aliases.push(FfiAlias {
-            c_name: ty.name,
-            rhs,
-        });
+        aliases.push(FfiAlias { c_name: ty.name, rhs });
     }
 
     // Bitmask types
     for ty in &items.bitmask_types {
         let rust_name = normalize_ty_name(ty.name);
         let rhs = ffi_rhs(ty.name, rust_name, None);
-        aliases.push(FfiAlias {
-            c_name: ty.name,
-            rhs,
-        });
+        aliases.push(FfiAlias { c_name: ty.name, rhs });
 
         if let Some(bitmask_name) = ty.bitvalues.or(ty.requires)
             && registry.bitmasks.iter().any(|b| b.name == bitmask_name)
@@ -143,9 +120,7 @@ pub fn build_ffi_module(analysis: &Analysis, items: &ModuleItems<'_>) -> FfiModu
     for alias in &items.type_aliases {
         let rust_name = normalize_ty_name(alias.name);
         let type_info = analysis.get_base_type_info(alias.name);
-        let lt = type_info
-            .filter(|info| info.lifetime_param)
-            .map(|_| "static");
+        let lt = type_info.filter(|info| info.lifetime_param).map(|_| "static");
         let rhs = ffi_rhs(alias.name, rust_name, lt);
         aliases.push(FfiAlias {
             c_name: alias.name,

@@ -47,14 +47,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceClusterCullingShaderPropertiesHUAWEI<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_CLUSTER_CULLING_SHADER_PROPERTIES_HUAWEI;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_CLUSTER_CULLING_SHADER_PROPERTIES_HUAWEI;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceClusterCullingShaderPropertiesHUAWEI<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceClusterCullingShaderPropertiesHUAWEI<'_> {}
 
     impl Default for PhysicalDeviceClusterCullingShaderPropertiesHUAWEI<'_> {
         fn default() -> Self {
@@ -90,10 +86,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn indirect_buffer_offset_alignment(
-            mut self,
-            indirect_buffer_offset_alignment: DeviceSize,
-        ) -> Self {
+        pub fn indirect_buffer_offset_alignment(mut self, indirect_buffer_offset_alignment: DeviceSize) -> Self {
             self.indirect_buffer_offset_alignment = indirect_buffer_offset_alignment;
             self
         }
@@ -127,14 +120,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceClusterCullingShaderFeaturesHUAWEI<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_CLUSTER_CULLING_SHADER_FEATURES_HUAWEI;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_CLUSTER_CULLING_SHADER_FEATURES_HUAWEI;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceClusterCullingShaderFeaturesHUAWEI<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceClusterCullingShaderFeaturesHUAWEI<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceClusterCullingShaderFeaturesHUAWEI<'_> {}
 
     impl Default for PhysicalDeviceClusterCullingShaderFeaturesHUAWEI<'_> {
@@ -157,10 +146,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn multiview_cluster_culling_shader(
-            mut self,
-            multiview_cluster_culling_shader: bool,
-        ) -> Self {
+        pub fn multiview_cluster_culling_shader(mut self, multiview_cluster_culling_shader: bool) -> Self {
             self.multiview_cluster_culling_shader = multiview_cluster_culling_shader.into();
             self
         }
@@ -189,8 +175,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceClusterCullingShaderVrsFeaturesHUAWEI<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_CLUSTER_CULLING_SHADER_VRS_FEATURES_HUAWEI;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_CLUSTER_CULLING_SHADER_VRS_FEATURES_HUAWEI;
     }
 
     unsafe impl Extends<PhysicalDeviceClusterCullingShaderFeaturesHUAWEI<'_>>
@@ -225,11 +210,8 @@ pub(super) mod defs {
         group_count_z: u32,
     );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdDrawClusterIndirectHUAWEI.html>
-    pub type PFN_vkCmdDrawClusterIndirectHUAWEI = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        buffer: Buffer,
-        offset: DeviceSize,
-    );
+    pub type PFN_vkCmdDrawClusterIndirectHUAWEI =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, buffer: Buffer, offset: DeviceSize);
 }
 
 #[cfg(feature = "ffi")]
@@ -245,25 +227,19 @@ pub(super) mod ffi {
         PhysicalDeviceClusterCullingShaderVrsFeaturesHUAWEI<'static>;
     impl PhysicalDeviceClusterCullingShaderPropertiesHUAWEI<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceClusterCullingShaderFeaturesHUAWEI<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceClusterCullingShaderFeaturesHUAWEI {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceClusterCullingShaderFeaturesHUAWEI {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceClusterCullingShaderVrsFeaturesHUAWEI<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceClusterCullingShaderVrsFeaturesHUAWEI {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceClusterCullingShaderVrsFeaturesHUAWEI {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -280,9 +256,7 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                cmd_draw_cluster: transmute(
-                    load(c"vkCmdDrawClusterHUAWEI").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_draw_cluster: transmute(load(c"vkCmdDrawClusterHUAWEI").ok_or(MissingEntryPointError)?),
                 cmd_draw_cluster_indirect: transmute(
                     load(c"vkCmdDrawClusterIndirectHUAWEI").ok_or(MissingEntryPointError)?,
                 ),
@@ -301,19 +275,12 @@ impl DeviceFn {
         group_count_y: u32,
         group_count_z: u32,
     ) {
-        unsafe {
-            (self.cmd_draw_cluster)(command_buffer, group_count_x, group_count_y, group_count_z)
-        }
+        unsafe { (self.cmd_draw_cluster)(command_buffer, group_count_x, group_count_y, group_count_z) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdDrawClusterIndirectHUAWEI.html>
     #[inline]
-    pub unsafe fn cmd_draw_cluster_indirect(
-        &self,
-        command_buffer: CommandBuffer,
-        buffer: Buffer,
-        offset: DeviceSize,
-    ) {
+    pub unsafe fn cmd_draw_cluster_indirect(&self, command_buffer: CommandBuffer, buffer: Buffer, offset: DeviceSize) {
         unsafe { (self.cmd_draw_cluster_indirect)(command_buffer, buffer, offset) }
     }
 }

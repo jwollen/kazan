@@ -44,14 +44,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderInstrumentationFeaturesARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_INSTRUMENTATION_FEATURES_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_INSTRUMENTATION_FEATURES_ARM;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceShaderInstrumentationFeaturesARM<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceShaderInstrumentationFeaturesARM<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceShaderInstrumentationFeaturesARM<'_> {}
 
     impl Default for PhysicalDeviceShaderInstrumentationFeaturesARM<'_> {
@@ -92,23 +88,16 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("num_metrics", &self.num_metrics)
-                .field(
-                    "per_basic_block_granularity",
-                    &self.per_basic_block_granularity,
-                )
+                .field("per_basic_block_granularity", &self.per_basic_block_granularity)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderInstrumentationPropertiesARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_INSTRUMENTATION_PROPERTIES_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_INSTRUMENTATION_PROPERTIES_ARM;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceShaderInstrumentationPropertiesARM<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceShaderInstrumentationPropertiesARM<'_> {}
 
     impl Default for PhysicalDeviceShaderInstrumentationPropertiesARM<'_> {
         fn default() -> Self {
@@ -197,8 +186,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for ShaderInstrumentationMetricDescriptionARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::SHADER_INSTRUMENTATION_METRIC_DESCRIPTION_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::SHADER_INSTRUMENTATION_METRIC_DESCRIPTION_ARM;
     }
 
     impl Default for ShaderInstrumentationMetricDescriptionARM<'_> {
@@ -215,19 +203,13 @@ pub(super) mod defs {
 
     impl<'a> ShaderInstrumentationMetricDescriptionARM<'a> {
         #[inline]
-        pub fn name(
-            mut self,
-            name: &CStr,
-        ) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
+        pub fn name(mut self, name: &CStr) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
             self.name.write_c_str(name)?;
             Ok(self)
         }
 
         #[inline]
-        pub fn description(
-            mut self,
-            description: &CStr,
-        ) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
+        pub fn description(mut self, description: &CStr) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
             self.description.write_c_str(description)?;
             Ok(self)
         }
@@ -284,12 +266,12 @@ pub(super) mod defs {
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM.html>
-    pub type PFN_vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM =
-        unsafe extern "system" fn(
-            physical_device: PhysicalDevice,
-            p_description_count: *mut u32,
-            p_descriptions: *mut ShaderInstrumentationMetricDescriptionARM<'_>,
-        ) -> vk::Result;
+    pub type PFN_vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM = unsafe extern "system" fn(
+        physical_device: PhysicalDevice,
+        p_description_count: *mut u32,
+        p_descriptions: *mut ShaderInstrumentationMetricDescriptionARM<'_>,
+    )
+        -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCreateShaderInstrumentationARM.html>
     pub type PFN_vkCreateShaderInstrumentationARM = unsafe extern "system" fn(
         device: Device,
@@ -304,13 +286,10 @@ pub(super) mod defs {
         p_allocator: *const AllocationCallbacks<'_>,
     );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdBeginShaderInstrumentationARM.html>
-    pub type PFN_vkCmdBeginShaderInstrumentationARM = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        instrumentation: ShaderInstrumentationARM,
-    );
+    pub type PFN_vkCmdBeginShaderInstrumentationARM =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, instrumentation: ShaderInstrumentationARM);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdEndShaderInstrumentationARM.html>
-    pub type PFN_vkCmdEndShaderInstrumentationARM =
-        unsafe extern "system" fn(command_buffer: CommandBuffer);
+    pub type PFN_vkCmdEndShaderInstrumentationARM = unsafe extern "system" fn(command_buffer: CommandBuffer);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetShaderInstrumentationValuesARM.html>
     pub type PFN_vkGetShaderInstrumentationValuesARM = unsafe extern "system" fn(
         device: Device,
@@ -330,28 +309,22 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkShaderInstrumentationARM = ShaderInstrumentationARM;
-    pub type VkPhysicalDeviceShaderInstrumentationFeaturesARM =
-        PhysicalDeviceShaderInstrumentationFeaturesARM<'static>;
+    pub type VkPhysicalDeviceShaderInstrumentationFeaturesARM = PhysicalDeviceShaderInstrumentationFeaturesARM<'static>;
     pub type VkPhysicalDeviceShaderInstrumentationPropertiesARM =
         PhysicalDeviceShaderInstrumentationPropertiesARM<'static>;
     pub type VkShaderInstrumentationCreateInfoARM = ShaderInstrumentationCreateInfoARM<'static>;
-    pub type VkShaderInstrumentationMetricDescriptionARM =
-        ShaderInstrumentationMetricDescriptionARM<'static>;
+    pub type VkShaderInstrumentationMetricDescriptionARM = ShaderInstrumentationMetricDescriptionARM<'static>;
     pub type VkShaderInstrumentationMetricDataHeaderARM = ShaderInstrumentationMetricDataHeaderARM;
     pub type VkShaderInstrumentationValuesFlagsARM = ShaderInstrumentationValuesFlagsARM;
     impl PhysicalDeviceShaderInstrumentationFeaturesARM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceShaderInstrumentationFeaturesARM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceShaderInstrumentationFeaturesARM {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceShaderInstrumentationPropertiesARM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceShaderInstrumentationPropertiesARM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceShaderInstrumentationPropertiesARM {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -381,8 +354,7 @@ impl LoadInstanceFn for InstanceFn {
         unsafe {
             Ok(Self {
                 enumerate_physical_device_shader_instrumentation_metrics: transmute(
-                    load(c"vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM").ok_or(MissingEntryPointError)?,
                 ),
             })
         }
@@ -454,8 +426,7 @@ impl LoadDeviceFn for DeviceFn {
                     load(c"vkGetShaderInstrumentationValuesARM").ok_or(MissingEntryPointError)?,
                 ),
                 clear_shader_instrumentation_metrics: transmute(
-                    load(c"vkClearShaderInstrumentationMetricsARM")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkClearShaderInstrumentationMetricsARM").ok_or(MissingEntryPointError)?,
                 ),
             })
         }
@@ -495,9 +466,7 @@ impl DeviceFn {
         instrumentation: ShaderInstrumentationARM,
         allocator: Option<&AllocationCallbacks<'_>>,
     ) {
-        unsafe {
-            (self.destroy_shader_instrumentation)(device, instrumentation, allocator.to_raw_ptr())
-        }
+        unsafe { (self.destroy_shader_instrumentation)(device, instrumentation, allocator.to_raw_ptr()) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdBeginShaderInstrumentationARM.html>

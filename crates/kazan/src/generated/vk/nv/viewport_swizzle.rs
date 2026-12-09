@@ -80,14 +80,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PipelineViewportSwizzleStateCreateInfoNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PIPELINE_VIEWPORT_SWIZZLE_STATE_CREATE_INFO_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PIPELINE_VIEWPORT_SWIZZLE_STATE_CREATE_INFO_NV;
     }
 
-    unsafe impl Extends<PipelineViewportStateCreateInfo<'_>>
-        for PipelineViewportSwizzleStateCreateInfoNV<'_>
-    {
-    }
+    unsafe impl Extends<PipelineViewportStateCreateInfo<'_>> for PipelineViewportSwizzleStateCreateInfoNV<'_> {}
 
     impl Default for PipelineViewportSwizzleStateCreateInfoNV<'_> {
         fn default() -> Self {
@@ -182,11 +178,9 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkViewportSwizzleNV = ViewportSwizzleNV;
-    pub type VkPipelineViewportSwizzleStateCreateInfoNV =
-        PipelineViewportSwizzleStateCreateInfoNV<'static>;
+    pub type VkPipelineViewportSwizzleStateCreateInfoNV = PipelineViewportSwizzleStateCreateInfoNV<'static>;
     pub type VkViewportCoordinateSwizzleNV = ViewportCoordinateSwizzleNV;
-    pub type VkPipelineViewportSwizzleStateCreateFlagsNV =
-        PipelineViewportSwizzleStateCreateFlagsNV;
+    pub type VkPipelineViewportSwizzleStateCreateFlagsNV = PipelineViewportSwizzleStateCreateFlagsNV;
     impl PipelineViewportSwizzleStateCreateInfoNV<'_> {
         #[inline]
         pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPipelineViewportSwizzleStateCreateInfoNV {

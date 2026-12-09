@@ -143,14 +143,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoDecodeH265SessionParametersAddInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_DECODE_H265_SESSION_PARAMETERS_ADD_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_DECODE_H265_SESSION_PARAMETERS_ADD_INFO_KHR;
     }
 
-    unsafe impl Extends<VideoSessionParametersUpdateInfoKHR<'_>>
-        for VideoDecodeH265SessionParametersAddInfoKHR<'_>
-    {
-    }
+    unsafe impl Extends<VideoSessionParametersUpdateInfoKHR<'_>> for VideoDecodeH265SessionParametersAddInfoKHR<'_> {}
 
     impl Default for VideoDecodeH265SessionParametersAddInfoKHR<'_> {
         fn default() -> Self {
@@ -220,14 +216,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoDecodeH265SessionParametersCreateInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_DECODE_H265_SESSION_PARAMETERS_CREATE_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_DECODE_H265_SESSION_PARAMETERS_CREATE_INFO_KHR;
     }
 
-    unsafe impl Extends<VideoSessionParametersCreateInfoKHR<'_>>
-        for VideoDecodeH265SessionParametersCreateInfoKHR<'_>
-    {
-    }
+    unsafe impl Extends<VideoSessionParametersCreateInfoKHR<'_>> for VideoDecodeH265SessionParametersCreateInfoKHR<'_> {}
 
     impl Default for VideoDecodeH265SessionParametersCreateInfoKHR<'_> {
         fn default() -> Self {
@@ -319,10 +311,7 @@ pub(super) mod defs {
 
     impl<'a> VideoDecodeH265PictureInfoKHR<'a> {
         #[inline]
-        pub fn std_picture_info(
-            mut self,
-            std_picture_info: &'a StdVideoDecodeH265PictureInfo,
-        ) -> Self {
+        pub fn std_picture_info(mut self, std_picture_info: &'a StdVideoDecodeH265PictureInfo) -> Self {
             self.p_std_picture_info = std_picture_info;
             self
         }
@@ -376,10 +365,7 @@ pub(super) mod defs {
 
     impl<'a> VideoDecodeH265DpbSlotInfoKHR<'a> {
         #[inline]
-        pub fn std_reference_info(
-            mut self,
-            std_reference_info: &'a StdVideoDecodeH265ReferenceInfo,
-        ) -> Self {
+        pub fn std_reference_info(mut self, std_reference_info: &'a StdVideoDecodeH265ReferenceInfo) -> Self {
             self.p_std_reference_info = std_reference_info;
             self
         }
@@ -393,10 +379,8 @@ pub(super) mod ffi {
 
     pub type VkVideoDecodeH265ProfileInfoKHR = VideoDecodeH265ProfileInfoKHR<'static>;
     pub type VkVideoDecodeH265CapabilitiesKHR = VideoDecodeH265CapabilitiesKHR<'static>;
-    pub type VkVideoDecodeH265SessionParametersAddInfoKHR =
-        VideoDecodeH265SessionParametersAddInfoKHR<'static>;
-    pub type VkVideoDecodeH265SessionParametersCreateInfoKHR =
-        VideoDecodeH265SessionParametersCreateInfoKHR<'static>;
+    pub type VkVideoDecodeH265SessionParametersAddInfoKHR = VideoDecodeH265SessionParametersAddInfoKHR<'static>;
+    pub type VkVideoDecodeH265SessionParametersCreateInfoKHR = VideoDecodeH265SessionParametersCreateInfoKHR<'static>;
     pub type VkVideoDecodeH265PictureInfoKHR = VideoDecodeH265PictureInfoKHR<'static>;
     pub type VkVideoDecodeH265DpbSlotInfoKHR = VideoDecodeH265DpbSlotInfoKHR<'static>;
     impl VideoDecodeH265ProfileInfoKHR<'_> {
@@ -413,17 +397,13 @@ pub(super) mod ffi {
     }
     impl VideoDecodeH265SessionParametersAddInfoKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkVideoDecodeH265SessionParametersAddInfoKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkVideoDecodeH265SessionParametersAddInfoKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl VideoDecodeH265SessionParametersCreateInfoKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkVideoDecodeH265SessionParametersCreateInfoKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkVideoDecodeH265SessionParametersCreateInfoKHR {
             unsafe { core::mem::transmute(self) }
         }
     }

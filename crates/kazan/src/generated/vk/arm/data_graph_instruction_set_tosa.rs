@@ -47,10 +47,7 @@ pub(super) mod defs {
 
     impl DataGraphTOSANameQualityARM {
         #[inline]
-        pub fn name(
-            mut self,
-            name: &CStr,
-        ) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
+        pub fn name(mut self, name: &CStr) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
             self.name.write_c_str(name)?;
             Ok(self)
         }
@@ -93,8 +90,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for QueueFamilyDataGraphTOSAPropertiesARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::QUEUE_FAMILY_DATA_GRAPH_TOSA_PROPERTIES_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::QUEUE_FAMILY_DATA_GRAPH_TOSA_PROPERTIES_ARM;
     }
 
     impl Default for QueueFamilyDataGraphTOSAPropertiesARM<'_> {
@@ -172,31 +168,15 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct DataGraphTOSAQualityFlagsARM(Flags);
-    vk_bitflags_wrapped!(
-        DataGraphTOSAQualityFlagsARM,
-        Flags,
-        DataGraphTOSAQualityFlagBitsARM
-    );
+    vk_bitflags_wrapped!(DataGraphTOSAQualityFlagsARM, Flags, DataGraphTOSAQualityFlagBitsARM);
 
     impl fmt::Debug for DataGraphTOSAQualityFlagsARM {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
-                (
-                    DataGraphTOSAQualityFlagBitsARM::ACCELERATED_ARM.0,
-                    "ACCELERATED_ARM",
-                ),
-                (
-                    DataGraphTOSAQualityFlagBitsARM::CONFORMANT_ARM.0,
-                    "CONFORMANT_ARM",
-                ),
-                (
-                    DataGraphTOSAQualityFlagBitsARM::EXPERIMENTAL_ARM.0,
-                    "EXPERIMENTAL_ARM",
-                ),
-                (
-                    DataGraphTOSAQualityFlagBitsARM::DEPRECATED_ARM.0,
-                    "DEPRECATED_ARM",
-                ),
+                (DataGraphTOSAQualityFlagBitsARM::ACCELERATED_ARM.0, "ACCELERATED_ARM"),
+                (DataGraphTOSAQualityFlagBitsARM::CONFORMANT_ARM.0, "CONFORMANT_ARM"),
+                (DataGraphTOSAQualityFlagBitsARM::EXPERIMENTAL_ARM.0, "EXPERIMENTAL_ARM"),
+                (DataGraphTOSAQualityFlagBitsARM::DEPRECATED_ARM.0, "DEPRECATED_ARM"),
             ];
             debug_flags(f, KNOWN, self.0)
         }
@@ -247,8 +227,7 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkDataGraphTOSANameQualityARM = DataGraphTOSANameQualityARM;
-    pub type VkQueueFamilyDataGraphTOSAPropertiesARM =
-        QueueFamilyDataGraphTOSAPropertiesARM<'static>;
+    pub type VkQueueFamilyDataGraphTOSAPropertiesARM = QueueFamilyDataGraphTOSAPropertiesARM<'static>;
     pub type VkDataGraphTOSALevelARM = DataGraphTOSALevelARM;
     pub type VkDataGraphTOSAQualityFlagsARM = DataGraphTOSAQualityFlagsARM;
     pub type VkDataGraphTOSAQualityFlagBitsARM = DataGraphTOSAQualityFlagBitsARM;
@@ -291,8 +270,7 @@ impl InstanceFn {
         properties: &mut BaseOutStructure<'_>,
     ) -> crate::Result<()> {
         unsafe {
-            let result = (self
-                .get_physical_device_queue_family_data_graph_engine_operation_properties)(
+            let result = (self.get_physical_device_queue_family_data_graph_engine_operation_properties)(
                 physical_device,
                 queue_family_index,
                 queue_family_data_graph_properties,

@@ -42,8 +42,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceRobustness2FeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_ROBUSTNESS_2_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_ROBUSTNESS_2_FEATURES_KHR;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceRobustness2FeaturesKHR<'_> {}
@@ -113,8 +112,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceRobustness2PropertiesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_ROBUSTNESS_2_PROPERTIES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_ROBUSTNESS_2_PROPERTIES_KHR;
     }
 
     unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceRobustness2PropertiesKHR<'_> {}
@@ -137,8 +135,7 @@ pub(super) mod defs {
             mut self,
             robust_storage_buffer_access_size_alignment: DeviceSize,
         ) -> Self {
-            self.robust_storage_buffer_access_size_alignment =
-                robust_storage_buffer_access_size_alignment;
+            self.robust_storage_buffer_access_size_alignment = robust_storage_buffer_access_size_alignment;
             self
         }
 
@@ -147,8 +144,7 @@ pub(super) mod defs {
             mut self,
             robust_uniform_buffer_access_size_alignment: DeviceSize,
         ) -> Self {
-            self.robust_uniform_buffer_access_size_alignment =
-                robust_uniform_buffer_access_size_alignment;
+            self.robust_uniform_buffer_access_size_alignment = robust_uniform_buffer_access_size_alignment;
             self
         }
     }
@@ -160,8 +156,7 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkPhysicalDeviceRobustness2FeaturesKHR = PhysicalDeviceRobustness2FeaturesKHR<'static>;
-    pub type VkPhysicalDeviceRobustness2PropertiesKHR =
-        PhysicalDeviceRobustness2PropertiesKHR<'static>;
+    pub type VkPhysicalDeviceRobustness2PropertiesKHR = PhysicalDeviceRobustness2PropertiesKHR<'static>;
     impl PhysicalDeviceRobustness2FeaturesKHR<'_> {
         #[inline]
         pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceRobustness2FeaturesKHR {

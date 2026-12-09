@@ -103,8 +103,7 @@ pub(super) mod defs {
         queue_family_index: u32,
         connection: *mut xcb_connection_t,
         visual_id: xcb_visualid_t,
-    )
-        -> Bool32;
+    ) -> Bool32;
 }
 
 #[cfg(feature = "ffi")]
@@ -133,12 +132,9 @@ impl LoadInstanceFn for InstanceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                create_xcb_surface: transmute(
-                    load(c"vkCreateXcbSurfaceKHR").ok_or(MissingEntryPointError)?,
-                ),
+                create_xcb_surface: transmute(load(c"vkCreateXcbSurfaceKHR").ok_or(MissingEntryPointError)?),
                 get_physical_device_xcb_presentation_support: transmute(
-                    load(c"vkGetPhysicalDeviceXcbPresentationSupportKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceXcbPresentationSupportKHR").ok_or(MissingEntryPointError)?,
                 ),
             })
         }
@@ -156,12 +152,7 @@ impl InstanceFn {
     ) -> crate::Result<SurfaceKHR> {
         unsafe {
             let mut surface = core::mem::MaybeUninit::uninit();
-            let result = (self.create_xcb_surface)(
-                instance,
-                create_info,
-                allocator.to_raw_ptr(),
-                surface.as_mut_ptr(),
-            );
+            let result = (self.create_xcb_surface)(instance, create_info, allocator.to_raw_ptr(), surface.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(surface.assume_init()),

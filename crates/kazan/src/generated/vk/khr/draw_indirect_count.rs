@@ -30,9 +30,7 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                cmd_draw_indirect_count: transmute(
-                    load(c"vkCmdDrawIndirectCountKHR").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_draw_indirect_count: transmute(load(c"vkCmdDrawIndirectCountKHR").ok_or(MissingEntryPointError)?),
                 cmd_draw_indexed_indirect_count: transmute(
                     load(c"vkCmdDrawIndexedIndirectCountKHR").ok_or(MissingEntryPointError)?,
                 ),

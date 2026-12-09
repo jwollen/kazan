@@ -30,8 +30,7 @@ pub(super) mod defs {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkSubmitInfo2KHR.html>
     pub type SubmitInfo2KHR<'a> = SubmitInfo2<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceSynchronization2FeaturesKHR.html>
-    pub type PhysicalDeviceSynchronization2FeaturesKHR<'a> =
-        PhysicalDeviceSynchronization2Features<'a>;
+    pub type PhysicalDeviceSynchronization2FeaturesKHR<'a> = PhysicalDeviceSynchronization2Features<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkAccessFlags2KHR.html>
     pub type AccessFlags2KHR = AccessFlags2;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPipelineStageFlags2KHR.html>
@@ -58,8 +57,7 @@ pub(super) mod ffi {
     pub type VkSemaphoreSubmitInfoKHR = SemaphoreSubmitInfoKHR<'static>;
     pub type VkCommandBufferSubmitInfoKHR = CommandBufferSubmitInfoKHR<'static>;
     pub type VkSubmitInfo2KHR = SubmitInfo2KHR<'static>;
-    pub type VkPhysicalDeviceSynchronization2FeaturesKHR =
-        PhysicalDeviceSynchronization2FeaturesKHR<'static>;
+    pub type VkPhysicalDeviceSynchronization2FeaturesKHR = PhysicalDeviceSynchronization2FeaturesKHR<'static>;
     pub type VkAccessFlags2KHR = AccessFlags2KHR;
     pub type VkPipelineStageFlags2KHR = PipelineStageFlags2KHR;
     pub type VkSubmitFlagsKHR = SubmitFlagsKHR;
@@ -80,21 +78,11 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                cmd_set_event2: transmute(
-                    load(c"vkCmdSetEvent2KHR").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_reset_event2: transmute(
-                    load(c"vkCmdResetEvent2KHR").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_wait_events2: transmute(
-                    load(c"vkCmdWaitEvents2KHR").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_pipeline_barrier2: transmute(
-                    load(c"vkCmdPipelineBarrier2KHR").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_write_timestamp2: transmute(
-                    load(c"vkCmdWriteTimestamp2KHR").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_set_event2: transmute(load(c"vkCmdSetEvent2KHR").ok_or(MissingEntryPointError)?),
+                cmd_reset_event2: transmute(load(c"vkCmdResetEvent2KHR").ok_or(MissingEntryPointError)?),
+                cmd_wait_events2: transmute(load(c"vkCmdWaitEvents2KHR").ok_or(MissingEntryPointError)?),
+                cmd_pipeline_barrier2: transmute(load(c"vkCmdPipelineBarrier2KHR").ok_or(MissingEntryPointError)?),
+                cmd_write_timestamp2: transmute(load(c"vkCmdWriteTimestamp2KHR").ok_or(MissingEntryPointError)?),
                 queue_submit2: transmute(load(c"vkQueueSubmit2KHR").ok_or(MissingEntryPointError)?),
             })
         }
@@ -145,11 +133,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdPipelineBarrier2KHR.html>
     #[inline]
-    pub unsafe fn cmd_pipeline_barrier2(
-        &self,
-        command_buffer: CommandBuffer,
-        dependency_info: &DependencyInfo<'_>,
-    ) {
+    pub unsafe fn cmd_pipeline_barrier2(&self, command_buffer: CommandBuffer, dependency_info: &DependencyInfo<'_>) {
         unsafe { (self.cmd_pipeline_barrier2)(command_buffer, dependency_info) }
     }
 
@@ -167,19 +151,9 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkQueueSubmit2KHR.html>
     #[inline]
-    pub unsafe fn queue_submit2(
-        &self,
-        queue: Queue,
-        submits: &[SubmitInfo2<'_>],
-        fence: Fence,
-    ) -> crate::Result<()> {
+    pub unsafe fn queue_submit2(&self, queue: Queue, submits: &[SubmitInfo2<'_>], fence: Fence) -> crate::Result<()> {
         unsafe {
-            let result = (self.queue_submit2)(
-                queue,
-                submits.len().try_into().unwrap(),
-                submits.as_ptr() as _,
-                fence,
-            );
+            let result = (self.queue_submit2)(queue, submits.len().try_into().unwrap(), submits.as_ptr() as _, fence);
 
             match result {
                 VkResult::SUCCESS => Ok(()),

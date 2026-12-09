@@ -42,8 +42,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceMapMemoryPlacedFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_MAP_MEMORY_PLACED_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_MAP_MEMORY_PLACED_FEATURES_EXT;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceMapMemoryPlacedFeaturesEXT<'_> {}
@@ -99,23 +98,16 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceMapMemoryPlacedPropertiesEXT")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "min_placed_memory_map_alignment",
-                    &self.min_placed_memory_map_alignment,
-                )
+                .field("min_placed_memory_map_alignment", &self.min_placed_memory_map_alignment)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceMapMemoryPlacedPropertiesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_MAP_MEMORY_PLACED_PROPERTIES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_MAP_MEMORY_PLACED_PROPERTIES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceMapMemoryPlacedPropertiesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceMapMemoryPlacedPropertiesEXT<'_> {}
 
     impl Default for PhysicalDeviceMapMemoryPlacedPropertiesEXT<'_> {
         fn default() -> Self {
@@ -130,10 +122,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceMapMemoryPlacedPropertiesEXT<'a> {
         #[inline]
-        pub fn min_placed_memory_map_alignment(
-            mut self,
-            min_placed_memory_map_alignment: DeviceSize,
-        ) -> Self {
+        pub fn min_placed_memory_map_alignment(mut self, min_placed_memory_map_alignment: DeviceSize) -> Self {
             self.min_placed_memory_map_alignment = min_placed_memory_map_alignment;
             self
         }
@@ -192,10 +181,8 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceMapMemoryPlacedFeaturesEXT =
-        PhysicalDeviceMapMemoryPlacedFeaturesEXT<'static>;
-    pub type VkPhysicalDeviceMapMemoryPlacedPropertiesEXT =
-        PhysicalDeviceMapMemoryPlacedPropertiesEXT<'static>;
+    pub type VkPhysicalDeviceMapMemoryPlacedFeaturesEXT = PhysicalDeviceMapMemoryPlacedFeaturesEXT<'static>;
+    pub type VkPhysicalDeviceMapMemoryPlacedPropertiesEXT = PhysicalDeviceMapMemoryPlacedPropertiesEXT<'static>;
     pub type VkMemoryMapPlacedInfoEXT = MemoryMapPlacedInfoEXT<'static>;
     impl PhysicalDeviceMapMemoryPlacedFeaturesEXT<'_> {
         #[inline]
@@ -205,9 +192,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceMapMemoryPlacedPropertiesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceMapMemoryPlacedPropertiesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceMapMemoryPlacedPropertiesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

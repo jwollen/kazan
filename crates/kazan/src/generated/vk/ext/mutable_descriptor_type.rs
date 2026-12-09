@@ -38,14 +38,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceMutableDescriptorTypeFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_MUTABLE_DESCRIPTOR_TYPE_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_MUTABLE_DESCRIPTOR_TYPE_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceMutableDescriptorTypeFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceMutableDescriptorTypeFeaturesEXT<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceMutableDescriptorTypeFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceMutableDescriptorTypeFeaturesEXT<'_> {
@@ -128,17 +124,13 @@ pub(super) mod defs {
                     "mutable_descriptor_type_list_count",
                     &self.mutable_descriptor_type_list_count,
                 )
-                .field(
-                    "p_mutable_descriptor_type_lists",
-                    &self.p_mutable_descriptor_type_lists,
-                )
+                .field("p_mutable_descriptor_type_lists", &self.p_mutable_descriptor_type_lists)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for MutableDescriptorTypeCreateInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::MUTABLE_DESCRIPTOR_TYPE_CREATE_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::MUTABLE_DESCRIPTOR_TYPE_CREATE_INFO_EXT;
     }
 
     unsafe impl Extends<DescriptorSetLayoutCreateInfo<'_>> for MutableDescriptorTypeCreateInfoEXT<'_> {}
@@ -162,8 +154,7 @@ pub(super) mod defs {
             mut self,
             mutable_descriptor_type_lists: &'a [MutableDescriptorTypeListEXT<'_>],
         ) -> Self {
-            self.mutable_descriptor_type_list_count =
-                mutable_descriptor_type_lists.len().try_into().unwrap();
+            self.mutable_descriptor_type_list_count = mutable_descriptor_type_lists.len().try_into().unwrap();
             self.p_mutable_descriptor_type_lists = mutable_descriptor_type_lists.as_ptr() as _;
             self
         }
@@ -175,15 +166,12 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceMutableDescriptorTypeFeaturesEXT =
-        PhysicalDeviceMutableDescriptorTypeFeaturesEXT<'static>;
+    pub type VkPhysicalDeviceMutableDescriptorTypeFeaturesEXT = PhysicalDeviceMutableDescriptorTypeFeaturesEXT<'static>;
     pub type VkMutableDescriptorTypeListEXT = MutableDescriptorTypeListEXT<'static>;
     pub type VkMutableDescriptorTypeCreateInfoEXT = MutableDescriptorTypeCreateInfoEXT<'static>;
     impl PhysicalDeviceMutableDescriptorTypeFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceMutableDescriptorTypeFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceMutableDescriptorTypeFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

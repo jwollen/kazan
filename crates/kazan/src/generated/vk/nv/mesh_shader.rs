@@ -40,8 +40,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceMeshShaderFeaturesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_MESH_SHADER_FEATURES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_MESH_SHADER_FEATURES_NV;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceMeshShaderFeaturesNV<'_> {}
@@ -103,34 +102,16 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("max_draw_mesh_tasks_count", &self.max_draw_mesh_tasks_count)
-                .field(
-                    "max_task_work_group_invocations",
-                    &self.max_task_work_group_invocations,
-                )
+                .field("max_task_work_group_invocations", &self.max_task_work_group_invocations)
                 .field("max_task_work_group_size", &self.max_task_work_group_size)
-                .field(
-                    "max_task_total_memory_size",
-                    &self.max_task_total_memory_size,
-                )
+                .field("max_task_total_memory_size", &self.max_task_total_memory_size)
                 .field("max_task_output_count", &self.max_task_output_count)
-                .field(
-                    "max_mesh_work_group_invocations",
-                    &self.max_mesh_work_group_invocations,
-                )
+                .field("max_mesh_work_group_invocations", &self.max_mesh_work_group_invocations)
                 .field("max_mesh_work_group_size", &self.max_mesh_work_group_size)
-                .field(
-                    "max_mesh_total_memory_size",
-                    &self.max_mesh_total_memory_size,
-                )
+                .field("max_mesh_total_memory_size", &self.max_mesh_total_memory_size)
                 .field("max_mesh_output_vertices", &self.max_mesh_output_vertices)
-                .field(
-                    "max_mesh_output_primitives",
-                    &self.max_mesh_output_primitives,
-                )
-                .field(
-                    "max_mesh_multiview_view_count",
-                    &self.max_mesh_multiview_view_count,
-                )
+                .field("max_mesh_output_primitives", &self.max_mesh_output_primitives)
+                .field("max_mesh_multiview_view_count", &self.max_mesh_multiview_view_count)
                 .field(
                     "mesh_output_per_vertex_granularity",
                     &self.mesh_output_per_vertex_granularity,
@@ -144,8 +125,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceMeshShaderPropertiesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_MESH_SHADER_PROPERTIES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_MESH_SHADER_PROPERTIES_NV;
     }
 
     unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceMeshShaderPropertiesNV<'_> {}
@@ -181,10 +161,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn max_task_work_group_invocations(
-            mut self,
-            max_task_work_group_invocations: u32,
-        ) -> Self {
+        pub fn max_task_work_group_invocations(mut self, max_task_work_group_invocations: u32) -> Self {
             self.max_task_work_group_invocations = max_task_work_group_invocations;
             self
         }
@@ -208,10 +185,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn max_mesh_work_group_invocations(
-            mut self,
-            max_mesh_work_group_invocations: u32,
-        ) -> Self {
+        pub fn max_mesh_work_group_invocations(mut self, max_mesh_work_group_invocations: u32) -> Self {
             self.max_mesh_work_group_invocations = max_mesh_work_group_invocations;
             self
         }
@@ -247,19 +221,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn mesh_output_per_vertex_granularity(
-            mut self,
-            mesh_output_per_vertex_granularity: u32,
-        ) -> Self {
+        pub fn mesh_output_per_vertex_granularity(mut self, mesh_output_per_vertex_granularity: u32) -> Self {
             self.mesh_output_per_vertex_granularity = mesh_output_per_vertex_granularity;
             self
         }
 
         #[inline]
-        pub fn mesh_output_per_primitive_granularity(
-            mut self,
-            mesh_output_per_primitive_granularity: u32,
-        ) -> Self {
+        pub fn mesh_output_per_primitive_granularity(mut self, mesh_output_per_primitive_granularity: u32) -> Self {
             self.mesh_output_per_primitive_granularity = mesh_output_per_primitive_granularity;
             self
         }
@@ -346,15 +314,11 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                cmd_draw_mesh_tasks: transmute(
-                    load(c"vkCmdDrawMeshTasksNV").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_draw_mesh_tasks: transmute(load(c"vkCmdDrawMeshTasksNV").ok_or(MissingEntryPointError)?),
                 cmd_draw_mesh_tasks_indirect: transmute(
                     load(c"vkCmdDrawMeshTasksIndirectNV").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_draw_mesh_tasks_indirect_count: transmute(load(
-                    c"vkCmdDrawMeshTasksIndirectCountNV",
-                )),
+                cmd_draw_mesh_tasks_indirect_count: transmute(load(c"vkCmdDrawMeshTasksIndirectCountNV")),
             })
         }
     }
@@ -363,12 +327,7 @@ impl LoadDeviceFn for DeviceFn {
 impl DeviceFn {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdDrawMeshTasksNV.html>
     #[inline]
-    pub unsafe fn cmd_draw_mesh_tasks(
-        &self,
-        command_buffer: CommandBuffer,
-        task_count: u32,
-        first_task: u32,
-    ) {
+    pub unsafe fn cmd_draw_mesh_tasks(&self, command_buffer: CommandBuffer, task_count: u32, first_task: u32) {
         unsafe { (self.cmd_draw_mesh_tasks)(command_buffer, task_count, first_task) }
     }
 
@@ -382,9 +341,7 @@ impl DeviceFn {
         draw_count: u32,
         stride: u32,
     ) {
-        unsafe {
-            (self.cmd_draw_mesh_tasks_indirect)(command_buffer, buffer, offset, draw_count, stride)
-        }
+        unsafe { (self.cmd_draw_mesh_tasks_indirect)(command_buffer, buffer, offset, draw_count, stride) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdDrawMeshTasksIndirectCountNV.html>

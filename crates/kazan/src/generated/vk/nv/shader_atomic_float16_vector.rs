@@ -32,27 +32,17 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceShaderAtomicFloat16VectorFeaturesNV")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "shader_float16_vector_atomics",
-                    &self.shader_float16_vector_atomics,
-                )
+                .field("shader_float16_vector_atomics", &self.shader_float16_vector_atomics)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderAtomicFloat16VectorFeaturesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT16_VECTOR_FEATURES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT16_VECTOR_FEATURES_NV;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceShaderAtomicFloat16VectorFeaturesNV<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceShaderAtomicFloat16VectorFeaturesNV<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceShaderAtomicFloat16VectorFeaturesNV<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceShaderAtomicFloat16VectorFeaturesNV<'_> {}
 
     impl Default for PhysicalDeviceShaderAtomicFloat16VectorFeaturesNV<'_> {
         fn default() -> Self {
@@ -67,10 +57,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceShaderAtomicFloat16VectorFeaturesNV<'a> {
         #[inline]
-        pub fn shader_float16_vector_atomics(
-            mut self,
-            shader_float16_vector_atomics: bool,
-        ) -> Self {
+        pub fn shader_float16_vector_atomics(mut self, shader_float16_vector_atomics: bool) -> Self {
             self.shader_float16_vector_atomics = shader_float16_vector_atomics.into();
             self
         }
@@ -86,9 +73,7 @@ pub(super) mod ffi {
         PhysicalDeviceShaderAtomicFloat16VectorFeaturesNV<'static>;
     impl PhysicalDeviceShaderAtomicFloat16VectorFeaturesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceShaderAtomicFloat16VectorFeaturesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceShaderAtomicFloat16VectorFeaturesNV {
             unsafe { core::mem::transmute(self) }
         }
     }

@@ -145,8 +145,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceFrameBoundaryFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_FRAME_BOUNDARY_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_FRAME_BOUNDARY_FEATURES_EXT;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceFrameBoundaryFeaturesEXT<'_> {}
@@ -179,8 +178,7 @@ pub(super) mod defs {
 
     impl fmt::Debug for FrameBoundaryFlagsEXT {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-            const KNOWN: &[(Flags, &str)] =
-                &[(FrameBoundaryFlagBitsEXT::FRAME_END_EXT.0, "FRAME_END_EXT")];
+            const KNOWN: &[(Flags, &str)] = &[(FrameBoundaryFlagBitsEXT::FRAME_END_EXT.0, "FRAME_END_EXT")];
             debug_flags(f, KNOWN, self.0)
         }
     }
@@ -215,8 +213,7 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkFrameBoundaryEXT = FrameBoundaryEXT<'static>;
-    pub type VkPhysicalDeviceFrameBoundaryFeaturesEXT =
-        PhysicalDeviceFrameBoundaryFeaturesEXT<'static>;
+    pub type VkPhysicalDeviceFrameBoundaryFeaturesEXT = PhysicalDeviceFrameBoundaryFeaturesEXT<'static>;
     pub type VkFrameBoundaryFlagsEXT = FrameBoundaryFlagsEXT;
     pub type VkFrameBoundaryFlagBitsEXT = FrameBoundaryFlagBitsEXT;
     impl FrameBoundaryEXT<'_> {

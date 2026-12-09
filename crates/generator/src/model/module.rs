@@ -49,12 +49,7 @@ pub fn build_extension_set(name: &str, registry: &xml::Registry, ty: &str) -> Ex
 
 fn get_extension_name(extension: &xml::Extension) -> ModuleName {
     if extension.name.starts_with("VK_") {
-        let (vendor, name) = extension
-            .name
-            .strip_prefix("VK_")
-            .unwrap()
-            .split_once("_")
-            .unwrap();
+        let (vendor, name) = extension.name.strip_prefix("VK_").unwrap().split_once("_").unwrap();
 
         let name = if name.chars().next().unwrap().is_ascii_digit() {
             format!("_{name}")

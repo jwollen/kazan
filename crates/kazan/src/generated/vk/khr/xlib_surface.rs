@@ -98,13 +98,12 @@ pub(super) mod defs {
         p_surface: *mut SurfaceKHR,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceXlibPresentationSupportKHR.html>
-    pub type PFN_vkGetPhysicalDeviceXlibPresentationSupportKHR =
-        unsafe extern "system" fn(
-            physical_device: PhysicalDevice,
-            queue_family_index: u32,
-            dpy: *mut Display,
-            visual_id: VisualID,
-        ) -> Bool32;
+    pub type PFN_vkGetPhysicalDeviceXlibPresentationSupportKHR = unsafe extern "system" fn(
+        physical_device: PhysicalDevice,
+        queue_family_index: u32,
+        dpy: *mut Display,
+        visual_id: VisualID,
+    ) -> Bool32;
 }
 
 #[cfg(feature = "ffi")]
@@ -124,8 +123,7 @@ pub(super) mod ffi {
 
 pub struct InstanceFn {
     create_xlib_surface: PFN_vkCreateXlibSurfaceKHR,
-    get_physical_device_xlib_presentation_support:
-        PFN_vkGetPhysicalDeviceXlibPresentationSupportKHR,
+    get_physical_device_xlib_presentation_support: PFN_vkGetPhysicalDeviceXlibPresentationSupportKHR,
 }
 
 impl LoadInstanceFn for InstanceFn {
@@ -134,12 +132,9 @@ impl LoadInstanceFn for InstanceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                create_xlib_surface: transmute(
-                    load(c"vkCreateXlibSurfaceKHR").ok_or(MissingEntryPointError)?,
-                ),
+                create_xlib_surface: transmute(load(c"vkCreateXlibSurfaceKHR").ok_or(MissingEntryPointError)?),
                 get_physical_device_xlib_presentation_support: transmute(
-                    load(c"vkGetPhysicalDeviceXlibPresentationSupportKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceXlibPresentationSupportKHR").ok_or(MissingEntryPointError)?,
                 ),
             })
         }
@@ -157,12 +152,8 @@ impl InstanceFn {
     ) -> crate::Result<SurfaceKHR> {
         unsafe {
             let mut surface = core::mem::MaybeUninit::uninit();
-            let result = (self.create_xlib_surface)(
-                instance,
-                create_info,
-                allocator.to_raw_ptr(),
-                surface.as_mut_ptr(),
-            );
+            let result =
+                (self.create_xlib_surface)(instance, create_info, allocator.to_raw_ptr(), surface.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(surface.assume_init()),
@@ -181,12 +172,8 @@ impl InstanceFn {
         visual_id: VisualID,
     ) -> bool {
         unsafe {
-            (self.get_physical_device_xlib_presentation_support)(
-                physical_device,
-                queue_family_index,
-                dpy,
-                visual_id,
-            ) != 0
+            (self.get_physical_device_xlib_presentation_support)(physical_device, queue_family_index, dpy, visual_id)
+                != 0
         }
     }
 }

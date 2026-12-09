@@ -32,10 +32,7 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceRayTracingInvocationReorderFeaturesEXT")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "ray_tracing_invocation_reorder",
-                    &self.ray_tracing_invocation_reorder,
-                )
+                .field("ray_tracing_invocation_reorder", &self.ray_tracing_invocation_reorder)
                 .finish()
         }
     }
@@ -45,14 +42,8 @@ pub(super) mod defs {
             StructureType::PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceRayTracingInvocationReorderFeaturesEXT<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceRayTracingInvocationReorderFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceRayTracingInvocationReorderFeaturesEXT<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceRayTracingInvocationReorderFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceRayTracingInvocationReorderFeaturesEXT<'_> {
         fn default() -> Self {
@@ -67,10 +58,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceRayTracingInvocationReorderFeaturesEXT<'a> {
         #[inline]
-        pub fn ray_tracing_invocation_reorder(
-            mut self,
-            ray_tracing_invocation_reorder: bool,
-        ) -> Self {
+        pub fn ray_tracing_invocation_reorder(mut self, ray_tracing_invocation_reorder: bool) -> Self {
             self.ray_tracing_invocation_reorder = ray_tracing_invocation_reorder.into();
             self
         }
@@ -111,10 +99,7 @@ pub(super) mod defs {
             StructureType::PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_PROPERTIES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceRayTracingInvocationReorderPropertiesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceRayTracingInvocationReorderPropertiesEXT<'_> {}
 
     impl Default for PhysicalDeviceRayTracingInvocationReorderPropertiesEXT<'_> {
         fn default() -> Self {
@@ -134,16 +119,12 @@ pub(super) mod defs {
             mut self,
             ray_tracing_invocation_reorder_reordering_hint: RayTracingInvocationReorderModeEXT,
         ) -> Self {
-            self.ray_tracing_invocation_reorder_reordering_hint =
-                ray_tracing_invocation_reorder_reordering_hint;
+            self.ray_tracing_invocation_reorder_reordering_hint = ray_tracing_invocation_reorder_reordering_hint;
             self
         }
 
         #[inline]
-        pub fn max_shader_binding_table_record_index(
-            mut self,
-            max_shader_binding_table_record_index: u32,
-        ) -> Self {
+        pub fn max_shader_binding_table_record_index(mut self, max_shader_binding_table_record_index: u32) -> Self {
             self.max_shader_binding_table_record_index = max_shader_binding_table_record_index;
             self
         }
@@ -200,17 +181,13 @@ pub(super) mod ffi {
     pub type VkRayTracingInvocationReorderModeEXT = RayTracingInvocationReorderModeEXT;
     impl PhysicalDeviceRayTracingInvocationReorderFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceRayTracingInvocationReorderFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceRayTracingInvocationReorderFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceRayTracingInvocationReorderPropertiesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceRayTracingInvocationReorderPropertiesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceRayTracingInvocationReorderPropertiesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

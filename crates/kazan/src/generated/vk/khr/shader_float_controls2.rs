@@ -16,8 +16,7 @@ pub(super) mod defs {
     use core::ptr;
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceShaderFloatControls2FeaturesKHR.html>
-    pub type PhysicalDeviceShaderFloatControls2FeaturesKHR<'a> =
-        PhysicalDeviceShaderFloatControls2Features<'a>;
+    pub type PhysicalDeviceShaderFloatControls2FeaturesKHR<'a> = PhysicalDeviceShaderFloatControls2Features<'a>;
 }
 
 #[cfg(feature = "ffi")]
@@ -25,6 +24,5 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceShaderFloatControls2FeaturesKHR =
-        PhysicalDeviceShaderFloatControls2FeaturesKHR<'static>;
+    pub type VkPhysicalDeviceShaderFloatControls2FeaturesKHR = PhysicalDeviceShaderFloatControls2FeaturesKHR<'static>;
 }

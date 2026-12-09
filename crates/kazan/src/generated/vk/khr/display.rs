@@ -97,10 +97,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn supported_transforms(
-            mut self,
-            supported_transforms: SurfaceTransformFlagsKHR,
-        ) -> Self {
+        pub fn supported_transforms(mut self, supported_transforms: SurfaceTransformFlagsKHR) -> Self {
             self.supported_transforms = supported_transforms;
             self
         }
@@ -429,21 +426,14 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct DisplayPlaneAlphaFlagsKHR(Flags);
-    vk_bitflags_wrapped!(
-        DisplayPlaneAlphaFlagsKHR,
-        Flags,
-        DisplayPlaneAlphaFlagBitsKHR
-    );
+    vk_bitflags_wrapped!(DisplayPlaneAlphaFlagsKHR, Flags, DisplayPlaneAlphaFlagBitsKHR);
 
     impl fmt::Debug for DisplayPlaneAlphaFlagsKHR {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
                 (DisplayPlaneAlphaFlagBitsKHR::OPAQUE_KHR.0, "OPAQUE_KHR"),
                 (DisplayPlaneAlphaFlagBitsKHR::GLOBAL_KHR.0, "GLOBAL_KHR"),
-                (
-                    DisplayPlaneAlphaFlagBitsKHR::PER_PIXEL_KHR.0,
-                    "PER_PIXEL_KHR",
-                ),
+                (DisplayPlaneAlphaFlagBitsKHR::PER_PIXEL_KHR.0, "PER_PIXEL_KHR"),
                 (
                     DisplayPlaneAlphaFlagBitsKHR::PER_PIXEL_PREMULTIPLIED_KHR.0,
                     "PER_PIXEL_PREMULTIPLIED_KHR",
@@ -511,23 +501,20 @@ pub(super) mod defs {
         physical_device: PhysicalDevice,
         p_property_count: *mut u32,
         p_properties: *mut DisplayPropertiesKHR<'_>,
-    )
-        -> vk::Result;
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceDisplayPlanePropertiesKHR.html>
-    pub type PFN_vkGetPhysicalDeviceDisplayPlanePropertiesKHR =
-        unsafe extern "system" fn(
-            physical_device: PhysicalDevice,
-            p_property_count: *mut u32,
-            p_properties: *mut DisplayPlanePropertiesKHR,
-        ) -> vk::Result;
+    pub type PFN_vkGetPhysicalDeviceDisplayPlanePropertiesKHR = unsafe extern "system" fn(
+        physical_device: PhysicalDevice,
+        p_property_count: *mut u32,
+        p_properties: *mut DisplayPlanePropertiesKHR,
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetDisplayPlaneSupportedDisplaysKHR.html>
     pub type PFN_vkGetDisplayPlaneSupportedDisplaysKHR = unsafe extern "system" fn(
         physical_device: PhysicalDevice,
         plane_index: u32,
         p_display_count: *mut u32,
         p_displays: *mut DisplayKHR,
-    )
-        -> vk::Result;
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetDisplayModePropertiesKHR.html>
     pub type PFN_vkGetDisplayModePropertiesKHR = unsafe extern "system" fn(
         physical_device: PhysicalDevice,
@@ -614,12 +601,10 @@ impl LoadInstanceFn for InstanceFn {
         unsafe {
             Ok(Self {
                 get_physical_device_display_properties: transmute(
-                    load(c"vkGetPhysicalDeviceDisplayPropertiesKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceDisplayPropertiesKHR").ok_or(MissingEntryPointError)?,
                 ),
                 get_physical_device_display_plane_properties: transmute(
-                    load(c"vkGetPhysicalDeviceDisplayPlanePropertiesKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceDisplayPlanePropertiesKHR").ok_or(MissingEntryPointError)?,
                 ),
                 get_display_plane_supported_displays: transmute(
                     load(c"vkGetDisplayPlaneSupportedDisplaysKHR").ok_or(MissingEntryPointError)?,
@@ -627,9 +612,7 @@ impl LoadInstanceFn for InstanceFn {
                 get_display_mode_properties: transmute(
                     load(c"vkGetDisplayModePropertiesKHR").ok_or(MissingEntryPointError)?,
                 ),
-                create_display_mode: transmute(
-                    load(c"vkCreateDisplayModeKHR").ok_or(MissingEntryPointError)?,
-                ),
+                create_display_mode: transmute(load(c"vkCreateDisplayModeKHR").ok_or(MissingEntryPointError)?),
                 get_display_plane_capabilities: transmute(
                     load(c"vkGetDisplayPlaneCapabilitiesKHR").ok_or(MissingEntryPointError)?,
                 ),
@@ -651,11 +634,8 @@ impl InstanceFn {
     ) -> crate::Result<()> {
         unsafe {
             let call = |property_count, properties| {
-                let result = (self.get_physical_device_display_properties)(
-                    physical_device,
-                    property_count,
-                    properties as _,
-                );
+                let result =
+                    (self.get_physical_device_display_properties)(physical_device, property_count, properties as _);
 
                 match result {
                     VkResult::SUCCESS => Ok(()),
@@ -750,12 +730,8 @@ impl InstanceFn {
     ) -> crate::Result<()> {
         unsafe {
             let call = |property_count, properties| {
-                let result = (self.get_display_mode_properties)(
-                    physical_device,
-                    display,
-                    property_count,
-                    properties as _,
-                );
+                let result =
+                    (self.get_display_mode_properties)(physical_device, display, property_count, properties as _);
 
                 match result {
                     VkResult::SUCCESS => Ok(()),
@@ -810,12 +786,8 @@ impl InstanceFn {
     ) -> crate::Result<DisplayPlaneCapabilitiesKHR> {
         unsafe {
             let mut capabilities = core::mem::MaybeUninit::uninit();
-            let result = (self.get_display_plane_capabilities)(
-                physical_device,
-                mode,
-                plane_index,
-                capabilities.as_mut_ptr(),
-            );
+            let result =
+                (self.get_display_plane_capabilities)(physical_device, mode, plane_index, capabilities.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(capabilities.assume_init()),

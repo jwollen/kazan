@@ -74,8 +74,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for RayTracingShaderGroupCreateInfoNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::RAY_TRACING_SHADER_GROUP_CREATE_INFO_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::RAY_TRACING_SHADER_GROUP_CREATE_INFO_NV;
     }
 
     impl Default for RayTracingShaderGroupCreateInfoNV<'_> {
@@ -707,8 +706,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for BindAccelerationStructureMemoryInfoNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::BIND_ACCELERATION_STRUCTURE_MEMORY_INFO_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::BIND_ACCELERATION_STRUCTURE_MEMORY_INFO_NV;
     }
 
     impl Default for BindAccelerationStructureMemoryInfoNV<'_> {
@@ -728,10 +726,7 @@ pub(super) mod defs {
 
     impl<'a> BindAccelerationStructureMemoryInfoNV<'a> {
         #[inline]
-        pub fn acceleration_structure(
-            mut self,
-            acceleration_structure: AccelerationStructureNV,
-        ) -> Self {
+        pub fn acceleration_structure(mut self, acceleration_structure: AccelerationStructureNV) -> Self {
             self.acceleration_structure = acceleration_structure;
             self
         }
@@ -774,18 +769,14 @@ pub(super) mod defs {
             f.debug_struct("WriteDescriptorSetAccelerationStructureNV")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "acceleration_structure_count",
-                    &self.acceleration_structure_count,
-                )
+                .field("acceleration_structure_count", &self.acceleration_structure_count)
                 .field("p_acceleration_structures", &self.p_acceleration_structures)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for WriteDescriptorSetAccelerationStructureNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::WRITE_DESCRIPTOR_SET_ACCELERATION_STRUCTURE_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::WRITE_DESCRIPTOR_SET_ACCELERATION_STRUCTURE_NV;
     }
 
     unsafe impl Extends<WriteDescriptorSet<'_>> for WriteDescriptorSetAccelerationStructureNV<'_> {}
@@ -804,10 +795,7 @@ pub(super) mod defs {
 
     impl<'a> WriteDescriptorSetAccelerationStructureNV<'a> {
         #[inline]
-        pub fn acceleration_structures(
-            mut self,
-            acceleration_structures: &'a [AccelerationStructureNV],
-        ) -> Self {
+        pub fn acceleration_structures(mut self, acceleration_structures: &'a [AccelerationStructureNV]) -> Self {
             self.acceleration_structure_count = acceleration_structures.len().try_into().unwrap();
             self.p_acceleration_structures = acceleration_structures.as_ptr() as _;
             self
@@ -839,8 +827,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for AccelerationStructureMemoryRequirementsInfoNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::ACCELERATION_STRUCTURE_MEMORY_REQUIREMENTS_INFO_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::ACCELERATION_STRUCTURE_MEMORY_REQUIREMENTS_INFO_NV;
     }
 
     impl Default for AccelerationStructureMemoryRequirementsInfoNV<'_> {
@@ -863,10 +850,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn acceleration_structure(
-            mut self,
-            acceleration_structure: AccelerationStructureNV,
-        ) -> Self {
+        pub fn acceleration_structure(mut self, acceleration_structure: AccelerationStructureNV) -> Self {
             self.acceleration_structure = acceleration_structure;
             self
         }
@@ -899,10 +883,7 @@ pub(super) mod defs {
                 .field("shader_group_handle_size", &self.shader_group_handle_size)
                 .field("max_recursion_depth", &self.max_recursion_depth)
                 .field("max_shader_group_stride", &self.max_shader_group_stride)
-                .field(
-                    "shader_group_base_alignment",
-                    &self.shader_group_base_alignment,
-                )
+                .field("shader_group_base_alignment", &self.shader_group_base_alignment)
                 .field("max_geometry_count", &self.max_geometry_count)
                 .field("max_instance_count", &self.max_instance_count)
                 .field("max_triangle_count", &self.max_triangle_count)
@@ -915,8 +896,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceRayTracingPropertiesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_RAY_TRACING_PROPERTIES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_RAY_TRACING_PROPERTIES_NV;
     }
 
     unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceRayTracingPropertiesNV<'_> {}
@@ -987,8 +967,7 @@ pub(super) mod defs {
             mut self,
             max_descriptor_set_acceleration_structures: u32,
         ) -> Self {
-            self.max_descriptor_set_acceleration_structures =
-                max_descriptor_set_acceleration_structures;
+            self.max_descriptor_set_acceleration_structures = max_descriptor_set_acceleration_structures;
             self
         }
     }
@@ -1135,15 +1114,11 @@ pub(super) mod ffi {
     pub type VkGeometryNV = GeometryNV<'static>;
     pub type VkAccelerationStructureInfoNV = AccelerationStructureInfoNV<'static>;
     pub type VkAccelerationStructureCreateInfoNV = AccelerationStructureCreateInfoNV<'static>;
-    pub type VkBindAccelerationStructureMemoryInfoNV =
-        BindAccelerationStructureMemoryInfoNV<'static>;
-    pub type VkWriteDescriptorSetAccelerationStructureNV =
-        WriteDescriptorSetAccelerationStructureNV<'static>;
-    pub type VkAccelerationStructureMemoryRequirementsInfoNV =
-        AccelerationStructureMemoryRequirementsInfoNV<'static>;
+    pub type VkBindAccelerationStructureMemoryInfoNV = BindAccelerationStructureMemoryInfoNV<'static>;
+    pub type VkWriteDescriptorSetAccelerationStructureNV = WriteDescriptorSetAccelerationStructureNV<'static>;
+    pub type VkAccelerationStructureMemoryRequirementsInfoNV = AccelerationStructureMemoryRequirementsInfoNV<'static>;
     pub type VkPhysicalDeviceRayTracingPropertiesNV = PhysicalDeviceRayTracingPropertiesNV<'static>;
-    pub type VkAccelerationStructureMemoryRequirementsTypeNV =
-        AccelerationStructureMemoryRequirementsTypeNV;
+    pub type VkAccelerationStructureMemoryRequirementsTypeNV = AccelerationStructureMemoryRequirementsTypeNV;
     pub type VkCopyAccelerationStructureModeNV = CopyAccelerationStructureModeNV;
     pub type VkAccelerationStructureTypeNV = AccelerationStructureTypeNV;
     pub type VkGeometryTypeNV = GeometryTypeNV;
@@ -1216,9 +1191,7 @@ pub(super) mod ffi {
     }
     impl AccelerationStructureMemoryRequirementsInfoNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkAccelerationStructureMemoryRequirementsInfoNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkAccelerationStructureMemoryRequirementsInfoNV {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -1233,8 +1206,7 @@ pub(super) mod ffi {
 pub struct DeviceFn {
     create_acceleration_structure: PFN_vkCreateAccelerationStructureNV,
     destroy_acceleration_structure: PFN_vkDestroyAccelerationStructureNV,
-    get_acceleration_structure_memory_requirements:
-        PFN_vkGetAccelerationStructureMemoryRequirementsNV,
+    get_acceleration_structure_memory_requirements: PFN_vkGetAccelerationStructureMemoryRequirementsNV,
     bind_acceleration_structure_memory: PFN_vkBindAccelerationStructureMemoryNV,
     cmd_build_acceleration_structure: PFN_vkCmdBuildAccelerationStructureNV,
     cmd_copy_acceleration_structure: PFN_vkCmdCopyAccelerationStructureNV,
@@ -1259,8 +1231,7 @@ impl LoadDeviceFn for DeviceFn {
                     load(c"vkDestroyAccelerationStructureNV").ok_or(MissingEntryPointError)?,
                 ),
                 get_acceleration_structure_memory_requirements: transmute(
-                    load(c"vkGetAccelerationStructureMemoryRequirementsNV")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetAccelerationStructureMemoryRequirementsNV").ok_or(MissingEntryPointError)?,
                 ),
                 bind_acceleration_structure_memory: transmute(
                     load(c"vkBindAccelerationStructureMemoryNV").ok_or(MissingEntryPointError)?,
@@ -1282,12 +1253,9 @@ impl LoadDeviceFn for DeviceFn {
                     load(c"vkGetAccelerationStructureHandleNV").ok_or(MissingEntryPointError)?,
                 ),
                 cmd_write_acceleration_structures_properties: transmute(
-                    load(c"vkCmdWriteAccelerationStructuresPropertiesNV")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkCmdWriteAccelerationStructuresPropertiesNV").ok_or(MissingEntryPointError)?,
                 ),
-                compile_deferred: transmute(
-                    load(c"vkCompileDeferredNV").ok_or(MissingEntryPointError)?,
-                ),
+                compile_deferred: transmute(load(c"vkCompileDeferredNV").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -1326,13 +1294,7 @@ impl DeviceFn {
         acceleration_structure: AccelerationStructureNV,
         allocator: Option<&AllocationCallbacks<'_>>,
     ) {
-        unsafe {
-            (self.destroy_acceleration_structure)(
-                device,
-                acceleration_structure,
-                allocator.to_raw_ptr(),
-            )
-        }
+        unsafe { (self.destroy_acceleration_structure)(device, acceleration_structure, allocator.to_raw_ptr()) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetAccelerationStructureMemoryRequirementsNV.html>
@@ -1343,9 +1305,7 @@ impl DeviceFn {
         info: &AccelerationStructureMemoryRequirementsInfoNV<'_>,
         memory_requirements: &mut MemoryRequirements2<'_>,
     ) {
-        unsafe {
-            (self.get_acceleration_structure_memory_requirements)(device, info, memory_requirements)
-        }
+        unsafe { (self.get_acceleration_structure_memory_requirements)(device, info, memory_requirements) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkBindAccelerationStructureMemoryNV.html>
@@ -1553,12 +1513,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCompileDeferredNV.html>
     #[inline]
-    pub unsafe fn compile_deferred(
-        &self,
-        device: Device,
-        pipeline: Pipeline,
-        shader: u32,
-    ) -> crate::Result<()> {
+    pub unsafe fn compile_deferred(&self, device: Device, pipeline: Pipeline, shader: u32) -> crate::Result<()> {
         unsafe {
             let result = (self.compile_deferred)(device, pipeline, shader);
 

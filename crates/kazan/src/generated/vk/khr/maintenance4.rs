@@ -25,8 +25,7 @@ pub(super) mod defs {
     pub type PhysicalDeviceMaintenance4PropertiesKHR<'a> = PhysicalDeviceMaintenance4Properties<'a>;
     pub type PFN_vkGetDeviceBufferMemoryRequirementsKHR = PFN_vkGetDeviceBufferMemoryRequirements;
     pub type PFN_vkGetDeviceImageMemoryRequirementsKHR = PFN_vkGetDeviceImageMemoryRequirements;
-    pub type PFN_vkGetDeviceImageSparseMemoryRequirementsKHR =
-        PFN_vkGetDeviceImageSparseMemoryRequirements;
+    pub type PFN_vkGetDeviceImageSparseMemoryRequirementsKHR = PFN_vkGetDeviceImageSparseMemoryRequirements;
 }
 
 #[cfg(feature = "ffi")]
@@ -36,10 +35,8 @@ pub(super) mod ffi {
 
     pub type VkDeviceBufferMemoryRequirementsKHR = DeviceBufferMemoryRequirementsKHR<'static>;
     pub type VkDeviceImageMemoryRequirementsKHR = DeviceImageMemoryRequirementsKHR<'static>;
-    pub type VkPhysicalDeviceMaintenance4FeaturesKHR =
-        PhysicalDeviceMaintenance4FeaturesKHR<'static>;
-    pub type VkPhysicalDeviceMaintenance4PropertiesKHR =
-        PhysicalDeviceMaintenance4PropertiesKHR<'static>;
+    pub type VkPhysicalDeviceMaintenance4FeaturesKHR = PhysicalDeviceMaintenance4FeaturesKHR<'static>;
+    pub type VkPhysicalDeviceMaintenance4PropertiesKHR = PhysicalDeviceMaintenance4PropertiesKHR<'static>;
 }
 
 pub struct DeviceFn {
@@ -55,15 +52,13 @@ impl LoadDeviceFn for DeviceFn {
         unsafe {
             Ok(Self {
                 get_device_buffer_memory_requirements: transmute(
-                    load(c"vkGetDeviceBufferMemoryRequirementsKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetDeviceBufferMemoryRequirementsKHR").ok_or(MissingEntryPointError)?,
                 ),
                 get_device_image_memory_requirements: transmute(
                     load(c"vkGetDeviceImageMemoryRequirementsKHR").ok_or(MissingEntryPointError)?,
                 ),
                 get_device_image_sparse_memory_requirements: transmute(
-                    load(c"vkGetDeviceImageSparseMemoryRequirementsKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetDeviceImageSparseMemoryRequirementsKHR").ok_or(MissingEntryPointError)?,
                 ),
             })
         }
@@ -115,10 +110,7 @@ impl DeviceFn {
             let capacity = len.try_into().expect("failed to convert `N` to usize");
             let sparse_memory_requirements_buf = sparse_memory_requirements.reserve(capacity);
             len = sparse_memory_requirements_buf.len().try_into().unwrap();
-            call(
-                &mut len,
-                sparse_memory_requirements_buf.as_mut_ptr() as *mut _,
-            );
+            call(&mut len, sparse_memory_requirements_buf.as_mut_ptr() as *mut _);
             sparse_memory_requirements.set_len(len.try_into().unwrap());
         }
     }

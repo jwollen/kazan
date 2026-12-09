@@ -16,11 +16,8 @@ pub(super) mod defs {
     use core::ptr;
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkAcquireDrmDisplayEXT.html>
-    pub type PFN_vkAcquireDrmDisplayEXT = unsafe extern "system" fn(
-        physical_device: PhysicalDevice,
-        drm_fd: i32,
-        display: DisplayKHR,
-    ) -> vk::Result;
+    pub type PFN_vkAcquireDrmDisplayEXT =
+        unsafe extern "system" fn(physical_device: PhysicalDevice, drm_fd: i32, display: DisplayKHR) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetDrmDisplayEXT.html>
     pub type PFN_vkGetDrmDisplayEXT = unsafe extern "system" fn(
         physical_device: PhysicalDevice,
@@ -41,12 +38,8 @@ impl LoadInstanceFn for InstanceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                acquire_drm_display: transmute(
-                    load(c"vkAcquireDrmDisplayEXT").ok_or(MissingEntryPointError)?,
-                ),
-                get_drm_display: transmute(
-                    load(c"vkGetDrmDisplayEXT").ok_or(MissingEntryPointError)?,
-                ),
+                acquire_drm_display: transmute(load(c"vkAcquireDrmDisplayEXT").ok_or(MissingEntryPointError)?),
+                get_drm_display: transmute(load(c"vkGetDrmDisplayEXT").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -81,8 +74,7 @@ impl InstanceFn {
     ) -> crate::Result<DisplayKHR> {
         unsafe {
             let mut display = core::mem::MaybeUninit::uninit();
-            let result =
-                (self.get_drm_display)(physical_device, drm_fd, connector_id, display.as_mut_ptr());
+            let result = (self.get_drm_display)(physical_device, drm_fd, connector_id, display.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(display.assume_init()),

@@ -6,11 +6,7 @@ use anyhow::Result;
 
 use crate::{analysis::Analysis, model::union as mu, write_doc_link, xml};
 
-pub fn generate_unions(
-    file: &mut impl Write,
-    analysis: &Analysis,
-    unions: &[&xml::Structure],
-) -> Result<()> {
+pub fn generate_unions(file: &mut impl Write, analysis: &Analysis, unions: &[&xml::Structure]) -> Result<()> {
     for ty in unions {
         let model = crate::model::union::build_union(analysis, ty);
         emit_union(file, &model)?;

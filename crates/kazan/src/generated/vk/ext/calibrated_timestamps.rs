@@ -19,8 +19,7 @@ pub(super) mod defs {
     pub type TimeDomainEXT = TimeDomainKHR;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkCalibratedTimestampInfoEXT.html>
     pub type CalibratedTimestampInfoEXT<'a> = CalibratedTimestampInfoKHR<'a>;
-    pub type PFN_vkGetPhysicalDeviceCalibrateableTimeDomainsEXT =
-        PFN_vkGetPhysicalDeviceCalibrateableTimeDomainsKHR;
+    pub type PFN_vkGetPhysicalDeviceCalibrateableTimeDomainsEXT = PFN_vkGetPhysicalDeviceCalibrateableTimeDomainsKHR;
     pub type PFN_vkGetCalibratedTimestampsEXT = PFN_vkGetCalibratedTimestampsKHR;
 }
 
@@ -34,8 +33,7 @@ pub(super) mod ffi {
 }
 
 pub struct InstanceFn {
-    get_physical_device_calibrateable_time_domains:
-        PFN_vkGetPhysicalDeviceCalibrateableTimeDomainsKHR,
+    get_physical_device_calibrateable_time_domains: PFN_vkGetPhysicalDeviceCalibrateableTimeDomainsKHR,
 }
 
 impl LoadInstanceFn for InstanceFn {
@@ -45,8 +43,7 @@ impl LoadInstanceFn for InstanceFn {
         unsafe {
             Ok(Self {
                 get_physical_device_calibrateable_time_domains: transmute(
-                    load(c"vkGetPhysicalDeviceCalibrateableTimeDomainsEXT")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceCalibrateableTimeDomainsEXT").ok_or(MissingEntryPointError)?,
                 ),
             })
         }

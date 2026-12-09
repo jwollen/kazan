@@ -40,21 +40,13 @@ pub(super) mod defs {
         }
     }
 
-    unsafe impl<'a> TaggedStructure<'a>
-        for PhysicalDeviceShaderRelaxedExtendedInstructionFeaturesKHR<'a>
-    {
+    unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderRelaxedExtendedInstructionFeaturesKHR<'a> {
         const STRUCTURE_TYPE: StructureType =
             StructureType::PHYSICAL_DEVICE_SHADER_RELAXED_EXTENDED_INSTRUCTION_FEATURES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceShaderRelaxedExtendedInstructionFeaturesKHR<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceShaderRelaxedExtendedInstructionFeaturesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceShaderRelaxedExtendedInstructionFeaturesKHR<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceShaderRelaxedExtendedInstructionFeaturesKHR<'_> {}
 
     impl Default for PhysicalDeviceShaderRelaxedExtendedInstructionFeaturesKHR<'_> {
         fn default() -> Self {
@@ -69,10 +61,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceShaderRelaxedExtendedInstructionFeaturesKHR<'a> {
         #[inline]
-        pub fn shader_relaxed_extended_instruction(
-            mut self,
-            shader_relaxed_extended_instruction: bool,
-        ) -> Self {
+        pub fn shader_relaxed_extended_instruction(mut self, shader_relaxed_extended_instruction: bool) -> Self {
             self.shader_relaxed_extended_instruction = shader_relaxed_extended_instruction.into();
             self
         }
@@ -88,9 +77,7 @@ pub(super) mod ffi {
         PhysicalDeviceShaderRelaxedExtendedInstructionFeaturesKHR<'static>;
     impl PhysicalDeviceShaderRelaxedExtendedInstructionFeaturesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceShaderRelaxedExtendedInstructionFeaturesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceShaderRelaxedExtendedInstructionFeaturesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }

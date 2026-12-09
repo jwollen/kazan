@@ -60,19 +60,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn buffer_removal_time_length_minus_1(
-            mut self,
-            buffer_removal_time_length_minus_1: u8,
-        ) -> Self {
+        pub fn buffer_removal_time_length_minus_1(mut self, buffer_removal_time_length_minus_1: u8) -> Self {
             self.buffer_removal_time_length_minus_1 = buffer_removal_time_length_minus_1;
             self
         }
 
         #[inline]
-        pub fn frame_presentation_time_length_minus_1(
-            mut self,
-            frame_presentation_time_length_minus_1: u8,
-        ) -> Self {
+        pub fn frame_presentation_time_length_minus_1(mut self, frame_presentation_time_length_minus_1: u8) -> Self {
             self.frame_presentation_time_length_minus_1 = frame_presentation_time_length_minus_1;
             self
         }
@@ -101,10 +95,7 @@ pub(super) mod defs {
 
     impl StdVideoEncodeAV1OperatingPointInfoFlags {
         #[inline]
-        pub fn decoder_model_present_for_this_op(
-            mut self,
-            decoder_model_present_for_this_op: bool,
-        ) -> Self {
+        pub fn decoder_model_present_for_this_op(mut self, decoder_model_present_for_this_op: bool) -> Self {
             set_bitfield_bool::<0>(&mut self._bitfield_0, decoder_model_present_for_this_op);
             self
         }
@@ -120,10 +111,7 @@ pub(super) mod defs {
             mut self,
             initial_display_delay_present_for_this_op: bool,
         ) -> Self {
-            set_bitfield_bool::<2>(
-                &mut self._bitfield_0,
-                initial_display_delay_present_for_this_op,
-            );
+            set_bitfield_bool::<2>(&mut self._bitfield_0, initial_display_delay_present_for_this_op);
             self
         }
     }
@@ -216,10 +204,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn render_and_frame_size_different(
-            mut self,
-            render_and_frame_size_different: bool,
-        ) -> Self {
+        pub fn render_and_frame_size_different(mut self, render_and_frame_size_different: bool) -> Self {
             set_bitfield_bool::<3>(&mut self._bitfield_0, render_and_frame_size_different);
             self
         }
@@ -249,10 +234,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn buffer_removal_time_present_flag(
-            mut self,
-            buffer_removal_time_present_flag: bool,
-        ) -> Self {
+        pub fn buffer_removal_time_present_flag(mut self, buffer_removal_time_present_flag: bool) -> Self {
             set_bitfield_bool::<8>(&mut self._bitfield_0, buffer_removal_time_present_flag);
             self
         }
@@ -545,10 +527,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn interpolation_filter(
-            mut self,
-            interpolation_filter: StdVideoAV1InterpolationFilter,
-        ) -> Self {
+        pub fn interpolation_filter(mut self, interpolation_filter: StdVideoAV1InterpolationFilter) -> Self {
             self.interpolation_filter = interpolation_filter;
             self
         }
@@ -572,19 +551,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn ref_order_hint(
-            mut self,
-            ref_order_hint: [u8; STD_VIDEO_AV1_NUM_REF_FRAMES as usize],
-        ) -> Self {
+        pub fn ref_order_hint(mut self, ref_order_hint: [u8; STD_VIDEO_AV1_NUM_REF_FRAMES as usize]) -> Self {
             self.ref_order_hint = ref_order_hint;
             self
         }
 
         #[inline]
-        pub fn ref_frame_idx(
-            mut self,
-            ref_frame_idx: [i8; STD_VIDEO_AV1_REFS_PER_FRAME as usize],
-        ) -> Self {
+        pub fn ref_frame_idx(mut self, ref_frame_idx: [i8; STD_VIDEO_AV1_REFS_PER_FRAME as usize]) -> Self {
             self.ref_frame_idx = ref_frame_idx;
             self
         }
@@ -635,10 +608,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn loop_restoration(
-            mut self,
-            loop_restoration: &'a StdVideoAV1LoopRestoration,
-        ) -> Self {
+        pub fn loop_restoration(mut self, loop_restoration: &'a StdVideoAV1LoopRestoration) -> Self {
             self.p_loop_restoration = loop_restoration;
             self
         }
@@ -650,10 +620,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn extension_header(
-            mut self,
-            extension_header: &'a StdVideoEncodeAV1ExtensionHeader,
-        ) -> Self {
+        pub fn extension_header(mut self, extension_header: &'a StdVideoEncodeAV1ExtensionHeader) -> Self {
             self.p_extension_header = extension_header;
             self
         }
@@ -762,10 +729,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn extension_header(
-            mut self,
-            extension_header: &'a StdVideoEncodeAV1ExtensionHeader,
-        ) -> Self {
+        pub fn extension_header(mut self, extension_header: &'a StdVideoEncodeAV1ExtensionHeader) -> Self {
             self.p_extension_header = extension_header;
             self
         }
@@ -779,8 +743,7 @@ pub(super) mod ffi {
 
     pub type StdVideoEncodeAV1ExtensionHeader = super::defs::StdVideoEncodeAV1ExtensionHeader;
     pub type StdVideoEncodeAV1DecoderModelInfo = super::defs::StdVideoEncodeAV1DecoderModelInfo;
-    pub type StdVideoEncodeAV1OperatingPointInfoFlags =
-        super::defs::StdVideoEncodeAV1OperatingPointInfoFlags;
+    pub type StdVideoEncodeAV1OperatingPointInfoFlags = super::defs::StdVideoEncodeAV1OperatingPointInfoFlags;
     pub type StdVideoEncodeAV1OperatingPointInfo = super::defs::StdVideoEncodeAV1OperatingPointInfo;
     pub type StdVideoEncodeAV1PictureInfoFlags = super::defs::StdVideoEncodeAV1PictureInfoFlags;
     pub type StdVideoEncodeAV1PictureInfo = super::defs::StdVideoEncodeAV1PictureInfo<'static>;

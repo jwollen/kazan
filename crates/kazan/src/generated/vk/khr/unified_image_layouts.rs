@@ -34,23 +34,16 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("unified_image_layouts", &self.unified_image_layouts)
-                .field(
-                    "unified_image_layouts_video",
-                    &self.unified_image_layouts_video,
-                )
+                .field("unified_image_layouts_video", &self.unified_image_layouts_video)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceUnifiedImageLayoutsFeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_UNIFIED_IMAGE_LAYOUTS_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_UNIFIED_IMAGE_LAYOUTS_FEATURES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceUnifiedImageLayoutsFeaturesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceUnifiedImageLayoutsFeaturesKHR<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceUnifiedImageLayoutsFeaturesKHR<'_> {}
 
     impl Default for PhysicalDeviceUnifiedImageLayoutsFeaturesKHR<'_> {
@@ -132,14 +125,11 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceUnifiedImageLayoutsFeaturesKHR =
-        PhysicalDeviceUnifiedImageLayoutsFeaturesKHR<'static>;
+    pub type VkPhysicalDeviceUnifiedImageLayoutsFeaturesKHR = PhysicalDeviceUnifiedImageLayoutsFeaturesKHR<'static>;
     pub type VkAttachmentFeedbackLoopInfoEXT = AttachmentFeedbackLoopInfoEXT<'static>;
     impl PhysicalDeviceUnifiedImageLayoutsFeaturesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceUnifiedImageLayoutsFeaturesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceUnifiedImageLayoutsFeaturesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }

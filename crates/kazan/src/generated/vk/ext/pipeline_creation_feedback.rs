@@ -29,7 +29,6 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkPipelineCreationFeedbackEXT = PipelineCreationFeedbackEXT;
-    pub type VkPipelineCreationFeedbackCreateInfoEXT =
-        PipelineCreationFeedbackCreateInfoEXT<'static>;
+    pub type VkPipelineCreationFeedbackCreateInfoEXT = PipelineCreationFeedbackCreateInfoEXT<'static>;
     pub type VkPipelineCreationFeedbackFlagsEXT = PipelineCreationFeedbackFlagsEXT;
 }

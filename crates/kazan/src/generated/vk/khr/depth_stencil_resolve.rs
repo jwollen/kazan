@@ -16,11 +16,9 @@ pub(super) mod defs {
     use core::ptr;
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceDepthStencilResolvePropertiesKHR.html>
-    pub type PhysicalDeviceDepthStencilResolvePropertiesKHR<'a> =
-        PhysicalDeviceDepthStencilResolveProperties<'a>;
+    pub type PhysicalDeviceDepthStencilResolvePropertiesKHR<'a> = PhysicalDeviceDepthStencilResolveProperties<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkSubpassDescriptionDepthStencilResolveKHR.html>
-    pub type SubpassDescriptionDepthStencilResolveKHR<'a> =
-        SubpassDescriptionDepthStencilResolve<'a>;
+    pub type SubpassDescriptionDepthStencilResolveKHR<'a> = SubpassDescriptionDepthStencilResolve<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkResolveModeFlagsKHR.html>
     pub type ResolveModeFlagsKHR = ResolveModeFlags;
 }
@@ -30,9 +28,7 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceDepthStencilResolvePropertiesKHR =
-        PhysicalDeviceDepthStencilResolvePropertiesKHR<'static>;
-    pub type VkSubpassDescriptionDepthStencilResolveKHR =
-        SubpassDescriptionDepthStencilResolveKHR<'static>;
+    pub type VkPhysicalDeviceDepthStencilResolvePropertiesKHR = PhysicalDeviceDepthStencilResolvePropertiesKHR<'static>;
+    pub type VkSubpassDescriptionDepthStencilResolveKHR = SubpassDescriptionDepthStencilResolveKHR<'static>;
     pub type VkResolveModeFlagsKHR = ResolveModeFlagsKHR;
 }

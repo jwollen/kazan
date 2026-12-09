@@ -87,14 +87,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for CommandBufferInheritanceRenderPassTransformInfoQCOM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::COMMAND_BUFFER_INHERITANCE_RENDER_PASS_TRANSFORM_INFO_QCOM;
+        const STRUCTURE_TYPE: StructureType = StructureType::COMMAND_BUFFER_INHERITANCE_RENDER_PASS_TRANSFORM_INFO_QCOM;
     }
 
-    unsafe impl Extends<CommandBufferInheritanceInfo<'_>>
-        for CommandBufferInheritanceRenderPassTransformInfoQCOM<'_>
-    {
-    }
+    unsafe impl Extends<CommandBufferInheritanceInfo<'_>> for CommandBufferInheritanceRenderPassTransformInfoQCOM<'_> {}
 
     impl Default for CommandBufferInheritanceRenderPassTransformInfoQCOM<'_> {
         fn default() -> Self {
@@ -139,9 +135,7 @@ pub(super) mod ffi {
     }
     impl CommandBufferInheritanceRenderPassTransformInfoQCOM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkCommandBufferInheritanceRenderPassTransformInfoQCOM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkCommandBufferInheritanceRenderPassTransformInfoQCOM {
             unsafe { core::mem::transmute(self) }
         }
     }

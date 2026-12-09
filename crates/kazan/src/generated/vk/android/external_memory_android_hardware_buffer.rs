@@ -40,8 +40,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for ImportAndroidHardwareBufferInfoANDROID<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::IMPORT_ANDROID_HARDWARE_BUFFER_INFO_ANDROID;
+        const STRUCTURE_TYPE: StructureType = StructureType::IMPORT_ANDROID_HARDWARE_BUFFER_INFO_ANDROID;
     }
 
     unsafe impl Extends<MemoryAllocateInfo<'_>> for ImportAndroidHardwareBufferInfoANDROID<'_> {}
@@ -82,10 +81,7 @@ pub(super) mod defs {
             f.debug_struct("AndroidHardwareBufferUsageANDROID")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "android_hardware_buffer_usage",
-                    &self.android_hardware_buffer_usage,
-                )
+                .field("android_hardware_buffer_usage", &self.android_hardware_buffer_usage)
                 .finish()
         }
     }
@@ -140,8 +136,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for AndroidHardwareBufferPropertiesANDROID<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::ANDROID_HARDWARE_BUFFER_PROPERTIES_ANDROID;
+        const STRUCTURE_TYPE: StructureType = StructureType::ANDROID_HARDWARE_BUFFER_PROPERTIES_ANDROID;
     }
 
     impl Default for AndroidHardwareBufferPropertiesANDROID<'_> {
@@ -193,8 +188,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for MemoryGetAndroidHardwareBufferInfoANDROID<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::MEMORY_GET_ANDROID_HARDWARE_BUFFER_INFO_ANDROID;
+        const STRUCTURE_TYPE: StructureType = StructureType::MEMORY_GET_ANDROID_HARDWARE_BUFFER_INFO_ANDROID;
     }
 
     impl Default for MemoryGetAndroidHardwareBufferInfoANDROID<'_> {
@@ -256,14 +250,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for AndroidHardwareBufferFormatPropertiesANDROID<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::ANDROID_HARDWARE_BUFFER_FORMAT_PROPERTIES_ANDROID;
+        const STRUCTURE_TYPE: StructureType = StructureType::ANDROID_HARDWARE_BUFFER_FORMAT_PROPERTIES_ANDROID;
     }
 
-    unsafe impl Extends<AndroidHardwareBufferPropertiesANDROID<'_>>
-        for AndroidHardwareBufferFormatPropertiesANDROID<'_>
-    {
-    }
+    unsafe impl Extends<AndroidHardwareBufferPropertiesANDROID<'_>> for AndroidHardwareBufferFormatPropertiesANDROID<'_> {}
 
     impl Default for AndroidHardwareBufferFormatPropertiesANDROID<'_> {
         fn default() -> Self {
@@ -312,10 +302,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn suggested_ycbcr_model(
-            mut self,
-            suggested_ycbcr_model: SamplerYcbcrModelConversion,
-        ) -> Self {
+        pub fn suggested_ycbcr_model(mut self, suggested_ycbcr_model: SamplerYcbcrModelConversion) -> Self {
             self.suggested_ycbcr_model = suggested_ycbcr_model;
             self
         }
@@ -327,19 +314,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn suggested_x_chroma_offset(
-            mut self,
-            suggested_x_chroma_offset: ChromaLocation,
-        ) -> Self {
+        pub fn suggested_x_chroma_offset(mut self, suggested_x_chroma_offset: ChromaLocation) -> Self {
             self.suggested_x_chroma_offset = suggested_x_chroma_offset;
             self
         }
 
         #[inline]
-        pub fn suggested_y_chroma_offset(
-            mut self,
-            suggested_y_chroma_offset: ChromaLocation,
-        ) -> Self {
+        pub fn suggested_y_chroma_offset(mut self, suggested_y_chroma_offset: ChromaLocation) -> Self {
             self.suggested_y_chroma_offset = suggested_y_chroma_offset;
             self
         }
@@ -436,14 +417,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for AndroidHardwareBufferFormatProperties2ANDROID<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::ANDROID_HARDWARE_BUFFER_FORMAT_PROPERTIES_2_ANDROID;
+        const STRUCTURE_TYPE: StructureType = StructureType::ANDROID_HARDWARE_BUFFER_FORMAT_PROPERTIES_2_ANDROID;
     }
 
-    unsafe impl Extends<AndroidHardwareBufferPropertiesANDROID<'_>>
-        for AndroidHardwareBufferFormatProperties2ANDROID<'_>
-    {
-    }
+    unsafe impl Extends<AndroidHardwareBufferPropertiesANDROID<'_>> for AndroidHardwareBufferFormatProperties2ANDROID<'_> {}
 
     impl Default for AndroidHardwareBufferFormatProperties2ANDROID<'_> {
         fn default() -> Self {
@@ -492,10 +469,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn suggested_ycbcr_model(
-            mut self,
-            suggested_ycbcr_model: SamplerYcbcrModelConversion,
-        ) -> Self {
+        pub fn suggested_ycbcr_model(mut self, suggested_ycbcr_model: SamplerYcbcrModelConversion) -> Self {
             self.suggested_ycbcr_model = suggested_ycbcr_model;
             self
         }
@@ -507,38 +481,30 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn suggested_x_chroma_offset(
-            mut self,
-            suggested_x_chroma_offset: ChromaLocation,
-        ) -> Self {
+        pub fn suggested_x_chroma_offset(mut self, suggested_x_chroma_offset: ChromaLocation) -> Self {
             self.suggested_x_chroma_offset = suggested_x_chroma_offset;
             self
         }
 
         #[inline]
-        pub fn suggested_y_chroma_offset(
-            mut self,
-            suggested_y_chroma_offset: ChromaLocation,
-        ) -> Self {
+        pub fn suggested_y_chroma_offset(mut self, suggested_y_chroma_offset: ChromaLocation) -> Self {
             self.suggested_y_chroma_offset = suggested_y_chroma_offset;
             self
         }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetAndroidHardwareBufferPropertiesANDROID.html>
-    pub type PFN_vkGetAndroidHardwareBufferPropertiesANDROID =
-        unsafe extern "system" fn(
-            device: Device,
-            buffer: *const AHardwareBuffer,
-            p_properties: *mut AndroidHardwareBufferPropertiesANDROID<'_>,
-        ) -> vk::Result;
+    pub type PFN_vkGetAndroidHardwareBufferPropertiesANDROID = unsafe extern "system" fn(
+        device: Device,
+        buffer: *const AHardwareBuffer,
+        p_properties: *mut AndroidHardwareBufferPropertiesANDROID<'_>,
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetMemoryAndroidHardwareBufferANDROID.html>
     pub type PFN_vkGetMemoryAndroidHardwareBufferANDROID = unsafe extern "system" fn(
         device: Device,
         p_info: *const MemoryGetAndroidHardwareBufferInfoANDROID<'_>,
         p_buffer: *mut *mut AHardwareBuffer,
-    )
-        -> vk::Result;
+    ) -> vk::Result;
 }
 
 #[cfg(feature = "ffi")]
@@ -546,18 +512,13 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkImportAndroidHardwareBufferInfoANDROID =
-        ImportAndroidHardwareBufferInfoANDROID<'static>;
+    pub type VkImportAndroidHardwareBufferInfoANDROID = ImportAndroidHardwareBufferInfoANDROID<'static>;
     pub type VkAndroidHardwareBufferUsageANDROID = AndroidHardwareBufferUsageANDROID<'static>;
-    pub type VkAndroidHardwareBufferPropertiesANDROID =
-        AndroidHardwareBufferPropertiesANDROID<'static>;
-    pub type VkMemoryGetAndroidHardwareBufferInfoANDROID =
-        MemoryGetAndroidHardwareBufferInfoANDROID<'static>;
-    pub type VkAndroidHardwareBufferFormatPropertiesANDROID =
-        AndroidHardwareBufferFormatPropertiesANDROID<'static>;
+    pub type VkAndroidHardwareBufferPropertiesANDROID = AndroidHardwareBufferPropertiesANDROID<'static>;
+    pub type VkMemoryGetAndroidHardwareBufferInfoANDROID = MemoryGetAndroidHardwareBufferInfoANDROID<'static>;
+    pub type VkAndroidHardwareBufferFormatPropertiesANDROID = AndroidHardwareBufferFormatPropertiesANDROID<'static>;
     pub type VkExternalFormatANDROID = ExternalFormatANDROID<'static>;
-    pub type VkAndroidHardwareBufferFormatProperties2ANDROID =
-        AndroidHardwareBufferFormatProperties2ANDROID<'static>;
+    pub type VkAndroidHardwareBufferFormatProperties2ANDROID = AndroidHardwareBufferFormatProperties2ANDROID<'static>;
     impl ImportAndroidHardwareBufferInfoANDROID<'_> {
         #[inline]
         pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkImportAndroidHardwareBufferInfoANDROID {
@@ -584,9 +545,7 @@ pub(super) mod ffi {
     }
     impl AndroidHardwareBufferFormatPropertiesANDROID<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkAndroidHardwareBufferFormatPropertiesANDROID {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkAndroidHardwareBufferFormatPropertiesANDROID {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -598,9 +557,7 @@ pub(super) mod ffi {
     }
     impl AndroidHardwareBufferFormatProperties2ANDROID<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkAndroidHardwareBufferFormatProperties2ANDROID {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkAndroidHardwareBufferFormatProperties2ANDROID {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -618,12 +575,10 @@ impl LoadDeviceFn for DeviceFn {
         unsafe {
             Ok(Self {
                 get_android_hardware_buffer_properties: transmute(
-                    load(c"vkGetAndroidHardwareBufferPropertiesANDROID")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetAndroidHardwareBufferPropertiesANDROID").ok_or(MissingEntryPointError)?,
                 ),
                 get_memory_android_hardware_buffer: transmute(
-                    load(c"vkGetMemoryAndroidHardwareBufferANDROID")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetMemoryAndroidHardwareBufferANDROID").ok_or(MissingEntryPointError)?,
                 ),
             })
         }
@@ -658,8 +613,7 @@ impl DeviceFn {
     ) -> crate::Result<*mut AHardwareBuffer> {
         unsafe {
             let mut buffer = core::mem::MaybeUninit::uninit();
-            let result =
-                (self.get_memory_android_hardware_buffer)(device, info, buffer.as_mut_ptr());
+            let result = (self.get_memory_android_hardware_buffer)(device, info, buffer.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(buffer.assume_init()),

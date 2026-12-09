@@ -79,17 +79,13 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceASTCDecodeFeaturesEXT")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "decode_mode_shared_exponent",
-                    &self.decode_mode_shared_exponent,
-                )
+                .field("decode_mode_shared_exponent", &self.decode_mode_shared_exponent)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceASTCDecodeFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_ASTC_DECODE_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_ASTC_DECODE_FEATURES_EXT;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceASTCDecodeFeaturesEXT<'_> {}

@@ -42,21 +42,13 @@ pub(super) mod defs {
         }
     }
 
-    unsafe impl<'a> TaggedStructure<'a>
-        for PhysicalDevicePartitionedAccelerationStructureFeaturesNV<'a>
-    {
+    unsafe impl<'a> TaggedStructure<'a> for PhysicalDevicePartitionedAccelerationStructureFeaturesNV<'a> {
         const STRUCTURE_TYPE: StructureType =
             StructureType::PHYSICAL_DEVICE_PARTITIONED_ACCELERATION_STRUCTURE_FEATURES_NV;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDevicePartitionedAccelerationStructureFeaturesNV<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDevicePartitionedAccelerationStructureFeaturesNV<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDevicePartitionedAccelerationStructureFeaturesNV<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDevicePartitionedAccelerationStructureFeaturesNV<'_> {}
 
     impl Default for PhysicalDevicePartitionedAccelerationStructureFeaturesNV<'_> {
         fn default() -> Self {
@@ -71,10 +63,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDevicePartitionedAccelerationStructureFeaturesNV<'a> {
         #[inline]
-        pub fn partitioned_acceleration_structure(
-            mut self,
-            partitioned_acceleration_structure: bool,
-        ) -> Self {
+        pub fn partitioned_acceleration_structure(mut self, partitioned_acceleration_structure: bool) -> Self {
             self.partitioned_acceleration_structure = partitioned_acceleration_structure.into();
             self
         }
@@ -102,17 +91,12 @@ pub(super) mod defs {
         }
     }
 
-    unsafe impl<'a> TaggedStructure<'a>
-        for PhysicalDevicePartitionedAccelerationStructurePropertiesNV<'a>
-    {
+    unsafe impl<'a> TaggedStructure<'a> for PhysicalDevicePartitionedAccelerationStructurePropertiesNV<'a> {
         const STRUCTURE_TYPE: StructureType =
             StructureType::PHYSICAL_DEVICE_PARTITIONED_ACCELERATION_STRUCTURE_PROPERTIES_NV;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDevicePartitionedAccelerationStructurePropertiesNV<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDevicePartitionedAccelerationStructurePropertiesNV<'_> {}
 
     impl Default for PhysicalDevicePartitionedAccelerationStructurePropertiesNV<'_> {
         fn default() -> Self {
@@ -181,17 +165,13 @@ pub(super) mod defs {
             f.debug_struct("PartitionedAccelerationStructureFlagsNV")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "enable_partition_translation",
-                    &self.enable_partition_translation,
-                )
+                .field("enable_partition_translation", &self.enable_partition_translation)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PartitionedAccelerationStructureFlagsNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PARTITIONED_ACCELERATION_STRUCTURE_FLAGS_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PARTITIONED_ACCELERATION_STRUCTURE_FLAGS_NV;
     }
 
     unsafe impl Extends<PartitionedAccelerationStructureInstancesInputNV<'_>>
@@ -281,16 +261,12 @@ pub(super) mod defs {
             mut self,
             instance_contribution_to_hit_group_index: u32,
         ) -> Self {
-            self.instance_contribution_to_hit_group_index =
-                instance_contribution_to_hit_group_index;
+            self.instance_contribution_to_hit_group_index = instance_contribution_to_hit_group_index;
             self
         }
 
         #[inline]
-        pub fn instance_flags(
-            mut self,
-            instance_flags: PartitionedAccelerationStructureInstanceFlagsNV,
-        ) -> Self {
+        pub fn instance_flags(mut self, instance_flags: PartitionedAccelerationStructureInstanceFlagsNV) -> Self {
             self.instance_flags = instance_flags;
             self
         }
@@ -337,8 +313,7 @@ pub(super) mod defs {
             mut self,
             instance_contribution_to_hit_group_index: u32,
         ) -> Self {
-            self.instance_contribution_to_hit_group_index =
-                instance_contribution_to_hit_group_index;
+            self.instance_contribution_to_hit_group_index = instance_contribution_to_hit_group_index;
             self
         }
 
@@ -400,24 +375,17 @@ pub(super) mod defs {
             f.debug_struct("WriteDescriptorSetPartitionedAccelerationStructureNV")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "acceleration_structure_count",
-                    &self.acceleration_structure_count,
-                )
+                .field("acceleration_structure_count", &self.acceleration_structure_count)
                 .field("p_acceleration_structures", &self.p_acceleration_structures)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for WriteDescriptorSetPartitionedAccelerationStructureNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::WRITE_DESCRIPTOR_SET_PARTITIONED_ACCELERATION_STRUCTURE_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::WRITE_DESCRIPTOR_SET_PARTITIONED_ACCELERATION_STRUCTURE_NV;
     }
 
-    unsafe impl Extends<WriteDescriptorSet<'_>>
-        for WriteDescriptorSetPartitionedAccelerationStructureNV<'_>
-    {
-    }
+    unsafe impl Extends<WriteDescriptorSet<'_>> for WriteDescriptorSetPartitionedAccelerationStructureNV<'_> {}
 
     impl Default for WriteDescriptorSetPartitionedAccelerationStructureNV<'_> {
         fn default() -> Self {
@@ -433,10 +401,7 @@ pub(super) mod defs {
 
     impl<'a> WriteDescriptorSetPartitionedAccelerationStructureNV<'a> {
         #[inline]
-        pub fn acceleration_structures(
-            mut self,
-            acceleration_structures: &'a [DeviceAddress],
-        ) -> Self {
+        pub fn acceleration_structures(mut self, acceleration_structures: &'a [DeviceAddress]) -> Self {
             self.acceleration_structure_count = acceleration_structures.len().try_into().unwrap();
             self.p_acceleration_structures = acceleration_structures.as_ptr() as _;
             self
@@ -480,8 +445,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PartitionedAccelerationStructureInstancesInputNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PARTITIONED_ACCELERATION_STRUCTURE_INSTANCES_INPUT_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PARTITIONED_ACCELERATION_STRUCTURE_INSTANCES_INPUT_NV;
     }
 
     impl Default for PartitionedAccelerationStructureInstancesInputNV<'_> {
@@ -513,10 +477,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn max_instance_per_partition_count(
-            mut self,
-            max_instance_per_partition_count: u32,
-        ) -> Self {
+        pub fn max_instance_per_partition_count(mut self, max_instance_per_partition_count: u32) -> Self {
             self.max_instance_per_partition_count = max_instance_per_partition_count;
             self
         }
@@ -528,10 +489,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn max_instance_in_global_partition_count(
-            mut self,
-            max_instance_in_global_partition_count: u32,
-        ) -> Self {
+        pub fn max_instance_in_global_partition_count(mut self, max_instance_in_global_partition_count: u32) -> Self {
             self.max_instance_in_global_partition_count = max_instance_in_global_partition_count;
             self
         }
@@ -560,14 +518,8 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("input", &self.input)
-                .field(
-                    "src_acceleration_structure_data",
-                    &self.src_acceleration_structure_data,
-                )
-                .field(
-                    "dst_acceleration_structure_data",
-                    &self.dst_acceleration_structure_data,
-                )
+                .field("src_acceleration_structure_data", &self.src_acceleration_structure_data)
+                .field("dst_acceleration_structure_data", &self.dst_acceleration_structure_data)
                 .field("scratch_data", &self.scratch_data)
                 .field("src_infos", &self.src_infos)
                 .field("src_infos_count", &self.src_infos_count)
@@ -576,8 +528,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for BuildPartitionedAccelerationStructureInfoNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::BUILD_PARTITIONED_ACCELERATION_STRUCTURE_INFO_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::BUILD_PARTITIONED_ACCELERATION_STRUCTURE_INFO_NV;
     }
 
     impl Default for BuildPartitionedAccelerationStructureInfoNV<'_> {
@@ -598,28 +549,19 @@ pub(super) mod defs {
 
     impl<'a> BuildPartitionedAccelerationStructureInfoNV<'a> {
         #[inline]
-        pub fn input(
-            mut self,
-            input: PartitionedAccelerationStructureInstancesInputNV<'a>,
-        ) -> Self {
+        pub fn input(mut self, input: PartitionedAccelerationStructureInstancesInputNV<'a>) -> Self {
             self.input = input;
             self
         }
 
         #[inline]
-        pub fn src_acceleration_structure_data(
-            mut self,
-            src_acceleration_structure_data: DeviceAddress,
-        ) -> Self {
+        pub fn src_acceleration_structure_data(mut self, src_acceleration_structure_data: DeviceAddress) -> Self {
             self.src_acceleration_structure_data = src_acceleration_structure_data;
             self
         }
 
         #[inline]
-        pub fn dst_acceleration_structure_data(
-            mut self,
-            dst_acceleration_structure_data: DeviceAddress,
-        ) -> Self {
+        pub fn dst_acceleration_structure_data(mut self, dst_acceleration_structure_data: DeviceAddress) -> Self {
             self.dst_acceleration_structure_data = dst_acceleration_structure_data;
             self
         }
@@ -692,11 +634,26 @@ pub(super) mod defs {
     impl fmt::Debug for PartitionedAccelerationStructureInstanceFlagsNV {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
-                (PartitionedAccelerationStructureInstanceFlagBitsNV::FLAG_TRIANGLE_FACING_CULL_DISABLE_NV.0, "FLAG_TRIANGLE_FACING_CULL_DISABLE_NV"),
-                (PartitionedAccelerationStructureInstanceFlagBitsNV::FLAG_TRIANGLE_FLIP_FACING_NV.0, "FLAG_TRIANGLE_FLIP_FACING_NV"),
-                (PartitionedAccelerationStructureInstanceFlagBitsNV::FLAG_FORCE_OPAQUE_NV.0, "FLAG_FORCE_OPAQUE_NV"),
-                (PartitionedAccelerationStructureInstanceFlagBitsNV::FLAG_FORCE_NO_OPAQUE_NV.0, "FLAG_FORCE_NO_OPAQUE_NV"),
-                (PartitionedAccelerationStructureInstanceFlagBitsNV::FLAG_ENABLE_EXPLICIT_BOUNDING_BOX_NV.0, "FLAG_ENABLE_EXPLICIT_BOUNDING_BOX_NV"),
+                (
+                    PartitionedAccelerationStructureInstanceFlagBitsNV::FLAG_TRIANGLE_FACING_CULL_DISABLE_NV.0,
+                    "FLAG_TRIANGLE_FACING_CULL_DISABLE_NV",
+                ),
+                (
+                    PartitionedAccelerationStructureInstanceFlagBitsNV::FLAG_TRIANGLE_FLIP_FACING_NV.0,
+                    "FLAG_TRIANGLE_FLIP_FACING_NV",
+                ),
+                (
+                    PartitionedAccelerationStructureInstanceFlagBitsNV::FLAG_FORCE_OPAQUE_NV.0,
+                    "FLAG_FORCE_OPAQUE_NV",
+                ),
+                (
+                    PartitionedAccelerationStructureInstanceFlagBitsNV::FLAG_FORCE_NO_OPAQUE_NV.0,
+                    "FLAG_FORCE_NO_OPAQUE_NV",
+                ),
+                (
+                    PartitionedAccelerationStructureInstanceFlagBitsNV::FLAG_ENABLE_EXPLICIT_BOUNDING_BOX_NV.0,
+                    "FLAG_ENABLE_EXPLICIT_BOUNDING_BOX_NV",
+                ),
             ];
             debug_flags(f, KNOWN, self.0)
         }
@@ -718,15 +675,11 @@ pub(super) mod defs {
     impl fmt::Debug for PartitionedAccelerationStructureInstanceFlagBitsNV {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             let name = match *self {
-                Self::FLAG_TRIANGLE_FACING_CULL_DISABLE_NV => {
-                    Some("FLAG_TRIANGLE_FACING_CULL_DISABLE_NV")
-                }
+                Self::FLAG_TRIANGLE_FACING_CULL_DISABLE_NV => Some("FLAG_TRIANGLE_FACING_CULL_DISABLE_NV"),
                 Self::FLAG_TRIANGLE_FLIP_FACING_NV => Some("FLAG_TRIANGLE_FLIP_FACING_NV"),
                 Self::FLAG_FORCE_OPAQUE_NV => Some("FLAG_FORCE_OPAQUE_NV"),
                 Self::FLAG_FORCE_NO_OPAQUE_NV => Some("FLAG_FORCE_NO_OPAQUE_NV"),
-                Self::FLAG_ENABLE_EXPLICIT_BOUNDING_BOX_NV => {
-                    Some("FLAG_ENABLE_EXPLICIT_BOUNDING_BOX_NV")
-                }
+                Self::FLAG_ENABLE_EXPLICIT_BOUNDING_BOX_NV => Some("FLAG_ENABLE_EXPLICIT_BOUNDING_BOX_NV"),
                 _ => None,
             };
             if let Some(name) = name {
@@ -761,8 +714,7 @@ pub(super) mod ffi {
         PhysicalDevicePartitionedAccelerationStructurePropertiesNV<'static>;
     pub type VkBuildPartitionedAccelerationStructureIndirectCommandNV =
         BuildPartitionedAccelerationStructureIndirectCommandNV;
-    pub type VkPartitionedAccelerationStructureFlagsNV =
-        PartitionedAccelerationStructureFlagsNV<'static>;
+    pub type VkPartitionedAccelerationStructureFlagsNV = PartitionedAccelerationStructureFlagsNV<'static>;
     pub type VkPartitionedAccelerationStructureWriteInstanceDataNV =
         PartitionedAccelerationStructureWriteInstanceDataNV;
     pub type VkPartitionedAccelerationStructureUpdateInstanceDataNV =
@@ -773,26 +725,19 @@ pub(super) mod ffi {
         WriteDescriptorSetPartitionedAccelerationStructureNV<'static>;
     pub type VkPartitionedAccelerationStructureInstancesInputNV =
         PartitionedAccelerationStructureInstancesInputNV<'static>;
-    pub type VkBuildPartitionedAccelerationStructureInfoNV =
-        BuildPartitionedAccelerationStructureInfoNV<'static>;
+    pub type VkBuildPartitionedAccelerationStructureInfoNV = BuildPartitionedAccelerationStructureInfoNV<'static>;
     pub type VkPartitionedAccelerationStructureOpTypeNV = PartitionedAccelerationStructureOpTypeNV;
-    pub type VkPartitionedAccelerationStructureInstanceFlagsNV =
-        PartitionedAccelerationStructureInstanceFlagsNV;
-    pub type VkPartitionedAccelerationStructureInstanceFlagBitsNV =
-        PartitionedAccelerationStructureInstanceFlagBitsNV;
+    pub type VkPartitionedAccelerationStructureInstanceFlagsNV = PartitionedAccelerationStructureInstanceFlagsNV;
+    pub type VkPartitionedAccelerationStructureInstanceFlagBitsNV = PartitionedAccelerationStructureInstanceFlagBitsNV;
     impl PhysicalDevicePartitionedAccelerationStructureFeaturesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDevicePartitionedAccelerationStructureFeaturesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDevicePartitionedAccelerationStructureFeaturesNV {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDevicePartitionedAccelerationStructurePropertiesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDevicePartitionedAccelerationStructurePropertiesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDevicePartitionedAccelerationStructurePropertiesNV {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -804,35 +749,27 @@ pub(super) mod ffi {
     }
     impl WriteDescriptorSetPartitionedAccelerationStructureNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkWriteDescriptorSetPartitionedAccelerationStructureNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkWriteDescriptorSetPartitionedAccelerationStructureNV {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PartitionedAccelerationStructureInstancesInputNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPartitionedAccelerationStructureInstancesInputNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPartitionedAccelerationStructureInstancesInputNV {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl BuildPartitionedAccelerationStructureInfoNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkBuildPartitionedAccelerationStructureInfoNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkBuildPartitionedAccelerationStructureInfoNV {
             unsafe { core::mem::transmute(self) }
         }
     }
 }
 
 pub struct DeviceFn {
-    get_partitioned_acceleration_structures_build_sizes:
-        PFN_vkGetPartitionedAccelerationStructuresBuildSizesNV,
-    cmd_build_partitioned_acceleration_structures:
-        PFN_vkCmdBuildPartitionedAccelerationStructuresNV,
+    get_partitioned_acceleration_structures_build_sizes: PFN_vkGetPartitionedAccelerationStructuresBuildSizesNV,
+    cmd_build_partitioned_acceleration_structures: PFN_vkCmdBuildPartitionedAccelerationStructuresNV,
 }
 
 impl LoadDeviceFn for DeviceFn {
@@ -842,12 +779,10 @@ impl LoadDeviceFn for DeviceFn {
         unsafe {
             Ok(Self {
                 get_partitioned_acceleration_structures_build_sizes: transmute(
-                    load(c"vkGetPartitionedAccelerationStructuresBuildSizesNV")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPartitionedAccelerationStructuresBuildSizesNV").ok_or(MissingEntryPointError)?,
                 ),
                 cmd_build_partitioned_acceleration_structures: transmute(
-                    load(c"vkCmdBuildPartitionedAccelerationStructuresNV")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkCmdBuildPartitionedAccelerationStructuresNV").ok_or(MissingEntryPointError)?,
                 ),
             })
         }
@@ -863,9 +798,7 @@ impl DeviceFn {
         info: &PartitionedAccelerationStructureInstancesInputNV<'_>,
         size_info: &mut AccelerationStructureBuildSizesInfoKHR<'_>,
     ) {
-        unsafe {
-            (self.get_partitioned_acceleration_structures_build_sizes)(device, info, size_info)
-        }
+        unsafe { (self.get_partitioned_acceleration_structures_build_sizes)(device, info, size_info) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdBuildPartitionedAccelerationStructuresNV.html>

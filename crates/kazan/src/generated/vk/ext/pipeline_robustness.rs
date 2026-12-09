@@ -20,13 +20,11 @@ pub(super) mod defs {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPipelineRobustnessImageBehaviorEXT.html>
     pub type PipelineRobustnessImageBehaviorEXT = PipelineRobustnessImageBehavior;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDevicePipelineRobustnessFeaturesEXT.html>
-    pub type PhysicalDevicePipelineRobustnessFeaturesEXT<'a> =
-        PhysicalDevicePipelineRobustnessFeatures<'a>;
+    pub type PhysicalDevicePipelineRobustnessFeaturesEXT<'a> = PhysicalDevicePipelineRobustnessFeatures<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPipelineRobustnessCreateInfoEXT.html>
     pub type PipelineRobustnessCreateInfoEXT<'a> = PipelineRobustnessCreateInfo<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDevicePipelineRobustnessPropertiesEXT.html>
-    pub type PhysicalDevicePipelineRobustnessPropertiesEXT<'a> =
-        PhysicalDevicePipelineRobustnessProperties<'a>;
+    pub type PhysicalDevicePipelineRobustnessPropertiesEXT<'a> = PhysicalDevicePipelineRobustnessProperties<'a>;
 }
 
 #[cfg(feature = "ffi")]
@@ -36,9 +34,7 @@ pub(super) mod ffi {
 
     pub type VkPipelineRobustnessBufferBehaviorEXT = PipelineRobustnessBufferBehaviorEXT;
     pub type VkPipelineRobustnessImageBehaviorEXT = PipelineRobustnessImageBehaviorEXT;
-    pub type VkPhysicalDevicePipelineRobustnessFeaturesEXT =
-        PhysicalDevicePipelineRobustnessFeaturesEXT<'static>;
+    pub type VkPhysicalDevicePipelineRobustnessFeaturesEXT = PhysicalDevicePipelineRobustnessFeaturesEXT<'static>;
     pub type VkPipelineRobustnessCreateInfoEXT = PipelineRobustnessCreateInfoEXT<'static>;
-    pub type VkPhysicalDevicePipelineRobustnessPropertiesEXT =
-        PhysicalDevicePipelineRobustnessPropertiesEXT<'static>;
+    pub type VkPhysicalDevicePipelineRobustnessPropertiesEXT = PhysicalDevicePipelineRobustnessPropertiesEXT<'static>;
 }

@@ -40,8 +40,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for SamplerCustomBorderColorCreateInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::SAMPLER_CUSTOM_BORDER_COLOR_CREATE_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::SAMPLER_CUSTOM_BORDER_COLOR_CREATE_INFO_EXT;
     }
 
     unsafe impl Extends<SamplerCreateInfo<'_>> for SamplerCustomBorderColorCreateInfoEXT<'_> {}
@@ -98,14 +97,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceCustomBorderColorPropertiesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_CUSTOM_BORDER_COLOR_PROPERTIES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_CUSTOM_BORDER_COLOR_PROPERTIES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceCustomBorderColorPropertiesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceCustomBorderColorPropertiesEXT<'_> {}
 
     impl Default for PhysicalDeviceCustomBorderColorPropertiesEXT<'_> {
         fn default() -> Self {
@@ -120,10 +115,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceCustomBorderColorPropertiesEXT<'a> {
         #[inline]
-        pub fn max_custom_border_color_samplers(
-            mut self,
-            max_custom_border_color_samplers: u32,
-        ) -> Self {
+        pub fn max_custom_border_color_samplers(mut self, max_custom_border_color_samplers: u32) -> Self {
             self.max_custom_border_color_samplers = max_custom_border_color_samplers;
             self
         }
@@ -157,14 +149,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceCustomBorderColorFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_CUSTOM_BORDER_COLOR_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_CUSTOM_BORDER_COLOR_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceCustomBorderColorFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceCustomBorderColorFeaturesEXT<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceCustomBorderColorFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceCustomBorderColorFeaturesEXT<'_> {
@@ -187,10 +175,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn custom_border_color_without_format(
-            mut self,
-            custom_border_color_without_format: bool,
-        ) -> Self {
+        pub fn custom_border_color_without_format(mut self, custom_border_color_without_format: bool) -> Self {
             self.custom_border_color_without_format = custom_border_color_without_format.into();
             self
         }
@@ -202,12 +187,9 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkSamplerCustomBorderColorCreateInfoEXT =
-        SamplerCustomBorderColorCreateInfoEXT<'static>;
-    pub type VkPhysicalDeviceCustomBorderColorPropertiesEXT =
-        PhysicalDeviceCustomBorderColorPropertiesEXT<'static>;
-    pub type VkPhysicalDeviceCustomBorderColorFeaturesEXT =
-        PhysicalDeviceCustomBorderColorFeaturesEXT<'static>;
+    pub type VkSamplerCustomBorderColorCreateInfoEXT = SamplerCustomBorderColorCreateInfoEXT<'static>;
+    pub type VkPhysicalDeviceCustomBorderColorPropertiesEXT = PhysicalDeviceCustomBorderColorPropertiesEXT<'static>;
+    pub type VkPhysicalDeviceCustomBorderColorFeaturesEXT = PhysicalDeviceCustomBorderColorFeaturesEXT<'static>;
     impl SamplerCustomBorderColorCreateInfoEXT<'_> {
         #[inline]
         pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkSamplerCustomBorderColorCreateInfoEXT {
@@ -216,17 +198,13 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceCustomBorderColorPropertiesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceCustomBorderColorPropertiesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceCustomBorderColorPropertiesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceCustomBorderColorFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceCustomBorderColorFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceCustomBorderColorFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

@@ -38,14 +38,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceImageProcessing2FeaturesQCOM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_IMAGE_PROCESSING_2_FEATURES_QCOM;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_IMAGE_PROCESSING_2_FEATURES_QCOM;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceImageProcessing2FeaturesQCOM<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceImageProcessing2FeaturesQCOM<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceImageProcessing2FeaturesQCOM<'_> {}
 
     impl Default for PhysicalDeviceImageProcessing2FeaturesQCOM<'_> {
@@ -90,14 +86,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceImageProcessing2PropertiesQCOM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_IMAGE_PROCESSING_2_PROPERTIES_QCOM;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_IMAGE_PROCESSING_2_PROPERTIES_QCOM;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceImageProcessing2PropertiesQCOM<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceImageProcessing2PropertiesQCOM<'_> {}
 
     impl Default for PhysicalDeviceImageProcessing2PropertiesQCOM<'_> {
         fn default() -> Self {
@@ -143,8 +135,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for SamplerBlockMatchWindowCreateInfoQCOM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::SAMPLER_BLOCK_MATCH_WINDOW_CREATE_INFO_QCOM;
+        const STRUCTURE_TYPE: StructureType = StructureType::SAMPLER_BLOCK_MATCH_WINDOW_CREATE_INFO_QCOM;
     }
 
     unsafe impl Extends<SamplerCreateInfo<'_>> for SamplerBlockMatchWindowCreateInfoQCOM<'_> {}
@@ -169,10 +160,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn window_compare_mode(
-            mut self,
-            window_compare_mode: BlockMatchWindowCompareModeQCOM,
-        ) -> Self {
+        pub fn window_compare_mode(mut self, window_compare_mode: BlockMatchWindowCompareModeQCOM) -> Self {
             self.window_compare_mode = window_compare_mode;
             self
         }
@@ -218,26 +206,19 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceImageProcessing2FeaturesQCOM =
-        PhysicalDeviceImageProcessing2FeaturesQCOM<'static>;
-    pub type VkPhysicalDeviceImageProcessing2PropertiesQCOM =
-        PhysicalDeviceImageProcessing2PropertiesQCOM<'static>;
-    pub type VkSamplerBlockMatchWindowCreateInfoQCOM =
-        SamplerBlockMatchWindowCreateInfoQCOM<'static>;
+    pub type VkPhysicalDeviceImageProcessing2FeaturesQCOM = PhysicalDeviceImageProcessing2FeaturesQCOM<'static>;
+    pub type VkPhysicalDeviceImageProcessing2PropertiesQCOM = PhysicalDeviceImageProcessing2PropertiesQCOM<'static>;
+    pub type VkSamplerBlockMatchWindowCreateInfoQCOM = SamplerBlockMatchWindowCreateInfoQCOM<'static>;
     pub type VkBlockMatchWindowCompareModeQCOM = BlockMatchWindowCompareModeQCOM;
     impl PhysicalDeviceImageProcessing2FeaturesQCOM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceImageProcessing2FeaturesQCOM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceImageProcessing2FeaturesQCOM {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceImageProcessing2PropertiesQCOM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceImageProcessing2PropertiesQCOM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceImageProcessing2PropertiesQCOM {
             unsafe { core::mem::transmute(self) }
         }
     }

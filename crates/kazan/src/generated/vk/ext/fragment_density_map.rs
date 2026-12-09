@@ -35,10 +35,7 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("fragment_density_map", &self.fragment_density_map)
-                .field(
-                    "fragment_density_map_dynamic",
-                    &self.fragment_density_map_dynamic,
-                )
+                .field("fragment_density_map_dynamic", &self.fragment_density_map_dynamic)
                 .field(
                     "fragment_density_map_non_subsampled_images",
                     &self.fragment_density_map_non_subsampled_images,
@@ -48,14 +45,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceFragmentDensityMapFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceFragmentDensityMapFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceFragmentDensityMapFeaturesEXT<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceFragmentDensityMapFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceFragmentDensityMapFeaturesEXT<'_> {
@@ -89,8 +82,7 @@ pub(super) mod defs {
             mut self,
             fragment_density_map_non_subsampled_images: bool,
         ) -> Self {
-            self.fragment_density_map_non_subsampled_images =
-                fragment_density_map_non_subsampled_images.into();
+            self.fragment_density_map_non_subsampled_images = fragment_density_map_non_subsampled_images.into();
             self
         }
     }
@@ -114,31 +106,18 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceFragmentDensityMapPropertiesEXT")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "min_fragment_density_texel_size",
-                    &self.min_fragment_density_texel_size,
-                )
-                .field(
-                    "max_fragment_density_texel_size",
-                    &self.max_fragment_density_texel_size,
-                )
-                .field(
-                    "fragment_density_invocations",
-                    &self.fragment_density_invocations,
-                )
+                .field("min_fragment_density_texel_size", &self.min_fragment_density_texel_size)
+                .field("max_fragment_density_texel_size", &self.max_fragment_density_texel_size)
+                .field("fragment_density_invocations", &self.fragment_density_invocations)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceFragmentDensityMapPropertiesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_PROPERTIES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_PROPERTIES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceFragmentDensityMapPropertiesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceFragmentDensityMapPropertiesEXT<'_> {}
 
     impl Default for PhysicalDeviceFragmentDensityMapPropertiesEXT<'_> {
         fn default() -> Self {
@@ -155,19 +134,13 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceFragmentDensityMapPropertiesEXT<'a> {
         #[inline]
-        pub fn min_fragment_density_texel_size(
-            mut self,
-            min_fragment_density_texel_size: Extent2D,
-        ) -> Self {
+        pub fn min_fragment_density_texel_size(mut self, min_fragment_density_texel_size: Extent2D) -> Self {
             self.min_fragment_density_texel_size = min_fragment_density_texel_size;
             self
         }
 
         #[inline]
-        pub fn max_fragment_density_texel_size(
-            mut self,
-            max_fragment_density_texel_size: Extent2D,
-        ) -> Self {
+        pub fn max_fragment_density_texel_size(mut self, max_fragment_density_texel_size: Extent2D) -> Self {
             self.max_fragment_density_texel_size = max_fragment_density_texel_size;
             self
         }
@@ -196,17 +169,13 @@ pub(super) mod defs {
             f.debug_struct("RenderPassFragmentDensityMapCreateInfoEXT")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "fragment_density_map_attachment",
-                    &self.fragment_density_map_attachment,
-                )
+                .field("fragment_density_map_attachment", &self.fragment_density_map_attachment)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for RenderPassFragmentDensityMapCreateInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::RENDER_PASS_FRAGMENT_DENSITY_MAP_CREATE_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::RENDER_PASS_FRAGMENT_DENSITY_MAP_CREATE_INFO_EXT;
     }
 
     unsafe impl Extends<RenderPassCreateInfo<'_>> for RenderPassFragmentDensityMapCreateInfoEXT<'_> {}
@@ -225,10 +194,7 @@ pub(super) mod defs {
 
     impl<'a> RenderPassFragmentDensityMapCreateInfoEXT<'a> {
         #[inline]
-        pub fn fragment_density_map_attachment(
-            mut self,
-            fragment_density_map_attachment: AttachmentReference,
-        ) -> Self {
+        pub fn fragment_density_map_attachment(mut self, fragment_density_map_attachment: AttachmentReference) -> Self {
             self.fragment_density_map_attachment = fragment_density_map_attachment;
             self
         }
@@ -259,8 +225,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for RenderingFragmentDensityMapAttachmentInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT_INFO_EXT;
     }
 
     unsafe impl Extends<RenderingInfo<'_>> for RenderingFragmentDensityMapAttachmentInfoEXT<'_> {}
@@ -297,27 +262,19 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceFragmentDensityMapFeaturesEXT =
-        PhysicalDeviceFragmentDensityMapFeaturesEXT<'static>;
-    pub type VkPhysicalDeviceFragmentDensityMapPropertiesEXT =
-        PhysicalDeviceFragmentDensityMapPropertiesEXT<'static>;
-    pub type VkRenderPassFragmentDensityMapCreateInfoEXT =
-        RenderPassFragmentDensityMapCreateInfoEXT<'static>;
-    pub type VkRenderingFragmentDensityMapAttachmentInfoEXT =
-        RenderingFragmentDensityMapAttachmentInfoEXT<'static>;
+    pub type VkPhysicalDeviceFragmentDensityMapFeaturesEXT = PhysicalDeviceFragmentDensityMapFeaturesEXT<'static>;
+    pub type VkPhysicalDeviceFragmentDensityMapPropertiesEXT = PhysicalDeviceFragmentDensityMapPropertiesEXT<'static>;
+    pub type VkRenderPassFragmentDensityMapCreateInfoEXT = RenderPassFragmentDensityMapCreateInfoEXT<'static>;
+    pub type VkRenderingFragmentDensityMapAttachmentInfoEXT = RenderingFragmentDensityMapAttachmentInfoEXT<'static>;
     impl PhysicalDeviceFragmentDensityMapFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceFragmentDensityMapFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceFragmentDensityMapFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceFragmentDensityMapPropertiesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceFragmentDensityMapPropertiesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceFragmentDensityMapPropertiesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -329,9 +286,7 @@ pub(super) mod ffi {
     }
     impl RenderingFragmentDensityMapAttachmentInfoEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkRenderingFragmentDensityMapAttachmentInfoEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkRenderingFragmentDensityMapAttachmentInfoEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

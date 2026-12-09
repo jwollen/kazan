@@ -14,17 +14,11 @@ pub enum CTypeCategory<'a> {
     /// Fixed-size array
     Array { element: &'a CType<'a> },
     /// Pointer to opaque type (void*, handle ptr, etc.) — stays as raw pointer in Rust.
-    OpaquePointer {
-        is_const: bool,
-        pointee_name: &'a str,
-    },
+    OpaquePointer { is_const: bool, pointee_name: &'a str },
     /// Pointer to char — becomes CStr / &CStr in Rust.
     CharPointer { is_const: bool },
     /// Pointer to known non-opaque pointee — can become `&T` / `&[T]` in Rust.
-    TypedPointer {
-        is_const: bool,
-        pointee: &'a CType<'a>,
-    },
+    TypedPointer { is_const: bool, pointee: &'a CType<'a> },
     /// Function pointer (e.g. PFN_*).
     FuncPointer,
 }
@@ -40,18 +34,14 @@ impl<'a> CTypeCategory<'a> {
                     CTypeCategory::Base(base.name)
                 }
             }
-            CType::Ptr {
-                pointee, is_const, ..
-            } => {
+            CType::Ptr { pointee, is_const, .. } => {
                 let pointee = pointee.as_ref();
                 match pointee {
                     CType::Base(inner) => {
                         let name = inner.name;
                         if name == "char" || analysis.is_opaque_type_name(name) {
                             if name == "char" {
-                                CTypeCategory::CharPointer {
-                                    is_const: *is_const,
-                                }
+                                CTypeCategory::CharPointer { is_const: *is_const }
                             } else {
                                 CTypeCategory::OpaquePointer {
                                     is_const: *is_const,
@@ -140,9 +130,7 @@ pub fn base_ctype_to_rust_str(name: &str) -> &str {
 pub fn ctype_to_rust_type(analysis: &Analysis, ty: &CType, lifetime: Option<&str>) -> String {
     match ty {
         CType::Base(base) => type_name_with_lifetime(analysis, base.name, lifetime),
-        CType::Ptr {
-            pointee, is_const, ..
-        } => {
+        CType::Ptr { pointee, is_const, .. } => {
             let pointee = ctype_to_rust_type(analysis, pointee.as_ref(), lifetime);
             if *is_const {
                 format!("*const {pointee}")

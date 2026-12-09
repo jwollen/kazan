@@ -38,8 +38,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceCubicWeightsFeaturesQCOM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_CUBIC_WEIGHTS_FEATURES_QCOM;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_CUBIC_WEIGHTS_FEATURES_QCOM;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceCubicWeightsFeaturesQCOM<'_> {}
@@ -202,8 +201,7 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceCubicWeightsFeaturesQCOM =
-        PhysicalDeviceCubicWeightsFeaturesQCOM<'static>;
+    pub type VkPhysicalDeviceCubicWeightsFeaturesQCOM = PhysicalDeviceCubicWeightsFeaturesQCOM<'static>;
     pub type VkSamplerCubicWeightsCreateInfoQCOM = SamplerCubicWeightsCreateInfoQCOM<'static>;
     pub type VkBlitImageCubicWeightsInfoQCOM = BlitImageCubicWeightsInfoQCOM<'static>;
     pub type VkCubicFilterWeightsQCOM = CubicFilterWeightsQCOM;

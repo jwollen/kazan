@@ -217,10 +217,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn suggested_ycbcr_model(
-            mut self,
-            suggested_ycbcr_model: SamplerYcbcrModelConversion,
-        ) -> Self {
+        pub fn suggested_ycbcr_model(mut self, suggested_ycbcr_model: SamplerYcbcrModelConversion) -> Self {
             self.suggested_ycbcr_model = suggested_ycbcr_model;
             self
         }
@@ -232,19 +229,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn suggested_x_chroma_offset(
-            mut self,
-            suggested_x_chroma_offset: ChromaLocation,
-        ) -> Self {
+        pub fn suggested_x_chroma_offset(mut self, suggested_x_chroma_offset: ChromaLocation) -> Self {
             self.suggested_x_chroma_offset = suggested_x_chroma_offset;
             self
         }
 
         #[inline]
-        pub fn suggested_y_chroma_offset(
-            mut self,
-            suggested_y_chroma_offset: ChromaLocation,
-        ) -> Self {
+        pub fn suggested_y_chroma_offset(mut self, suggested_y_chroma_offset: ChromaLocation) -> Self {
             self.suggested_y_chroma_offset = suggested_y_chroma_offset;
             self
         }
@@ -321,18 +312,11 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceExternalMemoryScreenBufferFeaturesQNX<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_EXTERNAL_MEMORY_SCREEN_BUFFER_FEATURES_QNX;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_EXTERNAL_MEMORY_SCREEN_BUFFER_FEATURES_QNX;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceExternalMemoryScreenBufferFeaturesQNX<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceExternalMemoryScreenBufferFeaturesQNX<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceExternalMemoryScreenBufferFeaturesQNX<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceExternalMemoryScreenBufferFeaturesQNX<'_> {}
 
     impl Default for PhysicalDeviceExternalMemoryScreenBufferFeaturesQNX<'_> {
         fn default() -> Self {
@@ -398,9 +382,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceExternalMemoryScreenBufferFeaturesQNX<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceExternalMemoryScreenBufferFeaturesQNX {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceExternalMemoryScreenBufferFeaturesQNX {
             unsafe { core::mem::transmute(self) }
         }
     }

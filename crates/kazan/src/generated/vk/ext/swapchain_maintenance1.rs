@@ -16,8 +16,7 @@ pub(super) mod defs {
     use core::ptr;
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceSwapchainMaintenance1FeaturesEXT.html>
-    pub type PhysicalDeviceSwapchainMaintenance1FeaturesEXT<'a> =
-        PhysicalDeviceSwapchainMaintenance1FeaturesKHR<'a>;
+    pub type PhysicalDeviceSwapchainMaintenance1FeaturesEXT<'a> = PhysicalDeviceSwapchainMaintenance1FeaturesKHR<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkSwapchainPresentFenceInfoEXT.html>
     pub type SwapchainPresentFenceInfoEXT<'a> = SwapchainPresentFenceInfoKHR<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkSwapchainPresentModesCreateInfoEXT.html>
@@ -36,8 +35,7 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceSwapchainMaintenance1FeaturesEXT =
-        PhysicalDeviceSwapchainMaintenance1FeaturesEXT<'static>;
+    pub type VkPhysicalDeviceSwapchainMaintenance1FeaturesEXT = PhysicalDeviceSwapchainMaintenance1FeaturesEXT<'static>;
     pub type VkSwapchainPresentFenceInfoEXT = SwapchainPresentFenceInfoEXT<'static>;
     pub type VkSwapchainPresentModesCreateInfoEXT = SwapchainPresentModesCreateInfoEXT<'static>;
     pub type VkSwapchainPresentModeInfoEXT = SwapchainPresentModeInfoEXT<'static>;

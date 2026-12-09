@@ -32,10 +32,7 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "pipeline_library_group_handles",
-                    &self.pipeline_library_group_handles,
-                )
+                .field("pipeline_library_group_handles", &self.pipeline_library_group_handles)
                 .finish()
         }
     }
@@ -45,14 +42,8 @@ pub(super) mod defs {
             StructureType::PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR<'_> {}
 
     impl Default for PhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR<'_> {
         fn default() -> Self {
@@ -67,10 +58,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR<'a> {
         #[inline]
-        pub fn pipeline_library_group_handles(
-            mut self,
-            pipeline_library_group_handles: bool,
-        ) -> Self {
+        pub fn pipeline_library_group_handles(mut self, pipeline_library_group_handles: bool) -> Self {
             self.pipeline_library_group_handles = pipeline_library_group_handles.into();
             self
         }
@@ -86,9 +74,7 @@ pub(super) mod ffi {
         PhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR<'static>;
     impl PhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }

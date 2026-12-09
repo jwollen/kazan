@@ -32,10 +32,7 @@ pub(super) mod defs {
             f.debug_struct("QueueFamilyCheckpointPropertiesNV")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "checkpoint_execution_stage_mask",
-                    &self.checkpoint_execution_stage_mask,
-                )
+                .field("checkpoint_execution_stage_mask", &self.checkpoint_execution_stage_mask)
                 .finish()
         }
     }
@@ -59,10 +56,7 @@ pub(super) mod defs {
 
     impl<'a> QueueFamilyCheckpointPropertiesNV<'a> {
         #[inline]
-        pub fn checkpoint_execution_stage_mask(
-            mut self,
-            checkpoint_execution_stage_mask: PipelineStageFlags,
-        ) -> Self {
+        pub fn checkpoint_execution_stage_mask(mut self, checkpoint_execution_stage_mask: PipelineStageFlags) -> Self {
             self.checkpoint_execution_stage_mask = checkpoint_execution_stage_mask;
             self
         }
@@ -139,17 +133,13 @@ pub(super) mod defs {
             f.debug_struct("QueueFamilyCheckpointProperties2NV")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "checkpoint_execution_stage_mask",
-                    &self.checkpoint_execution_stage_mask,
-                )
+                .field("checkpoint_execution_stage_mask", &self.checkpoint_execution_stage_mask)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for QueueFamilyCheckpointProperties2NV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::QUEUE_FAMILY_CHECKPOINT_PROPERTIES_2_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::QUEUE_FAMILY_CHECKPOINT_PROPERTIES_2_NV;
     }
 
     unsafe impl Extends<QueueFamilyProperties2<'_>> for QueueFamilyCheckpointProperties2NV<'_> {}
@@ -167,10 +157,7 @@ pub(super) mod defs {
 
     impl<'a> QueueFamilyCheckpointProperties2NV<'a> {
         #[inline]
-        pub fn checkpoint_execution_stage_mask(
-            mut self,
-            checkpoint_execution_stage_mask: PipelineStageFlags2,
-        ) -> Self {
+        pub fn checkpoint_execution_stage_mask(mut self, checkpoint_execution_stage_mask: PipelineStageFlags2) -> Self {
             self.checkpoint_execution_stage_mask = checkpoint_execution_stage_mask;
             self
         }
@@ -231,10 +218,8 @@ pub(super) mod defs {
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCheckpointNV.html>
-    pub type PFN_vkCmdSetCheckpointNV = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_checkpoint_marker: *const c_void,
-    );
+    pub type PFN_vkCmdSetCheckpointNV =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_checkpoint_marker: *const c_void);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetQueueCheckpointDataNV.html>
     pub type PFN_vkGetQueueCheckpointDataNV = unsafe extern "system" fn(
         queue: Queue,
@@ -296,9 +281,7 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                cmd_set_checkpoint: transmute(
-                    load(c"vkCmdSetCheckpointNV").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_set_checkpoint: transmute(load(c"vkCmdSetCheckpointNV").ok_or(MissingEntryPointError)?),
                 get_queue_checkpoint_data: transmute(
                     load(c"vkGetQueueCheckpointDataNV").ok_or(MissingEntryPointError)?,
                 ),
@@ -311,11 +294,7 @@ impl LoadDeviceFn for DeviceFn {
 impl DeviceFn {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCheckpointNV.html>
     #[inline]
-    pub unsafe fn cmd_set_checkpoint(
-        &self,
-        command_buffer: CommandBuffer,
-        checkpoint_marker: *const c_void,
-    ) {
+    pub unsafe fn cmd_set_checkpoint(&self, command_buffer: CommandBuffer, checkpoint_marker: *const c_void) {
         unsafe { (self.cmd_set_checkpoint)(command_buffer, checkpoint_marker) }
     }
 
@@ -349,11 +328,7 @@ impl DeviceFn {
     ) {
         unsafe {
             let call = |checkpoint_data_count, checkpoint_data| {
-                (self.get_queue_checkpoint_data2.unwrap())(
-                    queue,
-                    checkpoint_data_count,
-                    checkpoint_data as _,
-                )
+                (self.get_queue_checkpoint_data2.unwrap())(queue, checkpoint_data_count, checkpoint_data as _)
             };
             let mut len = 0;
             call(&mut len, std::ptr::null_mut());

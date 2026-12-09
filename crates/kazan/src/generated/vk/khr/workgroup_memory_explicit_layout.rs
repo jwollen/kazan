@@ -60,14 +60,8 @@ pub(super) mod defs {
             StructureType::PHYSICAL_DEVICE_WORKGROUP_MEMORY_EXPLICIT_LAYOUT_FEATURES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceWorkgroupMemoryExplicitLayoutFeaturesKHR<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceWorkgroupMemoryExplicitLayoutFeaturesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceWorkgroupMemoryExplicitLayoutFeaturesKHR<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceWorkgroupMemoryExplicitLayoutFeaturesKHR<'_> {}
 
     impl Default for PhysicalDeviceWorkgroupMemoryExplicitLayoutFeaturesKHR<'_> {
         fn default() -> Self {
@@ -85,10 +79,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceWorkgroupMemoryExplicitLayoutFeaturesKHR<'a> {
         #[inline]
-        pub fn workgroup_memory_explicit_layout(
-            mut self,
-            workgroup_memory_explicit_layout: bool,
-        ) -> Self {
+        pub fn workgroup_memory_explicit_layout(mut self, workgroup_memory_explicit_layout: bool) -> Self {
             self.workgroup_memory_explicit_layout = workgroup_memory_explicit_layout.into();
             self
         }
@@ -108,8 +99,7 @@ pub(super) mod defs {
             mut self,
             workgroup_memory_explicit_layout8_bit_access: bool,
         ) -> Self {
-            self.workgroup_memory_explicit_layout8_bit_access =
-                workgroup_memory_explicit_layout8_bit_access.into();
+            self.workgroup_memory_explicit_layout8_bit_access = workgroup_memory_explicit_layout8_bit_access.into();
             self
         }
 
@@ -118,8 +108,7 @@ pub(super) mod defs {
             mut self,
             workgroup_memory_explicit_layout16_bit_access: bool,
         ) -> Self {
-            self.workgroup_memory_explicit_layout16_bit_access =
-                workgroup_memory_explicit_layout16_bit_access.into();
+            self.workgroup_memory_explicit_layout16_bit_access = workgroup_memory_explicit_layout16_bit_access.into();
             self
         }
     }
@@ -134,9 +123,7 @@ pub(super) mod ffi {
         PhysicalDeviceWorkgroupMemoryExplicitLayoutFeaturesKHR<'static>;
     impl PhysicalDeviceWorkgroupMemoryExplicitLayoutFeaturesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceWorkgroupMemoryExplicitLayoutFeaturesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceWorkgroupMemoryExplicitLayoutFeaturesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }

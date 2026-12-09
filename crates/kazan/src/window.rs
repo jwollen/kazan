@@ -78,10 +78,7 @@ impl InstanceFn {
     pub unsafe fn load(entry: &crate::Entry, instance: vk::Instance) -> Self {
         unsafe {
             Self::load_with(|name| {
-                core::mem::transmute((entry.static_fn.get_instance_proc_addr)(
-                    instance,
-                    name.as_ptr(),
-                ))
+                core::mem::transmute((entry.static_fn.get_instance_proc_addr)(instance, name.as_ptr()))
             })
         }
     }
@@ -169,10 +166,7 @@ impl InstanceFn {
                     .win32
                     .as_ref()
                     .unwrap()
-                    .get_physical_device_win32_presentation_support(
-                        physical_device,
-                        queue_family_index,
-                    ),
+                    .get_physical_device_win32_presentation_support(physical_device, queue_family_index),
 
                 #[cfg(all(
                     not(target_env = "ohos"),
@@ -204,9 +198,7 @@ impl InstanceFn {
                         target_os = "openbsd",
                     ),
                 ))]
-                (RawDisplayHandle::Xlib(display), RawWindowHandle::Xlib(window))
-                    if self.xlib.is_some() =>
-                {
+                (RawDisplayHandle::Xlib(display), RawWindowHandle::Xlib(window)) if self.xlib.is_some() => {
                     let Some(dpy) = display.display else {
                         return true;
                     };
@@ -234,24 +226,19 @@ impl InstanceFn {
                         target_os = "openbsd",
                     ),
                 ))]
-                (RawDisplayHandle::Xcb(display), RawWindowHandle::Xcb(window))
-                    if self.xcb.is_some() =>
-                {
+                (RawDisplayHandle::Xcb(display), RawWindowHandle::Xcb(window)) if self.xcb.is_some() => {
                     let Some(connection) = display.connection else {
                         return true;
                     };
                     let Some(visual_id) = window.visual_id else {
                         return true;
                     };
-                    self.xcb
-                        .as_ref()
-                        .unwrap()
-                        .get_physical_device_xcb_presentation_support(
-                            physical_device,
-                            queue_family_index,
-                            connection.as_ptr().cast(),
-                            visual_id.get(),
-                        )
+                    self.xcb.as_ref().unwrap().get_physical_device_xcb_presentation_support(
+                        physical_device,
+                        queue_family_index,
+                        connection.as_ptr().cast(),
+                        visual_id.get(),
+                    )
                 }
 
                 // Android, OHOS, and Metal have no presentation support query.
@@ -287,17 +274,11 @@ impl InstanceFn {
             match (display_handle, window_handle) {
                 #[cfg(target_os = "windows")]
                 (RawDisplayHandle::Windows(_), RawWindowHandle::Win32(window)) => {
-                    let fns = self
-                        .win32
-                        .as_ref()
-                        .ok_or(vk::Result::ERROR_EXTENSION_NOT_PRESENT)?;
+                    let fns = self.win32.as_ref().ok_or(vk::Result::ERROR_EXTENSION_NOT_PRESENT)?;
                     let create_info = vk::Win32SurfaceCreateInfoKHR::default()
                         .hwnd(window.hwnd.get() as crate::HWND)
                         .hinstance(
-                            window
-                                .hinstance
-                                .ok_or(vk::Result::ERROR_INITIALIZATION_FAILED)?
-                                .get() as crate::HINSTANCE,
+                            window.hinstance.ok_or(vk::Result::ERROR_INITIALIZATION_FAILED)?.get() as crate::HINSTANCE
                         );
                     fns.create_win32_surface(instance, &create_info, allocator)
                 }
@@ -313,10 +294,7 @@ impl InstanceFn {
                     ),
                 ))]
                 (RawDisplayHandle::Wayland(display), RawWindowHandle::Wayland(window)) => {
-                    let fns = self
-                        .wayland
-                        .as_ref()
-                        .ok_or(vk::Result::ERROR_EXTENSION_NOT_PRESENT)?;
+                    let fns = self.wayland.as_ref().ok_or(vk::Result::ERROR_EXTENSION_NOT_PRESENT)?;
                     let create_info = vk::WaylandSurfaceCreateInfoKHR::default()
                         .display(display.display.as_ptr().cast())
                         .surface(window.surface.as_ptr().cast());
@@ -334,10 +312,7 @@ impl InstanceFn {
                     ),
                 ))]
                 (RawDisplayHandle::Xlib(display), RawWindowHandle::Xlib(window)) => {
-                    let fns = self
-                        .xlib
-                        .as_ref()
-                        .ok_or(vk::Result::ERROR_EXTENSION_NOT_PRESENT)?;
+                    let fns = self.xlib.as_ref().ok_or(vk::Result::ERROR_EXTENSION_NOT_PRESENT)?;
                     let create_info = vk::XlibSurfaceCreateInfoKHR::default()
                         .dpy(
                             display
@@ -361,10 +336,7 @@ impl InstanceFn {
                     ),
                 ))]
                 (RawDisplayHandle::Xcb(display), RawWindowHandle::Xcb(window)) => {
-                    let fns = self
-                        .xcb
-                        .as_ref()
-                        .ok_or(vk::Result::ERROR_EXTENSION_NOT_PRESENT)?;
+                    let fns = self.xcb.as_ref().ok_or(vk::Result::ERROR_EXTENSION_NOT_PRESENT)?;
                     let create_info = vk::XcbSurfaceCreateInfoKHR::default()
                         .connection(
                             display
@@ -379,32 +351,22 @@ impl InstanceFn {
 
                 #[cfg(target_os = "android")]
                 (RawDisplayHandle::Android(_), RawWindowHandle::AndroidNdk(window)) => {
-                    let fns = self
-                        .android
-                        .as_ref()
-                        .ok_or(vk::Result::ERROR_EXTENSION_NOT_PRESENT)?;
-                    let create_info = vk::AndroidSurfaceCreateInfoKHR::default()
-                        .window(window.a_native_window.as_ptr().cast());
+                    let fns = self.android.as_ref().ok_or(vk::Result::ERROR_EXTENSION_NOT_PRESENT)?;
+                    let create_info =
+                        vk::AndroidSurfaceCreateInfoKHR::default().window(window.a_native_window.as_ptr().cast());
                     fns.create_android_surface(instance, &create_info, allocator)
                 }
 
                 #[cfg(target_env = "ohos")]
                 (RawDisplayHandle::Ohos(_), RawWindowHandle::OhosNdk(window)) => {
-                    let fns = self
-                        .ohos
-                        .as_ref()
-                        .ok_or(vk::Result::ERROR_EXTENSION_NOT_PRESENT)?;
-                    let create_info = vk::SurfaceCreateInfoOHOS::default()
-                        .window(window.native_window.as_ptr().cast());
+                    let fns = self.ohos.as_ref().ok_or(vk::Result::ERROR_EXTENSION_NOT_PRESENT)?;
+                    let create_info = vk::SurfaceCreateInfoOHOS::default().window(window.native_window.as_ptr().cast());
                     fns.create_surface_ohos(instance, &create_info, allocator)
                 }
 
                 #[cfg(target_os = "macos")]
                 (RawDisplayHandle::AppKit(_), RawWindowHandle::AppKit(window)) => {
-                    let fns = self
-                        .metal
-                        .as_ref()
-                        .ok_or(vk::Result::ERROR_EXTENSION_NOT_PRESENT)?;
+                    let fns = self.metal.as_ref().ok_or(vk::Result::ERROR_EXTENSION_NOT_PRESENT)?;
                     use raw_window_metal::{Layer, appkit};
 
                     let layer = match appkit::metal_layer_from_handle(window) {
@@ -417,10 +379,7 @@ impl InstanceFn {
 
                 #[cfg(target_os = "ios")]
                 (RawDisplayHandle::UiKit(_), RawWindowHandle::UiKit(window)) => {
-                    let fns = self
-                        .metal
-                        .as_ref()
-                        .ok_or(vk::Result::ERROR_EXTENSION_NOT_PRESENT)?;
+                    let fns = self.metal.as_ref().ok_or(vk::Result::ERROR_EXTENSION_NOT_PRESENT)?;
                     use raw_window_metal::{Layer, uikit};
 
                     let layer = match uikit::metal_layer_from_handle(window) {
@@ -483,9 +442,7 @@ pub fn desired_extensions() -> InstanceExtensionSet {
 ///
 /// The returned set always includes `VK_KHR_surface` plus the platform-specific surface
 /// extension matching the given display handle.
-pub fn required_extensions(
-    display_handle: RawDisplayHandle,
-) -> crate::Result<InstanceExtensionSet> {
+pub fn required_extensions(display_handle: RawDisplayHandle) -> crate::Result<InstanceExtensionSet> {
     let mut set = InstanceExtensionSet::empty();
     let _ = set.insert(vk::khr::surface::EXTENSION_NAME);
 
@@ -536,9 +493,7 @@ pub fn required_extensions(
         RawDisplayHandle::Ohos(_) => vk::ohos::surface::EXTENSION_NAME,
 
         #[cfg(any(target_os = "macos", target_os = "ios"))]
-        RawDisplayHandle::AppKit(_) | RawDisplayHandle::UiKit(_) => {
-            vk::ext::metal_surface::EXTENSION_NAME
-        }
+        RawDisplayHandle::AppKit(_) | RawDisplayHandle::UiKit(_) => vk::ext::metal_surface::EXTENSION_NAME,
 
         _ => return Err(vk::Result::ERROR_EXTENSION_NOT_PRESENT),
     };

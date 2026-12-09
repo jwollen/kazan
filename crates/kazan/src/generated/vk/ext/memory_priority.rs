@@ -38,8 +38,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceMemoryPriorityFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_MEMORY_PRIORITY_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_MEMORY_PRIORITY_FEATURES_EXT;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceMemoryPriorityFeaturesEXT<'_> {}
@@ -117,8 +116,7 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceMemoryPriorityFeaturesEXT =
-        PhysicalDeviceMemoryPriorityFeaturesEXT<'static>;
+    pub type VkPhysicalDeviceMemoryPriorityFeaturesEXT = PhysicalDeviceMemoryPriorityFeaturesEXT<'static>;
     pub type VkMemoryPriorityAllocateInfoEXT = MemoryPriorityAllocateInfoEXT<'static>;
     impl PhysicalDeviceMemoryPriorityFeaturesEXT<'_> {
         #[inline]

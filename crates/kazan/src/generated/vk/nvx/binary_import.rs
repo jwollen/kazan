@@ -98,8 +98,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for CuModuleTexturingModeCreateInfoNVX<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::CU_MODULE_TEXTURING_MODE_CREATE_INFO_NVX;
+        const STRUCTURE_TYPE: StructureType = StructureType::CU_MODULE_TEXTURING_MODE_CREATE_INFO_NVX;
     }
 
     unsafe impl Extends<CuModuleCreateInfoNVX<'_>> for CuModuleTexturingModeCreateInfoNVX<'_> {}
@@ -326,22 +325,14 @@ pub(super) mod defs {
         p_function: *mut CuFunctionNVX,
     ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkDestroyCuModuleNVX.html>
-    pub type PFN_vkDestroyCuModuleNVX = unsafe extern "system" fn(
-        device: Device,
-        module: CuModuleNVX,
-        p_allocator: *const AllocationCallbacks<'_>,
-    );
+    pub type PFN_vkDestroyCuModuleNVX =
+        unsafe extern "system" fn(device: Device, module: CuModuleNVX, p_allocator: *const AllocationCallbacks<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkDestroyCuFunctionNVX.html>
-    pub type PFN_vkDestroyCuFunctionNVX = unsafe extern "system" fn(
-        device: Device,
-        function: CuFunctionNVX,
-        p_allocator: *const AllocationCallbacks<'_>,
-    );
+    pub type PFN_vkDestroyCuFunctionNVX =
+        unsafe extern "system" fn(device: Device, function: CuFunctionNVX, p_allocator: *const AllocationCallbacks<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdCuLaunchKernelNVX.html>
-    pub type PFN_vkCmdCuLaunchKernelNVX = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_launch_info: *const CuLaunchInfoNVX<'_>,
-    );
+    pub type PFN_vkCmdCuLaunchKernelNVX =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_launch_info: *const CuLaunchInfoNVX<'_>);
 }
 
 #[cfg(feature = "ffi")]
@@ -395,21 +386,11 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                create_cu_module: transmute(
-                    load(c"vkCreateCuModuleNVX").ok_or(MissingEntryPointError)?,
-                ),
-                create_cu_function: transmute(
-                    load(c"vkCreateCuFunctionNVX").ok_or(MissingEntryPointError)?,
-                ),
-                destroy_cu_module: transmute(
-                    load(c"vkDestroyCuModuleNVX").ok_or(MissingEntryPointError)?,
-                ),
-                destroy_cu_function: transmute(
-                    load(c"vkDestroyCuFunctionNVX").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_cu_launch_kernel: transmute(
-                    load(c"vkCmdCuLaunchKernelNVX").ok_or(MissingEntryPointError)?,
-                ),
+                create_cu_module: transmute(load(c"vkCreateCuModuleNVX").ok_or(MissingEntryPointError)?),
+                create_cu_function: transmute(load(c"vkCreateCuFunctionNVX").ok_or(MissingEntryPointError)?),
+                destroy_cu_module: transmute(load(c"vkDestroyCuModuleNVX").ok_or(MissingEntryPointError)?),
+                destroy_cu_function: transmute(load(c"vkDestroyCuFunctionNVX").ok_or(MissingEntryPointError)?),
+                cmd_cu_launch_kernel: transmute(load(c"vkCmdCuLaunchKernelNVX").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -426,12 +407,7 @@ impl DeviceFn {
     ) -> crate::Result<CuModuleNVX> {
         unsafe {
             let mut module = core::mem::MaybeUninit::uninit();
-            let result = (self.create_cu_module)(
-                device,
-                create_info,
-                allocator.to_raw_ptr(),
-                module.as_mut_ptr(),
-            );
+            let result = (self.create_cu_module)(device, create_info, allocator.to_raw_ptr(), module.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(module.assume_init()),
@@ -450,12 +426,7 @@ impl DeviceFn {
     ) -> crate::Result<CuFunctionNVX> {
         unsafe {
             let mut function = core::mem::MaybeUninit::uninit();
-            let result = (self.create_cu_function)(
-                device,
-                create_info,
-                allocator.to_raw_ptr(),
-                function.as_mut_ptr(),
-            );
+            let result = (self.create_cu_function)(device, create_info, allocator.to_raw_ptr(), function.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(function.assume_init()),
@@ -488,11 +459,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdCuLaunchKernelNVX.html>
     #[inline]
-    pub unsafe fn cmd_cu_launch_kernel(
-        &self,
-        command_buffer: CommandBuffer,
-        launch_info: &CuLaunchInfoNVX<'_>,
-    ) {
+    pub unsafe fn cmd_cu_launch_kernel(&self, command_buffer: CommandBuffer, launch_info: &CuLaunchInfoNVX<'_>) {
         unsafe { (self.cmd_cu_launch_kernel)(command_buffer, launch_info) }
     }
 }

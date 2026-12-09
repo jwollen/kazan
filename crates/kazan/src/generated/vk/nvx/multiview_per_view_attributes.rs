@@ -45,10 +45,7 @@ pub(super) mod defs {
             StructureType::PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_ATTRIBUTES_PROPERTIES_NVX;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceMultiviewPerViewAttributesPropertiesNVX<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceMultiviewPerViewAttributesPropertiesNVX<'_> {}
 
     impl Default for PhysicalDeviceMultiviewPerViewAttributesPropertiesNVX<'_> {
         fn default() -> Self {
@@ -63,10 +60,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceMultiviewPerViewAttributesPropertiesNVX<'a> {
         #[inline]
-        pub fn per_view_position_all_components(
-            mut self,
-            per_view_position_all_components: bool,
-        ) -> Self {
+        pub fn per_view_position_all_components(mut self, per_view_position_all_components: bool) -> Self {
             self.per_view_position_all_components = per_view_position_all_components.into();
             self
         }
@@ -127,10 +121,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn per_view_attributes_position_x_only(
-            mut self,
-            per_view_attributes_position_x_only: bool,
-        ) -> Self {
+        pub fn per_view_attributes_position_x_only(mut self, per_view_attributes_position_x_only: bool) -> Self {
             self.per_view_attributes_position_x_only = per_view_attributes_position_x_only.into();
             self
         }
@@ -147,9 +138,7 @@ pub(super) mod ffi {
     pub type VkMultiviewPerViewAttributesInfoNVX = MultiviewPerViewAttributesInfoNVX<'static>;
     impl PhysicalDeviceMultiviewPerViewAttributesPropertiesNVX<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceMultiviewPerViewAttributesPropertiesNVX {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceMultiviewPerViewAttributesPropertiesNVX {
             unsafe { core::mem::transmute(self) }
         }
     }

@@ -35,10 +35,7 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("color_attachment_count", &self.color_attachment_count)
-                .field(
-                    "p_color_attachment_samples",
-                    &self.p_color_attachment_samples,
-                )
+                .field("p_color_attachment_samples", &self.p_color_attachment_samples)
                 .field(
                     "depth_stencil_attachment_samples",
                     &self.depth_stencil_attachment_samples,
@@ -69,10 +66,7 @@ pub(super) mod defs {
 
     impl<'a> AttachmentSampleCountInfoAMD<'a> {
         #[inline]
-        pub fn color_attachment_samples(
-            mut self,
-            color_attachment_samples: &'a [SampleCountFlagBits],
-        ) -> Self {
+        pub fn color_attachment_samples(mut self, color_attachment_samples: &'a [SampleCountFlagBits]) -> Self {
             self.color_attachment_count = color_attachment_samples.len().try_into().unwrap();
             self.p_color_attachment_samples = color_attachment_samples.as_ptr() as _;
             self

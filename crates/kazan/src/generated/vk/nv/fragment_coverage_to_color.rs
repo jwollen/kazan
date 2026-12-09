@@ -36,23 +36,16 @@ pub(super) mod defs {
                 .field("p_next", &self.p_next)
                 .field("flags", &self.flags)
                 .field("coverage_to_color_enable", &self.coverage_to_color_enable)
-                .field(
-                    "coverage_to_color_location",
-                    &self.coverage_to_color_location,
-                )
+                .field("coverage_to_color_location", &self.coverage_to_color_location)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PipelineCoverageToColorStateCreateInfoNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PIPELINE_COVERAGE_TO_COLOR_STATE_CREATE_INFO_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PIPELINE_COVERAGE_TO_COLOR_STATE_CREATE_INFO_NV;
     }
 
-    unsafe impl Extends<PipelineMultisampleStateCreateInfo<'_>>
-        for PipelineCoverageToColorStateCreateInfoNV<'_>
-    {
-    }
+    unsafe impl Extends<PipelineMultisampleStateCreateInfo<'_>> for PipelineCoverageToColorStateCreateInfoNV<'_> {}
 
     impl Default for PipelineCoverageToColorStateCreateInfoNV<'_> {
         fn default() -> Self {
@@ -105,10 +98,8 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPipelineCoverageToColorStateCreateInfoNV =
-        PipelineCoverageToColorStateCreateInfoNV<'static>;
-    pub type VkPipelineCoverageToColorStateCreateFlagsNV =
-        PipelineCoverageToColorStateCreateFlagsNV;
+    pub type VkPipelineCoverageToColorStateCreateInfoNV = PipelineCoverageToColorStateCreateInfoNV<'static>;
+    pub type VkPipelineCoverageToColorStateCreateFlagsNV = PipelineCoverageToColorStateCreateFlagsNV;
     impl PipelineCoverageToColorStateCreateInfoNV<'_> {
         #[inline]
         pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPipelineCoverageToColorStateCreateInfoNV {

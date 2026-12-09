@@ -36,27 +36,17 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceFragmentDensityMapOffsetFeaturesEXT")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "fragment_density_map_offset",
-                    &self.fragment_density_map_offset,
-                )
+                .field("fragment_density_map_offset", &self.fragment_density_map_offset)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceFragmentDensityMapOffsetFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_OFFSET_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_OFFSET_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceFragmentDensityMapOffsetFeaturesEXT<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceFragmentDensityMapOffsetFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceFragmentDensityMapOffsetFeaturesEXT<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceFragmentDensityMapOffsetFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceFragmentDensityMapOffsetFeaturesEXT<'_> {
         fn default() -> Self {
@@ -103,14 +93,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceFragmentDensityMapOffsetPropertiesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_OFFSET_PROPERTIES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_OFFSET_PROPERTIES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceFragmentDensityMapOffsetPropertiesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceFragmentDensityMapOffsetPropertiesEXT<'_> {}
 
     impl Default for PhysicalDeviceFragmentDensityMapOffsetPropertiesEXT<'_> {
         fn default() -> Self {
@@ -125,10 +111,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceFragmentDensityMapOffsetPropertiesEXT<'a> {
         #[inline]
-        pub fn fragment_density_offset_granularity(
-            mut self,
-            fragment_density_offset_granularity: Extent2D,
-        ) -> Self {
+        pub fn fragment_density_offset_granularity(mut self, fragment_density_offset_granularity: Extent2D) -> Self {
             self.fragment_density_offset_granularity = fragment_density_offset_granularity;
             self
         }
@@ -152,21 +135,14 @@ pub(super) mod defs {
             f.debug_struct("RenderPassFragmentDensityMapOffsetEndInfoEXT")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "fragment_density_offset_count",
-                    &self.fragment_density_offset_count,
-                )
-                .field(
-                    "p_fragment_density_offsets",
-                    &self.p_fragment_density_offsets,
-                )
+                .field("fragment_density_offset_count", &self.fragment_density_offset_count)
+                .field("p_fragment_density_offsets", &self.p_fragment_density_offsets)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for RenderPassFragmentDensityMapOffsetEndInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::RENDER_PASS_FRAGMENT_DENSITY_MAP_OFFSET_END_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::RENDER_PASS_FRAGMENT_DENSITY_MAP_OFFSET_END_INFO_EXT;
     }
 
     unsafe impl Extends<SubpassEndInfo<'_>> for RenderPassFragmentDensityMapOffsetEndInfoEXT<'_> {}
@@ -186,10 +162,7 @@ pub(super) mod defs {
 
     impl<'a> RenderPassFragmentDensityMapOffsetEndInfoEXT<'a> {
         #[inline]
-        pub fn fragment_density_offsets(
-            mut self,
-            fragment_density_offsets: &'a [Offset2D],
-        ) -> Self {
+        pub fn fragment_density_offsets(mut self, fragment_density_offsets: &'a [Offset2D]) -> Self {
             self.fragment_density_offset_count = fragment_density_offsets.len().try_into().unwrap();
             self.p_fragment_density_offsets = fragment_density_offsets.as_ptr() as _;
             self
@@ -206,30 +179,23 @@ pub(super) mod ffi {
         PhysicalDeviceFragmentDensityMapOffsetFeaturesEXT<'static>;
     pub type VkPhysicalDeviceFragmentDensityMapOffsetPropertiesEXT =
         PhysicalDeviceFragmentDensityMapOffsetPropertiesEXT<'static>;
-    pub type VkRenderPassFragmentDensityMapOffsetEndInfoEXT =
-        RenderPassFragmentDensityMapOffsetEndInfoEXT<'static>;
+    pub type VkRenderPassFragmentDensityMapOffsetEndInfoEXT = RenderPassFragmentDensityMapOffsetEndInfoEXT<'static>;
     pub type VkRenderingEndInfoEXT = RenderingEndInfoEXT<'static>;
     impl PhysicalDeviceFragmentDensityMapOffsetFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceFragmentDensityMapOffsetFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceFragmentDensityMapOffsetFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceFragmentDensityMapOffsetPropertiesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceFragmentDensityMapOffsetPropertiesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceFragmentDensityMapOffsetPropertiesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl RenderPassFragmentDensityMapOffsetEndInfoEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkRenderPassFragmentDensityMapOffsetEndInfoEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkRenderPassFragmentDensityMapOffsetEndInfoEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -245,9 +211,7 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                cmd_end_rendering2: transmute(
-                    load(c"vkCmdEndRendering2EXT").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_end_rendering2: transmute(load(c"vkCmdEndRendering2EXT").ok_or(MissingEntryPointError)?),
             })
         }
     }

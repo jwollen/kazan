@@ -48,10 +48,8 @@ pub(super) mod ffi {
 
     pub type VkBufferUsageFlags2CreateInfoKHR = BufferUsageFlags2CreateInfoKHR<'static>;
     pub type VkPipelineCreateFlags2CreateInfoKHR = PipelineCreateFlags2CreateInfoKHR<'static>;
-    pub type VkPhysicalDeviceMaintenance5FeaturesKHR =
-        PhysicalDeviceMaintenance5FeaturesKHR<'static>;
-    pub type VkPhysicalDeviceMaintenance5PropertiesKHR =
-        PhysicalDeviceMaintenance5PropertiesKHR<'static>;
+    pub type VkPhysicalDeviceMaintenance5FeaturesKHR = PhysicalDeviceMaintenance5FeaturesKHR<'static>;
+    pub type VkPhysicalDeviceMaintenance5PropertiesKHR = PhysicalDeviceMaintenance5PropertiesKHR<'static>;
     pub type VkRenderingAreaInfoKHR = RenderingAreaInfoKHR<'static>;
     pub type VkImageSubresource2KHR = ImageSubresource2KHR<'static>;
     pub type VkSubresourceLayout2KHR = SubresourceLayout2KHR<'static>;
@@ -73,9 +71,7 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                cmd_bind_index_buffer2: transmute(
-                    load(c"vkCmdBindIndexBuffer2KHR").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_bind_index_buffer2: transmute(load(c"vkCmdBindIndexBuffer2KHR").ok_or(MissingEntryPointError)?),
                 get_rendering_area_granularity: transmute(
                     load(c"vkGetRenderingAreaGranularityKHR").ok_or(MissingEntryPointError)?,
                 ),
@@ -113,11 +109,7 @@ impl DeviceFn {
     ) -> Extent2D {
         unsafe {
             let mut granularity = core::mem::MaybeUninit::uninit();
-            (self.get_rendering_area_granularity)(
-                device,
-                rendering_area_info,
-                granularity.as_mut_ptr(),
-            );
+            (self.get_rendering_area_granularity)(device, rendering_area_info, granularity.as_mut_ptr());
             granularity.assume_init()
         }
     }

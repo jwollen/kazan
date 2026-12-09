@@ -48,8 +48,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceCooperativeMatrixFeaturesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_FEATURES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_FEATURES_NV;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceCooperativeMatrixFeaturesNV<'_> {}
@@ -79,8 +78,7 @@ pub(super) mod defs {
             mut self,
             cooperative_matrix_robust_buffer_access: bool,
         ) -> Self {
-            self.cooperative_matrix_robust_buffer_access =
-                cooperative_matrix_robust_buffer_access.into();
+            self.cooperative_matrix_robust_buffer_access = cooperative_matrix_robust_buffer_access.into();
             self
         }
     }
@@ -111,14 +109,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceCooperativeMatrixPropertiesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_PROPERTIES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_PROPERTIES_NV;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceCooperativeMatrixPropertiesNV<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceCooperativeMatrixPropertiesNV<'_> {}
 
     impl Default for PhysicalDeviceCooperativeMatrixPropertiesNV<'_> {
         fn default() -> Self {
@@ -251,12 +245,11 @@ pub(super) mod defs {
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceCooperativeMatrixPropertiesNV.html>
-    pub type PFN_vkGetPhysicalDeviceCooperativeMatrixPropertiesNV =
-        unsafe extern "system" fn(
-            physical_device: PhysicalDevice,
-            p_property_count: *mut u32,
-            p_properties: *mut CooperativeMatrixPropertiesNV<'_>,
-        ) -> vk::Result;
+    pub type PFN_vkGetPhysicalDeviceCooperativeMatrixPropertiesNV = unsafe extern "system" fn(
+        physical_device: PhysicalDevice,
+        p_property_count: *mut u32,
+        p_properties: *mut CooperativeMatrixPropertiesNV<'_>,
+    ) -> vk::Result;
 }
 
 #[cfg(feature = "ffi")]
@@ -264,10 +257,8 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceCooperativeMatrixFeaturesNV =
-        PhysicalDeviceCooperativeMatrixFeaturesNV<'static>;
-    pub type VkPhysicalDeviceCooperativeMatrixPropertiesNV =
-        PhysicalDeviceCooperativeMatrixPropertiesNV<'static>;
+    pub type VkPhysicalDeviceCooperativeMatrixFeaturesNV = PhysicalDeviceCooperativeMatrixFeaturesNV<'static>;
+    pub type VkPhysicalDeviceCooperativeMatrixPropertiesNV = PhysicalDeviceCooperativeMatrixPropertiesNV<'static>;
     pub type VkCooperativeMatrixPropertiesNV = CooperativeMatrixPropertiesNV<'static>;
     pub type VkScopeNV = ScopeNV;
     pub type VkComponentTypeNV = ComponentTypeNV;
@@ -279,9 +270,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceCooperativeMatrixPropertiesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceCooperativeMatrixPropertiesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceCooperativeMatrixPropertiesNV {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -294,8 +283,7 @@ pub(super) mod ffi {
 }
 
 pub struct InstanceFn {
-    get_physical_device_cooperative_matrix_properties:
-        PFN_vkGetPhysicalDeviceCooperativeMatrixPropertiesNV,
+    get_physical_device_cooperative_matrix_properties: PFN_vkGetPhysicalDeviceCooperativeMatrixPropertiesNV,
 }
 
 impl LoadInstanceFn for InstanceFn {
@@ -305,8 +293,7 @@ impl LoadInstanceFn for InstanceFn {
         unsafe {
             Ok(Self {
                 get_physical_device_cooperative_matrix_properties: transmute(
-                    load(c"vkGetPhysicalDeviceCooperativeMatrixPropertiesNV")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceCooperativeMatrixPropertiesNV").ok_or(MissingEntryPointError)?,
                 ),
             })
         }

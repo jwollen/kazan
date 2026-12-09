@@ -22,17 +22,13 @@ fn resolve_command<'a>(
     req_cmd: &'a xml::RequireCommand,
     conditionally_required: bool,
 ) -> CommandInfo<'a> {
-    let alias = analysis
-        .registry()
-        .command_aliases
-        .iter()
-        .find_map(|alias| {
-            if alias.name == req_cmd.name {
-                Some(alias.alias)
-            } else {
-                None
-            }
-        });
+    let alias = analysis.registry().command_aliases.iter().find_map(|alias| {
+        if alias.name == req_cmd.name {
+            Some(alias.alias)
+        } else {
+            None
+        }
+    });
     let name = alias.unwrap_or(req_cmd.name);
     let command = analysis
         .registry()
@@ -86,11 +82,7 @@ fn collect_command_groups<'a>(
                 .filter(|cmd| classify_command(analysis, cmd) == Some(cmd_type))
                 .collect();
 
-            if commands.is_empty() {
-                None
-            } else {
-                Some(commands)
-            }
+            if commands.is_empty() { None } else { Some(commands) }
         })
         .collect()
 }
@@ -173,10 +165,7 @@ fn is_pointer_to_pointer(ty: &CType) -> bool {
 }
 
 /// Detect enumeration (two-call) pattern.
-fn compute_enumeration_info(
-    analysis: &Analysis,
-    len_kinds: &[Option<LengthKind<'_>>],
-) -> Option<EnumerationInfo> {
+fn compute_enumeration_info(analysis: &Analysis, len_kinds: &[Option<LengthKind<'_>>]) -> Option<EnumerationInfo> {
     let len_param_index = len_kinds.iter().find_map(|len_kind| {
         let LengthKind::Param {
             index: len_param_index,
@@ -187,9 +176,7 @@ fn compute_enumeration_info(
         };
         let category = ctype::CTypeCategory::from_ctype(&c_decl.ty, analysis);
         match category {
-            ctype::CTypeCategory::TypedPointer { is_const, .. } if !is_const => {
-                Some(*len_param_index)
-            }
+            ctype::CTypeCategory::TypedPointer { is_const, .. } if !is_const => Some(*len_param_index),
             _ => None,
         }
     })?;
@@ -220,11 +207,7 @@ fn classify_param(
     has_regular_return: bool,
 ) -> ParamClassification {
     let is_inout = overrides::command_param_is_inout(command_name, param.c_decl.name);
-    let optional_0: bool = param
-        .optional
-        .first()
-        .and_then(|s| s.parse().ok())
-        .unwrap_or_default();
+    let optional_0: bool = param.optional.first().and_then(|s| s.parse().ok()).unwrap_or_default();
 
     let is_implicit_length = len_kinds
         .iter()
@@ -250,9 +233,7 @@ fn classify_param(
         let category = ctype::CTypeCategory::from_ctype(&param.c_decl.ty, analysis);
         let non_const_ptr = match category {
             ctype::CTypeCategory::OpaquePointer { is_const, .. } => !is_const,
-            ctype::CTypeCategory::TypedPointer { is_const, pointee } => {
-                !is_const && analysis.is_opaque_type(pointee)
-            }
+            ctype::CTypeCategory::TypedPointer { is_const, pointee } => !is_const && analysis.is_opaque_type(pointee),
             _ => false,
         };
         let ptr_to_ptr = is_pointer_to_pointer(&param.c_decl.ty)
@@ -342,8 +323,7 @@ fn analyze_command<'a>(analysis: &'a Analysis, info: &CommandInfo<'a>) -> Analyz
 
     let enumeration_info = compute_enumeration_info(analysis, &len_kinds);
 
-    let is_fallible =
-        matches!(&command.return_type, Some(CType::Base(base)) if base.name == "VkResult");
+    let is_fallible = matches!(&command.return_type, Some(CType::Base(base)) if base.name == "VkResult");
 
     let has_regular_return = command.return_type.is_some() && !is_fallible;
 
@@ -377,16 +357,8 @@ fn analyze_command<'a>(analysis: &'a Analysis, info: &CommandInfo<'a>) -> Analyz
         .map(|(param_index, param)| {
             let name = normalize_param_name(param.c_decl.name);
             let optional: (bool, bool) = (
-                param
-                    .optional
-                    .first()
-                    .and_then(|s| s.parse().ok())
-                    .unwrap_or_default(),
-                param
-                    .optional
-                    .get(1)
-                    .and_then(|s| s.parse().ok())
-                    .unwrap_or_default(),
+                param.optional.first().and_then(|s| s.parse().ok()).unwrap_or_default(),
+                param.optional.get(1).and_then(|s| s.parse().ok()).unwrap_or_default(),
             );
 
             let nullable = if param.len.is_some() && matches!(&param.c_decl.ty, CType::Ptr { .. }) {
@@ -430,10 +402,7 @@ fn analyze_command<'a>(analysis: &'a Analysis, info: &CommandInfo<'a>) -> Analyz
     // Build length groups: group array params by their shared count param.
     let mut length_groups: Vec<LengthGroupInfo> = Vec::new();
     for param_index in 0..command.params.len() {
-        if let Some(LengthKind::Param {
-            index: count_index, ..
-        }) = &len_kinds[param_index]
-        {
+        if let Some(LengthKind::Param { index: count_index, .. }) = &len_kinds[param_index] {
             // Only consider input array params (not output/enumeration).
             if first_pass[param_index].classification.is_output_param
                 || first_pass[param_index].classification.is_return_param
@@ -441,13 +410,8 @@ fn analyze_command<'a>(analysis: &'a Analysis, info: &CommandInfo<'a>) -> Analyz
             {
                 continue;
             }
-            if let Some(group) = length_groups
-                .iter_mut()
-                .find(|g| g.count_param_index == *count_index)
-            {
-                group
-                    .arrays
-                    .push((param_index, first_pass[param_index].nullable));
+            if let Some(group) = length_groups.iter_mut().find(|g| g.count_param_index == *count_index) {
+                group.arrays.push((param_index, first_pass[param_index].nullable));
             } else {
                 let count_optional: bool = command.params[*count_index]
                     .optional
@@ -464,8 +428,7 @@ fn analyze_command<'a>(analysis: &'a Analysis, info: &CommandInfo<'a>) -> Analyz
     }
 
     // Classify each array param kind based on its length group.
-    let mut array_param_kinds: Vec<ArrayParamKind> =
-        vec![ArrayParamKind::Standard; command.params.len()];
+    let mut array_param_kinds: Vec<ArrayParamKind> = vec![ArrayParamKind::Standard; command.params.len()];
     for group in &length_groups {
         let has_required = group.arrays.iter().any(|(_, nullable)| !nullable);
         let has_nullable = group.arrays.iter().any(|(_, nullable)| *nullable);
@@ -491,9 +454,9 @@ fn analyze_command<'a>(analysis: &'a Analysis, info: &CommandInfo<'a>) -> Analyz
     for (param_index, param) in command.params.iter().enumerate() {
         let fp = &first_pass[param_index];
 
-        let is_implicit_length = len_kinds.iter().any(
-            |len| matches!(len, Some(LengthKind::Param { index, .. }) if *index == param_index),
-        );
+        let is_implicit_length = len_kinds
+            .iter()
+            .any(|len| matches!(len, Some(LengthKind::Param { index, .. }) if *index == param_index));
 
         if !is_implicit_length {
             if fp.classification.is_return_param {
@@ -508,12 +471,8 @@ fn analyze_command<'a>(analysis: &'a Analysis, info: &CommandInfo<'a>) -> Analyz
                         optional: fp.optional,
                         nullable: fp.nullable,
                         lifetime: lifetime_param,
-                        is_output: fp.classification.is_output_param
-                            || fp.classification.is_output_opaque_param,
-                        is_array: overrides::command_param_is_array(
-                            command.name,
-                            param.c_decl.name,
-                        ),
+                        is_output: fp.classification.is_output_param || fp.classification.is_output_opaque_param,
+                        is_array: overrides::command_param_is_array(command.name, param.c_decl.name),
                         array_kind: array_param_kinds[param_index],
                     },
                 );
@@ -541,13 +500,7 @@ fn analyze_command<'a>(analysis: &'a Analysis, info: &CommandInfo<'a>) -> Analyz
     }
 
     let name = normalize_command_name(info.required_name, analysis.registry());
-    let wrapper_return = build_wrapper_return(
-        analysis,
-        command,
-        return_params,
-        &params,
-        has_regular_return,
-    );
+    let wrapper_return = build_wrapper_return(analysis, command, return_params, &params, has_regular_return);
 
     AnalyzedCommand {
         command,
@@ -565,12 +518,7 @@ fn analyze_command<'a>(analysis: &'a Analysis, info: &CommandInfo<'a>) -> Analyz
 // ── ArgEmitKind determination (mirrors emit::command::arg_emit_kind) ─────────
 
 /// Determine how to emit this parameter as an argument in the generated FFI call site.
-fn arg_emit_kind(
-    param_index: usize,
-    param: &ParamInfo,
-    wrapper: &AnalyzedCommand,
-    analysis: &Analysis,
-) -> FfiArg {
+fn arg_emit_kind(param_index: usize, param: &ParamInfo, wrapper: &AnalyzedCommand, analysis: &Analysis) -> FfiArg {
     let ty = &param.param.c_decl.ty;
     let category = ctype::CTypeCategory::from_ctype(ty, analysis);
     let param_name = &param.name;
@@ -764,9 +712,7 @@ fn build_length_assertions(wrapper: &AnalyzedCommand) -> Vec<LengthAssertion> {
 /// Build a `CommandReturn` model from the analyzed wrapper return info.
 fn build_command_return(wrapper: &AnalyzedCommand, info: &CommandInfo) -> CommandReturn {
     let ok_codes_override = overrides::ok_codes(info.required_name);
-    let has_multiple_ok_codes = ok_codes_override
-        .as_ref()
-        .is_some_and(|o| o.codes.len() > 1);
+    let has_multiple_ok_codes = ok_codes_override.as_ref().is_some_and(|o| o.codes.len() > 1);
 
     let inner_return = match &wrapper.wrapper_return {
         WrapperReturnKind::None => CommandReturn::Void,
@@ -804,11 +750,7 @@ fn build_command_return(wrapper: &AnalyzedCommand, info: &CommandInfo) -> Comman
 }
 
 /// Build `ResultHandling` for a direct (non-enumeration) call.
-fn build_result_handling(
-    wrapper: &AnalyzedCommand,
-    info: &CommandInfo,
-    in_enumeration: bool,
-) -> ResultHandling {
+fn build_result_handling(wrapper: &AnalyzedCommand, info: &CommandInfo, in_enumeration: bool) -> ResultHandling {
     let ok_codes_override = overrides::ok_codes(info.required_name);
 
     if let WrapperReturnKind::OutputParams(_) = &wrapper.wrapper_return {
@@ -817,15 +759,9 @@ fn build_result_handling(
             let codes = if in_enumeration {
                 &wrapper.command.success_codes
             } else {
-                ok_codes_override
-                    .as_ref()
-                    .map(|o| o.codes)
-                    .unwrap_or(default_codes)
+                ok_codes_override.as_ref().map(|o| o.codes).unwrap_or(default_codes)
             };
-            let expose_success_code = !in_enumeration
-                && ok_codes_override
-                    .as_ref()
-                    .is_some_and(|o| o.codes.len() > 1);
+            let expose_success_code = !in_enumeration && ok_codes_override.as_ref().is_some_and(|o| o.codes.len() > 1);
 
             // Build output_expr from output params
             let output_expr = match &wrapper.wrapper_return {
@@ -870,16 +806,12 @@ fn build_result_handling(
         return ResultHandling::OutputParams;
     }
 
-    if matches!(&wrapper.wrapper_return, WrapperReturnKind::CommandReturnValue { ty } if ty.is_bool())
-    {
+    if matches!(&wrapper.wrapper_return, WrapperReturnKind::CommandReturnValue { ty } if ty.is_bool()) {
         if wrapper.is_fallible {
             // Shouldn't happen: bool return + fallible doesn't make sense
             // but handle it as a match result
             let default_codes: &[&str] = &["VK_SUCCESS"];
-            let codes = ok_codes_override
-                .as_ref()
-                .map(|o| o.codes)
-                .unwrap_or(default_codes);
+            let codes = ok_codes_override.as_ref().map(|o| o.codes).unwrap_or(default_codes);
             return ResultHandling::MatchResult {
                 ok_codes: codes.to_vec(),
                 output_expr: None,
@@ -894,15 +826,9 @@ fn build_result_handling(
         let codes = if in_enumeration {
             &wrapper.command.success_codes
         } else {
-            ok_codes_override
-                .as_ref()
-                .map(|o| o.codes)
-                .unwrap_or(default_codes)
+            ok_codes_override.as_ref().map(|o| o.codes).unwrap_or(default_codes)
         };
-        let expose_success_code = !in_enumeration
-            && ok_codes_override
-                .as_ref()
-                .is_some_and(|o| o.codes.len() > 1);
+        let expose_success_code = !in_enumeration && ok_codes_override.as_ref().is_some_and(|o| o.codes.len() > 1);
 
         return ResultHandling::MatchResult {
             ok_codes: codes.to_vec(),
@@ -915,12 +841,7 @@ fn build_result_handling(
 }
 
 /// Build an `FfiCall` for the analyzed command.
-fn build_ffi_call(
-    wrapper: &AnalyzedCommand,
-    info: &CommandInfo,
-    analysis: &Analysis,
-    in_enumeration: bool,
-) -> FfiCall {
+fn build_ffi_call(wrapper: &AnalyzedCommand, info: &CommandInfo, analysis: &Analysis, in_enumeration: bool) -> FfiCall {
     let args: Vec<FfiArg> = wrapper
         .params
         .iter()
@@ -943,16 +864,10 @@ fn build_ffi_call(
 }
 
 /// Build the `CommandBody` for a single command.
-fn build_command_body(
-    wrapper: &AnalyzedCommand,
-    info: &CommandInfo,
-    analysis: &Analysis,
-) -> CommandBody {
+fn build_command_body(wrapper: &AnalyzedCommand, info: &CommandInfo, analysis: &Analysis) -> CommandBody {
     if let Some(enumeration_info) = &wrapper.enumeration_info {
         // Two-call enumeration pattern.
-        let len_param = wrapper.params[enumeration_info.len_param_index]
-            .name
-            .clone();
+        let len_param = wrapper.params[enumeration_info.len_param_index].name.clone();
 
         let array_params: Vec<String> = enumeration_info
             .array_param_indices
@@ -966,10 +881,7 @@ fn build_command_body(
         let mut extra_optional_flags: Vec<bool> = Vec::new();
         for wp in &wrapper.wrapper_params {
             let param = &wrapper.params[wp.param_index];
-            if param.is_output_param
-                && wp.param_index != enumeration_info.len_param_index
-                && !param.is_return_param
-            {
+            if param.is_output_param && wp.param_index != enumeration_info.len_param_index && !param.is_return_param {
                 extra_output_params.push(ExtraEnumParam {
                     name: wp.name.clone(),
                     ty: wp.ty.clone(),
@@ -1003,11 +915,7 @@ fn build_command_body(
 }
 
 /// Build a `CommandWrapper` from analyzed command data.
-fn build_wrapper(
-    wrapper: &AnalyzedCommand,
-    info: &CommandInfo,
-    analysis: &Analysis,
-) -> CommandWrapper {
+fn build_wrapper(wrapper: &AnalyzedCommand, info: &CommandInfo, analysis: &Analysis) -> CommandWrapper {
     let params: Vec<WrapperParam> = wrapper
         .wrapper_params
         .iter()
@@ -1036,12 +944,8 @@ fn build_dispatch_entry(analysis: &Analysis, info: &CommandInfo) -> DispatchEntr
     // Check for override first.
     // write_command_override currently always returns false, but keep the check.
     let mut buf = Vec::new();
-    let is_override = overrides::write_command_override(
-        &mut buf,
-        info.required_name,
-        info.conditionally_required,
-    )
-    .unwrap_or(false);
+    let is_override =
+        overrides::write_command_override(&mut buf, info.required_name, info.conditionally_required).unwrap_or(false);
 
     if is_override {
         let override_body = String::from_utf8(buf).unwrap_or_default();
@@ -1084,10 +988,7 @@ fn build_dispatch_entry(analysis: &Analysis, info: &CommandInfo) -> DispatchEntr
 ///
 /// Returns one `DispatchStruct` for each of Entry, Instance, Device (in that order),
 /// skipping any that have no commands.
-pub fn build_dispatch_structs(
-    analysis: &Analysis,
-    requires: &[&xml::Require],
-) -> Vec<DispatchStruct> {
+pub fn build_dispatch_structs(analysis: &Analysis, requires: &[&xml::Require]) -> Vec<DispatchStruct> {
     let dispatch_types = [
         (CommandType::Entry, "EntryFn", DispatchType::Entry),
         (CommandType::Instance, "InstanceFn", DispatchType::Instance),

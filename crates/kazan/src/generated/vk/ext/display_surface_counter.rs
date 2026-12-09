@@ -52,10 +52,7 @@ pub(super) mod defs {
                 .field("current_transform", &self.current_transform)
                 .field("supported_composite_alpha", &self.supported_composite_alpha)
                 .field("supported_usage_flags", &self.supported_usage_flags)
-                .field(
-                    "supported_surface_counters",
-                    &self.supported_surface_counters,
-                )
+                .field("supported_surface_counters", &self.supported_surface_counters)
                 .finish()
         }
     }
@@ -123,10 +120,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn supported_transforms(
-            mut self,
-            supported_transforms: SurfaceTransformFlagsKHR,
-        ) -> Self {
+        pub fn supported_transforms(mut self, supported_transforms: SurfaceTransformFlagsKHR) -> Self {
             self.supported_transforms = supported_transforms;
             self
         }
@@ -138,10 +132,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn supported_composite_alpha(
-            mut self,
-            supported_composite_alpha: CompositeAlphaFlagsKHR,
-        ) -> Self {
+        pub fn supported_composite_alpha(mut self, supported_composite_alpha: CompositeAlphaFlagsKHR) -> Self {
             self.supported_composite_alpha = supported_composite_alpha;
             self
         }
@@ -153,10 +144,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn supported_surface_counters(
-            mut self,
-            supported_surface_counters: SurfaceCounterFlagsEXT,
-        ) -> Self {
+        pub fn supported_surface_counters(mut self, supported_surface_counters: SurfaceCounterFlagsEXT) -> Self {
             self.supported_surface_counters = supported_surface_counters;
             self
         }
@@ -170,8 +158,7 @@ pub(super) mod defs {
 
     impl fmt::Debug for SurfaceCounterFlagsEXT {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-            const KNOWN: &[(Flags, &str)] =
-                &[(SurfaceCounterFlagBitsEXT::VBLANK_EXT.0, "VBLANK_EXT")];
+            const KNOWN: &[(Flags, &str)] = &[(SurfaceCounterFlagBitsEXT::VBLANK_EXT.0, "VBLANK_EXT")];
             debug_flags(f, KNOWN, self.0)
         }
     }
@@ -200,12 +187,11 @@ pub(super) mod defs {
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceSurfaceCapabilities2EXT.html>
-    pub type PFN_vkGetPhysicalDeviceSurfaceCapabilities2EXT =
-        unsafe extern "system" fn(
-            physical_device: PhysicalDevice,
-            surface: SurfaceKHR,
-            p_surface_capabilities: *mut SurfaceCapabilities2EXT<'_>,
-        ) -> vk::Result;
+    pub type PFN_vkGetPhysicalDeviceSurfaceCapabilities2EXT = unsafe extern "system" fn(
+        physical_device: PhysicalDevice,
+        surface: SurfaceKHR,
+        p_surface_capabilities: *mut SurfaceCapabilities2EXT<'_>,
+    ) -> vk::Result;
 }
 
 #[cfg(feature = "ffi")]
@@ -235,8 +221,7 @@ impl LoadInstanceFn for InstanceFn {
         unsafe {
             Ok(Self {
                 get_physical_device_surface_capabilities2: transmute(
-                    load(c"vkGetPhysicalDeviceSurfaceCapabilities2EXT")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceSurfaceCapabilities2EXT").ok_or(MissingEntryPointError)?,
                 ),
             })
         }
@@ -253,11 +238,8 @@ impl InstanceFn {
         surface_capabilities: &mut SurfaceCapabilities2EXT<'_>,
     ) -> crate::Result<()> {
         unsafe {
-            let result = (self.get_physical_device_surface_capabilities2)(
-                physical_device,
-                surface,
-                surface_capabilities,
-            );
+            let result =
+                (self.get_physical_device_surface_capabilities2)(physical_device, surface, surface_capabilities);
 
             match result {
                 VkResult::SUCCESS => Ok(()),

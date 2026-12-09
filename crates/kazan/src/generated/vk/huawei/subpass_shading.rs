@@ -40,8 +40,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for SubpassShadingPipelineCreateInfoHUAWEI<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::SUBPASS_SHADING_PIPELINE_CREATE_INFO_HUAWEI;
+        const STRUCTURE_TYPE: StructureType = StructureType::SUBPASS_SHADING_PIPELINE_CREATE_INFO_HUAWEI;
     }
 
     unsafe impl Extends<ComputePipelineCreateInfo<'_>> for SubpassShadingPipelineCreateInfoHUAWEI<'_> {}
@@ -98,14 +97,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceSubpassShadingPropertiesHUAWEI<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SUBPASS_SHADING_PROPERTIES_HUAWEI;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SUBPASS_SHADING_PROPERTIES_HUAWEI;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceSubpassShadingPropertiesHUAWEI<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceSubpassShadingPropertiesHUAWEI<'_> {}
 
     impl Default for PhysicalDeviceSubpassShadingPropertiesHUAWEI<'_> {
         fn default() -> Self {
@@ -124,8 +119,7 @@ pub(super) mod defs {
             mut self,
             max_subpass_shading_workgroup_size_aspect_ratio: u32,
         ) -> Self {
-            self.max_subpass_shading_workgroup_size_aspect_ratio =
-                max_subpass_shading_workgroup_size_aspect_ratio;
+            self.max_subpass_shading_workgroup_size_aspect_ratio = max_subpass_shading_workgroup_size_aspect_ratio;
             self
         }
     }
@@ -153,14 +147,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceSubpassShadingFeaturesHUAWEI<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SUBPASS_SHADING_FEATURES_HUAWEI;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SUBPASS_SHADING_FEATURES_HUAWEI;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceSubpassShadingFeaturesHUAWEI<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceSubpassShadingFeaturesHUAWEI<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceSubpassShadingFeaturesHUAWEI<'_> {}
 
     impl Default for PhysicalDeviceSubpassShadingFeaturesHUAWEI<'_> {
@@ -183,15 +173,13 @@ pub(super) mod defs {
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI.html>
-    pub type PFN_vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI =
-        unsafe extern "system" fn(
-            device: Device,
-            renderpass: RenderPass,
-            p_max_workgroup_size: *mut Extent2D,
-        ) -> vk::Result;
+    pub type PFN_vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI = unsafe extern "system" fn(
+        device: Device,
+        renderpass: RenderPass,
+        p_max_workgroup_size: *mut Extent2D,
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSubpassShadingHUAWEI.html>
-    pub type PFN_vkCmdSubpassShadingHUAWEI =
-        unsafe extern "system" fn(command_buffer: CommandBuffer);
+    pub type PFN_vkCmdSubpassShadingHUAWEI = unsafe extern "system" fn(command_buffer: CommandBuffer);
 }
 
 #[cfg(feature = "ffi")]
@@ -199,12 +187,9 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkSubpassShadingPipelineCreateInfoHUAWEI =
-        SubpassShadingPipelineCreateInfoHUAWEI<'static>;
-    pub type VkPhysicalDeviceSubpassShadingPropertiesHUAWEI =
-        PhysicalDeviceSubpassShadingPropertiesHUAWEI<'static>;
-    pub type VkPhysicalDeviceSubpassShadingFeaturesHUAWEI =
-        PhysicalDeviceSubpassShadingFeaturesHUAWEI<'static>;
+    pub type VkSubpassShadingPipelineCreateInfoHUAWEI = SubpassShadingPipelineCreateInfoHUAWEI<'static>;
+    pub type VkPhysicalDeviceSubpassShadingPropertiesHUAWEI = PhysicalDeviceSubpassShadingPropertiesHUAWEI<'static>;
+    pub type VkPhysicalDeviceSubpassShadingFeaturesHUAWEI = PhysicalDeviceSubpassShadingFeaturesHUAWEI<'static>;
     impl SubpassShadingPipelineCreateInfoHUAWEI<'_> {
         #[inline]
         pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkSubpassShadingPipelineCreateInfoHUAWEI {
@@ -213,25 +198,20 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceSubpassShadingPropertiesHUAWEI<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceSubpassShadingPropertiesHUAWEI {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceSubpassShadingPropertiesHUAWEI {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceSubpassShadingFeaturesHUAWEI<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceSubpassShadingFeaturesHUAWEI {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceSubpassShadingFeaturesHUAWEI {
             unsafe { core::mem::transmute(self) }
         }
     }
 }
 
 pub struct DeviceFn {
-    get_device_subpass_shading_max_workgroup_size:
-        PFN_vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI,
+    get_device_subpass_shading_max_workgroup_size: PFN_vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI,
     cmd_subpass_shading: PFN_vkCmdSubpassShadingHUAWEI,
 }
 
@@ -242,12 +222,9 @@ impl LoadDeviceFn for DeviceFn {
         unsafe {
             Ok(Self {
                 get_device_subpass_shading_max_workgroup_size: transmute(
-                    load(c"vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_subpass_shading: transmute(
-                    load(c"vkCmdSubpassShadingHUAWEI").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_subpass_shading: transmute(load(c"vkCmdSubpassShadingHUAWEI").ok_or(MissingEntryPointError)?),
             })
         }
     }

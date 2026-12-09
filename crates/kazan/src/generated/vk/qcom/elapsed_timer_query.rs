@@ -38,14 +38,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceElapsedTimerQueryFeaturesQCOM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_ELAPSED_TIMER_QUERY_FEATURES_QCOM;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_ELAPSED_TIMER_QUERY_FEATURES_QCOM;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceElapsedTimerQueryFeaturesQCOM<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceElapsedTimerQueryFeaturesQCOM<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceElapsedTimerQueryFeaturesQCOM<'_> {}
 
     impl Default for PhysicalDeviceElapsedTimerQueryFeaturesQCOM<'_> {
@@ -73,13 +69,10 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceElapsedTimerQueryFeaturesQCOM =
-        PhysicalDeviceElapsedTimerQueryFeaturesQCOM<'static>;
+    pub type VkPhysicalDeviceElapsedTimerQueryFeaturesQCOM = PhysicalDeviceElapsedTimerQueryFeaturesQCOM<'static>;
     impl PhysicalDeviceElapsedTimerQueryFeaturesQCOM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceElapsedTimerQueryFeaturesQCOM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceElapsedTimerQueryFeaturesQCOM {
             unsafe { core::mem::transmute(self) }
         }
     }

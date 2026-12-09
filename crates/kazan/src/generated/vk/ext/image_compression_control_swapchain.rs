@@ -40,21 +40,13 @@ pub(super) mod defs {
         }
     }
 
-    unsafe impl<'a> TaggedStructure<'a>
-        for PhysicalDeviceImageCompressionControlSwapchainFeaturesEXT<'a>
-    {
+    unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceImageCompressionControlSwapchainFeaturesEXT<'a> {
         const STRUCTURE_TYPE: StructureType =
             StructureType::PHYSICAL_DEVICE_IMAGE_COMPRESSION_CONTROL_SWAPCHAIN_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceImageCompressionControlSwapchainFeaturesEXT<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceImageCompressionControlSwapchainFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceImageCompressionControlSwapchainFeaturesEXT<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceImageCompressionControlSwapchainFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceImageCompressionControlSwapchainFeaturesEXT<'_> {
         fn default() -> Self {
@@ -69,10 +61,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceImageCompressionControlSwapchainFeaturesEXT<'a> {
         #[inline]
-        pub fn image_compression_control_swapchain(
-            mut self,
-            image_compression_control_swapchain: bool,
-        ) -> Self {
+        pub fn image_compression_control_swapchain(mut self, image_compression_control_swapchain: bool) -> Self {
             self.image_compression_control_swapchain = image_compression_control_swapchain.into();
             self
         }
@@ -88,9 +77,7 @@ pub(super) mod ffi {
         PhysicalDeviceImageCompressionControlSwapchainFeaturesEXT<'static>;
     impl PhysicalDeviceImageCompressionControlSwapchainFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

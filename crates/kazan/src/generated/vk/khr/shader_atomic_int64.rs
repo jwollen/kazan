@@ -16,8 +16,7 @@ pub(super) mod defs {
     use core::ptr;
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceShaderAtomicInt64FeaturesKHR.html>
-    pub type PhysicalDeviceShaderAtomicInt64FeaturesKHR<'a> =
-        PhysicalDeviceShaderAtomicInt64Features<'a>;
+    pub type PhysicalDeviceShaderAtomicInt64FeaturesKHR<'a> = PhysicalDeviceShaderAtomicInt64Features<'a>;
 }
 
 #[cfg(feature = "ffi")]
@@ -25,6 +24,5 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceShaderAtomicInt64FeaturesKHR =
-        PhysicalDeviceShaderAtomicInt64FeaturesKHR<'static>;
+    pub type VkPhysicalDeviceShaderAtomicInt64FeaturesKHR = PhysicalDeviceShaderAtomicInt64FeaturesKHR<'static>;
 }

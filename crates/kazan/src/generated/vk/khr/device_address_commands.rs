@@ -375,10 +375,7 @@ pub(super) mod defs {
             f.debug_struct("MemoryRangeBarriersInfoKHR")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "memory_range_barrier_count",
-                    &self.memory_range_barrier_count,
-                )
+                .field("memory_range_barrier_count", &self.memory_range_barrier_count)
                 .field("p_memory_range_barriers", &self.p_memory_range_barriers)
                 .finish()
         }
@@ -404,10 +401,7 @@ pub(super) mod defs {
 
     impl<'a> MemoryRangeBarriersInfoKHR<'a> {
         #[inline]
-        pub fn memory_range_barriers(
-            mut self,
-            memory_range_barriers: &'a [MemoryRangeBarrierKHR<'_>],
-        ) -> Self {
+        pub fn memory_range_barriers(mut self, memory_range_barriers: &'a [MemoryRangeBarrierKHR<'_>]) -> Self {
             self.memory_range_barrier_count = memory_range_barriers.len().try_into().unwrap();
             self.p_memory_range_barriers = memory_range_barriers.as_ptr() as _;
             self
@@ -545,14 +539,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceDeviceAddressCommandsFeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_DEVICE_ADDRESS_COMMANDS_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_DEVICE_ADDRESS_COMMANDS_FEATURES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceDeviceAddressCommandsFeaturesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceDeviceAddressCommandsFeaturesKHR<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceDeviceAddressCommandsFeaturesKHR<'_> {}
 
     impl Default for PhysicalDeviceDeviceAddressCommandsFeaturesKHR<'_> {
@@ -666,8 +656,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for AccelerationStructureCreateInfo2KHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::ACCELERATION_STRUCTURE_CREATE_INFO_2_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::ACCELERATION_STRUCTURE_CREATE_INFO_2_KHR;
     }
 
     impl Default for AccelerationStructureCreateInfo2KHR<'_> {
@@ -1059,8 +1048,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for BindTransformFeedbackBuffer2InfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::BIND_TRANSFORM_FEEDBACK_BUFFER_2_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::BIND_TRANSFORM_FEEDBACK_BUFFER_2_INFO_EXT;
     }
 
     impl Default for BindTransformFeedbackBuffer2InfoEXT<'_> {
@@ -1171,10 +1159,7 @@ pub(super) mod defs {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
                 (AddressCommandFlagBitsKHR::PROTECTED_KHR.0, "PROTECTED_KHR"),
-                (
-                    AddressCommandFlagBitsKHR::FULLY_BOUND_KHR.0,
-                    "FULLY_BOUND_KHR",
-                ),
+                (AddressCommandFlagBitsKHR::FULLY_BOUND_KHR.0, "FULLY_BOUND_KHR"),
                 (
                     AddressCommandFlagBitsKHR::STORAGE_BUFFER_USAGE_KHR.0,
                     "STORAGE_BUFFER_USAGE_KHR",
@@ -1218,9 +1203,7 @@ pub(super) mod defs {
                 Self::FULLY_BOUND_KHR => Some("FULLY_BOUND_KHR"),
                 Self::STORAGE_BUFFER_USAGE_KHR => Some("STORAGE_BUFFER_USAGE_KHR"),
                 Self::UNKNOWN_STORAGE_BUFFER_USAGE_KHR => Some("UNKNOWN_STORAGE_BUFFER_USAGE_KHR"),
-                Self::TRANSFORM_FEEDBACK_BUFFER_USAGE_KHR => {
-                    Some("TRANSFORM_FEEDBACK_BUFFER_USAGE_KHR")
-                }
+                Self::TRANSFORM_FEEDBACK_BUFFER_USAGE_KHR => Some("TRANSFORM_FEEDBACK_BUFFER_USAGE_KHR"),
                 Self::UNKNOWN_TRANSFORM_FEEDBACK_BUFFER_USAGE_KHR => {
                     Some("UNKNOWN_TRANSFORM_FEEDBACK_BUFFER_USAGE_KHR")
                 }
@@ -1310,15 +1293,11 @@ pub(super) mod defs {
         vertex_stride: u32,
     );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdWriteMarkerToMemoryAMD.html>
-    pub type PFN_vkCmdWriteMarkerToMemoryAMD = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_info: *const MemoryMarkerInfoAMD<'_>,
-    );
+    pub type PFN_vkCmdWriteMarkerToMemoryAMD =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_info: *const MemoryMarkerInfoAMD<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdBindIndexBuffer3KHR.html>
-    pub type PFN_vkCmdBindIndexBuffer3KHR = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_info: *const BindIndexBuffer3InfoKHR<'_>,
-    );
+    pub type PFN_vkCmdBindIndexBuffer3KHR =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_info: *const BindIndexBuffer3InfoKHR<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdBindVertexBuffers3KHR.html>
     pub type PFN_vkCmdBindVertexBuffers3KHR = unsafe extern "system" fn(
         command_buffer: CommandBuffer,
@@ -1327,40 +1306,26 @@ pub(super) mod defs {
         p_binding_infos: *const BindVertexBuffer3InfoKHR<'_>,
     );
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdDrawIndirect2KHR.html>
-    pub type PFN_vkCmdDrawIndirect2KHR = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_info: *const DrawIndirect2InfoKHR<'_>,
-    );
+    pub type PFN_vkCmdDrawIndirect2KHR =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_info: *const DrawIndirect2InfoKHR<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdDrawIndexedIndirect2KHR.html>
-    pub type PFN_vkCmdDrawIndexedIndirect2KHR = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_info: *const DrawIndirect2InfoKHR<'_>,
-    );
+    pub type PFN_vkCmdDrawIndexedIndirect2KHR =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_info: *const DrawIndirect2InfoKHR<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdDrawIndirectCount2KHR.html>
-    pub type PFN_vkCmdDrawIndirectCount2KHR = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_info: *const DrawIndirectCount2InfoKHR<'_>,
-    );
+    pub type PFN_vkCmdDrawIndirectCount2KHR =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_info: *const DrawIndirectCount2InfoKHR<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdDrawIndexedIndirectCount2KHR.html>
-    pub type PFN_vkCmdDrawIndexedIndirectCount2KHR = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_info: *const DrawIndirectCount2InfoKHR<'_>,
-    );
+    pub type PFN_vkCmdDrawIndexedIndirectCount2KHR =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_info: *const DrawIndirectCount2InfoKHR<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdDrawMeshTasksIndirect2EXT.html>
-    pub type PFN_vkCmdDrawMeshTasksIndirect2EXT = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_info: *const DrawIndirect2InfoKHR<'_>,
-    );
+    pub type PFN_vkCmdDrawMeshTasksIndirect2EXT =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_info: *const DrawIndirect2InfoKHR<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdDrawMeshTasksIndirectCount2EXT.html>
-    pub type PFN_vkCmdDrawMeshTasksIndirectCount2EXT = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_info: *const DrawIndirectCount2InfoKHR<'_>,
-    );
+    pub type PFN_vkCmdDrawMeshTasksIndirectCount2EXT =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_info: *const DrawIndirectCount2InfoKHR<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdDispatchIndirect2KHR.html>
-    pub type PFN_vkCmdDispatchIndirect2KHR = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_info: *const DispatchIndirect2InfoKHR<'_>,
-    );
+    pub type PFN_vkCmdDispatchIndirect2KHR =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_info: *const DispatchIndirect2InfoKHR<'_>);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCreateAccelerationStructure2KHR.html>
     pub type PFN_vkCreateAccelerationStructure2KHR = unsafe extern "system" fn(
         device: Device,
@@ -1383,8 +1348,7 @@ pub(super) mod ffi {
     pub type VkCopyDeviceMemoryImageInfoKHR = CopyDeviceMemoryImageInfoKHR<'static>;
     pub type VkMemoryRangeBarriersInfoKHR = MemoryRangeBarriersInfoKHR<'static>;
     pub type VkMemoryRangeBarrierKHR = MemoryRangeBarrierKHR<'static>;
-    pub type VkPhysicalDeviceDeviceAddressCommandsFeaturesKHR =
-        PhysicalDeviceDeviceAddressCommandsFeaturesKHR<'static>;
+    pub type VkPhysicalDeviceDeviceAddressCommandsFeaturesKHR = PhysicalDeviceDeviceAddressCommandsFeaturesKHR<'static>;
     pub type VkConditionalRenderingBeginInfo2EXT = ConditionalRenderingBeginInfo2EXT<'static>;
     pub type VkAccelerationStructureCreateInfo2KHR = AccelerationStructureCreateInfo2KHR<'static>;
     pub type VkBindIndexBuffer3InfoKHR = BindIndexBuffer3InfoKHR<'static>;
@@ -1434,9 +1398,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceDeviceAddressCommandsFeaturesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceDeviceAddressCommandsFeaturesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceDeviceAddressCommandsFeaturesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -1527,60 +1489,32 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                cmd_bind_index_buffer3: transmute(
-                    load(c"vkCmdBindIndexBuffer3KHR").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_bind_vertex_buffers3: transmute(
-                    load(c"vkCmdBindVertexBuffers3KHR").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_draw_indirect2: transmute(
-                    load(c"vkCmdDrawIndirect2KHR").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_bind_index_buffer3: transmute(load(c"vkCmdBindIndexBuffer3KHR").ok_or(MissingEntryPointError)?),
+                cmd_bind_vertex_buffers3: transmute(load(c"vkCmdBindVertexBuffers3KHR").ok_or(MissingEntryPointError)?),
+                cmd_draw_indirect2: transmute(load(c"vkCmdDrawIndirect2KHR").ok_or(MissingEntryPointError)?),
                 cmd_draw_indexed_indirect2: transmute(
                     load(c"vkCmdDrawIndexedIndirect2KHR").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_dispatch_indirect2: transmute(
-                    load(c"vkCmdDispatchIndirect2KHR").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_copy_memory: transmute(
-                    load(c"vkCmdCopyMemoryKHR").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_copy_memory_to_image: transmute(
-                    load(c"vkCmdCopyMemoryToImageKHR").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_copy_image_to_memory: transmute(
-                    load(c"vkCmdCopyImageToMemoryKHR").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_update_memory: transmute(
-                    load(c"vkCmdUpdateMemoryKHR").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_fill_memory: transmute(
-                    load(c"vkCmdFillMemoryKHR").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_dispatch_indirect2: transmute(load(c"vkCmdDispatchIndirect2KHR").ok_or(MissingEntryPointError)?),
+                cmd_copy_memory: transmute(load(c"vkCmdCopyMemoryKHR").ok_or(MissingEntryPointError)?),
+                cmd_copy_memory_to_image: transmute(load(c"vkCmdCopyMemoryToImageKHR").ok_or(MissingEntryPointError)?),
+                cmd_copy_image_to_memory: transmute(load(c"vkCmdCopyImageToMemoryKHR").ok_or(MissingEntryPointError)?),
+                cmd_update_memory: transmute(load(c"vkCmdUpdateMemoryKHR").ok_or(MissingEntryPointError)?),
+                cmd_fill_memory: transmute(load(c"vkCmdFillMemoryKHR").ok_or(MissingEntryPointError)?),
                 cmd_copy_query_pool_results_to_memory: transmute(
                     load(c"vkCmdCopyQueryPoolResultsToMemoryKHR").ok_or(MissingEntryPointError)?,
                 ),
                 cmd_draw_indirect_count2: transmute(load(c"vkCmdDrawIndirectCount2KHR")),
-                cmd_draw_indexed_indirect_count2: transmute(load(
-                    c"vkCmdDrawIndexedIndirectCount2KHR",
-                )),
-                cmd_begin_conditional_rendering2: transmute(load(
-                    c"vkCmdBeginConditionalRendering2EXT",
-                )),
-                cmd_bind_transform_feedback_buffers2: transmute(load(
-                    c"vkCmdBindTransformFeedbackBuffers2EXT",
-                )),
+                cmd_draw_indexed_indirect_count2: transmute(load(c"vkCmdDrawIndexedIndirectCount2KHR")),
+                cmd_begin_conditional_rendering2: transmute(load(c"vkCmdBeginConditionalRendering2EXT")),
+                cmd_bind_transform_feedback_buffers2: transmute(load(c"vkCmdBindTransformFeedbackBuffers2EXT")),
                 cmd_begin_transform_feedback2: transmute(load(c"vkCmdBeginTransformFeedback2EXT")),
                 cmd_end_transform_feedback2: transmute(load(c"vkCmdEndTransformFeedback2EXT")),
                 cmd_draw_indirect_byte_count2: transmute(load(c"vkCmdDrawIndirectByteCount2EXT")),
                 cmd_draw_mesh_tasks_indirect2: transmute(load(c"vkCmdDrawMeshTasksIndirect2EXT")),
-                cmd_draw_mesh_tasks_indirect_count2: transmute(load(
-                    c"vkCmdDrawMeshTasksIndirectCount2EXT",
-                )),
+                cmd_draw_mesh_tasks_indirect_count2: transmute(load(c"vkCmdDrawMeshTasksIndirectCount2EXT")),
                 cmd_write_marker_to_memory: transmute(load(c"vkCmdWriteMarkerToMemoryAMD")),
-                create_acceleration_structure2: transmute(load(
-                    c"vkCreateAccelerationStructure2KHR",
-                )),
+                create_acceleration_structure2: transmute(load(c"vkCreateAccelerationStructure2KHR")),
             })
         }
     }
@@ -1589,11 +1523,7 @@ impl LoadDeviceFn for DeviceFn {
 impl DeviceFn {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdBindIndexBuffer3KHR.html>
     #[inline]
-    pub unsafe fn cmd_bind_index_buffer3(
-        &self,
-        command_buffer: CommandBuffer,
-        info: &BindIndexBuffer3InfoKHR<'_>,
-    ) {
+    pub unsafe fn cmd_bind_index_buffer3(&self, command_buffer: CommandBuffer, info: &BindIndexBuffer3InfoKHR<'_>) {
         unsafe { (self.cmd_bind_index_buffer3)(command_buffer, info) }
     }
 
@@ -1617,31 +1547,19 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdDrawIndirect2KHR.html>
     #[inline]
-    pub unsafe fn cmd_draw_indirect2(
-        &self,
-        command_buffer: CommandBuffer,
-        info: &DrawIndirect2InfoKHR<'_>,
-    ) {
+    pub unsafe fn cmd_draw_indirect2(&self, command_buffer: CommandBuffer, info: &DrawIndirect2InfoKHR<'_>) {
         unsafe { (self.cmd_draw_indirect2)(command_buffer, info) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdDrawIndexedIndirect2KHR.html>
     #[inline]
-    pub unsafe fn cmd_draw_indexed_indirect2(
-        &self,
-        command_buffer: CommandBuffer,
-        info: &DrawIndirect2InfoKHR<'_>,
-    ) {
+    pub unsafe fn cmd_draw_indexed_indirect2(&self, command_buffer: CommandBuffer, info: &DrawIndirect2InfoKHR<'_>) {
         unsafe { (self.cmd_draw_indexed_indirect2)(command_buffer, info) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdDispatchIndirect2KHR.html>
     #[inline]
-    pub unsafe fn cmd_dispatch_indirect2(
-        &self,
-        command_buffer: CommandBuffer,
-        info: &DispatchIndirect2InfoKHR<'_>,
-    ) {
+    pub unsafe fn cmd_dispatch_indirect2(&self, command_buffer: CommandBuffer, info: &DispatchIndirect2InfoKHR<'_>) {
         unsafe { (self.cmd_dispatch_indirect2)(command_buffer, info) }
     }
 
@@ -1734,11 +1652,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdDrawIndirectCount2KHR.html>
     #[inline]
-    pub unsafe fn cmd_draw_indirect_count2(
-        &self,
-        command_buffer: CommandBuffer,
-        info: &DrawIndirectCount2InfoKHR<'_>,
-    ) {
+    pub unsafe fn cmd_draw_indirect_count2(&self, command_buffer: CommandBuffer, info: &DrawIndirectCount2InfoKHR<'_>) {
         unsafe { (self.cmd_draw_indirect_count2.unwrap())(command_buffer, info) }
     }
 
@@ -1759,12 +1673,7 @@ impl DeviceFn {
         command_buffer: CommandBuffer,
         conditional_rendering_begin: &ConditionalRenderingBeginInfo2EXT<'_>,
     ) {
-        unsafe {
-            (self.cmd_begin_conditional_rendering2.unwrap())(
-                command_buffer,
-                conditional_rendering_begin,
-            )
-        }
+        unsafe { (self.cmd_begin_conditional_rendering2.unwrap())(command_buffer, conditional_rendering_begin) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdBindTransformFeedbackBuffers2EXT.html>
@@ -1797,11 +1706,7 @@ impl DeviceFn {
             (self.cmd_begin_transform_feedback2.unwrap())(
                 command_buffer,
                 first_counter_range,
-                counter_infos
-                    .as_ref()
-                    .map_or(0, SliceOrLen::len)
-                    .try_into()
-                    .unwrap(),
+                counter_infos.as_ref().map_or(0, SliceOrLen::len).try_into().unwrap(),
                 counter_infos.to_raw_ptr(),
             )
         }
@@ -1819,11 +1724,7 @@ impl DeviceFn {
             (self.cmd_end_transform_feedback2.unwrap())(
                 command_buffer,
                 first_counter_range,
-                counter_infos
-                    .as_ref()
-                    .map_or(0, SliceOrLen::len)
-                    .try_into()
-                    .unwrap(),
+                counter_infos.as_ref().map_or(0, SliceOrLen::len).try_into().unwrap(),
                 counter_infos.to_raw_ptr(),
             )
         }
@@ -1854,11 +1755,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdDrawMeshTasksIndirect2EXT.html>
     #[inline]
-    pub unsafe fn cmd_draw_mesh_tasks_indirect2(
-        &self,
-        command_buffer: CommandBuffer,
-        info: &DrawIndirect2InfoKHR<'_>,
-    ) {
+    pub unsafe fn cmd_draw_mesh_tasks_indirect2(&self, command_buffer: CommandBuffer, info: &DrawIndirect2InfoKHR<'_>) {
         unsafe { (self.cmd_draw_mesh_tasks_indirect2.unwrap())(command_buffer, info) }
     }
 
@@ -1874,11 +1771,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdWriteMarkerToMemoryAMD.html>
     #[inline]
-    pub unsafe fn cmd_write_marker_to_memory(
-        &self,
-        command_buffer: CommandBuffer,
-        info: &MemoryMarkerInfoAMD<'_>,
-    ) {
+    pub unsafe fn cmd_write_marker_to_memory(&self, command_buffer: CommandBuffer, info: &MemoryMarkerInfoAMD<'_>) {
         unsafe { (self.cmd_write_marker_to_memory.unwrap())(command_buffer, info) }
     }
 

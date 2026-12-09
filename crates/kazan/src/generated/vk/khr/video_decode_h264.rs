@@ -66,10 +66,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn picture_layout(
-            mut self,
-            picture_layout: VideoDecodeH264PictureLayoutFlagBitsKHR,
-        ) -> Self {
+        pub fn picture_layout(mut self, picture_layout: VideoDecodeH264PictureLayoutFlagBitsKHR) -> Self {
             self.picture_layout = picture_layout;
             self
         }
@@ -160,14 +157,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoDecodeH264SessionParametersAddInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_DECODE_H264_SESSION_PARAMETERS_ADD_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_DECODE_H264_SESSION_PARAMETERS_ADD_INFO_KHR;
     }
 
-    unsafe impl Extends<VideoSessionParametersUpdateInfoKHR<'_>>
-        for VideoDecodeH264SessionParametersAddInfoKHR<'_>
-    {
-    }
+    unsafe impl Extends<VideoSessionParametersUpdateInfoKHR<'_>> for VideoDecodeH264SessionParametersAddInfoKHR<'_> {}
 
     impl Default for VideoDecodeH264SessionParametersAddInfoKHR<'_> {
         fn default() -> Self {
@@ -226,14 +219,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoDecodeH264SessionParametersCreateInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_DECODE_H264_SESSION_PARAMETERS_CREATE_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_DECODE_H264_SESSION_PARAMETERS_CREATE_INFO_KHR;
     }
 
-    unsafe impl Extends<VideoSessionParametersCreateInfoKHR<'_>>
-        for VideoDecodeH264SessionParametersCreateInfoKHR<'_>
-    {
-    }
+    unsafe impl Extends<VideoSessionParametersCreateInfoKHR<'_>> for VideoDecodeH264SessionParametersCreateInfoKHR<'_> {}
 
     impl Default for VideoDecodeH264SessionParametersCreateInfoKHR<'_> {
         fn default() -> Self {
@@ -318,10 +307,7 @@ pub(super) mod defs {
 
     impl<'a> VideoDecodeH264PictureInfoKHR<'a> {
         #[inline]
-        pub fn std_picture_info(
-            mut self,
-            std_picture_info: &'a StdVideoDecodeH264PictureInfo,
-        ) -> Self {
+        pub fn std_picture_info(mut self, std_picture_info: &'a StdVideoDecodeH264PictureInfo) -> Self {
             self.p_std_picture_info = std_picture_info;
             self
         }
@@ -375,10 +361,7 @@ pub(super) mod defs {
 
     impl<'a> VideoDecodeH264DpbSlotInfoKHR<'a> {
         #[inline]
-        pub fn std_reference_info(
-            mut self,
-            std_reference_info: &'a StdVideoDecodeH264ReferenceInfo,
-        ) -> Self {
+        pub fn std_reference_info(mut self, std_reference_info: &'a StdVideoDecodeH264ReferenceInfo) -> Self {
             self.p_std_reference_info = std_reference_info;
             self
         }
@@ -447,10 +430,8 @@ pub(super) mod ffi {
 
     pub type VkVideoDecodeH264ProfileInfoKHR = VideoDecodeH264ProfileInfoKHR<'static>;
     pub type VkVideoDecodeH264CapabilitiesKHR = VideoDecodeH264CapabilitiesKHR<'static>;
-    pub type VkVideoDecodeH264SessionParametersAddInfoKHR =
-        VideoDecodeH264SessionParametersAddInfoKHR<'static>;
-    pub type VkVideoDecodeH264SessionParametersCreateInfoKHR =
-        VideoDecodeH264SessionParametersCreateInfoKHR<'static>;
+    pub type VkVideoDecodeH264SessionParametersAddInfoKHR = VideoDecodeH264SessionParametersAddInfoKHR<'static>;
+    pub type VkVideoDecodeH264SessionParametersCreateInfoKHR = VideoDecodeH264SessionParametersCreateInfoKHR<'static>;
     pub type VkVideoDecodeH264PictureInfoKHR = VideoDecodeH264PictureInfoKHR<'static>;
     pub type VkVideoDecodeH264DpbSlotInfoKHR = VideoDecodeH264DpbSlotInfoKHR<'static>;
     pub type VkVideoDecodeH264PictureLayoutFlagsKHR = VideoDecodeH264PictureLayoutFlagsKHR;
@@ -469,17 +450,13 @@ pub(super) mod ffi {
     }
     impl VideoDecodeH264SessionParametersAddInfoKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkVideoDecodeH264SessionParametersAddInfoKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkVideoDecodeH264SessionParametersAddInfoKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl VideoDecodeH264SessionParametersCreateInfoKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkVideoDecodeH264SessionParametersCreateInfoKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkVideoDecodeH264SessionParametersCreateInfoKHR {
             unsafe { core::mem::transmute(self) }
         }
     }

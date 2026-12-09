@@ -103,8 +103,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for RenderPassCreationFeedbackCreateInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::RENDER_PASS_CREATION_FEEDBACK_CREATE_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::RENDER_PASS_CREATION_FEEDBACK_CREATE_INFO_EXT;
     }
 
     unsafe impl Extends<RenderPassCreateInfo2<'_>> for RenderPassCreationFeedbackCreateInfoEXT<'_> {}
@@ -122,10 +121,7 @@ pub(super) mod defs {
 
     impl<'a> RenderPassCreationFeedbackCreateInfoEXT<'a> {
         #[inline]
-        pub fn render_pass_feedback(
-            mut self,
-            render_pass_feedback: &'a mut RenderPassCreationFeedbackInfoEXT,
-        ) -> Self {
+        pub fn render_pass_feedback(mut self, render_pass_feedback: &'a mut RenderPassCreationFeedbackInfoEXT) -> Self {
             self.p_render_pass_feedback = render_pass_feedback;
             self
         }
@@ -170,10 +166,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn description(
-            mut self,
-            description: &CStr,
-        ) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
+        pub fn description(mut self, description: &CStr) -> core::result::Result<Self, CStrTooLargeForStaticArray> {
             self.description.write_c_str(description)?;
             Ok(self)
         }
@@ -208,8 +201,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for RenderPassSubpassFeedbackCreateInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::RENDER_PASS_SUBPASS_FEEDBACK_CREATE_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::RENDER_PASS_SUBPASS_FEEDBACK_CREATE_INFO_EXT;
     }
 
     unsafe impl Extends<SubpassDescription2<'_>> for RenderPassSubpassFeedbackCreateInfoEXT<'_> {}
@@ -227,10 +219,7 @@ pub(super) mod defs {
 
     impl<'a> RenderPassSubpassFeedbackCreateInfoEXT<'a> {
         #[inline]
-        pub fn subpass_feedback(
-            mut self,
-            subpass_feedback: &'a mut RenderPassSubpassFeedbackInfoEXT,
-        ) -> Self {
+        pub fn subpass_feedback(mut self, subpass_feedback: &'a mut RenderPassSubpassFeedbackInfoEXT) -> Self {
             self.p_subpass_feedback = subpass_feedback;
             self
         }
@@ -259,14 +248,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceSubpassMergeFeedbackFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SUBPASS_MERGE_FEEDBACK_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SUBPASS_MERGE_FEEDBACK_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceSubpassMergeFeedbackFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceSubpassMergeFeedbackFeaturesEXT<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceSubpassMergeFeedbackFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceSubpassMergeFeedbackFeaturesEXT<'_> {
@@ -332,18 +317,10 @@ pub(super) mod defs {
                 Self::NOT_MERGED_INCOMPATIBLE_INPUT_ATTACHMENT_EXT => {
                     Some("NOT_MERGED_INCOMPATIBLE_INPUT_ATTACHMENT_EXT")
                 }
-                Self::NOT_MERGED_TOO_MANY_ATTACHMENTS_EXT => {
-                    Some("NOT_MERGED_TOO_MANY_ATTACHMENTS_EXT")
-                }
-                Self::NOT_MERGED_INSUFFICIENT_STORAGE_EXT => {
-                    Some("NOT_MERGED_INSUFFICIENT_STORAGE_EXT")
-                }
-                Self::NOT_MERGED_DEPTH_STENCIL_COUNT_EXT => {
-                    Some("NOT_MERGED_DEPTH_STENCIL_COUNT_EXT")
-                }
-                Self::NOT_MERGED_RESOLVE_ATTACHMENT_REUSE_EXT => {
-                    Some("NOT_MERGED_RESOLVE_ATTACHMENT_REUSE_EXT")
-                }
+                Self::NOT_MERGED_TOO_MANY_ATTACHMENTS_EXT => Some("NOT_MERGED_TOO_MANY_ATTACHMENTS_EXT"),
+                Self::NOT_MERGED_INSUFFICIENT_STORAGE_EXT => Some("NOT_MERGED_INSUFFICIENT_STORAGE_EXT"),
+                Self::NOT_MERGED_DEPTH_STENCIL_COUNT_EXT => Some("NOT_MERGED_DEPTH_STENCIL_COUNT_EXT"),
+                Self::NOT_MERGED_RESOLVE_ATTACHMENT_REUSE_EXT => Some("NOT_MERGED_RESOLVE_ATTACHMENT_REUSE_EXT"),
                 Self::NOT_MERGED_SINGLE_SUBPASS_EXT => Some("NOT_MERGED_SINGLE_SUBPASS_EXT"),
                 Self::NOT_MERGED_UNSPECIFIED_EXT => Some("NOT_MERGED_UNSPECIFIED_EXT"),
                 _ => None,
@@ -364,13 +341,10 @@ pub(super) mod ffi {
 
     pub type VkRenderPassCreationControlEXT = RenderPassCreationControlEXT<'static>;
     pub type VkRenderPassCreationFeedbackInfoEXT = RenderPassCreationFeedbackInfoEXT;
-    pub type VkRenderPassCreationFeedbackCreateInfoEXT =
-        RenderPassCreationFeedbackCreateInfoEXT<'static>;
+    pub type VkRenderPassCreationFeedbackCreateInfoEXT = RenderPassCreationFeedbackCreateInfoEXT<'static>;
     pub type VkRenderPassSubpassFeedbackInfoEXT = RenderPassSubpassFeedbackInfoEXT;
-    pub type VkRenderPassSubpassFeedbackCreateInfoEXT =
-        RenderPassSubpassFeedbackCreateInfoEXT<'static>;
-    pub type VkPhysicalDeviceSubpassMergeFeedbackFeaturesEXT =
-        PhysicalDeviceSubpassMergeFeedbackFeaturesEXT<'static>;
+    pub type VkRenderPassSubpassFeedbackCreateInfoEXT = RenderPassSubpassFeedbackCreateInfoEXT<'static>;
+    pub type VkPhysicalDeviceSubpassMergeFeedbackFeaturesEXT = PhysicalDeviceSubpassMergeFeedbackFeaturesEXT<'static>;
     pub type VkSubpassMergeStatusEXT = SubpassMergeStatusEXT;
     impl RenderPassCreationControlEXT<'_> {
         #[inline]
@@ -392,9 +366,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceSubpassMergeFeedbackFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceSubpassMergeFeedbackFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceSubpassMergeFeedbackFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

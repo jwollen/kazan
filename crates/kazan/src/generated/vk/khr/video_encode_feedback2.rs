@@ -38,14 +38,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceVideoEncodeFeedback2FeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_VIDEO_ENCODE_FEEDBACK_2_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_VIDEO_ENCODE_FEEDBACK_2_FEATURES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceVideoEncodeFeedback2FeaturesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceVideoEncodeFeedback2FeaturesKHR<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceVideoEncodeFeedback2FeaturesKHR<'_> {}
 
     impl Default for PhysicalDeviceVideoEncodeFeedback2FeaturesKHR<'_> {
@@ -98,8 +94,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoEncodeFeedback2CapabilitiesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_ENCODE_FEEDBACK_2_CAPABILITIES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_ENCODE_FEEDBACK_2_CAPABILITIES_KHR;
     }
 
     unsafe impl Extends<VideoCapabilitiesKHR<'_>> for VideoEncodeFeedback2CapabilitiesKHR<'_> {}
@@ -118,10 +113,7 @@ pub(super) mod defs {
 
     impl<'a> VideoEncodeFeedback2CapabilitiesKHR<'a> {
         #[inline]
-        pub fn max_per_partition_feedback_entries(
-            mut self,
-            max_per_partition_feedback_entries: u32,
-        ) -> Self {
+        pub fn max_per_partition_feedback_entries(mut self, max_per_partition_feedback_entries: u32) -> Self {
             self.max_per_partition_feedback_entries = max_per_partition_feedback_entries;
             self
         }
@@ -131,8 +123,7 @@ pub(super) mod defs {
             mut self,
             supported_per_partition_encode_feedback_flags: VideoEncodePerPartitionFeedbackFlagsKHR,
         ) -> Self {
-            self.supported_per_partition_encode_feedback_flags =
-                supported_per_partition_encode_feedback_flags;
+            self.supported_per_partition_encode_feedback_flags = supported_per_partition_encode_feedback_flags;
             self
         }
     }
@@ -172,10 +163,7 @@ pub(super) mod defs {
             StructureType::QUERY_POOL_VIDEO_ENCODE_PER_PARTITION_FEEDBACK_CREATE_INFO_KHR;
     }
 
-    unsafe impl Extends<QueryPoolCreateInfo<'_>>
-        for QueryPoolVideoEncodePerPartitionFeedbackCreateInfoKHR<'_>
-    {
-    }
+    unsafe impl Extends<QueryPoolCreateInfo<'_>> for QueryPoolVideoEncodePerPartitionFeedbackCreateInfoKHR<'_> {}
 
     impl Default for QueryPoolVideoEncodePerPartitionFeedbackCreateInfoKHR<'_> {
         fn default() -> Self {
@@ -191,10 +179,7 @@ pub(super) mod defs {
 
     impl<'a> QueryPoolVideoEncodePerPartitionFeedbackCreateInfoKHR<'a> {
         #[inline]
-        pub fn max_per_partition_feedback_entries(
-            mut self,
-            max_per_partition_feedback_entries: u32,
-        ) -> Self {
+        pub fn max_per_partition_feedback_entries(mut self, max_per_partition_feedback_entries: u32) -> Self {
             self.max_per_partition_feedback_entries = max_per_partition_feedback_entries;
             self
         }
@@ -222,10 +207,7 @@ pub(super) mod defs {
     impl fmt::Debug for VideoEncodePerPartitionFeedbackFlagsKHR {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             const KNOWN: &[(Flags, &str)] = &[
-                (
-                    VideoEncodePerPartitionFeedbackFlagBitsKHR::STATUS_KHR.0,
-                    "STATUS_KHR",
-                ),
+                (VideoEncodePerPartitionFeedbackFlagBitsKHR::STATUS_KHR.0, "STATUS_KHR"),
                 (
                     VideoEncodePerPartitionFeedbackFlagBitsKHR::BITSTREAM_BUFFER_OFFSET_KHR.0,
                     "BITSTREAM_BUFFER_OFFSET_KHR",
@@ -272,19 +254,15 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceVideoEncodeFeedback2FeaturesKHR =
-        PhysicalDeviceVideoEncodeFeedback2FeaturesKHR<'static>;
+    pub type VkPhysicalDeviceVideoEncodeFeedback2FeaturesKHR = PhysicalDeviceVideoEncodeFeedback2FeaturesKHR<'static>;
     pub type VkVideoEncodeFeedback2CapabilitiesKHR = VideoEncodeFeedback2CapabilitiesKHR<'static>;
     pub type VkQueryPoolVideoEncodePerPartitionFeedbackCreateInfoKHR =
         QueryPoolVideoEncodePerPartitionFeedbackCreateInfoKHR<'static>;
     pub type VkVideoEncodePerPartitionFeedbackFlagsKHR = VideoEncodePerPartitionFeedbackFlagsKHR;
-    pub type VkVideoEncodePerPartitionFeedbackFlagBitsKHR =
-        VideoEncodePerPartitionFeedbackFlagBitsKHR;
+    pub type VkVideoEncodePerPartitionFeedbackFlagBitsKHR = VideoEncodePerPartitionFeedbackFlagBitsKHR;
     impl PhysicalDeviceVideoEncodeFeedback2FeaturesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceVideoEncodeFeedback2FeaturesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceVideoEncodeFeedback2FeaturesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -296,9 +274,7 @@ pub(super) mod ffi {
     }
     impl QueryPoolVideoEncodePerPartitionFeedbackCreateInfoKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkQueryPoolVideoEncodePerPartitionFeedbackCreateInfoKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkQueryPoolVideoEncodePerPartitionFeedbackCreateInfoKHR {
             unsafe { core::mem::transmute(self) }
         }
     }

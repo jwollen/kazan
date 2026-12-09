@@ -210,10 +210,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn suggested_ycbcr_model(
-            mut self,
-            suggested_ycbcr_model: SamplerYcbcrModelConversion,
-        ) -> Self {
+        pub fn suggested_ycbcr_model(mut self, suggested_ycbcr_model: SamplerYcbcrModelConversion) -> Self {
             self.suggested_ycbcr_model = suggested_ycbcr_model;
             self
         }
@@ -225,19 +222,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn suggested_x_chroma_offset(
-            mut self,
-            suggested_x_chroma_offset: ChromaLocation,
-        ) -> Self {
+        pub fn suggested_x_chroma_offset(mut self, suggested_x_chroma_offset: ChromaLocation) -> Self {
             self.suggested_x_chroma_offset = suggested_x_chroma_offset;
             self
         }
 
         #[inline]
-        pub fn suggested_y_chroma_offset(
-            mut self,
-            suggested_y_chroma_offset: ChromaLocation,
-        ) -> Self {
+        pub fn suggested_y_chroma_offset(mut self, suggested_y_chroma_offset: ChromaLocation) -> Self {
             self.suggested_y_chroma_offset = suggested_y_chroma_offset;
             self
         }

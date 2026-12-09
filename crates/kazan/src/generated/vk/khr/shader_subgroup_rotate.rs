@@ -16,8 +16,7 @@ pub(super) mod defs {
     use core::ptr;
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceShaderSubgroupRotateFeaturesKHR.html>
-    pub type PhysicalDeviceShaderSubgroupRotateFeaturesKHR<'a> =
-        PhysicalDeviceShaderSubgroupRotateFeatures<'a>;
+    pub type PhysicalDeviceShaderSubgroupRotateFeaturesKHR<'a> = PhysicalDeviceShaderSubgroupRotateFeatures<'a>;
 }
 
 #[cfg(feature = "ffi")]
@@ -25,6 +24,5 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceShaderSubgroupRotateFeaturesKHR =
-        PhysicalDeviceShaderSubgroupRotateFeaturesKHR<'static>;
+    pub type VkPhysicalDeviceShaderSubgroupRotateFeaturesKHR = PhysicalDeviceShaderSubgroupRotateFeaturesKHR<'static>;
 }

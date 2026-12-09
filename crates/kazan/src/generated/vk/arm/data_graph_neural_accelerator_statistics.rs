@@ -40,21 +40,13 @@ pub(super) mod defs {
         }
     }
 
-    unsafe impl<'a> TaggedStructure<'a>
-        for PhysicalDeviceDataGraphNeuralAcceleratorStatisticsFeaturesARM<'a>
-    {
+    unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceDataGraphNeuralAcceleratorStatisticsFeaturesARM<'a> {
         const STRUCTURE_TYPE: StructureType =
             StructureType::PHYSICAL_DEVICE_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_FEATURES_ARM;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceDataGraphNeuralAcceleratorStatisticsFeaturesARM<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceDataGraphNeuralAcceleratorStatisticsFeaturesARM<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceDataGraphNeuralAcceleratorStatisticsFeaturesARM<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceDataGraphNeuralAcceleratorStatisticsFeaturesARM<'_> {}
 
     impl Default for PhysicalDeviceDataGraphNeuralAcceleratorStatisticsFeaturesARM<'_> {
         fn default() -> Self {
@@ -73,8 +65,7 @@ pub(super) mod defs {
             mut self,
             data_graph_neural_accelerator_statistics: bool,
         ) -> Self {
-            self.data_graph_neural_accelerator_statistics =
-                data_graph_neural_accelerator_statistics.into();
+            self.data_graph_neural_accelerator_statistics = data_graph_neural_accelerator_statistics.into();
             self
         }
     }
@@ -102,14 +93,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DataGraphPipelineNeuralStatisticsCreateInfoARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DATA_GRAPH_PIPELINE_NEURAL_STATISTICS_CREATE_INFO_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::DATA_GRAPH_PIPELINE_NEURAL_STATISTICS_CREATE_INFO_ARM;
     }
 
-    unsafe impl Extends<DataGraphPipelineCreateInfoARM<'_>>
-        for DataGraphPipelineNeuralStatisticsCreateInfoARM<'_>
-    {
-    }
+    unsafe impl Extends<DataGraphPipelineCreateInfoARM<'_>> for DataGraphPipelineNeuralStatisticsCreateInfoARM<'_> {}
 
     impl Default for DataGraphPipelineNeuralStatisticsCreateInfoARM<'_> {
         fn default() -> Self {
@@ -225,32 +212,25 @@ pub(super) mod ffi {
 
     pub type VkPhysicalDeviceDataGraphNeuralAcceleratorStatisticsFeaturesARM =
         PhysicalDeviceDataGraphNeuralAcceleratorStatisticsFeaturesARM<'static>;
-    pub type VkDataGraphPipelineNeuralStatisticsCreateInfoARM =
-        DataGraphPipelineNeuralStatisticsCreateInfoARM<'static>;
+    pub type VkDataGraphPipelineNeuralStatisticsCreateInfoARM = DataGraphPipelineNeuralStatisticsCreateInfoARM<'static>;
     pub type VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM =
         DataGraphPipelineSessionNeuralStatisticsCreateInfoARM<'static>;
     pub type VkNeuralAcceleratorStatisticsModeARM = NeuralAcceleratorStatisticsModeARM;
     impl PhysicalDeviceDataGraphNeuralAcceleratorStatisticsFeaturesARM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceDataGraphNeuralAcceleratorStatisticsFeaturesARM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceDataGraphNeuralAcceleratorStatisticsFeaturesARM {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl DataGraphPipelineNeuralStatisticsCreateInfoARM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkDataGraphPipelineNeuralStatisticsCreateInfoARM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkDataGraphPipelineNeuralStatisticsCreateInfoARM {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl DataGraphPipelineSessionNeuralStatisticsCreateInfoARM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM {
             unsafe { core::mem::transmute(self) }
         }
     }

@@ -181,15 +181,9 @@ pub(super) mod defs {
             f.debug_struct("D3D12FenceSubmitInfoKHR")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "wait_semaphore_values_count",
-                    &self.wait_semaphore_values_count,
-                )
+                .field("wait_semaphore_values_count", &self.wait_semaphore_values_count)
                 .field("p_wait_semaphore_values", &self.p_wait_semaphore_values)
-                .field(
-                    "signal_semaphore_values_count",
-                    &self.signal_semaphore_values_count,
-                )
+                .field("signal_semaphore_values_count", &self.signal_semaphore_values_count)
                 .field("p_signal_semaphore_values", &self.p_signal_semaphore_values)
                 .finish()
         }
@@ -364,8 +358,7 @@ impl DeviceFn {
         import_semaphore_win32_handle_info: &ImportSemaphoreWin32HandleInfoKHR<'_>,
     ) -> crate::Result<()> {
         unsafe {
-            let result =
-                (self.import_semaphore_win32_handle)(device, import_semaphore_win32_handle_info);
+            let result = (self.import_semaphore_win32_handle)(device, import_semaphore_win32_handle_info);
 
             match result {
                 VkResult::SUCCESS => Ok(()),
@@ -383,11 +376,7 @@ impl DeviceFn {
     ) -> crate::Result<HANDLE> {
         unsafe {
             let mut handle = core::mem::MaybeUninit::uninit();
-            let result = (self.get_semaphore_win32_handle)(
-                device,
-                get_win32_handle_info,
-                handle.as_mut_ptr(),
-            );
+            let result = (self.get_semaphore_win32_handle)(device, get_win32_handle_info, handle.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(handle.assume_init()),

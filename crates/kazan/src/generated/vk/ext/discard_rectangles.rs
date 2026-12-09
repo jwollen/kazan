@@ -38,14 +38,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceDiscardRectanglePropertiesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_DISCARD_RECTANGLE_PROPERTIES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_DISCARD_RECTANGLE_PROPERTIES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceDiscardRectanglePropertiesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceDiscardRectanglePropertiesEXT<'_> {}
 
     impl Default for PhysicalDeviceDiscardRectanglePropertiesEXT<'_> {
         fn default() -> Self {
@@ -95,14 +91,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PipelineDiscardRectangleStateCreateInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PIPELINE_DISCARD_RECTANGLE_STATE_CREATE_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PIPELINE_DISCARD_RECTANGLE_STATE_CREATE_INFO_EXT;
     }
 
-    unsafe impl Extends<GraphicsPipelineCreateInfo<'_>>
-        for PipelineDiscardRectangleStateCreateInfoEXT<'_>
-    {
-    }
+    unsafe impl Extends<GraphicsPipelineCreateInfo<'_>> for PipelineDiscardRectangleStateCreateInfoEXT<'_> {}
 
     impl Default for PipelineDiscardRectangleStateCreateInfoEXT<'_> {
         fn default() -> Self {
@@ -126,10 +118,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn discard_rectangle_mode(
-            mut self,
-            discard_rectangle_mode: DiscardRectangleModeEXT,
-        ) -> Self {
+        pub fn discard_rectangle_mode(mut self, discard_rectangle_mode: DiscardRectangleModeEXT) -> Self {
             self.discard_rectangle_mode = discard_rectangle_mode;
             self
         }
@@ -199,10 +188,8 @@ pub(super) mod defs {
     pub type PFN_vkCmdSetDiscardRectangleEnableEXT =
         unsafe extern "system" fn(command_buffer: CommandBuffer, discard_rectangle_enable: Bool32);
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetDiscardRectangleModeEXT.html>
-    pub type PFN_vkCmdSetDiscardRectangleModeEXT = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        discard_rectangle_mode: DiscardRectangleModeEXT,
-    );
+    pub type PFN_vkCmdSetDiscardRectangleModeEXT =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, discard_rectangle_mode: DiscardRectangleModeEXT);
 }
 
 #[cfg(feature = "ffi")]
@@ -210,26 +197,19 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceDiscardRectanglePropertiesEXT =
-        PhysicalDeviceDiscardRectanglePropertiesEXT<'static>;
-    pub type VkPipelineDiscardRectangleStateCreateInfoEXT =
-        PipelineDiscardRectangleStateCreateInfoEXT<'static>;
+    pub type VkPhysicalDeviceDiscardRectanglePropertiesEXT = PhysicalDeviceDiscardRectanglePropertiesEXT<'static>;
+    pub type VkPipelineDiscardRectangleStateCreateInfoEXT = PipelineDiscardRectangleStateCreateInfoEXT<'static>;
     pub type VkDiscardRectangleModeEXT = DiscardRectangleModeEXT;
-    pub type VkPipelineDiscardRectangleStateCreateFlagsEXT =
-        PipelineDiscardRectangleStateCreateFlagsEXT;
+    pub type VkPipelineDiscardRectangleStateCreateFlagsEXT = PipelineDiscardRectangleStateCreateFlagsEXT;
     impl PhysicalDeviceDiscardRectanglePropertiesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceDiscardRectanglePropertiesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceDiscardRectanglePropertiesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PipelineDiscardRectangleStateCreateInfoEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPipelineDiscardRectangleStateCreateInfoEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPipelineDiscardRectangleStateCreateInfoEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -287,9 +267,7 @@ impl DeviceFn {
         command_buffer: CommandBuffer,
         discard_rectangle_enable: bool,
     ) {
-        unsafe {
-            (self.cmd_set_discard_rectangle_enable)(command_buffer, discard_rectangle_enable.into())
-        }
+        unsafe { (self.cmd_set_discard_rectangle_enable)(command_buffer, discard_rectangle_enable.into()) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetDiscardRectangleModeEXT.html>

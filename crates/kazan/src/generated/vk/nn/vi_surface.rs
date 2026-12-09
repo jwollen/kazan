@@ -115,9 +115,7 @@ impl LoadInstanceFn for InstanceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                create_vi_surface: transmute(
-                    load(c"vkCreateViSurfaceNN").ok_or(MissingEntryPointError)?,
-                ),
+                create_vi_surface: transmute(load(c"vkCreateViSurfaceNN").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -134,12 +132,7 @@ impl InstanceFn {
     ) -> crate::Result<SurfaceKHR> {
         unsafe {
             let mut surface = core::mem::MaybeUninit::uninit();
-            let result = (self.create_vi_surface)(
-                instance,
-                create_info,
-                allocator.to_raw_ptr(),
-                surface.as_mut_ptr(),
-            );
+            let result = (self.create_vi_surface)(instance, create_info, allocator.to_raw_ptr(), surface.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(surface.assume_init()),

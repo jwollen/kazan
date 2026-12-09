@@ -51,14 +51,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceExtendedDynamicStateFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceExtendedDynamicStateFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceExtendedDynamicStateFeaturesEXT<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceExtendedDynamicStateFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceExtendedDynamicStateFeaturesEXT<'_> {
@@ -86,13 +82,10 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceExtendedDynamicStateFeaturesEXT =
-        PhysicalDeviceExtendedDynamicStateFeaturesEXT<'static>;
+    pub type VkPhysicalDeviceExtendedDynamicStateFeaturesEXT = PhysicalDeviceExtendedDynamicStateFeaturesEXT<'static>;
     impl PhysicalDeviceExtendedDynamicStateFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceExtendedDynamicStateFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceExtendedDynamicStateFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -119,12 +112,8 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                cmd_set_cull_mode: transmute(
-                    load(c"vkCmdSetCullModeEXT").ok_or(MissingEntryPointError)?,
-                ),
-                cmd_set_front_face: transmute(
-                    load(c"vkCmdSetFrontFaceEXT").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_set_cull_mode: transmute(load(c"vkCmdSetCullModeEXT").ok_or(MissingEntryPointError)?),
+                cmd_set_front_face: transmute(load(c"vkCmdSetFrontFaceEXT").ok_or(MissingEntryPointError)?),
                 cmd_set_primitive_topology: transmute(
                     load(c"vkCmdSetPrimitiveTopologyEXT").ok_or(MissingEntryPointError)?,
                 ),
@@ -134,27 +123,21 @@ impl LoadDeviceFn for DeviceFn {
                 cmd_set_scissor_with_count: transmute(
                     load(c"vkCmdSetScissorWithCountEXT").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_bind_vertex_buffers2: transmute(
-                    load(c"vkCmdBindVertexBuffers2EXT").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_bind_vertex_buffers2: transmute(load(c"vkCmdBindVertexBuffers2EXT").ok_or(MissingEntryPointError)?),
                 cmd_set_depth_test_enable: transmute(
                     load(c"vkCmdSetDepthTestEnableEXT").ok_or(MissingEntryPointError)?,
                 ),
                 cmd_set_depth_write_enable: transmute(
                     load(c"vkCmdSetDepthWriteEnableEXT").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_set_depth_compare_op: transmute(
-                    load(c"vkCmdSetDepthCompareOpEXT").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_set_depth_compare_op: transmute(load(c"vkCmdSetDepthCompareOpEXT").ok_or(MissingEntryPointError)?),
                 cmd_set_depth_bounds_test_enable: transmute(
                     load(c"vkCmdSetDepthBoundsTestEnableEXT").ok_or(MissingEntryPointError)?,
                 ),
                 cmd_set_stencil_test_enable: transmute(
                     load(c"vkCmdSetStencilTestEnableEXT").ok_or(MissingEntryPointError)?,
                 ),
-                cmd_set_stencil_op: transmute(
-                    load(c"vkCmdSetStencilOpEXT").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_set_stencil_op: transmute(load(c"vkCmdSetStencilOpEXT").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -163,11 +146,7 @@ impl LoadDeviceFn for DeviceFn {
 impl DeviceFn {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCullModeEXT.html>
     #[inline]
-    pub unsafe fn cmd_set_cull_mode(
-        &self,
-        command_buffer: CommandBuffer,
-        cull_mode: CullModeFlags,
-    ) {
+    pub unsafe fn cmd_set_cull_mode(&self, command_buffer: CommandBuffer, cull_mode: CullModeFlags) {
         unsafe { (self.cmd_set_cull_mode)(command_buffer, cull_mode) }
     }
 
@@ -189,11 +168,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetViewportWithCountEXT.html>
     #[inline]
-    pub unsafe fn cmd_set_viewport_with_count(
-        &self,
-        command_buffer: CommandBuffer,
-        viewports: &[Viewport],
-    ) {
+    pub unsafe fn cmd_set_viewport_with_count(&self, command_buffer: CommandBuffer, viewports: &[Viewport]) {
         unsafe {
             (self.cmd_set_viewport_with_count)(
                 command_buffer,
@@ -205,11 +180,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetScissorWithCountEXT.html>
     #[inline]
-    pub unsafe fn cmd_set_scissor_with_count(
-        &self,
-        command_buffer: CommandBuffer,
-        scissors: &[Rect2D],
-    ) {
+    pub unsafe fn cmd_set_scissor_with_count(&self, command_buffer: CommandBuffer, scissors: &[Rect2D]) {
         unsafe {
             (self.cmd_set_scissor_with_count)(
                 command_buffer,
@@ -248,31 +219,19 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetDepthTestEnableEXT.html>
     #[inline]
-    pub unsafe fn cmd_set_depth_test_enable(
-        &self,
-        command_buffer: CommandBuffer,
-        depth_test_enable: bool,
-    ) {
+    pub unsafe fn cmd_set_depth_test_enable(&self, command_buffer: CommandBuffer, depth_test_enable: bool) {
         unsafe { (self.cmd_set_depth_test_enable)(command_buffer, depth_test_enable.into()) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetDepthWriteEnableEXT.html>
     #[inline]
-    pub unsafe fn cmd_set_depth_write_enable(
-        &self,
-        command_buffer: CommandBuffer,
-        depth_write_enable: bool,
-    ) {
+    pub unsafe fn cmd_set_depth_write_enable(&self, command_buffer: CommandBuffer, depth_write_enable: bool) {
         unsafe { (self.cmd_set_depth_write_enable)(command_buffer, depth_write_enable.into()) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetDepthCompareOpEXT.html>
     #[inline]
-    pub unsafe fn cmd_set_depth_compare_op(
-        &self,
-        command_buffer: CommandBuffer,
-        depth_compare_op: CompareOp,
-    ) {
+    pub unsafe fn cmd_set_depth_compare_op(&self, command_buffer: CommandBuffer, depth_compare_op: CompareOp) {
         unsafe { (self.cmd_set_depth_compare_op)(command_buffer, depth_compare_op) }
     }
 
@@ -283,18 +242,12 @@ impl DeviceFn {
         command_buffer: CommandBuffer,
         depth_bounds_test_enable: bool,
     ) {
-        unsafe {
-            (self.cmd_set_depth_bounds_test_enable)(command_buffer, depth_bounds_test_enable.into())
-        }
+        unsafe { (self.cmd_set_depth_bounds_test_enable)(command_buffer, depth_bounds_test_enable.into()) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetStencilTestEnableEXT.html>
     #[inline]
-    pub unsafe fn cmd_set_stencil_test_enable(
-        &self,
-        command_buffer: CommandBuffer,
-        stencil_test_enable: bool,
-    ) {
+    pub unsafe fn cmd_set_stencil_test_enable(&self, command_buffer: CommandBuffer, stencil_test_enable: bool) {
         unsafe { (self.cmd_set_stencil_test_enable)(command_buffer, stencil_test_enable.into()) }
     }
 
@@ -309,15 +262,6 @@ impl DeviceFn {
         depth_fail_op: StencilOp,
         compare_op: CompareOp,
     ) {
-        unsafe {
-            (self.cmd_set_stencil_op)(
-                command_buffer,
-                face_mask,
-                fail_op,
-                pass_op,
-                depth_fail_op,
-                compare_op,
-            )
-        }
+        unsafe { (self.cmd_set_stencil_op)(command_buffer, face_mask, fail_op, pass_op, depth_fail_op, compare_op) }
     }
 }

@@ -23,8 +23,7 @@ pub(super) mod defs {
     pub type ExternalFenceHandleTypeFlagsKHR = ExternalFenceHandleTypeFlags;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkExternalFenceFeatureFlagsKHR.html>
     pub type ExternalFenceFeatureFlagsKHR = ExternalFenceFeatureFlags;
-    pub type PFN_vkGetPhysicalDeviceExternalFencePropertiesKHR =
-        PFN_vkGetPhysicalDeviceExternalFenceProperties;
+    pub type PFN_vkGetPhysicalDeviceExternalFencePropertiesKHR = PFN_vkGetPhysicalDeviceExternalFenceProperties;
 }
 
 #[cfg(feature = "ffi")]
@@ -49,8 +48,7 @@ impl LoadInstanceFn for InstanceFn {
         unsafe {
             Ok(Self {
                 get_physical_device_external_fence_properties: transmute(
-                    load(c"vkGetPhysicalDeviceExternalFencePropertiesKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceExternalFencePropertiesKHR").ok_or(MissingEntryPointError)?,
                 ),
             })
         }

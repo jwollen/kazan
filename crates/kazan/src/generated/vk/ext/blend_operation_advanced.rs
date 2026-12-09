@@ -41,14 +41,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceBlendOperationAdvancedFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceBlendOperationAdvancedFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceBlendOperationAdvancedFeaturesEXT<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceBlendOperationAdvancedFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceBlendOperationAdvancedFeaturesEXT<'_> {
@@ -64,10 +60,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceBlendOperationAdvancedFeaturesEXT<'a> {
         #[inline]
-        pub fn advanced_blend_coherent_operations(
-            mut self,
-            advanced_blend_coherent_operations: bool,
-        ) -> Self {
+        pub fn advanced_blend_coherent_operations(mut self, advanced_blend_coherent_operations: bool) -> Self {
             self.advanced_blend_coherent_operations = advanced_blend_coherent_operations.into();
             self
         }
@@ -115,23 +108,16 @@ pub(super) mod defs {
                     "advanced_blend_correlated_overlap",
                     &self.advanced_blend_correlated_overlap,
                 )
-                .field(
-                    "advanced_blend_all_operations",
-                    &self.advanced_blend_all_operations,
-                )
+                .field("advanced_blend_all_operations", &self.advanced_blend_all_operations)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceBlendOperationAdvancedPropertiesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_PROPERTIES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_PROPERTIES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceBlendOperationAdvancedPropertiesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceBlendOperationAdvancedPropertiesEXT<'_> {}
 
     impl Default for PhysicalDeviceBlendOperationAdvancedPropertiesEXT<'_> {
         fn default() -> Self {
@@ -151,19 +137,13 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceBlendOperationAdvancedPropertiesEXT<'a> {
         #[inline]
-        pub fn advanced_blend_max_color_attachments(
-            mut self,
-            advanced_blend_max_color_attachments: u32,
-        ) -> Self {
+        pub fn advanced_blend_max_color_attachments(mut self, advanced_blend_max_color_attachments: u32) -> Self {
             self.advanced_blend_max_color_attachments = advanced_blend_max_color_attachments;
             self
         }
 
         #[inline]
-        pub fn advanced_blend_independent_blend(
-            mut self,
-            advanced_blend_independent_blend: bool,
-        ) -> Self {
+        pub fn advanced_blend_independent_blend(mut self, advanced_blend_independent_blend: bool) -> Self {
             self.advanced_blend_independent_blend = advanced_blend_independent_blend.into();
             self
         }
@@ -173,8 +153,7 @@ pub(super) mod defs {
             mut self,
             advanced_blend_non_premultiplied_src_color: bool,
         ) -> Self {
-            self.advanced_blend_non_premultiplied_src_color =
-                advanced_blend_non_premultiplied_src_color.into();
+            self.advanced_blend_non_premultiplied_src_color = advanced_blend_non_premultiplied_src_color.into();
             self
         }
 
@@ -183,25 +162,18 @@ pub(super) mod defs {
             mut self,
             advanced_blend_non_premultiplied_dst_color: bool,
         ) -> Self {
-            self.advanced_blend_non_premultiplied_dst_color =
-                advanced_blend_non_premultiplied_dst_color.into();
+            self.advanced_blend_non_premultiplied_dst_color = advanced_blend_non_premultiplied_dst_color.into();
             self
         }
 
         #[inline]
-        pub fn advanced_blend_correlated_overlap(
-            mut self,
-            advanced_blend_correlated_overlap: bool,
-        ) -> Self {
+        pub fn advanced_blend_correlated_overlap(mut self, advanced_blend_correlated_overlap: bool) -> Self {
             self.advanced_blend_correlated_overlap = advanced_blend_correlated_overlap.into();
             self
         }
 
         #[inline]
-        pub fn advanced_blend_all_operations(
-            mut self,
-            advanced_blend_all_operations: bool,
-        ) -> Self {
+        pub fn advanced_blend_all_operations(mut self, advanced_blend_all_operations: bool) -> Self {
             self.advanced_blend_all_operations = advanced_blend_all_operations.into();
             self
         }
@@ -234,14 +206,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PipelineColorBlendAdvancedStateCreateInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PIPELINE_COLOR_BLEND_ADVANCED_STATE_CREATE_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PIPELINE_COLOR_BLEND_ADVANCED_STATE_CREATE_INFO_EXT;
     }
 
-    unsafe impl Extends<PipelineColorBlendStateCreateInfo<'_>>
-        for PipelineColorBlendAdvancedStateCreateInfoEXT<'_>
-    {
-    }
+    unsafe impl Extends<PipelineColorBlendStateCreateInfo<'_>> for PipelineColorBlendAdvancedStateCreateInfoEXT<'_> {}
 
     impl Default for PipelineColorBlendAdvancedStateCreateInfoEXT<'_> {
         fn default() -> Self {
@@ -322,30 +290,23 @@ pub(super) mod ffi {
         PhysicalDeviceBlendOperationAdvancedFeaturesEXT<'static>;
     pub type VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT =
         PhysicalDeviceBlendOperationAdvancedPropertiesEXT<'static>;
-    pub type VkPipelineColorBlendAdvancedStateCreateInfoEXT =
-        PipelineColorBlendAdvancedStateCreateInfoEXT<'static>;
+    pub type VkPipelineColorBlendAdvancedStateCreateInfoEXT = PipelineColorBlendAdvancedStateCreateInfoEXT<'static>;
     pub type VkBlendOverlapEXT = BlendOverlapEXT;
     impl PhysicalDeviceBlendOperationAdvancedFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceBlendOperationAdvancedFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceBlendOperationAdvancedFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceBlendOperationAdvancedPropertiesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PipelineColorBlendAdvancedStateCreateInfoEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPipelineColorBlendAdvancedStateCreateInfoEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPipelineColorBlendAdvancedStateCreateInfoEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

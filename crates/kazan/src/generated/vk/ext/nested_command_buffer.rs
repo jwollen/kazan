@@ -35,10 +35,7 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("nested_command_buffer", &self.nested_command_buffer)
-                .field(
-                    "nested_command_buffer_rendering",
-                    &self.nested_command_buffer_rendering,
-                )
+                .field("nested_command_buffer_rendering", &self.nested_command_buffer_rendering)
                 .field(
                     "nested_command_buffer_simultaneous_use",
                     &self.nested_command_buffer_simultaneous_use,
@@ -48,14 +45,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceNestedCommandBufferFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_NESTED_COMMAND_BUFFER_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_NESTED_COMMAND_BUFFER_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceNestedCommandBufferFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceNestedCommandBufferFeaturesEXT<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceNestedCommandBufferFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceNestedCommandBufferFeaturesEXT<'_> {
@@ -79,21 +72,14 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn nested_command_buffer_rendering(
-            mut self,
-            nested_command_buffer_rendering: bool,
-        ) -> Self {
+        pub fn nested_command_buffer_rendering(mut self, nested_command_buffer_rendering: bool) -> Self {
             self.nested_command_buffer_rendering = nested_command_buffer_rendering.into();
             self
         }
 
         #[inline]
-        pub fn nested_command_buffer_simultaneous_use(
-            mut self,
-            nested_command_buffer_simultaneous_use: bool,
-        ) -> Self {
-            self.nested_command_buffer_simultaneous_use =
-                nested_command_buffer_simultaneous_use.into();
+        pub fn nested_command_buffer_simultaneous_use(mut self, nested_command_buffer_simultaneous_use: bool) -> Self {
+            self.nested_command_buffer_simultaneous_use = nested_command_buffer_simultaneous_use.into();
             self
         }
     }
@@ -124,14 +110,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceNestedCommandBufferPropertiesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_NESTED_COMMAND_BUFFER_PROPERTIES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_NESTED_COMMAND_BUFFER_PROPERTIES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceNestedCommandBufferPropertiesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceNestedCommandBufferPropertiesEXT<'_> {}
 
     impl Default for PhysicalDeviceNestedCommandBufferPropertiesEXT<'_> {
         fn default() -> Self {
@@ -146,10 +128,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceNestedCommandBufferPropertiesEXT<'a> {
         #[inline]
-        pub fn max_command_buffer_nesting_level(
-            mut self,
-            max_command_buffer_nesting_level: u32,
-        ) -> Self {
+        pub fn max_command_buffer_nesting_level(mut self, max_command_buffer_nesting_level: u32) -> Self {
             self.max_command_buffer_nesting_level = max_command_buffer_nesting_level;
             self
         }
@@ -161,23 +140,17 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceNestedCommandBufferFeaturesEXT =
-        PhysicalDeviceNestedCommandBufferFeaturesEXT<'static>;
-    pub type VkPhysicalDeviceNestedCommandBufferPropertiesEXT =
-        PhysicalDeviceNestedCommandBufferPropertiesEXT<'static>;
+    pub type VkPhysicalDeviceNestedCommandBufferFeaturesEXT = PhysicalDeviceNestedCommandBufferFeaturesEXT<'static>;
+    pub type VkPhysicalDeviceNestedCommandBufferPropertiesEXT = PhysicalDeviceNestedCommandBufferPropertiesEXT<'static>;
     impl PhysicalDeviceNestedCommandBufferFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceNestedCommandBufferFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceNestedCommandBufferFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceNestedCommandBufferPropertiesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceNestedCommandBufferPropertiesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceNestedCommandBufferPropertiesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

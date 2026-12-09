@@ -16,11 +16,9 @@ pub(super) mod defs {
     use core::ptr;
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceSubgroupSizeControlFeaturesEXT.html>
-    pub type PhysicalDeviceSubgroupSizeControlFeaturesEXT<'a> =
-        PhysicalDeviceSubgroupSizeControlFeatures<'a>;
+    pub type PhysicalDeviceSubgroupSizeControlFeaturesEXT<'a> = PhysicalDeviceSubgroupSizeControlFeatures<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceSubgroupSizeControlPropertiesEXT.html>
-    pub type PhysicalDeviceSubgroupSizeControlPropertiesEXT<'a> =
-        PhysicalDeviceSubgroupSizeControlProperties<'a>;
+    pub type PhysicalDeviceSubgroupSizeControlPropertiesEXT<'a> = PhysicalDeviceSubgroupSizeControlProperties<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPipelineShaderStageRequiredSubgroupSizeCreateInfoEXT.html>
     pub type PipelineShaderStageRequiredSubgroupSizeCreateInfoEXT<'a> =
         PipelineShaderStageRequiredSubgroupSizeCreateInfo<'a>;
@@ -31,10 +29,8 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceSubgroupSizeControlFeaturesEXT =
-        PhysicalDeviceSubgroupSizeControlFeaturesEXT<'static>;
-    pub type VkPhysicalDeviceSubgroupSizeControlPropertiesEXT =
-        PhysicalDeviceSubgroupSizeControlPropertiesEXT<'static>;
+    pub type VkPhysicalDeviceSubgroupSizeControlFeaturesEXT = PhysicalDeviceSubgroupSizeControlFeaturesEXT<'static>;
+    pub type VkPhysicalDeviceSubgroupSizeControlPropertiesEXT = PhysicalDeviceSubgroupSizeControlPropertiesEXT<'static>;
     pub type VkPipelineShaderStageRequiredSubgroupSizeCreateInfoEXT =
         PipelineShaderStageRequiredSubgroupSizeCreateInfoEXT<'static>;
 }

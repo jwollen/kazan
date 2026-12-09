@@ -25,8 +25,7 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceHostQueryResetFeaturesEXT =
-        PhysicalDeviceHostQueryResetFeaturesEXT<'static>;
+    pub type VkPhysicalDeviceHostQueryResetFeaturesEXT = PhysicalDeviceHostQueryResetFeaturesEXT<'static>;
 }
 
 pub struct DeviceFn {
@@ -39,9 +38,7 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                reset_query_pool: transmute(
-                    load(c"vkResetQueryPoolEXT").ok_or(MissingEntryPointError)?,
-                ),
+                reset_query_pool: transmute(load(c"vkResetQueryPoolEXT").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -50,13 +47,7 @@ impl LoadDeviceFn for DeviceFn {
 impl DeviceFn {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkResetQueryPoolEXT.html>
     #[inline]
-    pub unsafe fn reset_query_pool(
-        &self,
-        device: Device,
-        query_pool: QueryPool,
-        first_query: u32,
-        query_count: u32,
-    ) {
+    pub unsafe fn reset_query_pool(&self, device: Device, query_pool: QueryPool, first_query: u32, query_count: u32) {
         unsafe { (self.reset_query_pool)(device, query_pool, first_query, query_count) }
     }
 }

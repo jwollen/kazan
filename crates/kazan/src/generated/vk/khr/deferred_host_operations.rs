@@ -73,15 +73,12 @@ impl LoadDeviceFn for DeviceFn {
                     load(c"vkDestroyDeferredOperationKHR").ok_or(MissingEntryPointError)?,
                 ),
                 get_deferred_operation_max_concurrency: transmute(
-                    load(c"vkGetDeferredOperationMaxConcurrencyKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetDeferredOperationMaxConcurrencyKHR").ok_or(MissingEntryPointError)?,
                 ),
                 get_deferred_operation_result: transmute(
                     load(c"vkGetDeferredOperationResultKHR").ok_or(MissingEntryPointError)?,
                 ),
-                deferred_operation_join: transmute(
-                    load(c"vkDeferredOperationJoinKHR").ok_or(MissingEntryPointError)?,
-                ),
+                deferred_operation_join: transmute(load(c"vkDeferredOperationJoinKHR").ok_or(MissingEntryPointError)?),
             })
         }
     }
@@ -97,11 +94,8 @@ impl DeviceFn {
     ) -> crate::Result<DeferredOperationKHR> {
         unsafe {
             let mut deferred_operation = core::mem::MaybeUninit::uninit();
-            let result = (self.create_deferred_operation)(
-                device,
-                allocator.to_raw_ptr(),
-                deferred_operation.as_mut_ptr(),
-            );
+            let result =
+                (self.create_deferred_operation)(device, allocator.to_raw_ptr(), deferred_operation.as_mut_ptr());
 
             match result {
                 VkResult::SUCCESS => Ok(deferred_operation.assume_init()),
@@ -150,11 +144,7 @@ impl DeviceFn {
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkDeferredOperationJoinKHR.html>
     #[inline]
-    pub unsafe fn deferred_operation_join(
-        &self,
-        device: Device,
-        operation: DeferredOperationKHR,
-    ) -> crate::Result<()> {
+    pub unsafe fn deferred_operation_join(&self, device: Device, operation: DeferredOperationKHR) -> crate::Result<()> {
         unsafe {
             let result = (self.deferred_operation_join)(device, operation);
 

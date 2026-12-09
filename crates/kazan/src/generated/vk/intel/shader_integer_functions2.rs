@@ -38,18 +38,11 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderIntegerFunctions2FeaturesINTEL<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_INTEGER_FUNCTIONS_2_FEATURES_INTEL;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_INTEGER_FUNCTIONS_2_FEATURES_INTEL;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceShaderIntegerFunctions2FeaturesINTEL<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceShaderIntegerFunctions2FeaturesINTEL<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceShaderIntegerFunctions2FeaturesINTEL<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceShaderIntegerFunctions2FeaturesINTEL<'_> {}
 
     impl Default for PhysicalDeviceShaderIntegerFunctions2FeaturesINTEL<'_> {
         fn default() -> Self {
@@ -80,9 +73,7 @@ pub(super) mod ffi {
         PhysicalDeviceShaderIntegerFunctions2FeaturesINTEL<'static>;
     impl PhysicalDeviceShaderIntegerFunctions2FeaturesINTEL<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceShaderIntegerFunctions2FeaturesINTEL {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceShaderIntegerFunctions2FeaturesINTEL {
             unsafe { core::mem::transmute(self) }
         }
     }

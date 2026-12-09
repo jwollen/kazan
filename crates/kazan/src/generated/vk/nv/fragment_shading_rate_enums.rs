@@ -34,10 +34,7 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceFragmentShadingRateEnumsFeaturesNV")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "fragment_shading_rate_enums",
-                    &self.fragment_shading_rate_enums,
-                )
+                .field("fragment_shading_rate_enums", &self.fragment_shading_rate_enums)
                 .field(
                     "supersample_fragment_shading_rates",
                     &self.supersample_fragment_shading_rates,
@@ -51,14 +48,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceFragmentShadingRateEnumsFeaturesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_ENUMS_FEATURES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_ENUMS_FEATURES_NV;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceFragmentShadingRateEnumsFeaturesNV<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceFragmentShadingRateEnumsFeaturesNV<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceFragmentShadingRateEnumsFeaturesNV<'_> {}
 
     impl Default for PhysicalDeviceFragmentShadingRateEnumsFeaturesNV<'_> {
@@ -82,19 +75,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn supersample_fragment_shading_rates(
-            mut self,
-            supersample_fragment_shading_rates: bool,
-        ) -> Self {
+        pub fn supersample_fragment_shading_rates(mut self, supersample_fragment_shading_rates: bool) -> Self {
             self.supersample_fragment_shading_rates = supersample_fragment_shading_rates.into();
             self
         }
 
         #[inline]
-        pub fn no_invocation_fragment_shading_rates(
-            mut self,
-            no_invocation_fragment_shading_rates: bool,
-        ) -> Self {
+        pub fn no_invocation_fragment_shading_rates(mut self, no_invocation_fragment_shading_rates: bool) -> Self {
             self.no_invocation_fragment_shading_rates = no_invocation_fragment_shading_rates.into();
             self
         }
@@ -126,14 +113,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceFragmentShadingRateEnumsPropertiesNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_ENUMS_PROPERTIES_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_ENUMS_PROPERTIES_NV;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceFragmentShadingRateEnumsPropertiesNV<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceFragmentShadingRateEnumsPropertiesNV<'_> {}
 
     impl Default for PhysicalDeviceFragmentShadingRateEnumsPropertiesNV<'_> {
         fn default() -> Self {
@@ -152,8 +135,7 @@ pub(super) mod defs {
             mut self,
             max_fragment_shading_rate_invocation_count: SampleCountFlagBits,
         ) -> Self {
-            self.max_fragment_shading_rate_invocation_count =
-                max_fragment_shading_rate_invocation_count;
+            self.max_fragment_shading_rate_invocation_count = max_fragment_shading_rate_invocation_count;
             self
         }
     }
@@ -185,14 +167,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PipelineFragmentShadingRateEnumStateCreateInfoNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PIPELINE_FRAGMENT_SHADING_RATE_ENUM_STATE_CREATE_INFO_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PIPELINE_FRAGMENT_SHADING_RATE_ENUM_STATE_CREATE_INFO_NV;
     }
 
-    unsafe impl Extends<GraphicsPipelineCreateInfo<'_>>
-        for PipelineFragmentShadingRateEnumStateCreateInfoNV<'_>
-    {
-    }
+    unsafe impl Extends<GraphicsPipelineCreateInfo<'_>> for PipelineFragmentShadingRateEnumStateCreateInfoNV<'_> {}
 
     impl Default for PipelineFragmentShadingRateEnumStateCreateInfoNV<'_> {
         fn default() -> Self {
@@ -338,25 +316,19 @@ pub(super) mod ffi {
     pub type VkFragmentShadingRateTypeNV = FragmentShadingRateTypeNV;
     impl PhysicalDeviceFragmentShadingRateEnumsFeaturesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceFragmentShadingRateEnumsPropertiesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceFragmentShadingRateEnumsPropertiesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceFragmentShadingRateEnumsPropertiesNV {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PipelineFragmentShadingRateEnumStateCreateInfoNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPipelineFragmentShadingRateEnumStateCreateInfoNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPipelineFragmentShadingRateEnumStateCreateInfoNV {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -389,8 +361,6 @@ impl DeviceFn {
         shading_rate: FragmentShadingRateNV,
         combiner_ops: &[FragmentShadingRateCombinerOpKHR; 2],
     ) {
-        unsafe {
-            (self.cmd_set_fragment_shading_rate_enum)(command_buffer, shading_rate, combiner_ops)
-        }
+        unsafe { (self.cmd_set_fragment_shading_rate_enum)(command_buffer, shading_rate, combiner_ops) }
     }
 }

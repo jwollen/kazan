@@ -18,8 +18,7 @@ pub(super) mod defs {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkSamplerReductionModeEXT.html>
     pub type SamplerReductionModeEXT = SamplerReductionMode;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceSamplerFilterMinmaxPropertiesEXT.html>
-    pub type PhysicalDeviceSamplerFilterMinmaxPropertiesEXT<'a> =
-        PhysicalDeviceSamplerFilterMinmaxProperties<'a>;
+    pub type PhysicalDeviceSamplerFilterMinmaxPropertiesEXT<'a> = PhysicalDeviceSamplerFilterMinmaxProperties<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkSamplerReductionModeCreateInfoEXT.html>
     pub type SamplerReductionModeCreateInfoEXT<'a> = SamplerReductionModeCreateInfo<'a>;
 }
@@ -30,7 +29,6 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkSamplerReductionModeEXT = SamplerReductionModeEXT;
-    pub type VkPhysicalDeviceSamplerFilterMinmaxPropertiesEXT =
-        PhysicalDeviceSamplerFilterMinmaxPropertiesEXT<'static>;
+    pub type VkPhysicalDeviceSamplerFilterMinmaxPropertiesEXT = PhysicalDeviceSamplerFilterMinmaxPropertiesEXT<'static>;
     pub type VkSamplerReductionModeCreateInfoEXT = SamplerReductionModeCreateInfoEXT<'static>;
 }

@@ -99,10 +99,7 @@ pub(super) mod defs {
 
     impl<'a> SurfaceCapabilities2KHR<'a> {
         #[inline]
-        pub fn surface_capabilities(
-            mut self,
-            surface_capabilities: SurfaceCapabilitiesKHR,
-        ) -> Self {
+        pub fn surface_capabilities(mut self, surface_capabilities: SurfaceCapabilitiesKHR) -> Self {
             self.surface_capabilities = surface_capabilities;
             self
         }
@@ -154,20 +151,18 @@ pub(super) mod defs {
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceSurfaceCapabilities2KHR.html>
-    pub type PFN_vkGetPhysicalDeviceSurfaceCapabilities2KHR =
-        unsafe extern "system" fn(
-            physical_device: PhysicalDevice,
-            p_surface_info: *const PhysicalDeviceSurfaceInfo2KHR<'_>,
-            p_surface_capabilities: *mut SurfaceCapabilities2KHR<'_>,
-        ) -> vk::Result;
+    pub type PFN_vkGetPhysicalDeviceSurfaceCapabilities2KHR = unsafe extern "system" fn(
+        physical_device: PhysicalDevice,
+        p_surface_info: *const PhysicalDeviceSurfaceInfo2KHR<'_>,
+        p_surface_capabilities: *mut SurfaceCapabilities2KHR<'_>,
+    ) -> vk::Result;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceSurfaceFormats2KHR.html>
     pub type PFN_vkGetPhysicalDeviceSurfaceFormats2KHR = unsafe extern "system" fn(
         physical_device: PhysicalDevice,
         p_surface_info: *const PhysicalDeviceSurfaceInfo2KHR<'_>,
         p_surface_format_count: *mut u32,
         p_surface_formats: *mut SurfaceFormat2KHR<'_>,
-    )
-        -> vk::Result;
+    ) -> vk::Result;
 }
 
 #[cfg(feature = "ffi")]
@@ -210,8 +205,7 @@ impl LoadInstanceFn for InstanceFn {
         unsafe {
             Ok(Self {
                 get_physical_device_surface_capabilities2: transmute(
-                    load(c"vkGetPhysicalDeviceSurfaceCapabilities2KHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceSurfaceCapabilities2KHR").ok_or(MissingEntryPointError)?,
                 ),
                 get_physical_device_surface_formats2: transmute(
                     load(c"vkGetPhysicalDeviceSurfaceFormats2KHR").ok_or(MissingEntryPointError)?,
@@ -231,11 +225,8 @@ impl InstanceFn {
         surface_capabilities: &mut SurfaceCapabilities2KHR<'_>,
     ) -> crate::Result<()> {
         unsafe {
-            let result = (self.get_physical_device_surface_capabilities2)(
-                physical_device,
-                surface_info,
-                surface_capabilities,
-            );
+            let result =
+                (self.get_physical_device_surface_capabilities2)(physical_device, surface_info, surface_capabilities);
 
             match result {
                 VkResult::SUCCESS => Ok(()),

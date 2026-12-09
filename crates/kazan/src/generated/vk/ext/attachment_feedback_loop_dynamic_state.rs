@@ -40,21 +40,13 @@ pub(super) mod defs {
         }
     }
 
-    unsafe impl<'a> TaggedStructure<'a>
-        for PhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT<'a>
-    {
+    unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT<'a> {
         const STRUCTURE_TYPE: StructureType =
             StructureType::PHYSICAL_DEVICE_ATTACHMENT_FEEDBACK_LOOP_DYNAMIC_STATE_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT<'_> {
         fn default() -> Self {
@@ -69,12 +61,8 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT<'a> {
         #[inline]
-        pub fn attachment_feedback_loop_dynamic_state(
-            mut self,
-            attachment_feedback_loop_dynamic_state: bool,
-        ) -> Self {
-            self.attachment_feedback_loop_dynamic_state =
-                attachment_feedback_loop_dynamic_state.into();
+        pub fn attachment_feedback_loop_dynamic_state(mut self, attachment_feedback_loop_dynamic_state: bool) -> Self {
+            self.attachment_feedback_loop_dynamic_state = attachment_feedback_loop_dynamic_state.into();
             self
         }
     }
@@ -93,9 +81,7 @@ pub(super) mod ffi {
         PhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT<'static>;
     impl PhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -112,8 +98,7 @@ impl LoadDeviceFn for DeviceFn {
         unsafe {
             Ok(Self {
                 cmd_set_attachment_feedback_loop_enable: transmute(
-                    load(c"vkCmdSetAttachmentFeedbackLoopEnableEXT")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkCmdSetAttachmentFeedbackLoopEnableEXT").ok_or(MissingEntryPointError)?,
                 ),
             })
         }

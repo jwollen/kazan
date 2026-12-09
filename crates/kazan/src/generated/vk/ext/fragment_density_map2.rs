@@ -32,23 +32,16 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceFragmentDensityMap2FeaturesEXT")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "fragment_density_map_deferred",
-                    &self.fragment_density_map_deferred,
-                )
+                .field("fragment_density_map_deferred", &self.fragment_density_map_deferred)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceFragmentDensityMap2FeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_2_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_2_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceFragmentDensityMap2FeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceFragmentDensityMap2FeaturesEXT<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceFragmentDensityMap2FeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceFragmentDensityMap2FeaturesEXT<'_> {
@@ -64,10 +57,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceFragmentDensityMap2FeaturesEXT<'a> {
         #[inline]
-        pub fn fragment_density_map_deferred(
-            mut self,
-            fragment_density_map_deferred: bool,
-        ) -> Self {
+        pub fn fragment_density_map_deferred(mut self, fragment_density_map_deferred: bool) -> Self {
             self.fragment_density_map_deferred = fragment_density_map_deferred.into();
             self
         }
@@ -98,10 +88,7 @@ pub(super) mod defs {
                     "subsampled_coarse_reconstruction_early_access",
                     &self.subsampled_coarse_reconstruction_early_access,
                 )
-                .field(
-                    "max_subsampled_array_layers",
-                    &self.max_subsampled_array_layers,
-                )
+                .field("max_subsampled_array_layers", &self.max_subsampled_array_layers)
                 .field(
                     "max_descriptor_set_subsampled_samplers",
                     &self.max_descriptor_set_subsampled_samplers,
@@ -111,14 +98,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceFragmentDensityMap2PropertiesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_2_PROPERTIES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_2_PROPERTIES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceFragmentDensityMap2PropertiesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceFragmentDensityMap2PropertiesEXT<'_> {}
 
     impl Default for PhysicalDeviceFragmentDensityMap2PropertiesEXT<'_> {
         fn default() -> Self {
@@ -146,8 +129,7 @@ pub(super) mod defs {
             mut self,
             subsampled_coarse_reconstruction_early_access: bool,
         ) -> Self {
-            self.subsampled_coarse_reconstruction_early_access =
-                subsampled_coarse_reconstruction_early_access.into();
+            self.subsampled_coarse_reconstruction_early_access = subsampled_coarse_reconstruction_early_access.into();
             self
         }
 
@@ -158,10 +140,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn max_descriptor_set_subsampled_samplers(
-            mut self,
-            max_descriptor_set_subsampled_samplers: u32,
-        ) -> Self {
+        pub fn max_descriptor_set_subsampled_samplers(mut self, max_descriptor_set_subsampled_samplers: u32) -> Self {
             self.max_descriptor_set_subsampled_samplers = max_descriptor_set_subsampled_samplers;
             self
         }
@@ -173,23 +152,17 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceFragmentDensityMap2FeaturesEXT =
-        PhysicalDeviceFragmentDensityMap2FeaturesEXT<'static>;
-    pub type VkPhysicalDeviceFragmentDensityMap2PropertiesEXT =
-        PhysicalDeviceFragmentDensityMap2PropertiesEXT<'static>;
+    pub type VkPhysicalDeviceFragmentDensityMap2FeaturesEXT = PhysicalDeviceFragmentDensityMap2FeaturesEXT<'static>;
+    pub type VkPhysicalDeviceFragmentDensityMap2PropertiesEXT = PhysicalDeviceFragmentDensityMap2PropertiesEXT<'static>;
     impl PhysicalDeviceFragmentDensityMap2FeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceFragmentDensityMap2FeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceFragmentDensityMap2FeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceFragmentDensityMap2PropertiesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceFragmentDensityMap2PropertiesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceFragmentDensityMap2PropertiesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

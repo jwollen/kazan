@@ -18,8 +18,7 @@ pub(super) mod defs {
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkExternalMemoryPropertiesKHR.html>
     pub type ExternalMemoryPropertiesKHR = ExternalMemoryProperties;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceExternalImageFormatInfoKHR.html>
-    pub type PhysicalDeviceExternalImageFormatInfoKHR<'a> =
-        PhysicalDeviceExternalImageFormatInfo<'a>;
+    pub type PhysicalDeviceExternalImageFormatInfoKHR<'a> = PhysicalDeviceExternalImageFormatInfo<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkExternalImageFormatPropertiesKHR.html>
     pub type ExternalImageFormatPropertiesKHR<'a> = ExternalImageFormatProperties<'a>;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkPhysicalDeviceExternalBufferInfoKHR.html>
@@ -32,8 +31,7 @@ pub(super) mod defs {
     pub type ExternalMemoryHandleTypeFlagsKHR = ExternalMemoryHandleTypeFlags;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkExternalMemoryFeatureFlagsKHR.html>
     pub type ExternalMemoryFeatureFlagsKHR = ExternalMemoryFeatureFlags;
-    pub type PFN_vkGetPhysicalDeviceExternalBufferPropertiesKHR =
-        PFN_vkGetPhysicalDeviceExternalBufferProperties;
+    pub type PFN_vkGetPhysicalDeviceExternalBufferPropertiesKHR = PFN_vkGetPhysicalDeviceExternalBufferProperties;
 }
 
 #[cfg(feature = "ffi")]
@@ -42,8 +40,7 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkExternalMemoryPropertiesKHR = ExternalMemoryPropertiesKHR;
-    pub type VkPhysicalDeviceExternalImageFormatInfoKHR =
-        PhysicalDeviceExternalImageFormatInfoKHR<'static>;
+    pub type VkPhysicalDeviceExternalImageFormatInfoKHR = PhysicalDeviceExternalImageFormatInfoKHR<'static>;
     pub type VkExternalImageFormatPropertiesKHR = ExternalImageFormatPropertiesKHR<'static>;
     pub type VkPhysicalDeviceExternalBufferInfoKHR = PhysicalDeviceExternalBufferInfoKHR<'static>;
     pub type VkExternalBufferPropertiesKHR = ExternalBufferPropertiesKHR<'static>;
@@ -63,8 +60,7 @@ impl LoadInstanceFn for InstanceFn {
         unsafe {
             Ok(Self {
                 get_physical_device_external_buffer_properties: transmute(
-                    load(c"vkGetPhysicalDeviceExternalBufferPropertiesKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceExternalBufferPropertiesKHR").ok_or(MissingEntryPointError)?,
                 ),
             })
         }

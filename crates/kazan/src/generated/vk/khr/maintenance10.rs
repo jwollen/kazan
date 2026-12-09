@@ -34,10 +34,7 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceMaintenance10PropertiesKHR")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "rgba4_opaque_black_swizzled",
-                    &self.rgba4_opaque_black_swizzled,
-                )
+                .field("rgba4_opaque_black_swizzled", &self.rgba4_opaque_black_swizzled)
                 .field(
                     "resolve_srgb_format_applies_transfer_function",
                     &self.resolve_srgb_format_applies_transfer_function,
@@ -51,14 +48,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceMaintenance10PropertiesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_MAINTENANCE_10_PROPERTIES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_MAINTENANCE_10_PROPERTIES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceMaintenance10PropertiesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceMaintenance10PropertiesKHR<'_> {}
 
     impl Default for PhysicalDeviceMaintenance10PropertiesKHR<'_> {
         fn default() -> Self {
@@ -85,8 +78,7 @@ pub(super) mod defs {
             mut self,
             resolve_srgb_format_applies_transfer_function: bool,
         ) -> Self {
-            self.resolve_srgb_format_applies_transfer_function =
-                resolve_srgb_format_applies_transfer_function.into();
+            self.resolve_srgb_format_applies_transfer_function = resolve_srgb_format_applies_transfer_function.into();
             self
         }
 
@@ -124,8 +116,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceMaintenance10FeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_MAINTENANCE_10_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_MAINTENANCE_10_FEATURES_KHR;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceMaintenance10FeaturesKHR<'_> {}
@@ -302,11 +293,7 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct RenderingAttachmentFlagsKHR(Flags);
-    vk_bitflags_wrapped!(
-        RenderingAttachmentFlagsKHR,
-        Flags,
-        RenderingAttachmentFlagBitsKHR
-    );
+    vk_bitflags_wrapped!(RenderingAttachmentFlagsKHR, Flags, RenderingAttachmentFlagBitsKHR);
 
     impl fmt::Debug for RenderingAttachmentFlagsKHR {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -344,12 +331,8 @@ pub(super) mod defs {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             let name = match *self {
                 Self::INPUT_ATTACHMENT_FEEDBACK_KHR => Some("INPUT_ATTACHMENT_FEEDBACK_KHR"),
-                Self::RESOLVE_SKIP_TRANSFER_FUNCTION_KHR => {
-                    Some("RESOLVE_SKIP_TRANSFER_FUNCTION_KHR")
-                }
-                Self::RESOLVE_ENABLE_TRANSFER_FUNCTION_KHR => {
-                    Some("RESOLVE_ENABLE_TRANSFER_FUNCTION_KHR")
-                }
+                Self::RESOLVE_SKIP_TRANSFER_FUNCTION_KHR => Some("RESOLVE_SKIP_TRANSFER_FUNCTION_KHR"),
+                Self::RESOLVE_ENABLE_TRANSFER_FUNCTION_KHR => Some("RESOLVE_ENABLE_TRANSFER_FUNCTION_KHR"),
                 _ => None,
             };
             if let Some(name) = name {
@@ -409,10 +392,8 @@ pub(super) mod defs {
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdEndRendering2KHR.html>
-    pub type PFN_vkCmdEndRendering2KHR = unsafe extern "system" fn(
-        command_buffer: CommandBuffer,
-        p_rendering_end_info: *const RenderingEndInfoKHR<'_>,
-    );
+    pub type PFN_vkCmdEndRendering2KHR =
+        unsafe extern "system" fn(command_buffer: CommandBuffer, p_rendering_end_info: *const RenderingEndInfoKHR<'_>);
 }
 
 #[cfg(feature = "ffi")]
@@ -420,10 +401,8 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceMaintenance10PropertiesKHR =
-        PhysicalDeviceMaintenance10PropertiesKHR<'static>;
-    pub type VkPhysicalDeviceMaintenance10FeaturesKHR =
-        PhysicalDeviceMaintenance10FeaturesKHR<'static>;
+    pub type VkPhysicalDeviceMaintenance10PropertiesKHR = PhysicalDeviceMaintenance10PropertiesKHR<'static>;
+    pub type VkPhysicalDeviceMaintenance10FeaturesKHR = PhysicalDeviceMaintenance10FeaturesKHR<'static>;
     pub type VkRenderingEndInfoKHR = RenderingEndInfoKHR<'static>;
     pub type VkRenderingAttachmentFlagsInfoKHR = RenderingAttachmentFlagsInfoKHR<'static>;
     pub type VkResolveImageModeInfoKHR = ResolveImageModeInfoKHR<'static>;
@@ -473,9 +452,7 @@ impl LoadDeviceFn for DeviceFn {
     ) -> core::result::Result<Self, MissingEntryPointError> {
         unsafe {
             Ok(Self {
-                cmd_end_rendering2: transmute(
-                    load(c"vkCmdEndRendering2KHR").ok_or(MissingEntryPointError)?,
-                ),
+                cmd_end_rendering2: transmute(load(c"vkCmdEndRendering2KHR").ok_or(MissingEntryPointError)?),
             })
         }
     }

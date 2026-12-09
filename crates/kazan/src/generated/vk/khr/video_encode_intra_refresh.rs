@@ -58,8 +58,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoEncodeIntraRefreshCapabilitiesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_ENCODE_INTRA_REFRESH_CAPABILITIES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_ENCODE_INTRA_REFRESH_CAPABILITIES_KHR;
     }
 
     unsafe impl Extends<VideoCapabilitiesKHR<'_>> for VideoEncodeIntraRefreshCapabilitiesKHR<'_> {}
@@ -81,19 +80,13 @@ pub(super) mod defs {
 
     impl<'a> VideoEncodeIntraRefreshCapabilitiesKHR<'a> {
         #[inline]
-        pub fn intra_refresh_modes(
-            mut self,
-            intra_refresh_modes: VideoEncodeIntraRefreshModeFlagsKHR,
-        ) -> Self {
+        pub fn intra_refresh_modes(mut self, intra_refresh_modes: VideoEncodeIntraRefreshModeFlagsKHR) -> Self {
             self.intra_refresh_modes = intra_refresh_modes;
             self
         }
 
         #[inline]
-        pub fn max_intra_refresh_cycle_duration(
-            mut self,
-            max_intra_refresh_cycle_duration: u32,
-        ) -> Self {
+        pub fn max_intra_refresh_cycle_duration(mut self, max_intra_refresh_cycle_duration: u32) -> Self {
             self.max_intra_refresh_cycle_duration = max_intra_refresh_cycle_duration;
             self
         }
@@ -103,8 +96,7 @@ pub(super) mod defs {
             mut self,
             max_intra_refresh_active_reference_pictures: u32,
         ) -> Self {
-            self.max_intra_refresh_active_reference_pictures =
-                max_intra_refresh_active_reference_pictures;
+            self.max_intra_refresh_active_reference_pictures = max_intra_refresh_active_reference_pictures;
             self
         }
 
@@ -113,18 +105,13 @@ pub(super) mod defs {
             mut self,
             partition_independent_intra_refresh_regions: bool,
         ) -> Self {
-            self.partition_independent_intra_refresh_regions =
-                partition_independent_intra_refresh_regions.into();
+            self.partition_independent_intra_refresh_regions = partition_independent_intra_refresh_regions.into();
             self
         }
 
         #[inline]
-        pub fn non_rectangular_intra_refresh_regions(
-            mut self,
-            non_rectangular_intra_refresh_regions: bool,
-        ) -> Self {
-            self.non_rectangular_intra_refresh_regions =
-                non_rectangular_intra_refresh_regions.into();
+        pub fn non_rectangular_intra_refresh_regions(mut self, non_rectangular_intra_refresh_regions: bool) -> Self {
+            self.non_rectangular_intra_refresh_regions = non_rectangular_intra_refresh_regions.into();
             self
         }
     }
@@ -152,14 +139,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoEncodeSessionIntraRefreshCreateInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_ENCODE_SESSION_INTRA_REFRESH_CREATE_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_ENCODE_SESSION_INTRA_REFRESH_CREATE_INFO_KHR;
     }
 
-    unsafe impl Extends<VideoSessionCreateInfoKHR<'_>>
-        for VideoEncodeSessionIntraRefreshCreateInfoKHR<'_>
-    {
-    }
+    unsafe impl Extends<VideoSessionCreateInfoKHR<'_>> for VideoEncodeSessionIntraRefreshCreateInfoKHR<'_> {}
 
     impl Default for VideoEncodeSessionIntraRefreshCreateInfoKHR<'_> {
         fn default() -> Self {
@@ -174,10 +157,7 @@ pub(super) mod defs {
 
     impl<'a> VideoEncodeSessionIntraRefreshCreateInfoKHR<'a> {
         #[inline]
-        pub fn intra_refresh_mode(
-            mut self,
-            intra_refresh_mode: VideoEncodeIntraRefreshModeFlagBitsKHR,
-        ) -> Self {
+        pub fn intra_refresh_mode(mut self, intra_refresh_mode: VideoEncodeIntraRefreshModeFlagBitsKHR) -> Self {
             self.intra_refresh_mode = intra_refresh_mode;
             self
         }
@@ -201,10 +181,7 @@ pub(super) mod defs {
             f.debug_struct("VideoEncodeIntraRefreshInfoKHR")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "intra_refresh_cycle_duration",
-                    &self.intra_refresh_cycle_duration,
-                )
+                .field("intra_refresh_cycle_duration", &self.intra_refresh_cycle_duration)
                 .field("intra_refresh_index", &self.intra_refresh_index)
                 .finish()
         }
@@ -259,10 +236,7 @@ pub(super) mod defs {
             f.debug_struct("VideoReferenceIntraRefreshInfoKHR")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "dirty_intra_refresh_regions",
-                    &self.dirty_intra_refresh_regions,
-                )
+                .field("dirty_intra_refresh_regions", &self.dirty_intra_refresh_regions)
                 .finish()
         }
     }
@@ -309,23 +283,16 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceVideoEncodeIntraRefreshFeaturesKHR")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "video_encode_intra_refresh",
-                    &self.video_encode_intra_refresh,
-                )
+                .field("video_encode_intra_refresh", &self.video_encode_intra_refresh)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceVideoEncodeIntraRefreshFeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_VIDEO_ENCODE_INTRA_REFRESH_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_VIDEO_ENCODE_INTRA_REFRESH_FEATURES_KHR;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceVideoEncodeIntraRefreshFeaturesKHR<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceVideoEncodeIntraRefreshFeaturesKHR<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceVideoEncodeIntraRefreshFeaturesKHR<'_> {}
 
     impl Default for PhysicalDeviceVideoEncodeIntraRefreshFeaturesKHR<'_> {
@@ -420,10 +387,8 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkVideoEncodeIntraRefreshCapabilitiesKHR =
-        VideoEncodeIntraRefreshCapabilitiesKHR<'static>;
-    pub type VkVideoEncodeSessionIntraRefreshCreateInfoKHR =
-        VideoEncodeSessionIntraRefreshCreateInfoKHR<'static>;
+    pub type VkVideoEncodeIntraRefreshCapabilitiesKHR = VideoEncodeIntraRefreshCapabilitiesKHR<'static>;
+    pub type VkVideoEncodeSessionIntraRefreshCreateInfoKHR = VideoEncodeSessionIntraRefreshCreateInfoKHR<'static>;
     pub type VkVideoEncodeIntraRefreshInfoKHR = VideoEncodeIntraRefreshInfoKHR<'static>;
     pub type VkVideoReferenceIntraRefreshInfoKHR = VideoReferenceIntraRefreshInfoKHR<'static>;
     pub type VkPhysicalDeviceVideoEncodeIntraRefreshFeaturesKHR =
@@ -438,9 +403,7 @@ pub(super) mod ffi {
     }
     impl VideoEncodeSessionIntraRefreshCreateInfoKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkVideoEncodeSessionIntraRefreshCreateInfoKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkVideoEncodeSessionIntraRefreshCreateInfoKHR {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -458,9 +421,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceVideoEncodeIntraRefreshFeaturesKHR<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceVideoEncodeIntraRefreshFeaturesKHR {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceVideoEncodeIntraRefreshFeaturesKHR {
             unsafe { core::mem::transmute(self) }
         }
     }

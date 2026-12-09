@@ -38,14 +38,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceDepthClampControlFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_DEPTH_CLAMP_CONTROL_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_DEPTH_CLAMP_CONTROL_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceDepthClampControlFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceDepthClampControlFeaturesEXT<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceDepthClampControlFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceDepthClampControlFeaturesEXT<'_> {
@@ -92,14 +88,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PipelineViewportDepthClampControlCreateInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PIPELINE_VIEWPORT_DEPTH_CLAMP_CONTROL_CREATE_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PIPELINE_VIEWPORT_DEPTH_CLAMP_CONTROL_CREATE_INFO_EXT;
     }
 
-    unsafe impl Extends<PipelineViewportStateCreateInfo<'_>>
-        for PipelineViewportDepthClampControlCreateInfoEXT<'_>
-    {
-    }
+    unsafe impl Extends<PipelineViewportStateCreateInfo<'_>> for PipelineViewportDepthClampControlCreateInfoEXT<'_> {}
 
     impl Default for PipelineViewportDepthClampControlCreateInfoEXT<'_> {
         fn default() -> Self {
@@ -191,25 +183,19 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceDepthClampControlFeaturesEXT =
-        PhysicalDeviceDepthClampControlFeaturesEXT<'static>;
-    pub type VkPipelineViewportDepthClampControlCreateInfoEXT =
-        PipelineViewportDepthClampControlCreateInfoEXT<'static>;
+    pub type VkPhysicalDeviceDepthClampControlFeaturesEXT = PhysicalDeviceDepthClampControlFeaturesEXT<'static>;
+    pub type VkPipelineViewportDepthClampControlCreateInfoEXT = PipelineViewportDepthClampControlCreateInfoEXT<'static>;
     pub type VkDepthClampRangeEXT = DepthClampRangeEXT;
     pub type VkDepthClampModeEXT = DepthClampModeEXT;
     impl PhysicalDeviceDepthClampControlFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceDepthClampControlFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceDepthClampControlFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PipelineViewportDepthClampControlCreateInfoEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPipelineViewportDepthClampControlCreateInfoEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPipelineViewportDepthClampControlCreateInfoEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -242,12 +228,6 @@ impl DeviceFn {
         depth_clamp_mode: DepthClampModeEXT,
         depth_clamp_range: Option<&DepthClampRangeEXT>,
     ) {
-        unsafe {
-            (self.cmd_set_depth_clamp_range)(
-                command_buffer,
-                depth_clamp_mode,
-                depth_clamp_range.to_raw_ptr(),
-            )
-        }
+        unsafe { (self.cmd_set_depth_clamp_range)(command_buffer, depth_clamp_mode, depth_clamp_range.to_raw_ptr()) }
     }
 }

@@ -44,8 +44,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceCooperativeMatrixInfo2EXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_INFO_2_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_INFO_2_EXT;
     }
 
     impl Default for PhysicalDeviceCooperativeMatrixInfo2EXT<'_> {
@@ -208,18 +207,9 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "cooperative_matrix_properties2",
-                    &self.cooperative_matrix_properties2,
-                )
-                .field(
-                    "cooperative_matrix_reductions",
-                    &self.cooperative_matrix_reductions,
-                )
-                .field(
-                    "cooperative_matrix_conversions",
-                    &self.cooperative_matrix_conversions,
-                )
+                .field("cooperative_matrix_properties2", &self.cooperative_matrix_properties2)
+                .field("cooperative_matrix_reductions", &self.cooperative_matrix_reductions)
+                .field("cooperative_matrix_conversions", &self.cooperative_matrix_conversions)
                 .field(
                     "cooperative_matrix_per_element_operations",
                     &self.cooperative_matrix_per_element_operations,
@@ -237,14 +227,8 @@ pub(super) mod defs {
             StructureType::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_MAINTENANCE_1_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT<'_> {
         fn default() -> Self {
@@ -263,28 +247,19 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT<'a> {
         #[inline]
-        pub fn cooperative_matrix_properties2(
-            mut self,
-            cooperative_matrix_properties2: bool,
-        ) -> Self {
+        pub fn cooperative_matrix_properties2(mut self, cooperative_matrix_properties2: bool) -> Self {
             self.cooperative_matrix_properties2 = cooperative_matrix_properties2.into();
             self
         }
 
         #[inline]
-        pub fn cooperative_matrix_reductions(
-            mut self,
-            cooperative_matrix_reductions: bool,
-        ) -> Self {
+        pub fn cooperative_matrix_reductions(mut self, cooperative_matrix_reductions: bool) -> Self {
             self.cooperative_matrix_reductions = cooperative_matrix_reductions.into();
             self
         }
 
         #[inline]
-        pub fn cooperative_matrix_conversions(
-            mut self,
-            cooperative_matrix_conversions: bool,
-        ) -> Self {
+        pub fn cooperative_matrix_conversions(mut self, cooperative_matrix_conversions: bool) -> Self {
             self.cooperative_matrix_conversions = cooperative_matrix_conversions.into();
             self
         }
@@ -294,16 +269,12 @@ pub(super) mod defs {
             mut self,
             cooperative_matrix_per_element_operations: bool,
         ) -> Self {
-            self.cooperative_matrix_per_element_operations =
-                cooperative_matrix_per_element_operations.into();
+            self.cooperative_matrix_per_element_operations = cooperative_matrix_per_element_operations.into();
             self
         }
 
         #[inline]
-        pub fn cooperative_matrix_get_coordinate(
-            mut self,
-            cooperative_matrix_get_coordinate: bool,
-        ) -> Self {
+        pub fn cooperative_matrix_get_coordinate(mut self, cooperative_matrix_get_coordinate: bool) -> Self {
             self.cooperative_matrix_get_coordinate = cooperative_matrix_get_coordinate.into();
             self
         }
@@ -313,11 +284,7 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct CooperativeMatrixFlagsEXT(Flags);
-    vk_bitflags_wrapped!(
-        CooperativeMatrixFlagsEXT,
-        Flags,
-        CooperativeMatrixFlagBitsEXT
-    );
+    vk_bitflags_wrapped!(CooperativeMatrixFlagsEXT, Flags, CooperativeMatrixFlagBitsEXT);
 
     impl fmt::Debug for CooperativeMatrixFlagsEXT {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -354,13 +321,12 @@ pub(super) mod defs {
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceCooperativeMatrixProperties2EXT.html>
-    pub type PFN_vkGetPhysicalDeviceCooperativeMatrixProperties2EXT =
-        unsafe extern "system" fn(
-            physical_device: PhysicalDevice,
-            p_cooperative_matrix_info: *const PhysicalDeviceCooperativeMatrixInfo2EXT<'_>,
-            p_property_count: *mut u32,
-            p_properties: *mut CooperativeMatrixProperties2EXT<'_>,
-        ) -> vk::Result;
+    pub type PFN_vkGetPhysicalDeviceCooperativeMatrixProperties2EXT = unsafe extern "system" fn(
+        physical_device: PhysicalDevice,
+        p_cooperative_matrix_info: *const PhysicalDeviceCooperativeMatrixInfo2EXT<'_>,
+        p_property_count: *mut u32,
+        p_properties: *mut CooperativeMatrixProperties2EXT<'_>,
+    ) -> vk::Result;
 }
 
 #[cfg(feature = "ffi")]
@@ -368,8 +334,7 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceCooperativeMatrixInfo2EXT =
-        PhysicalDeviceCooperativeMatrixInfo2EXT<'static>;
+    pub type VkPhysicalDeviceCooperativeMatrixInfo2EXT = PhysicalDeviceCooperativeMatrixInfo2EXT<'static>;
     pub type VkCooperativeMatrixProperties2EXT = CooperativeMatrixProperties2EXT<'static>;
     pub type VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT =
         PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT<'static>;
@@ -389,17 +354,14 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
 }
 
 pub struct InstanceFn {
-    get_physical_device_cooperative_matrix_properties2:
-        PFN_vkGetPhysicalDeviceCooperativeMatrixProperties2EXT,
+    get_physical_device_cooperative_matrix_properties2: PFN_vkGetPhysicalDeviceCooperativeMatrixProperties2EXT,
 }
 
 impl LoadInstanceFn for InstanceFn {
@@ -409,8 +371,7 @@ impl LoadInstanceFn for InstanceFn {
         unsafe {
             Ok(Self {
                 get_physical_device_cooperative_matrix_properties2: transmute(
-                    load(c"vkGetPhysicalDeviceCooperativeMatrixProperties2EXT")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceCooperativeMatrixProperties2EXT").ok_or(MissingEntryPointError)?,
                 ),
             })
         }

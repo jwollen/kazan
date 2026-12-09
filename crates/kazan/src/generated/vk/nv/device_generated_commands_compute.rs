@@ -45,8 +45,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for ComputePipelineIndirectBufferInfoNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::COMPUTE_PIPELINE_INDIRECT_BUFFER_INFO_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::COMPUTE_PIPELINE_INDIRECT_BUFFER_INFO_NV;
     }
 
     unsafe impl Extends<ComputePipelineCreateInfo<'_>> for ComputePipelineIndirectBufferInfoNV<'_> {}
@@ -124,14 +123,8 @@ pub(super) mod defs {
             StructureType::PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_COMPUTE_FEATURES_NV;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceDeviceGeneratedCommandsComputeFeaturesNV<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceDeviceGeneratedCommandsComputeFeaturesNV<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceDeviceGeneratedCommandsComputeFeaturesNV<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceDeviceGeneratedCommandsComputeFeaturesNV<'_> {}
 
     impl Default for PhysicalDeviceDeviceGeneratedCommandsComputeFeaturesNV<'_> {
         fn default() -> Self {
@@ -154,10 +147,7 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn device_generated_compute_pipelines(
-            mut self,
-            device_generated_compute_pipelines: bool,
-        ) -> Self {
+        pub fn device_generated_compute_pipelines(mut self, device_generated_compute_pipelines: bool) -> Self {
             self.device_generated_compute_pipelines = device_generated_compute_pipelines.into();
             self
         }
@@ -167,8 +157,7 @@ pub(super) mod defs {
             mut self,
             device_generated_compute_capture_replay: bool,
         ) -> Self {
-            self.device_generated_compute_capture_replay =
-                device_generated_compute_capture_replay.into();
+            self.device_generated_compute_capture_replay = device_generated_compute_capture_replay.into();
             self
         }
     }
@@ -198,8 +187,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PipelineIndirectDeviceAddressInfoNV<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PIPELINE_INDIRECT_DEVICE_ADDRESS_INFO_NV;
+        const STRUCTURE_TYPE: StructureType = StructureType::PIPELINE_INDIRECT_DEVICE_ADDRESS_INFO_NV;
     }
 
     impl Default for PipelineIndirectDeviceAddressInfoNV<'_> {
@@ -261,8 +249,7 @@ pub(super) mod defs {
     pub type PFN_vkGetPipelineIndirectDeviceAddressNV = unsafe extern "system" fn(
         device: Device,
         p_info: *const PipelineIndirectDeviceAddressInfoNV<'_>,
-    )
-        -> DeviceAddress;
+    ) -> DeviceAddress;
 }
 
 #[cfg(feature = "ffi")]
@@ -283,9 +270,7 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceDeviceGeneratedCommandsComputeFeaturesNV<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceDeviceGeneratedCommandsComputeFeaturesNV {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceDeviceGeneratedCommandsComputeFeaturesNV {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -310,8 +295,7 @@ impl LoadDeviceFn for DeviceFn {
         unsafe {
             Ok(Self {
                 get_pipeline_indirect_memory_requirements: transmute(
-                    load(c"vkGetPipelineIndirectMemoryRequirementsNV")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPipelineIndirectMemoryRequirementsNV").ok_or(MissingEntryPointError)?,
                 ),
                 cmd_update_pipeline_indirect_buffer: transmute(
                     load(c"vkCmdUpdatePipelineIndirectBufferNV").ok_or(MissingEntryPointError)?,
@@ -333,13 +317,7 @@ impl DeviceFn {
         create_info: &ComputePipelineCreateInfo<'_>,
         memory_requirements: &mut MemoryRequirements2<'_>,
     ) {
-        unsafe {
-            (self.get_pipeline_indirect_memory_requirements)(
-                device,
-                create_info,
-                memory_requirements,
-            )
-        }
+        unsafe { (self.get_pipeline_indirect_memory_requirements)(device, create_info, memory_requirements) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdUpdatePipelineIndirectBufferNV.html>
@@ -350,13 +328,7 @@ impl DeviceFn {
         pipeline_bind_point: PipelineBindPoint,
         pipeline: Pipeline,
     ) {
-        unsafe {
-            (self.cmd_update_pipeline_indirect_buffer)(
-                command_buffer,
-                pipeline_bind_point,
-                pipeline,
-            )
-        }
+        unsafe { (self.cmd_update_pipeline_indirect_buffer)(command_buffer, pipeline_bind_point, pipeline) }
     }
 
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPipelineIndirectDeviceAddressNV.html>

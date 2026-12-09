@@ -40,21 +40,13 @@ pub(super) mod defs {
         }
     }
 
-    unsafe impl<'a> TaggedStructure<'a>
-        for PhysicalDeviceShaderUniformBufferUnsizedArrayFeaturesEXT<'a>
-    {
+    unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderUniformBufferUnsizedArrayFeaturesEXT<'a> {
         const STRUCTURE_TYPE: StructureType =
             StructureType::PHYSICAL_DEVICE_SHADER_UNIFORM_BUFFER_UNSIZED_ARRAY_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceShaderUniformBufferUnsizedArrayFeaturesEXT<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceShaderUniformBufferUnsizedArrayFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceShaderUniformBufferUnsizedArrayFeaturesEXT<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceShaderUniformBufferUnsizedArrayFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceShaderUniformBufferUnsizedArrayFeaturesEXT<'_> {
         fn default() -> Self {
@@ -69,10 +61,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceShaderUniformBufferUnsizedArrayFeaturesEXT<'a> {
         #[inline]
-        pub fn shader_uniform_buffer_unsized_array(
-            mut self,
-            shader_uniform_buffer_unsized_array: bool,
-        ) -> Self {
+        pub fn shader_uniform_buffer_unsized_array(mut self, shader_uniform_buffer_unsized_array: bool) -> Self {
             self.shader_uniform_buffer_unsized_array = shader_uniform_buffer_unsized_array.into();
             self
         }
@@ -88,9 +77,7 @@ pub(super) mod ffi {
         PhysicalDeviceShaderUniformBufferUnsizedArrayFeaturesEXT<'static>;
     impl PhysicalDeviceShaderUniformBufferUnsizedArrayFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceShaderUniformBufferUnsizedArrayFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceShaderUniformBufferUnsizedArrayFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

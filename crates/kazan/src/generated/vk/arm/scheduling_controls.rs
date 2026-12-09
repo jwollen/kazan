@@ -38,8 +38,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DeviceQueueShaderCoreControlCreateInfoARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DEVICE_QUEUE_SHADER_CORE_CONTROL_CREATE_INFO_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::DEVICE_QUEUE_SHADER_CORE_CONTROL_CREATE_INFO_ARM;
     }
 
     unsafe impl Extends<DeviceQueueCreateInfo<'_>> for DeviceQueueShaderCoreControlCreateInfoARM<'_> {}
@@ -87,14 +86,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceSchedulingControlsFeaturesARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SCHEDULING_CONTROLS_FEATURES_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SCHEDULING_CONTROLS_FEATURES_ARM;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceSchedulingControlsFeaturesARM<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceSchedulingControlsFeaturesARM<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceSchedulingControlsFeaturesARM<'_> {}
 
     impl Default for PhysicalDeviceSchedulingControlsFeaturesARM<'_> {
@@ -139,14 +134,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceSchedulingControlsPropertiesARM<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SCHEDULING_CONTROLS_PROPERTIES_ARM;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SCHEDULING_CONTROLS_PROPERTIES_ARM;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceSchedulingControlsPropertiesARM<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceSchedulingControlsPropertiesARM<'_> {}
 
     impl Default for PhysicalDeviceSchedulingControlsPropertiesARM<'_> {
         fn default() -> Self {
@@ -205,9 +196,7 @@ pub(super) mod defs {
         }
     }
 
-    unsafe impl<'a> TaggedStructure<'a>
-        for PhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM<'a>
-    {
+    unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM<'a> {
         const STRUCTURE_TYPE: StructureType =
             StructureType::PHYSICAL_DEVICE_SCHEDULING_CONTROLS_DISPATCH_PARAMETERS_PROPERTIES_ARM;
     }
@@ -232,10 +221,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM<'a> {
         #[inline]
-        pub fn scheduling_controls_max_warps_count(
-            mut self,
-            scheduling_controls_max_warps_count: u32,
-        ) -> Self {
+        pub fn scheduling_controls_max_warps_count(mut self, scheduling_controls_max_warps_count: u32) -> Self {
             self.scheduling_controls_max_warps_count = scheduling_controls_max_warps_count;
             self
         }
@@ -245,8 +231,7 @@ pub(super) mod defs {
             mut self,
             scheduling_controls_max_queued_batches_count: u32,
         ) -> Self {
-            self.scheduling_controls_max_queued_batches_count =
-                scheduling_controls_max_queued_batches_count;
+            self.scheduling_controls_max_queued_batches_count = scheduling_controls_max_queued_batches_count;
             self
         }
 
@@ -255,8 +240,7 @@ pub(super) mod defs {
             mut self,
             scheduling_controls_max_work_group_batch_size: u32,
         ) -> Self {
-            self.scheduling_controls_max_work_group_batch_size =
-                scheduling_controls_max_work_group_batch_size;
+            self.scheduling_controls_max_work_group_batch_size = scheduling_controls_max_work_group_batch_size;
             self
         }
     }
@@ -281,10 +265,7 @@ pub(super) mod defs {
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
                 .field("work_group_batch_size", &self.work_group_batch_size)
-                .field(
-                    "max_queued_work_group_batches",
-                    &self.max_queued_work_group_batches,
-                )
+                .field("max_queued_work_group_batches", &self.max_queued_work_group_batches)
                 .field("max_warps_per_shader_core", &self.max_warps_per_shader_core)
                 .finish()
         }
@@ -390,18 +371,14 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkDeviceQueueShaderCoreControlCreateInfoARM =
-        DeviceQueueShaderCoreControlCreateInfoARM<'static>;
-    pub type VkPhysicalDeviceSchedulingControlsFeaturesARM =
-        PhysicalDeviceSchedulingControlsFeaturesARM<'static>;
-    pub type VkPhysicalDeviceSchedulingControlsPropertiesARM =
-        PhysicalDeviceSchedulingControlsPropertiesARM<'static>;
+    pub type VkDeviceQueueShaderCoreControlCreateInfoARM = DeviceQueueShaderCoreControlCreateInfoARM<'static>;
+    pub type VkPhysicalDeviceSchedulingControlsFeaturesARM = PhysicalDeviceSchedulingControlsFeaturesARM<'static>;
+    pub type VkPhysicalDeviceSchedulingControlsPropertiesARM = PhysicalDeviceSchedulingControlsPropertiesARM<'static>;
     pub type VkPhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM =
         PhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM<'static>;
     pub type VkDispatchParametersARM = DispatchParametersARM<'static>;
     pub type VkPhysicalDeviceSchedulingControlsFlagsARM = PhysicalDeviceSchedulingControlsFlagsARM;
-    pub type VkPhysicalDeviceSchedulingControlsFlagBitsARM =
-        PhysicalDeviceSchedulingControlsFlagBitsARM;
+    pub type VkPhysicalDeviceSchedulingControlsFlagBitsARM = PhysicalDeviceSchedulingControlsFlagBitsARM;
     impl DeviceQueueShaderCoreControlCreateInfoARM<'_> {
         #[inline]
         pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkDeviceQueueShaderCoreControlCreateInfoARM {
@@ -410,17 +387,13 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceSchedulingControlsFeaturesARM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceSchedulingControlsFeaturesARM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceSchedulingControlsFeaturesARM {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PhysicalDeviceSchedulingControlsPropertiesARM<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceSchedulingControlsPropertiesARM {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceSchedulingControlsPropertiesARM {
             unsafe { core::mem::transmute(self) }
         }
     }

@@ -33,10 +33,7 @@ pub struct UnsupportedCTok<'a>(#[allow(dead_code)] &'a str);
 impl<'a> CTok<'a> {
     pub const SUPPORTED_KEYWORDS: &'static [&'static str] = &["const", "struct", "typedef", "void"];
 
-    pub(crate) fn lex_into(
-        s: &'a str,
-        out: &mut impl Extend<CTok<'a>>,
-    ) -> Result<(), UnsupportedCTok<'a>> {
+    pub(crate) fn lex_into(s: &'a str, out: &mut impl Extend<CTok<'a>>) -> Result<(), UnsupportedCTok<'a>> {
         // FIXME(eddyb) this could really use the `std::ascii` API.
         let mut s = s;
         while let Some(c) = s.chars().next() {
@@ -145,16 +142,10 @@ pub enum CDeclParseErrorKind<'a> {
 
 impl<'a> CDecl<'a> {
     // HACK(eddyb) this split is literally just to simplify error tracking.
-    pub(crate) fn parse<'b>(
-        mode: CDeclMode,
-        tokens: &'b [CTok<'a>],
-    ) -> Result<CDecl<'a>, CDeclParseError<'a, 'b>> {
+    pub(crate) fn parse<'b>(mode: CDeclMode, tokens: &'b [CTok<'a>]) -> Result<CDecl<'a>, CDeclParseError<'a, 'b>> {
         CDecl::parse_inner(mode, tokens).map_err(|kind| CDeclParseError { kind, tokens })
     }
-    fn parse_inner<'b>(
-        mode: CDeclMode,
-        tokens: &'b [CTok<'a>],
-    ) -> Result<CDecl<'a>, CDeclParseErrorKind<'a>> {
+    fn parse_inner<'b>(mode: CDeclMode, tokens: &'b [CTok<'a>]) -> Result<CDecl<'a>, CDeclParseErrorKind<'a>> {
         use CDeclParseErrorKind as ErrorKind;
 
         trait InsertIfNone<T> {
@@ -167,23 +158,16 @@ impl<'a> CDecl<'a> {
         }
 
         let (mut left, decl_name, mut right) = {
-            let mut decl_names =
-                tokens
-                    .iter()
-                    .copied()
-                    .enumerate()
-                    .filter_map(|(i, tok)| match tok {
-                        CTok::DeclName(name) => Some((i, name)),
+            let mut decl_names = tokens.iter().copied().enumerate().filter_map(|(i, tok)| match tok {
+                CTok::DeclName(name) => Some((i, name)),
 
-                        // HACK(eddyb) this is only allowed due to the (few)
-                        // function pointer typedefs in `vk.xml`, which don't
-                        // label parameter names in any special way.
-                        CTok::StrayIdent(name) if mode == CDeclMode::FuncTypeParam => {
-                            Some((i, name))
-                        }
+                // HACK(eddyb) this is only allowed due to the (few)
+                // function pointer typedefs in `vk.xml`, which don't
+                // label parameter names in any special way.
+                CTok::StrayIdent(name) if mode == CDeclMode::FuncTypeParam => Some((i, name)),
 
-                        _ => None,
-                    });
+                _ => None,
+            });
             match (decl_names.next(), decl_names.next()) {
                 (Some((i, name)), None) => (&tokens[..i], name, &tokens[i + 1..]),
                 (None, _) => return Err(ErrorKind::Missing("DeclName")),
@@ -197,15 +181,11 @@ impl<'a> CDecl<'a> {
             left = left
                 .strip_prefix(&[CTok::Kw("typedef")])
                 .ok_or(ErrorKind::Missing("typedef"))?;
-            right = right
-                .strip_suffix(&[CTok::Punct(';')])
-                .ok_or(ErrorKind::Missing(";"))?;
+            right = right.strip_suffix(&[CTok::Punct(';')]).ok_or(ErrorKind::Missing(";"))?;
         }
 
         let bitfield_width = match right {
-            [rest @ .., CTok::Punct(':'), CTok::IntLit(width_lit)]
-                if mode == CDeclMode::StructMember =>
-            {
+            [rest @ .., CTok::Punct(':'), CTok::IntLit(width_lit)] if mode == CDeclMode::StructMember => {
                 right = rest;
                 Some(width_lit.parse().map_err(ErrorKind::InvalidIntLit)?)
             }
@@ -224,10 +204,7 @@ impl<'a> CDecl<'a> {
         let mut ty = CType::Base(match left {
             [CTok::Kw("struct"), CTok::TypeName(name), rest @ ..] => {
                 left = rest;
-                CBaseType {
-                    struct_tag: true,
-                    name,
-                }
+                CBaseType { struct_tag: true, name }
             }
             [CTok::TypeName(name) | CTok::Kw(name @ "void"), rest @ ..] => {
                 left = rest;
@@ -264,9 +241,7 @@ impl<'a> CDecl<'a> {
             while let Some((&leftmost, after_leftmost)) = left.split_first() {
                 match leftmost {
                     CTok::Kw("const") => {
-                        const_qualif
-                            .insert_if_none(())
-                            .ok_or(ErrorKind::Multiple("const"))?;
+                        const_qualif.insert_if_none(()).ok_or(ErrorKind::Multiple("const"))?;
                     }
                     CTok::Punct('*') => {
                         ty = CType::Ptr {
@@ -302,8 +277,7 @@ impl<'a> CDecl<'a> {
                     let mut i = right.len() - 1;
                     let mut nesting = 0;
                     loop {
-                        let checked_dec =
-                            |x: usize| x.checked_sub(1).ok_or(ErrorKind::UnbalancedBrackets);
+                        let checked_dec = |x: usize| x.checked_sub(1).ok_or(ErrorKind::UnbalancedBrackets);
                         match right[i] {
                             CTok::Punct(']' | ')') => nesting += 1,
                             CTok::Punct('[' | '(') => nesting = checked_dec(nesting)?,
@@ -330,9 +304,9 @@ impl<'a> CDecl<'a> {
                             element: Box::new(ty),
                             len: match len {
                                 [CTok::ValueName(name)] => CArrayLen::Named(name),
-                                [CTok::IntLit(lit)] => CArrayLen::Literal(
-                                    lit.parse().map_err(ErrorKind::InvalidIntLit)?,
-                                ),
+                                [CTok::IntLit(lit)] => {
+                                    CArrayLen::Literal(lit.parse().map_err(ErrorKind::InvalidIntLit)?)
+                                }
                                 _ => return Err(ErrorKind::UnsupportedArrayLength),
                             },
                         };
@@ -363,9 +337,7 @@ impl<'a> CDecl<'a> {
             // Outermost parentheses around the name being declared, handled here
             // to ensure there is nothing else left around them, and can therefore
             // be cleanly removed.
-            if let ([CTok::Punct('('), left_inner @ ..], [right_inner @ .., CTok::Punct(')')]) =
-                (left, right)
-            {
+            if let ([CTok::Punct('('), left_inner @ ..], [right_inner @ .., CTok::Punct(')')]) = (left, right) {
                 left = left_inner;
                 right = right_inner;
             }

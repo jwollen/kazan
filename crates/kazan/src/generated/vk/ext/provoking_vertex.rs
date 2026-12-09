@@ -43,8 +43,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceProvokingVertexFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_PROVOKING_VERTEX_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_PROVOKING_VERTEX_FEATURES_EXT;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceProvokingVertexFeaturesEXT<'_> {}
@@ -74,8 +73,7 @@ pub(super) mod defs {
             mut self,
             transform_feedback_preserves_provoking_vertex: bool,
         ) -> Self {
-            self.transform_feedback_preserves_provoking_vertex =
-                transform_feedback_preserves_provoking_vertex.into();
+            self.transform_feedback_preserves_provoking_vertex = transform_feedback_preserves_provoking_vertex.into();
             self
         }
     }
@@ -111,14 +109,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceProvokingVertexPropertiesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_PROVOKING_VERTEX_PROPERTIES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_PROVOKING_VERTEX_PROPERTIES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-        for PhysicalDeviceProvokingVertexPropertiesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceProvokingVertexPropertiesEXT<'_> {}
 
     impl Default for PhysicalDeviceProvokingVertexPropertiesEXT<'_> {
         fn default() -> Self {
@@ -134,10 +128,7 @@ pub(super) mod defs {
 
     impl<'a> PhysicalDeviceProvokingVertexPropertiesEXT<'a> {
         #[inline]
-        pub fn provoking_vertex_mode_per_pipeline(
-            mut self,
-            provoking_vertex_mode_per_pipeline: bool,
-        ) -> Self {
+        pub fn provoking_vertex_mode_per_pipeline(mut self, provoking_vertex_mode_per_pipeline: bool) -> Self {
             self.provoking_vertex_mode_per_pipeline = provoking_vertex_mode_per_pipeline.into();
             self
         }
@@ -198,10 +189,7 @@ pub(super) mod defs {
 
     impl<'a> PipelineRasterizationProvokingVertexStateCreateInfoEXT<'a> {
         #[inline]
-        pub fn provoking_vertex_mode(
-            mut self,
-            provoking_vertex_mode: ProvokingVertexModeEXT,
-        ) -> Self {
+        pub fn provoking_vertex_mode(mut self, provoking_vertex_mode: ProvokingVertexModeEXT) -> Self {
             self.provoking_vertex_mode = provoking_vertex_mode;
             self
         }
@@ -247,10 +235,8 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceProvokingVertexFeaturesEXT =
-        PhysicalDeviceProvokingVertexFeaturesEXT<'static>;
-    pub type VkPhysicalDeviceProvokingVertexPropertiesEXT =
-        PhysicalDeviceProvokingVertexPropertiesEXT<'static>;
+    pub type VkPhysicalDeviceProvokingVertexFeaturesEXT = PhysicalDeviceProvokingVertexFeaturesEXT<'static>;
+    pub type VkPhysicalDeviceProvokingVertexPropertiesEXT = PhysicalDeviceProvokingVertexPropertiesEXT<'static>;
     pub type VkPipelineRasterizationProvokingVertexStateCreateInfoEXT =
         PipelineRasterizationProvokingVertexStateCreateInfoEXT<'static>;
     pub type VkProvokingVertexModeEXT = ProvokingVertexModeEXT;
@@ -262,17 +248,13 @@ pub(super) mod ffi {
     }
     impl PhysicalDeviceProvokingVertexPropertiesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceProvokingVertexPropertiesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceProvokingVertexPropertiesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
     impl PipelineRasterizationProvokingVertexStateCreateInfoEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPipelineRasterizationProvokingVertexStateCreateInfoEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPipelineRasterizationProvokingVertexStateCreateInfoEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

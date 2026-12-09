@@ -23,8 +23,7 @@ pub(super) mod defs {
     pub type ExternalSemaphoreHandleTypeFlagsKHR = ExternalSemaphoreHandleTypeFlags;
     /// <https://registry.khronos.org/vulkan/specs/latest/man/html/VkExternalSemaphoreFeatureFlagsKHR.html>
     pub type ExternalSemaphoreFeatureFlagsKHR = ExternalSemaphoreFeatureFlags;
-    pub type PFN_vkGetPhysicalDeviceExternalSemaphorePropertiesKHR =
-        PFN_vkGetPhysicalDeviceExternalSemaphoreProperties;
+    pub type PFN_vkGetPhysicalDeviceExternalSemaphorePropertiesKHR = PFN_vkGetPhysicalDeviceExternalSemaphoreProperties;
 }
 
 #[cfg(feature = "ffi")]
@@ -32,16 +31,14 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceExternalSemaphoreInfoKHR =
-        PhysicalDeviceExternalSemaphoreInfoKHR<'static>;
+    pub type VkPhysicalDeviceExternalSemaphoreInfoKHR = PhysicalDeviceExternalSemaphoreInfoKHR<'static>;
     pub type VkExternalSemaphorePropertiesKHR = ExternalSemaphorePropertiesKHR<'static>;
     pub type VkExternalSemaphoreHandleTypeFlagsKHR = ExternalSemaphoreHandleTypeFlagsKHR;
     pub type VkExternalSemaphoreFeatureFlagsKHR = ExternalSemaphoreFeatureFlagsKHR;
 }
 
 pub struct InstanceFn {
-    get_physical_device_external_semaphore_properties:
-        PFN_vkGetPhysicalDeviceExternalSemaphoreProperties,
+    get_physical_device_external_semaphore_properties: PFN_vkGetPhysicalDeviceExternalSemaphoreProperties,
 }
 
 impl LoadInstanceFn for InstanceFn {
@@ -51,8 +48,7 @@ impl LoadInstanceFn for InstanceFn {
         unsafe {
             Ok(Self {
                 get_physical_device_external_semaphore_properties: transmute(
-                    load(c"vkGetPhysicalDeviceExternalSemaphorePropertiesKHR")
-                        .ok_or(MissingEntryPointError)?,
+                    load(c"vkGetPhysicalDeviceExternalSemaphorePropertiesKHR").ok_or(MissingEntryPointError)?,
                 ),
             })
         }

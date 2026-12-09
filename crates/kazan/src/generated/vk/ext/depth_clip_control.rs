@@ -38,8 +38,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceDepthClipControlFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_DEPTH_CLIP_CONTROL_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_DEPTH_CLIP_CONTROL_FEATURES_EXT;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceDepthClipControlFeaturesEXT<'_> {}
@@ -87,14 +86,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PipelineViewportDepthClipControlCreateInfoEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PIPELINE_VIEWPORT_DEPTH_CLIP_CONTROL_CREATE_INFO_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PIPELINE_VIEWPORT_DEPTH_CLIP_CONTROL_CREATE_INFO_EXT;
     }
 
-    unsafe impl Extends<PipelineViewportStateCreateInfo<'_>>
-        for PipelineViewportDepthClipControlCreateInfoEXT<'_>
-    {
-    }
+    unsafe impl Extends<PipelineViewportStateCreateInfo<'_>> for PipelineViewportDepthClipControlCreateInfoEXT<'_> {}
 
     impl Default for PipelineViewportDepthClipControlCreateInfoEXT<'_> {
         fn default() -> Self {
@@ -121,10 +116,8 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceDepthClipControlFeaturesEXT =
-        PhysicalDeviceDepthClipControlFeaturesEXT<'static>;
-    pub type VkPipelineViewportDepthClipControlCreateInfoEXT =
-        PipelineViewportDepthClipControlCreateInfoEXT<'static>;
+    pub type VkPhysicalDeviceDepthClipControlFeaturesEXT = PhysicalDeviceDepthClipControlFeaturesEXT<'static>;
+    pub type VkPipelineViewportDepthClipControlCreateInfoEXT = PipelineViewportDepthClipControlCreateInfoEXT<'static>;
     impl PhysicalDeviceDepthClipControlFeaturesEXT<'_> {
         #[inline]
         pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceDepthClipControlFeaturesEXT {
@@ -133,9 +126,7 @@ pub(super) mod ffi {
     }
     impl PipelineViewportDepthClipControlCreateInfoEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPipelineViewportDepthClipControlCreateInfoEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPipelineViewportDepthClipControlCreateInfoEXT {
             unsafe { core::mem::transmute(self) }
         }
     }

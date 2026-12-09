@@ -38,8 +38,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderAbortFeaturesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_ABORT_FEATURES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_ABORT_FEATURES_KHR;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceShaderAbortFeaturesKHR<'_> {}
@@ -81,17 +80,13 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceShaderAbortPropertiesKHR")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "max_shader_abort_message_size",
-                    &self.max_shader_abort_message_size,
-                )
+                .field("max_shader_abort_message_size", &self.max_shader_abort_message_size)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceShaderAbortPropertiesKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_SHADER_ABORT_PROPERTIES_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_SHADER_ABORT_PROPERTIES_KHR;
     }
 
     unsafe impl Extends<PhysicalDeviceProperties2<'_>> for PhysicalDeviceShaderAbortPropertiesKHR<'_> {}
@@ -140,8 +135,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DeviceFaultShaderAbortMessageInfoKHR<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DEVICE_FAULT_SHADER_ABORT_MESSAGE_INFO_KHR;
+        const STRUCTURE_TYPE: StructureType = StructureType::DEVICE_FAULT_SHADER_ABORT_MESSAGE_INFO_KHR;
     }
 
     unsafe impl Extends<DeviceFaultDebugInfoKHR<'_>> for DeviceFaultShaderAbortMessageInfoKHR<'_> {}
@@ -174,8 +168,7 @@ pub(super) mod ffi {
     use super::defs::*;
 
     pub type VkPhysicalDeviceShaderAbortFeaturesKHR = PhysicalDeviceShaderAbortFeaturesKHR<'static>;
-    pub type VkPhysicalDeviceShaderAbortPropertiesKHR =
-        PhysicalDeviceShaderAbortPropertiesKHR<'static>;
+    pub type VkPhysicalDeviceShaderAbortPropertiesKHR = PhysicalDeviceShaderAbortPropertiesKHR<'static>;
     pub type VkDeviceFaultShaderAbortMessageInfoKHR = DeviceFaultShaderAbortMessageInfoKHR<'static>;
     impl PhysicalDeviceShaderAbortFeaturesKHR<'_> {
         #[inline]

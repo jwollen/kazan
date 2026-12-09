@@ -32,27 +32,17 @@ pub(super) mod defs {
             f.debug_struct("PhysicalDeviceVideoEncodeRgbConversionFeaturesVALVE")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "video_encode_rgb_conversion",
-                    &self.video_encode_rgb_conversion,
-                )
+                .field("video_encode_rgb_conversion", &self.video_encode_rgb_conversion)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceVideoEncodeRgbConversionFeaturesVALVE<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_VIDEO_ENCODE_RGB_CONVERSION_FEATURES_VALVE;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_VIDEO_ENCODE_RGB_CONVERSION_FEATURES_VALVE;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceVideoEncodeRgbConversionFeaturesVALVE<'_>
-    {
-    }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceVideoEncodeRgbConversionFeaturesVALVE<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceVideoEncodeRgbConversionFeaturesVALVE<'_> {}
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceVideoEncodeRgbConversionFeaturesVALVE<'_> {}
 
     impl Default for PhysicalDeviceVideoEncodeRgbConversionFeaturesVALVE<'_> {
         fn default() -> Self {
@@ -102,8 +92,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoEncodeRgbConversionCapabilitiesVALVE<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_ENCODE_RGB_CONVERSION_CAPABILITIES_VALVE;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_ENCODE_RGB_CONVERSION_CAPABILITIES_VALVE;
     }
 
     unsafe impl Extends<VideoCapabilitiesKHR<'_>> for VideoEncodeRgbConversionCapabilitiesVALVE<'_> {}
@@ -136,19 +125,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn x_chroma_offsets(
-            mut self,
-            x_chroma_offsets: VideoEncodeRgbChromaOffsetFlagsVALVE,
-        ) -> Self {
+        pub fn x_chroma_offsets(mut self, x_chroma_offsets: VideoEncodeRgbChromaOffsetFlagsVALVE) -> Self {
             self.x_chroma_offsets = x_chroma_offsets;
             self
         }
 
         #[inline]
-        pub fn y_chroma_offsets(
-            mut self,
-            y_chroma_offsets: VideoEncodeRgbChromaOffsetFlagsVALVE,
-        ) -> Self {
+        pub fn y_chroma_offsets(mut self, y_chroma_offsets: VideoEncodeRgbChromaOffsetFlagsVALVE) -> Self {
             self.y_chroma_offsets = y_chroma_offsets;
             self
         }
@@ -171,17 +154,13 @@ pub(super) mod defs {
             f.debug_struct("VideoEncodeProfileRgbConversionInfoVALVE")
                 .field("s_type", &self.s_type)
                 .field("p_next", &self.p_next)
-                .field(
-                    "perform_encode_rgb_conversion",
-                    &self.perform_encode_rgb_conversion,
-                )
+                .field("perform_encode_rgb_conversion", &self.perform_encode_rgb_conversion)
                 .finish()
         }
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoEncodeProfileRgbConversionInfoVALVE<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_ENCODE_PROFILE_RGB_CONVERSION_INFO_VALVE;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_ENCODE_PROFILE_RGB_CONVERSION_INFO_VALVE;
     }
 
     unsafe impl Extends<VideoProfileInfoKHR<'_>> for VideoEncodeProfileRgbConversionInfoVALVE<'_> {}
@@ -199,10 +178,7 @@ pub(super) mod defs {
 
     impl<'a> VideoEncodeProfileRgbConversionInfoVALVE<'a> {
         #[inline]
-        pub fn perform_encode_rgb_conversion(
-            mut self,
-            perform_encode_rgb_conversion: bool,
-        ) -> Self {
+        pub fn perform_encode_rgb_conversion(mut self, perform_encode_rgb_conversion: bool) -> Self {
             self.perform_encode_rgb_conversion = perform_encode_rgb_conversion.into();
             self
         }
@@ -237,14 +213,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for VideoEncodeSessionRgbConversionCreateInfoVALVE<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::VIDEO_ENCODE_SESSION_RGB_CONVERSION_CREATE_INFO_VALVE;
+        const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_ENCODE_SESSION_RGB_CONVERSION_CREATE_INFO_VALVE;
     }
 
-    unsafe impl Extends<VideoSessionCreateInfoKHR<'_>>
-        for VideoEncodeSessionRgbConversionCreateInfoVALVE<'_>
-    {
-    }
+    unsafe impl Extends<VideoSessionCreateInfoKHR<'_>> for VideoEncodeSessionRgbConversionCreateInfoVALVE<'_> {}
 
     impl Default for VideoEncodeSessionRgbConversionCreateInfoVALVE<'_> {
         fn default() -> Self {
@@ -274,19 +246,13 @@ pub(super) mod defs {
         }
 
         #[inline]
-        pub fn x_chroma_offset(
-            mut self,
-            x_chroma_offset: VideoEncodeRgbChromaOffsetFlagBitsVALVE,
-        ) -> Self {
+        pub fn x_chroma_offset(mut self, x_chroma_offset: VideoEncodeRgbChromaOffsetFlagBitsVALVE) -> Self {
             self.x_chroma_offset = x_chroma_offset;
             self
         }
 
         #[inline]
-        pub fn y_chroma_offset(
-            mut self,
-            y_chroma_offset: VideoEncodeRgbChromaOffsetFlagBitsVALVE,
-        ) -> Self {
+        pub fn y_chroma_offset(mut self, y_chroma_offset: VideoEncodeRgbChromaOffsetFlagBitsVALVE) -> Self {
             self.y_chroma_offset = y_chroma_offset;
             self
         }
@@ -471,25 +437,18 @@ pub(super) mod ffi {
 
     pub type VkPhysicalDeviceVideoEncodeRgbConversionFeaturesVALVE =
         PhysicalDeviceVideoEncodeRgbConversionFeaturesVALVE<'static>;
-    pub type VkVideoEncodeRgbConversionCapabilitiesVALVE =
-        VideoEncodeRgbConversionCapabilitiesVALVE<'static>;
-    pub type VkVideoEncodeProfileRgbConversionInfoVALVE =
-        VideoEncodeProfileRgbConversionInfoVALVE<'static>;
-    pub type VkVideoEncodeSessionRgbConversionCreateInfoVALVE =
-        VideoEncodeSessionRgbConversionCreateInfoVALVE<'static>;
+    pub type VkVideoEncodeRgbConversionCapabilitiesVALVE = VideoEncodeRgbConversionCapabilitiesVALVE<'static>;
+    pub type VkVideoEncodeProfileRgbConversionInfoVALVE = VideoEncodeProfileRgbConversionInfoVALVE<'static>;
+    pub type VkVideoEncodeSessionRgbConversionCreateInfoVALVE = VideoEncodeSessionRgbConversionCreateInfoVALVE<'static>;
     pub type VkVideoEncodeRgbModelConversionFlagsVALVE = VideoEncodeRgbModelConversionFlagsVALVE;
-    pub type VkVideoEncodeRgbModelConversionFlagBitsVALVE =
-        VideoEncodeRgbModelConversionFlagBitsVALVE;
+    pub type VkVideoEncodeRgbModelConversionFlagBitsVALVE = VideoEncodeRgbModelConversionFlagBitsVALVE;
     pub type VkVideoEncodeRgbRangeCompressionFlagsVALVE = VideoEncodeRgbRangeCompressionFlagsVALVE;
-    pub type VkVideoEncodeRgbRangeCompressionFlagBitsVALVE =
-        VideoEncodeRgbRangeCompressionFlagBitsVALVE;
+    pub type VkVideoEncodeRgbRangeCompressionFlagBitsVALVE = VideoEncodeRgbRangeCompressionFlagBitsVALVE;
     pub type VkVideoEncodeRgbChromaOffsetFlagsVALVE = VideoEncodeRgbChromaOffsetFlagsVALVE;
     pub type VkVideoEncodeRgbChromaOffsetFlagBitsVALVE = VideoEncodeRgbChromaOffsetFlagBitsVALVE;
     impl PhysicalDeviceVideoEncodeRgbConversionFeaturesVALVE<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceVideoEncodeRgbConversionFeaturesVALVE {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceVideoEncodeRgbConversionFeaturesVALVE {
             unsafe { core::mem::transmute(self) }
         }
     }
@@ -507,9 +466,7 @@ pub(super) mod ffi {
     }
     impl VideoEncodeSessionRgbConversionCreateInfoVALVE<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkVideoEncodeSessionRgbConversionCreateInfoVALVE {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkVideoEncodeSessionRgbConversionCreateInfoVALVE {
             unsafe { core::mem::transmute(self) }
         }
     }

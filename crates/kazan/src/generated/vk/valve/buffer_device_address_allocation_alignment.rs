@@ -40,20 +40,16 @@ pub(super) mod defs {
         }
     }
 
-    unsafe impl<'a> TaggedStructure<'a>
-        for PhysicalDeviceBufferDeviceAddressAllocationAlignmentFeaturesVALVE<'a>
-    {
-        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_FEATURES_VALVE;
+    unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceBufferDeviceAddressAllocationAlignmentFeaturesVALVE<'a> {
+        const STRUCTURE_TYPE: StructureType =
+            StructureType::PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_FEATURES_VALVE;
     }
 
     unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
         for PhysicalDeviceBufferDeviceAddressAllocationAlignmentFeaturesVALVE<'_>
     {
     }
-    unsafe impl Extends<DeviceCreateInfo<'_>>
-        for PhysicalDeviceBufferDeviceAddressAllocationAlignmentFeaturesVALVE<'_>
-    {
-    }
+    unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceBufferDeviceAddressAllocationAlignmentFeaturesVALVE<'_> {}
 
     impl Default for PhysicalDeviceBufferDeviceAddressAllocationAlignmentFeaturesVALVE<'_> {
         fn default() -> Self {
@@ -72,8 +68,7 @@ pub(super) mod defs {
             mut self,
             buffer_device_address_allocation_alignment: bool,
         ) -> Self {
-            self.buffer_device_address_allocation_alignment =
-                buffer_device_address_allocation_alignment.into();
+            self.buffer_device_address_allocation_alignment = buffer_device_address_allocation_alignment.into();
             self
         }
     }
@@ -103,10 +98,9 @@ pub(super) mod defs {
         }
     }
 
-    unsafe impl<'a> TaggedStructure<'a>
-        for PhysicalDeviceBufferDeviceAddressAllocationAlignmentPropertiesVALVE<'a>
-    {
-        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_PROPERTIES_VALVE;
+    unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceBufferDeviceAddressAllocationAlignmentPropertiesVALVE<'a> {
+        const STRUCTURE_TYPE: StructureType =
+            StructureType::PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_PROPERTIES_VALVE;
     }
 
     unsafe impl Extends<PhysicalDeviceProperties2<'_>>
@@ -131,8 +125,7 @@ pub(super) mod defs {
             mut self,
             max_buffer_device_address_allocation_alignment: u32,
         ) -> Self {
-            self.max_buffer_device_address_allocation_alignment =
-                max_buffer_device_address_allocation_alignment;
+            self.max_buffer_device_address_allocation_alignment = max_buffer_device_address_allocation_alignment;
             self
         }
     }
@@ -160,8 +153,7 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for BufferDeviceAddressAlignmentAllocateInfoVALVE<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::BUFFER_DEVICE_ADDRESS_ALIGNMENT_ALLOCATE_INFO_VALVE;
+        const STRUCTURE_TYPE: StructureType = StructureType::BUFFER_DEVICE_ADDRESS_ALIGNMENT_ALLOCATE_INFO_VALVE;
     }
 
     unsafe impl Extends<BufferCreateInfo<'_>> for BufferDeviceAddressAlignmentAllocateInfoVALVE<'_> {}
@@ -196,8 +188,7 @@ pub(super) mod ffi {
         PhysicalDeviceBufferDeviceAddressAllocationAlignmentFeaturesVALVE<'static>;
     pub type VkPhysicalDeviceBufferDeviceAddressAllocationAlignmentPropertiesVALVE =
         PhysicalDeviceBufferDeviceAddressAllocationAlignmentPropertiesVALVE<'static>;
-    pub type VkBufferDeviceAddressAlignmentAllocateInfoVALVE =
-        BufferDeviceAddressAlignmentAllocateInfoVALVE<'static>;
+    pub type VkBufferDeviceAddressAlignmentAllocateInfoVALVE = BufferDeviceAddressAlignmentAllocateInfoVALVE<'static>;
     impl PhysicalDeviceBufferDeviceAddressAllocationAlignmentFeaturesVALVE<'_> {
         #[inline]
         pub unsafe fn drop_lifetime_for_ffi(
@@ -216,9 +207,7 @@ pub(super) mod ffi {
     }
     impl BufferDeviceAddressAlignmentAllocateInfoVALVE<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkBufferDeviceAddressAlignmentAllocateInfoVALVE {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkBufferDeviceAddressAlignmentAllocateInfoVALVE {
             unsafe { core::mem::transmute(self) }
         }
     }

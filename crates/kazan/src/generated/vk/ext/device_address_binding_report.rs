@@ -38,14 +38,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceAddressBindingReportFeaturesEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::PHYSICAL_DEVICE_ADDRESS_BINDING_REPORT_FEATURES_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::PHYSICAL_DEVICE_ADDRESS_BINDING_REPORT_FEATURES_EXT;
     }
 
-    unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-        for PhysicalDeviceAddressBindingReportFeaturesEXT<'_>
-    {
-    }
+    unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceAddressBindingReportFeaturesEXT<'_> {}
     unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceAddressBindingReportFeaturesEXT<'_> {}
 
     impl Default for PhysicalDeviceAddressBindingReportFeaturesEXT<'_> {
@@ -96,14 +92,10 @@ pub(super) mod defs {
     }
 
     unsafe impl<'a> TaggedStructure<'a> for DeviceAddressBindingCallbackDataEXT<'a> {
-        const STRUCTURE_TYPE: StructureType =
-            StructureType::DEVICE_ADDRESS_BINDING_CALLBACK_DATA_EXT;
+        const STRUCTURE_TYPE: StructureType = StructureType::DEVICE_ADDRESS_BINDING_CALLBACK_DATA_EXT;
     }
 
-    unsafe impl Extends<DebugUtilsMessengerCallbackDataEXT<'_>>
-        for DeviceAddressBindingCallbackDataEXT<'_>
-    {
-    }
+    unsafe impl Extends<DebugUtilsMessengerCallbackDataEXT<'_>> for DeviceAddressBindingCallbackDataEXT<'_> {}
 
     impl Default for DeviceAddressBindingCallbackDataEXT<'_> {
         fn default() -> Self {
@@ -183,11 +175,7 @@ pub(super) mod defs {
     #[repr(transparent)]
     #[derive(Copy, Clone, PartialEq, Eq, Hash)]
     pub struct DeviceAddressBindingFlagsEXT(Flags);
-    vk_bitflags_wrapped!(
-        DeviceAddressBindingFlagsEXT,
-        Flags,
-        DeviceAddressBindingFlagBitsEXT
-    );
+    vk_bitflags_wrapped!(DeviceAddressBindingFlagsEXT, Flags, DeviceAddressBindingFlagBitsEXT);
 
     impl fmt::Debug for DeviceAddressBindingFlagsEXT {
         fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -228,17 +216,14 @@ pub(super) mod ffi {
     #![allow(non_camel_case_types)]
     use super::defs::*;
 
-    pub type VkPhysicalDeviceAddressBindingReportFeaturesEXT =
-        PhysicalDeviceAddressBindingReportFeaturesEXT<'static>;
+    pub type VkPhysicalDeviceAddressBindingReportFeaturesEXT = PhysicalDeviceAddressBindingReportFeaturesEXT<'static>;
     pub type VkDeviceAddressBindingCallbackDataEXT = DeviceAddressBindingCallbackDataEXT<'static>;
     pub type VkDeviceAddressBindingTypeEXT = DeviceAddressBindingTypeEXT;
     pub type VkDeviceAddressBindingFlagsEXT = DeviceAddressBindingFlagsEXT;
     pub type VkDeviceAddressBindingFlagBitsEXT = DeviceAddressBindingFlagBitsEXT;
     impl PhysicalDeviceAddressBindingReportFeaturesEXT<'_> {
         #[inline]
-        pub unsafe fn drop_lifetime_for_ffi(
-            &self,
-        ) -> &VkPhysicalDeviceAddressBindingReportFeaturesEXT {
+        pub unsafe fn drop_lifetime_for_ffi(&self) -> &VkPhysicalDeviceAddressBindingReportFeaturesEXT {
             unsafe { core::mem::transmute(self) }
         }
     }
