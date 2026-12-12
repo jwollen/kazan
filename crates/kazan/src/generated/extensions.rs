@@ -72,6 +72,10 @@ define_extension_set!(
             khr_portability_enumeration,
             khr::portability_enumeration::EXTENSION_NAME
         ),
+        (
+            nv_application_driver_state,
+            nv::application_driver_state::EXTENSION_NAME
+        ),
         (google_surfaceless_query, google::surfaceless_query::EXTENSION_NAME),
         (
             lunarg_direct_driver_loading,
@@ -991,6 +995,14 @@ define_extension_set!(
             valve::buffer_device_address_allocation_alignment::EXTENSION_NAME
         ),
         (nv_ycbcr_image_mipmaps, nv::ycbcr_image_mipmaps::EXTENSION_NAME),
+        (
+            nv_video_encode_downsampled_pictures,
+            nv::video_encode_downsampled_pictures::EXTENSION_NAME
+        ),
+        (
+            nv_video_encode_rate_limited_quantization_map,
+            nv::video_encode_rate_limited_quantization_map::EXTENSION_NAME
+        ),
         (
             google_hdr_smpte_st_209450_metadata,
             google::hdr_smpte_st_209450_metadata::EXTENSION_NAME

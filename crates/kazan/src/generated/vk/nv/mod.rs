@@ -1,4 +1,5 @@
 pub mod acquire_winrt_display;
+pub mod application_driver_state;
 pub mod clip_space_w_scaling;
 pub mod cluster_acceleration_structure;
 pub mod command_buffer_inheritance;
@@ -62,6 +63,8 @@ pub mod shader_image_footprint;
 pub mod shader_sm_builtins;
 pub mod shader_subgroup_partitioned;
 pub mod shading_rate_image;
+pub mod video_encode_downsampled_pictures;
+pub mod video_encode_rate_limited_quantization_map;
 pub mod viewport_array2;
 pub mod viewport_swizzle;
 pub mod win32_keyed_mutex;
@@ -69,6 +72,7 @@ pub mod ycbcr_image_mipmaps;
 pub(super) mod defs {
     use super::*;
     pub use acquire_winrt_display::defs::*;
+    pub use application_driver_state::defs::*;
     pub use clip_space_w_scaling::defs::*;
     pub use cluster_acceleration_structure::defs::*;
     pub use command_buffer_inheritance::defs::*;
@@ -129,12 +133,15 @@ pub(super) mod defs {
     pub use shader_image_footprint::defs::*;
     pub use shader_sm_builtins::defs::*;
     pub use shading_rate_image::defs::*;
+    pub use video_encode_downsampled_pictures::defs::*;
+    pub use video_encode_rate_limited_quantization_map::defs::*;
     pub use viewport_swizzle::defs::*;
     pub use win32_keyed_mutex::defs::*;
     pub use ycbcr_image_mipmaps::defs::*;
 }
 #[cfg(feature = "ffi")]
 pub(super) mod ffi {
+    pub use super::application_driver_state::ffi::*;
     pub use super::clip_space_w_scaling::ffi::*;
     pub use super::cluster_acceleration_structure::ffi::*;
     pub use super::command_buffer_inheritance::ffi::*;
@@ -195,6 +202,8 @@ pub(super) mod ffi {
     pub use super::shader_image_footprint::ffi::*;
     pub use super::shader_sm_builtins::ffi::*;
     pub use super::shading_rate_image::ffi::*;
+    pub use super::video_encode_downsampled_pictures::ffi::*;
+    pub use super::video_encode_rate_limited_quantization_map::ffi::*;
     pub use super::viewport_swizzle::ffi::*;
     pub use super::win32_keyed_mutex::ffi::*;
     pub use super::ycbcr_image_mipmaps::ffi::*;
