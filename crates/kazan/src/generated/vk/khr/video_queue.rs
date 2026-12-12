@@ -1351,6 +1351,10 @@ pub(super) mod defs {
                     VideoSessionCreateFlagBitsKHR::INLINE_SESSION_PARAMETERS_KHR.0,
                     "INLINE_SESSION_PARAMETERS_KHR",
                 ),
+                (
+                    VideoSessionCreateFlagBitsKHR::ALLOW_ENCODE_DOWNSAMPLED_PICTURES_NV.0,
+                    "ALLOW_ENCODE_DOWNSAMPLED_PICTURES_NV",
+                ),
             ];
             debug_flags(f, KNOWN, self.0)
         }
@@ -1375,6 +1379,9 @@ pub(super) mod defs {
 
         // VK_KHR_video_maintenance2
         pub const INLINE_SESSION_PARAMETERS_KHR: Self = Self(1 << 5);
+
+        // VK_NV_video_encode_downsampled_pictures
+        pub const ALLOW_ENCODE_DOWNSAMPLED_PICTURES_NV: Self = Self(1 << 7);
     }
 
     impl fmt::Debug for VideoSessionCreateFlagBitsKHR {
@@ -1386,6 +1393,7 @@ pub(super) mod defs {
                 Self::ALLOW_ENCODE_PARAMETER_OPTIMIZATIONS_KHR => Some("ALLOW_ENCODE_PARAMETER_OPTIMIZATIONS_KHR"),
                 Self::INLINE_QUERIES_KHR => Some("INLINE_QUERIES_KHR"),
                 Self::INLINE_SESSION_PARAMETERS_KHR => Some("INLINE_SESSION_PARAMETERS_KHR"),
+                Self::ALLOW_ENCODE_DOWNSAMPLED_PICTURES_NV => Some("ALLOW_ENCODE_DOWNSAMPLED_PICTURES_NV"),
                 _ => None,
             };
             if let Some(name) = name {

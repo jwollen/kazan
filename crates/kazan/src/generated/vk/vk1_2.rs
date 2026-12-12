@@ -5468,6 +5468,8 @@ pub(super) mod defs {
         pub const MOMOTEN: Self = Self(34);
         /// Aurora Silicon
         pub const AURORA_BOREALIS: Self = Self(35);
+        /// Mesa open source project
+        pub const MESA_DORAJI: Self = Self(36);
 
         // VK_KHR_driver_properties
         pub const AMD_PROPRIETARY_KHR: Self = Self::AMD_PROPRIETARY;
@@ -5522,6 +5524,7 @@ pub(super) mod defs {
                 Self::NIKKI => Some("NIKKI"),
                 Self::MOMOTEN => Some("MOMOTEN"),
                 Self::AURORA_BOREALIS => Some("AURORA_BOREALIS"),
+                Self::MESA_DORAJI => Some("MESA_DORAJI"),
                 _ => None,
             };
             if let Some(name) = name {
